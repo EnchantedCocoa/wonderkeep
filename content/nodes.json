@@ -1,0 +1,176 @@
+{
+  "_note": "The prototype's world text, moved here unchanged from prototype/rabbit-hole-palace.html. The game reads this file until the navigation engine switches to content/dream.json.",
+  "question": "Why do we dream?",
+  "nodes": {
+    "root": {
+      "title": "Why do we dream?",
+      "text": "No one knows for sure. Scientists still argue over several rival explanations. Look around, and follow whatever catches your eye.",
+      "next": [
+        "rem",
+        "replay",
+        "threat",
+        "temples"
+      ],
+      "images": [
+        "🌙",
+        "💭",
+        "❓"
+      ]
+    },
+    "rem": {
+      "title": "REM sleep",
+      "text": "Your most vivid dreams tend to come during REM sleep, which returns roughly every 90 minutes and lengthens toward morning.",
+      "next": [
+        "paralysis",
+        "lucid",
+        "replay"
+      ],
+      "images": [
+        "👁️",
+        "🌀",
+        "⏰"
+      ]
+    },
+    "paralysis": {
+      "title": "Sleep paralysis",
+      "text": "During REM, the brain switches off most voluntary muscles so you don’t act out your dreams. Wake mid-switch and you can be briefly unable to move.",
+      "next": [
+        "nightmare",
+        "lucid"
+      ],
+      "images": [
+        "🪨",
+        "🛌",
+        "🧊"
+      ]
+    },
+    "nightmare": {
+      "title": "The Nightmare (1781)",
+      "text": "Henry Fuseli’s painting of a demon crouched on a sleeper’s chest is often read as an early picture of sleep paralysis.",
+      "next": [
+        "surreal",
+        "temples"
+      ],
+      "images": [
+        "🐴",
+        "🖼️",
+        "👹"
+      ]
+    },
+    "surreal": {
+      "title": "Surrealism",
+      "text": "Surrealist painters mined dreams for images, inspired by Freud. Dalí named his melting-clock painting The Persistence of Memory (1931).",
+      "next": [
+        "replay",
+        "lucid"
+      ],
+      "images": [
+        "🕰️",
+        "🍎",
+        "🎨"
+      ]
+    },
+    "replay": {
+      "title": "Memory replay",
+      "text": "In rats, place cells that fired while running a maze fire again in sequence during sleep, as if the brain replays the day.",
+      "next": [
+        "loci",
+        "threat"
+      ],
+      "images": [
+        "🐀",
+        "🔁",
+        "🧀"
+      ]
+    },
+    "loci": {
+      "title": "The memory palace",
+      "text": "The method of loci borrows the brain’s sense of place. After six weeks of loci training, novices more than doubled their word recall (Dresler et al., 2017). Roman orators rehearsed speeches by walking rooms like these in their minds.",
+      "next": [
+        "replay",
+        "temples"
+      ],
+      "images": [
+        "🏛️",
+        "🗝️",
+        "🧠"
+      ]
+    },
+    "threat": {
+      "title": "Threat rehearsal",
+      "text": "One theory says dreams are a flight simulator for danger, which may be why being chased is one of the most commonly reported dreams (Revonsuo, 2000).",
+      "next": [
+        "rem",
+        "lucid"
+      ],
+      "images": [
+        "🐺",
+        "🏃",
+        "🌪️"
+      ]
+    },
+    "lucid": {
+      "title": "Lucid dreaming",
+      "text": "Lucid dreamers can signal from inside a dream with agreed eye movements. In 2021, some even answered simple math problems while asleep (Konkoly et al.).",
+      "next": [
+        "rem",
+        "temples"
+      ],
+      "images": [
+        "💡",
+        "👀",
+        "🧮"
+      ]
+    },
+    "temples": {
+      "title": "Dream temples",
+      "text": "In ancient Greece, the sick slept in temples of Asclepius hoping a healing dream would visit. The practice was called incubation.",
+      "next": [
+        "nightmare",
+        "threat"
+      ],
+      "images": [
+        "🐍",
+        "🏺",
+        "🌙"
+      ]
+    }
+  },
+  "places": {
+    "root": "Somewhere between waking and sleep",
+    "rem": "A sleep lab, 4:10 a.m.",
+    "paralysis": "A bedroom, 3:07 a.m.",
+    "nightmare": "The Royal Academy, London, 1782",
+    "surreal": "A Catalan shore, as Dalí dreamed it",
+    "replay": "Inside a rat’s maze, after lights-out",
+    "loci": "A Roman house, where orators stored their speeches",
+    "threat": "A forest at night",
+    "lucid": "Above the clouds, inside a lucid dream",
+    "temples": "The sanctuary of Asclepius at Epidaurus, 4th century BCE"
+  },
+  "teasers": {
+    "root>rem": "An eye, darting back and forth behind its lid.",
+    "root>replay": "A tiny maze. A light keeps running the same route.",
+    "root>threat": "Something in that tree is watching you.",
+    "root>temples": "A small temple where people went to sleep on purpose.",
+    "rem>paralysis": "The sleeper hasn’t moved a muscle in twenty minutes.",
+    "rem>lucid": "The eye trace just jumped: left, right, left, right.",
+    "rem>replay": "A lab rat, also fast asleep.",
+    "paralysis>nightmare": "A painting of exactly this feeling.",
+    "paralysis>lucid": "Read the clock, look away, read it again. Did the time change?",
+    "nightmare>surreal": "An easel. The clock on it is starting to melt.",
+    "nightmare>temples": "A Greek vase. The figure on it is asleep in a temple.",
+    "surreal>replay": "A labyrinth in the sand. A light keeps running it.",
+    "surreal>lucid": "A lightbulb on impossibly long legs. Would you notice you were dreaming?",
+    "replay>loci": "An archway at the end of the maze. The brain region that maps mazes also helps memory champions.",
+    "replay>threat": "Two huge eyes, watching over the maze wall.",
+    "loci>replay": "A bronze seahorse. The brain’s memory hub, the hippocampus, is named after one.",
+    "loci>temples": "A household shrine. Some Greeks went further and slept in temples.",
+    "threat>rem": "A tent, softly lit. Someone inside is fast asleep.",
+    "threat>lucid": "A lantern. What if you could turn and face whatever is chasing you?",
+    "lucid>rem": "A giant eye, darting left and right.",
+    "lucid>temples": "A temple, floating on a cloud.",
+    "temples>nightmare": "A curtain stirring in the dark. Not every dream that visits is kind.",
+    "temples>threat": "A snake coiled by the steps, sacred to Asclepius."
+  }
+}

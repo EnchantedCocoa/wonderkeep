@@ -1,0 +1,82 @@
+// 여러 월드에서 다시 쓰는 3D 오브젝트
+import { lathe } from './palace-scene.js';
+import { flat, put, v3, wBasic, wGroup, wMat } from './world-kit.js';
+import { redFigureTex } from './world-textures.js';
+
+/* ------------------------------------------------------------------ reusable objects */
+export function greekTemple(s) {
+  const t = new THREE.Group(), stone = wMat(0xeee4cf, { roughness: 0.75 }), shadeM = wMat(0xb9ab8e, { roughness: 0.9 });
+  [[4.6, 3.0], [4.3, 2.7], [4.0, 2.4]].forEach(([w, d], k) => put(t, new THREE.BoxGeometry(w, 0.16, d), stone, 0, 0.08 + k * 0.16, 0));
+  const y0 = 0.48, ch = 2.1, colGeo = new THREE.CylinderGeometry(0.13, 0.16, ch, 14), capGeo = new THREE.BoxGeometry(0.4, 0.09, 0.4);
+  const col = (x, z) => { put(t, colGeo, stone, x, y0 + ch / 2, z); put(t, capGeo, stone, x, y0 + ch + 0.045, z); };
+  for (const z of [1.0, -1.0]) [-1.65, -0.99, -0.33, 0.33, 0.99, 1.65].forEach((x) => col(x, z));
+  [-0.33, 0.33].forEach((z) => [-1.65, 1.65].forEach((x) => col(x, z)));
+  put(t, new THREE.BoxGeometry(2.6, 1.9, 1.3), shadeM, 0, y0 + 0.95, 0);
+  const ey = y0 + ch + 0.09; put(t, new THREE.BoxGeometry(4.0, 0.36, 2.4), stone, 0, ey + 0.18, 0);
+  const tri = new THREE.Shape([new THREE.Vector2(-2.05, 0), new THREE.Vector2(2.05, 0), new THREE.Vector2(0, 0.62)]);
+  put(t, new THREE.ExtrudeGeometry(tri, { depth: 2.5, bevelEnabled: false }), stone, 0, ey + 0.36, -1.25);
+  t.scale.setScalar(s); return t;
+}
+export function bigEye(s) {
+  const e = new THREE.Group();
+  put(e, new THREE.SphereGeometry(1, 32, 20), wMat(0xf7f2ea, { roughness: 0.3 })).scale.set(1, 0.6, 0.5);
+  const iris = wGroup(e, 0, -0.04, 0.5);
+  put(iris, new THREE.CircleGeometry(0.27, 32), wMat(0x3f74c2, { roughness: 0.35, emissive: 0x10264a, emissiveIntensity: 0.5 }), 0, 0, 0.004);
+  put(iris, new THREE.RingGeometry(0.24, 0.27, 32), wBasic(0x1c2a4a), 0, 0, 0.006);
+  put(iris, new THREE.CircleGeometry(0.12, 24), wBasic(0x07070c), 0, 0, 0.008);
+  put(iris, new THREE.CircleGeometry(0.04, 12), wBasic(0xffffff), 0.08, 0.08, 0.01);
+  put(e, new THREE.SphereGeometry(1.04, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), wMat(0xc98f7a, { roughness: 0.6, side: THREE.DoubleSide })).scale.set(1, 0.62, 0.53);
+  const lashM = wBasic(0x231814);
+  for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.225; const l = put(e, new THREE.BoxGeometry(0.025, 0.22, 0.025), lashM, Math.sin(a) * 0.86, 0.36, Math.cos(a) * 0.46); l.rotation.z = -a * 0.7; l.rotation.x = 0.6; }
+  e.scale.setScalar(s); e.userData.iris = iris; return e;
+}
+export function dartEye(eye, t) { const ir = eye.userData.iris; ir.position.x = Math.tanh(Math.sin(t * 2.3) * 5 + Math.sin(t * 0.9 + 1) * 2) * 0.24; ir.position.y = -0.04 + Math.sin(t * 1.3) * 0.03; }
+export function island(g, x, y, z, r, grass) {
+  const i = wGroup(g, x, y, z);
+  put(i, new THREE.ConeGeometry(r, r * 1.1, 9, 2), wMat(0x6e5d86, { flatShading: true, roughness: 0.95 }), 0, -r * 0.55 - 0.1, 0).rotation.x = Math.PI;
+  put(i, new THREE.CylinderGeometry(r, r * 0.97, 0.2, 28), wMat(grass, { roughness: 0.95 }), 0, -0.1, 0);
+  return i;
+}
+export function bedWithSleeper(g, x, z, o = {}) {
+  const b = wGroup(g, x, 0, z);
+  const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xe8bca2, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.6 }), hair = wMat(o.hair || 0x4a3020);
+  put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0);
+  put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0);
+  put(b, new THREE.BoxGeometry(2.0, 0.2, 1.0), sheet, 0, 0.52, 0);
+  put(b, new THREE.BoxGeometry(0.42, 0.12, 0.7), sheet, -0.76, 0.68, 0);
+  put(b, new THREE.BoxGeometry(1.42, 0.08, 1.06), blanket, 0.28, 0.66, 0);
+  const body = put(b, new THREE.SphereGeometry(1, 20, 12), blanket, 0.2, 0.7, 0); body.scale.set(0.72, 0.14, 0.32);
+  put(b, new THREE.SphereGeometry(0.135, 20, 14), skin, -0.74, 0.86, 0);
+  put(b, new THREE.SphereGeometry(0.143, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), hair, -0.75, 0.855, 0).rotation.z = Math.PI * 0.75;
+  return { group: b, body };
+}
+export function amphora(s, tex) {
+  const a = new THREE.Group();
+  const prof = [[0.001, 0], [0.11, 0], [0.12, 0.03], [0.08, 0.07], [0.15, 0.18], [0.21, 0.34], [0.22, 0.46], [0.18, 0.6], [0.1, 0.7], [0.075, 0.78], [0.09, 0.84], [0.1, 0.87], [0.001, 0.87]];
+  put(a, lathe(prof, 40), wMat(0xffffff, { map: tex || redFigureTex(), roughness: 0.45 }));
+  const hm = wMat(0x1a120e, { roughness: 0.5 });
+  [-1, 1].forEach((sd) => { put(a, new THREE.TorusGeometry(0.07, 0.016, 8, 16, Math.PI), hm, sd * 0.13, 0.73, 0).rotation.z = sd > 0 ? -Math.PI / 2 : Math.PI / 2; });
+  a.scale.setScalar(s); return a;
+}
+export function meltingClock(r, mode, tex) {
+  const geo = new THREE.PlaneGeometry(2 * r, 2 * r, 28, 28), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), d = mode === 'hang' ? Math.abs(x) : Math.max(0, x), f = Math.pow(d / r, 1.8);
+    p.setZ(i, -f * r * (mode === 'hang' ? 1.6 : 1.3)); p.setX(i, x * (1 - 0.3 * f)); p.setY(i, y * (1 + 0.12 * f));
+  }
+  geo.computeVertexNormals();
+  return flat(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.5 })));
+}
+export function seahorse(m) {
+  const s = new THREE.Group();
+  const pts = [v3(0, 0.95, 0), v3(0.12, 0.82, 0), v3(0.14, 0.62, 0), v3(0.08, 0.42, 0), v3(-0.04, 0.27, 0), v3(-0.06, 0.14, 0), v3(0.04, 0.06, 0), v3(0.12, 0.12, 0), v3(0.08, 0.2, 0)];
+  put(s, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(0, 5)), 24, 0.085, 10), m);
+  put(s, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(4)), 24, 0.04, 8), m);
+  put(s, new THREE.SphereGeometry(0.12, 16, 12), m, 0.1, 0.62, 0).scale.set(1, 1.4, 0.8);
+  put(s, new THREE.SphereGeometry(0.1, 16, 12), m, 0.02, 1.0, 0);
+  put(s, new THREE.CylinderGeometry(0.028, 0.035, 0.22, 8), m, 0.13, 0.95, 0).rotation.z = 1.15;
+  put(s, new THREE.ConeGeometry(0.05, 0.12, 6), m, -0.01, 1.1, 0);
+  put(s, new THREE.CircleGeometry(0.11, 12, 0, Math.PI), wMat(0x8a5a2a, { metalness: 0.3, roughness: 0.5, side: THREE.DoubleSide }), -0.02, 0.6, 0).rotation.z = Math.PI / 2;
+  put(s, new THREE.SphereGeometry(0.022, 8, 6), wBasic(0x111111), 0.06, 1.02, 0.08);
+  return s;
+}

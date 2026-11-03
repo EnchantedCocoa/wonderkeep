@@ -15,7 +15,8 @@ Owner: B (Bryce), HGSE T550 Designing for Learning by Creating, Fall 2026. B dec
 
 ## What exists
 
-- `prototype/rabbit-hole-palace.html`: the working prototype, one file (~160 KB). Three.js r128 from cdnjs, Google Fonts (IM Fell English, Atkinson Hyperlegible).
+- `index.html` + `src/` + `content/nodes.json`: the game, split from the prototype with no behavior change. `src/boot.js` is the entry; it needs http, so open it with `npm run serve` or on GitHub Pages, not by double-clicking. Modules keep the prototype's names below. Variables another module changes have a `setX()` setter. The `src/travel.js`, `keep`, `recall`, `ui`, `annotate`, `input`, `xr` and `loop` modules import each other, so nothing at their top level may use another of them; the lower modules must not import them.
+- `prototype/rabbit-hole-palace.html`: the original one-file prototype (~160 KB), kept as a reference and fallback; it opens by double-click. Three.js r128 from cdnjs, Google Fonts (IM Fell English, Atkinson Hyperlegible).
   - `NODES` (title, text, next[], images[]), `TEASE['from>to']` teasers, `PLACES[id]` place names.
   - `WORLDS[id](g)` builds each world's scene and returns `{look, fog, bg}`. `portal(g, id, obj, opts)` makes a clickable object that leads to another world. Shared helpers: `seeded`, `put`, `wGroup`, `flat`, `canvasTex`, `skyDome`, `room`, `framed`, `motes`, `cloudSea`, `puffs`, `fakeShadow`, `archShape`, `makePlaque`, and texture functions.
   - Ten worlds: root (floating islands), rem, paralysis, nightmare, surreal, replay, loci, threat, lucid, temples.

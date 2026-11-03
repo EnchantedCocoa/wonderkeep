@@ -1,0 +1,150 @@
+// 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
+import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
+import { NODES, PLACES } from './content.js';
+import { holdingId, isKept, save, state, setHoldingId } from './store.js';
+import { clamp, ease, roundRect, wrapLines } from './helpers.js';
+import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
+import { emojiCache } from './textures.js';
+import { SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
+import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
+import { WORLDS, portalUpdate } from './worlds.js';
+import { closePanels, refreshUI } from './ui.js';
+import { setHover } from './input.js';
+
+/* ------------------------------------------------------------------ building and clearing worlds */
+function clearWorld() {
+  const emojiTexes = new Set(emojiCache.values());
+  world.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    ms.forEach((m) => { if (m.map && !SHARED_TEX.has(m.map) && !emojiTexes.has(m.map)) m.map.dispose(); m.dispose(); });
+  });
+  while (world.children.length) world.remove(world.children[0]);
+  worldPick.length = 0; setW(null); setVrPanel(null);
+}
+function buildWorld(id) {
+  clearWorld();
+  setW({ id, updates: [], portals: [], hint: false, look: v3(0, 1.5, -6) });
+  setRNG(seeded(id));
+  const out = WORLDS[id](world) || {};
+  setRNG(Math.random);
+  if (out.look) W.look = out.look;
+  scene.background.set(out.bg != null ? out.bg : 0x101020);
+  const f = out.fog || [0x101020, 30, 90]; scene.fog.color.set(f[0]); scene.fog.near = f[1]; scene.fog.far = f[2];
+  W.updates.push(portalUpdate);
+  buildVRPanel();
+}
+export function refreshWorldInfo() {
+  const id = state.current, node = NODES[id], n = node.next.length;
+  $('#wcPlace').textContent = PLACES[id]; $('#wcTitle').textContent = node.title; $('#wcText').textContent = node.text;
+  $('#wcFind').textContent = (isKept(id) ? 'Kept. ' : '') + `Look around: ${n} glowing things here lead deeper.`;
+}
+let bannerTimer = 0;
+function showBanner() {
+  const b = $('#banner'); $('#bnPlace').textContent = PLACES[state.current]; $('#bnTitle').textContent = NODES[state.current].title;
+  b.classList.add('on'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('on'), reduceMotion ? 1400 : 2400);
+}
+function vrCardTexture(id) {
+  const node = NODES[id];
+  return canvasTex(900, 640, (c, w, h) => {
+    c.fillStyle = '#f6efdf'; roundRect(c, 4, 4, w - 8, h - 8, 28); c.fill(); c.lineWidth = 6; c.strokeStyle = '#6d4a7e'; c.stroke();
+    c.textBaseline = 'alphabetic'; c.fillStyle = '#6d4a7e'; c.font = `italic 34px ${FONT_DISPLAY}`; c.fillText(PLACES[id], 48, 78, w - 96);
+    c.fillStyle = '#24264a'; c.font = `64px ${FONT_DISPLAY}`; c.fillText(node.title, 48, 150, w - 96);
+    c.fillStyle = '#3d3a55'; c.font = `34px ${FONT_UI}`; wrapLines(c, node.text, w - 96).forEach((l, i) => c.fillText(l, 48, 214 + i * 46));
+    c.fillStyle = '#9a6512'; c.font = `italic 30px ${FONT_DISPLAY}`; c.fillText((isKept(id) ? 'Kept. ' : '') + 'Point at anything glowing to go deeper.', 48, h - 44, w - 96);
+  });
+}
+export function buildVRPanel() {
+  if (vrPanel) {
+    vrPanel.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } const k = worldPick.indexOf(o); if (k >= 0) worldPick.splice(k, 1); });
+    world.remove(vrPanel); setVrPanel(null);
+  }
+  if (!inVR || !W) return;
+  const p = wGroup(world, -1.3, 0, -1.4); p.lookAt(v3(0, 0, 0));
+  put(p, new THREE.PlaneGeometry(1.0, 0.71), wBasic(0xffffff, { map: vrCardTexture(state.current), toneMapped: false, fog: false }), 0, 1.45, 0);
+  const back = makePlaque('Back to the palace', 'back', 0.5); back.position.set(-0.24, 0.98, 0.02); p.add(back); worldPick.push(back);
+  if (state.current !== 'root') { const kp = makePlaque(isKept(state.current) ? 'Already kept' : 'Keep this', 'keep', 0.42); kp.position.set(0.28, 0.98, 0.02); p.add(kp); worldPick.push(kp); }
+  setVrPanel(p);
+}
+
+/* ================================================================== VR helpers */
+export const fadeSphere = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), new THREE.MeshBasicMaterial({ color: 0x120f22, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, fog: false }));
+fadeSphere.renderOrder = 999; fadeSphere.visible = false; camera.add(fadeSphere);
+export const recallPlaques = new THREE.Group(); recallPlaques.visible = false; scene.add(recallPlaques);
+export const recallPick = [];
+
+/* ================================================================== camera + travel */
+export const PALACE_EYE = new THREE.Vector3(0, 2.25, 5.75), PALACE_LOOK = new THREE.Vector3(0, 0.75, -2.6);
+function anglesFor(pos, look) { const d = look.clone().sub(pos); return { yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z)) }; }
+export function setView(pos, look) { camera.position.copy(pos); const a = anglesFor(pos, look); setYaw(a.yaw); setPitch(a.pitch); }
+export let tween = null;
+function tweenTo(pos, look, dur, done) {
+  const a = anglesFor(pos, look); let dy = a.yaw - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+  tween = { t0: performance.now(), dur: reduceMotion ? 1 : dur, fromPos: camera.position.clone(), toPos: pos.clone(), fromYaw: yaw, dYaw: dy, fromPitch: pitch, dPitch: a.pitch - pitch, done };
+}
+export function travel(pos, look, dur, done) { // world coords
+  if (inVR) { // teleport the rig instead of moving the head
+    rig.position.set(pos.x, 0, pos.z); rig.rotation.set(0, anglesFor(pos, look).yaw, 0); if (done) done(); return;
+  }
+  tweenTo(pos, look, dur || 900, done);
+}
+export function stepTween(now) {
+  const k = clamp((now - tween.t0) / tween.dur, 0, 1), e = ease(k);
+  camera.position.lerpVectors(tween.fromPos, tween.toPos, e); setYaw(tween.fromYaw + tween.dYaw * e); setPitch(tween.fromPitch + tween.dPitch * e);
+  if (k >= 1) { const d = tween.done; tween = null; if (d) d(); }
+}
+const fadeEl = $('#fade');
+function fade(on, cb, ms) {
+  const d = reduceMotion ? 60 : (ms || 380);
+  fadeEl.style.transitionDuration = d + 'ms'; fadeEl.style.opacity = on ? '1' : '0';
+  fadeSphere.visible = true; fadeTarget = on ? 1 : 0; fadeSpeed = 1000 / d;
+  setTimeout(() => { if (!on) fadeSphere.visible = inVR && fadeSphere.material.opacity > 0.01; if (cb) cb(); }, d + 30);
+}
+export let fadeTarget = 0, fadeSpeed = 3;
+
+/* ================================================================== modes */
+export let mode = 'palace', busy = false;
+export function enterPalace() {
+  mode = 'palace'; palace.visible = true; world.visible = false; clearWorld();
+  $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
+  scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
+  if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
+  if (!holdingId && state.satchel.length) setHoldingId(state.satchel[0].id);
+  refreshUI();
+}
+export function enterBurrow() {
+  mode = 'burrow'; palace.visible = false; world.visible = true;
+  buildWorld(state.current);
+  $('#app').classList.add('inworld');
+  if (inVR) { rig.position.set(0, 0, 0); rig.rotation.set(0, anglesFor(WORLD_EYE, W.look).yaw, 0); } else setView(WORLD_EYE, W.look);
+  refreshWorldInfo(); refreshUI(); showBanner();
+}
+export function dig(fromTop) {
+  if (mode !== 'palace' || busy) return;
+  busy = true; closePanels(); setHover(null);
+  if (fromTop) { state.current = 'root'; state.trail.push('root'); save(); }
+  const go = () => fade(true, () => { enterBurrow(); fade(false, () => { busy = false; refreshUI(); }); });
+  if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.4, 1.5), new THREE.Vector3(0, -1.5, 0), 650, go);
+}
+export function goTunnel(id) {
+  if (mode !== 'burrow' || busy) return;
+  busy = true; closePanels(); setHover(null);
+  const P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
+  const go = () => fade(true, () => {
+    state.current = id; state.trail.push(id); save(); enterBurrow();
+    fade(false, () => { busy = false; refreshUI(); });
+  }, 360);
+  if (inVR || !target) go();
+  else tweenTo(camera.position.clone().lerp(target, 0.5), target, 750, go);
+}
+export function climb() {
+  if (mode !== 'burrow' || busy) return;
+  busy = true; closePanels(); setHover(null);
+  const go = () => fade(true, () => { enterPalace(); fade(false, () => { busy = false; refreshUI(); }); });
+  const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)).multiplyScalar(0.6);
+  if (inVR) go(); else tweenTo(camera.position.clone().setY(camera.position.y + 1.6), camera.position.clone().add(fwd).setY(camera.position.y + 9), 600, go);
+}
+
+// 다른 모듈에서 값을 바꿀 때 쓰는 setter
+export function setTween(v) { return (tween = v); }
+export function setMode(v) { return (mode = v); }
