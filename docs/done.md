@@ -27,23 +27,23 @@ Each feature passes when every check does. `Auto` means `npm test` covers it; `H
 
 ## The Keep
 
-- [ ] Auto: keep, tour, place, pose and link work end to end, and cues stop at 12 words
-- [ ] Auto: a v1 save migrates to v2 as `docs/formats.md` says and leaves the v1 key alone
-- [ ] Auto: a palace code round-trips, and a damaged one changes nothing
+- [x] Auto: keep, tour, place, pose and link work end to end, and cues stop at 12 words
+- [x] Auto: a v1 save migrates to v2 as `docs/formats.md` says and leaves the v1 key alone
+- [x] Auto: a palace code round-trips, and a damaged one changes nothing
 - [ ] Hand: each wing and spot is distinct in a screenshot; keeping an idea takes about a minute
 
 ## Recall walk
 
-- [ ] Auto: nothing is revealed before an answer or a pass; confidence comes before the reveal
-- [ ] Auto: the cue ladder runs motif, silhouette, place card, and the level is recorded
-- [ ] Auto: lenient scoring can be overruled; missed ideas return in the next walk
-- [ ] Auto: with a faked clock, due ideas flicker, and gold needs recall on two later days
+- [x] Auto: nothing is revealed before an answer or a pass; confidence comes before the reveal
+- [x] Auto: the cue ladder runs motif, silhouette, place card, and the level is recorded
+- [x] Auto: lenient scoring can be overruled; missed ideas return in the next walk
+- [x] Auto: with a faked clock, due ideas flicker, and gold needs recall on two later days
 
 ## Test mode
 
-- [ ] Auto: consent comes first, and timers run with no helper
-- [ ] Auto: a scripted session yields a results code that decodes to the right values
-- [ ] Auto: the code and log contain none of the typed text used in the script
+- [x] Auto: consent comes first, and timers run with no helper
+- [x] Auto: a scripted session yields a results code that decodes to the right values
+- [x] Auto: the code and log contain none of the typed text used in the script
 - [ ] Hand: B pastes a code into the real form; a tester runs it alone in about 19 minutes
 
 ## Sound

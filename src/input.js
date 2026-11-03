@@ -1,15 +1,15 @@
 // 포인터와 키보드 입력, 시선 조작을 처리하는 모듈
 import { $ } from './env.js';
-import { NODES, QUESTION, TYPE } from './content.js';
-import { holdingId, state } from './store.js';
+import { NODES, QUESTION, TYPE, WORLD } from './content.js';
+import { PER_WING, WINGS, holdingId, imgOf, placedAt, spotName, state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
 import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
 import { back, busy, climb, dig, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
 import { cardOpen, setCardOpen } from './card.js';
 import { openKeep, place } from './keep.js';
-import { endRecall, markStop, revealStop, walkAgain } from './recall.js';
-import { closePanels, hoverMsg, refreshStatus, setHoverMsg } from './ui.js';
+import { endRecall } from './recall.js';
+import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
 import { annotOn, setAnnotate } from './annotate.js';
 
 /* ------------------------------------------------------------------ input */
@@ -18,8 +18,13 @@ let hovered = null, down = null;
 export function pickables() { return mode === 'palace' ? palacePick : mode === 'burrow' ? worldPick : mode === 'recall' ? recallPick : []; }
 function hintFor(p) {
   if (!p) return '';
-  if (p.kind === 'hole') return state.trail.length > 1 && state.current !== 'root' ? `Click to climb back down to \u2018${NODES[state.current].title}\u2019.` : `Click to dig into \u2018${QUESTION}\u2019.`;
-  if (p.kind === 'locus') { const it = state.placed[p.i]; if (it) return `Pedestal ${p.i + 1}: ${it.img} ${NODES[it.id].title}. Click to look closer.`; const h = state.satchel.find((s) => s.id === holdingId); return h ? `Click to place ${h.img} \u2018${NODES[h.id].title}\u2019 on pedestal ${p.i + 1}.` : `Pedestal ${p.i + 1} is empty.`; }
+  if (p.kind === 'hole') return state.current !== 'root' ? `Click to go back down to \u2018${NODES[state.current].title}\u2019.` : `Click to go into \u2018${QUESTION}\u2019.`;
+  if (p.kind === 'spot') {
+    const it = placedAt(p.i), name = spotName(p.i); if (it) return `${name}: ${imgOf(it)} ${NODES[it.world].title}. Click to look closer.`;
+    if (!holdingId) return `${name[0].toUpperCase() + name.slice(1)} is open.`;
+    const here = WINGS[Math.floor(p.i / PER_WING)].word, want = WORLD[holdingId].word;
+    return here === want ? `Click to place \u2018${NODES[holdingId].title}\u2019 at ${name}.` : `This is the ${here} wing. \u2018${NODES[holdingId].title}\u2019 goes in the ${want} wing.`;
+  }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
   if (p.kind === 'plaque') return { keep: 'Keep this idea in your satchel.', back: 'Climb back up to the palace.' }[p.action] || '';
   return '';
@@ -37,9 +42,9 @@ function hoverAt(x, y) {
 export function activate(m) {
   if (!m || busy) return; const p = m.userData.pick;
   if (p.kind === 'hole') dig(false);
-  else if (p.kind === 'locus') { if (mode === 'palace') place(p.i); }
+  else if (p.kind === 'spot') { if (mode === 'palace') place(p.i); }
   else if (p.kind === 'portal') goTunnel(p.id);
-  else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, reveal: revealStop, yes: () => markStop(true), no: () => markStop(false), again: walkAgain, end: endRecall }[p.action] || (() => {}))();
+  else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
 }
 canvas.addEventListener('pointerdown', (e) => { if (inVR) return; down = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
 canvas.addEventListener('pointermove', (e) => {
@@ -57,10 +62,10 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('pointerleave', () => { if (!down) setHover(null); });
 const keys = {};
 window.addEventListener('keydown', (e) => {
-  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
   if (e.key === 'Escape') {
-    const open = ['#keepPanel', '#inspectPanel', '#helpPanel', '#menu'].some((q) => !$(q).hidden);
-    closePanels(); if (annotOn) setAnnotate(false); if (!open && mode === 'burrow') back(); return;
+    const open = panelOpen(); if (!$('#dialog').hidden && !$('#dialogRow .btn.quiet')) return; // a dialog with one way out stays
+    closePanels(); $('#dialog').hidden = true; if (annotOn) setAnnotate(false); if (!open && mode === 'burrow') back(); return;
   }
   if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'h' || e.key === 'H') { home(); return; }

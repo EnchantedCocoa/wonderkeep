@@ -1,7 +1,7 @@
-// palace 홀 장면과 월드 공용 그룹을 만드는 모듈
-import { FONT_DISPLAY, FONT_UI } from './env.js';
+// Keep(palace) 홀 장면: 세 날개, 열두 자리, 소품 자세, 덮개 천, 연결 실, 월드 공용 그룹
+import { FONT_DISPLAY } from './env.js';
 import { NODES, QUESTION } from './content.js';
-import { LOCI_COUNT, state } from './store.js';
+import { PER_WING, SPOT_COUNT, WINGS, imgOf, isGold, placedAt, spotIndex, state } from './store.js';
 import { bearingPos, makeCanvas, rad, speckle } from './helpers.js';
 import { scene, texFrom } from './renderer.js';
 import { archPath, dotTexture, emojiCache, glowTexture, makeEmoji, makeGlow, makeLabel, questionTex } from './textures.js';
@@ -16,7 +16,10 @@ export const lathe = (pts, seg) => new THREE.LatheGeometry(pts.map(([x, y]) => n
 
 /* ================================================================== PALACE */
 export const R = 6.8, WALL_H = 5.0, HOLE_R = 1.25, LOCUS_R = 5.25;
-export const LOCI_B = [-96, -58, -19, 19, 58, 96];
+// twelve spots, four per wing, from the study (left) round to the garden court (right)
+export const SPOT_B = Array.from({ length: SPOT_COUNT }, (_, i) => -137.5 + i * 25);
+export const WING_COLOR = [0xf0b060, 0xa8bcff, 0x96d8a0];
+const wingB = (w) => (SPOT_B[w * PER_WING] + SPOT_B[w * PER_WING + PER_WING - 1]) / 2;
 export const palace = new THREE.Group(); scene.add(palace);
 export const palacePick = [];
 const stoneMat = new THREE.MeshStandardMaterial({ color: 0xd6c9ae, roughness: 0.88, metalness: 0 });
@@ -44,6 +47,12 @@ export function floorTexture() {
     g.beginPath(); g.arc(cx, cy, b1 * s, a0, a1); g.arc(cx, cy, b0 * s, a1, a0, true); g.closePath();
     g.fillStyle = j % 2 ? 'rgba(109,74,126,.62)' : 'rgba(205,160,80,.5)'; g.fill();
   }
+  // a coloured band under each wing
+  WINGS.forEach((w, k) => {
+    const a0 = rad(SPOT_B[k * PER_WING] - 12 - 90), a1 = rad(SPOT_B[k * PER_WING + PER_WING - 1] + 12 - 90);
+    g.beginPath(); g.arc(cx, cy, 6.6 * s, a0, a1); g.arc(cx, cy, 6.0 * s, a1, a0, true); g.closePath();
+    g.fillStyle = ['rgba(200,130,50,.45)', 'rgba(110,130,210,.45)', 'rgba(90,160,100,.45)'][k]; g.fill();
+  });
   // the question, carved into the floor ring (near arc and far arc)
   const text = QUESTION;
   g.font = `66px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -86,25 +95,23 @@ export function skyTexture() {
   }
   return texFrom(c);
 }
-export function nicheTexture() {
-  const c = makeCanvas(256, 448), g = c.getContext('2d');
+const NICHE = [['rgba(226,170,98,1)', 'rgba(140,86,52,1)', 'rgba(52,32,26,1)'], ['rgba(160,180,240,1)', 'rgba(70,86,150,1)', 'rgba(22,26,62,1)'], ['rgba(170,220,150,1)', 'rgba(70,120,80,1)', 'rgba(24,46,34,1)']];
+export function nicheTexture(w) {
+  const c = makeCanvas(256, 448), g = c.getContext('2d'), [lo, mid, hi] = NICHE[w];
   archPath(g, 0, 0, 256, 448); g.save(); g.clip();
   const gr = g.createLinearGradient(0, 448, 0, 0);
-  gr.addColorStop(0, 'rgba(226,170,98,1)'); gr.addColorStop(0.32, 'rgba(150,96,82,1)'); gr.addColorStop(1, 'rgba(48,34,72,1)');
+  gr.addColorStop(0, lo); gr.addColorStop(0.32, mid); gr.addColorStop(1, hi);
   g.fillStyle = gr; g.fillRect(0, 0, 256, 448);
-  const rg = g.createRadialGradient(128, 370, 10, 128, 370, 190); rg.addColorStop(0, 'rgba(255,220,160,.55)'); rg.addColorStop(1, 'rgba(255,220,160,0)');
+  if (w === 0) for (let y = 150; y < 420; y += 54) { g.fillStyle = 'rgba(40,24,16,.5)'; g.fillRect(14, y, 228, 6); for (let x = 22; x < 230; x += 9 + (x % 7)) { g.fillStyle = `hsla(${(x * 37) % 360},35%,${30 + (x % 20)}%,.75)`; g.fillRect(x, y - 38 - (x % 9), 7, 38 + (x % 9)); } }
+  if (w === 1) { g.fillStyle = 'rgba(240,244,255,.85)'; g.beginPath(); g.arc(128, 120, 34, 0, Math.PI * 2); g.fill(); g.fillStyle = mid; g.beginPath(); g.arc(142, 112, 30, 0, Math.PI * 2); g.fill(); }
+  if (w === 2) for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(${60 + i * 3},${120 + (i % 5) * 12},70,.55)`; g.beginPath(); g.ellipse(20 + ((i * 53) % 220), 250 + ((i * 31) % 190), 18, 8, i, 0, Math.PI * 2); g.fill(); }
+  const rg = g.createRadialGradient(128, 370, 10, 128, 370, 190); rg.addColorStop(0, 'rgba(255,230,180,.45)'); rg.addColorStop(1, 'rgba(255,230,180,0)');
   g.fillStyle = rg; g.fillRect(0, 0, 256, 448); g.restore();
   return texFrom(c);
 }
 export function wellTexture() {
   const c = makeCanvas(64, 256), g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, '#4b3550'); gr.addColorStop(0.5, '#1d1328'); gr.addColorStop(1, '#07050c'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
-  return texFrom(c);
-}
-export function numberTexture(n) {
-  const c = makeCanvas(128, 128), g = c.getContext('2d');
-  g.beginPath(); g.arc(64, 64, 60, 0, Math.PI * 2); g.fillStyle = '#26284f'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#d7a548'; g.stroke();
-  g.font = `700 70px ${FONT_UI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f6d58f'; g.fillText(String(n), 64, 69);
   return texFrom(c);
 }
 
@@ -118,60 +125,106 @@ dome.position.y = WALL_H; palace.add(dome);
 const cornice = new THREE.Mesh(new THREE.TorusGeometry(R - 0.08, 0.14, 8, 160), stoneMat); cornice.rotation.x = Math.PI / 2; cornice.position.y = WALL_H; palace.add(cornice);
 const skirting = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.09, 6, 160), stoneMat); skirting.rotation.x = Math.PI / 2; skirting.position.y = 0.06; palace.add(skirting);
 
-// niches behind each locus
-export let nicheTex;
+// niches behind each spot, tinted by wing
 export const nicheBacks = [];
-LOCI_B.forEach((b) => {
+SPOT_B.forEach((b) => {
   const grp = new THREE.Group(); grp.position.copy(bearingPos(b, R - 0.32)); grp.lookAt(0, 0, 0);
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 3.15), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, fog: false }));
-  back.position.set(0, 1.575, -0.12); grp.add(back); nicheBacks.push(back);
-  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrameShape(1.8, 3.15, 0.24), { depth: 0.32, bevelEnabled: false, curveSegments: 28 }), stoneMat);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.9), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, fog: false }));
+  back.position.set(0, 1.45, -0.12); grp.add(back); nicheBacks.push(back);
+  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrameShape(1.5, 2.9, 0.22), { depth: 0.32, bevelEnabled: false, curveSegments: 28 }), stoneMat);
   frame.position.z = -0.17; grp.add(frame);
   palace.add(grp);
 });
-// columns between niches
+// columns between the wings
 const colGeo = lathe([[0, 0], [0.33, 0], [0.33, 0.12], [0.28, 0.2], [0.22, 0.3], [0.2, 0.55], [0.18, 4.5], [0.24, 4.62], [0.31, 4.74], [0.34, 4.92], [0, 4.92]], 28);
-[-115, -77, -38.5, 0, 38.5, 77, 115].forEach((b) => { const col = new THREE.Mesh(colGeo, stoneMat); col.position.copy(bearingPos(b, R - 0.42)); palace.add(col); });
+[-150, -50, 50, 150].forEach((b) => { const col = new THREE.Mesh(colGeo, stoneMat); col.position.copy(bearingPos(b, R - 0.42)); palace.add(col); });
+// each wing's name over its niches, and its own light
+export const wingLabels = WINGS.map((w, k) => {
+  const l = makeLabel(`${w.word} · ${w.name}`, 0.42, { family: FONT_DISPLAY, weight: 400, bg: 'rgba(20,20,44,.72)', stroke: '#' + WING_COLOR[k].toString(16) });
+  l.position.copy(bearingPos(wingB(k), R - 0.9, 3.75)); palace.add(l);
+  const lt = new THREE.PointLight(WING_COLOR[k], 1.1, 7.5, 2); lt.position.copy(bearingPos(wingB(k), 4.2, 3.2)); palace.add(lt);
+  return l;
+});
 
-// pedestals (loci)
-const pedestalGeo = lathe([[0, 0], [0.56, 0], [0.56, 0.08], [0.48, 0.13], [0.42, 0.21], [0.38, 0.84], [0.44, 0.91], [0.53, 0.98], [0.53, 1.06], [0, 1.06]], 36);
-export const loci = [];
-for (let i = 0; i < LOCI_COUNT; i++) {
-  const grp = new THREE.Group(); grp.position.copy(bearingPos(LOCI_B[i], LOCUS_R)); grp.lookAt(0, 0, 0); palace.add(grp);
-  const ped = new THREE.Mesh(pedestalGeo, stoneMat); grp.add(ped);
-  const top = new THREE.Mesh(new THREE.CircleGeometry(0.43, 40), new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.5, toneMapped: false }));
-  top.rotation.x = -Math.PI / 2; top.position.y = 1.064; grp.add(top);
-  const plate = new THREE.Mesh(new THREE.CircleGeometry(0.155, 32), new THREE.MeshBasicMaterial({ toneMapped: false }));
-  plate.position.set(0, 0.6, 0.405); grp.add(plate);
+// the twelve spots: every one a different thing to leave an idea on, in or under
+const M = (color, o) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.8, metalness: 0 }, o || {}));
+const wood = M(0x7a5230), darkWood = M(0x3a3048), brass = M(0xc9a04a, { roughness: 0.4, metalness: 0.6 }), marble = M(0xe9e7ef, { roughness: 0.5 });
+const glass = M(0xdfefff, { transparent: true, opacity: 0.22, roughness: 0.1, depthWrite: false }), clay = M(0xb5653e), water = M(0x6fa8c8, { emissive: 0x1d3e58, roughness: 0.2 });
+function m(g, geo, mat, x, y, z, rx, ry, rz) { const o = new THREE.Mesh(geo, mat); o.position.set(x || 0, y || 0, z || 0); o.rotation.set(rx || 0, ry || 0, rz || 0); g.add(o); return o; }
+const Box = (a, b, c) => new THREE.BoxGeometry(a, b, c), Cyl = (a, b, h, n) => new THREE.CylinderGeometry(a, b, h, n || 24);
+const SPOT_BUILD = [
+  (g) => { m(g, Box(0.5, 0.08, 0.5), wood, 0, 0.04); m(g, Cyl(0.07, 0.09, 1.0), wood, 0, 0.55); m(g, Box(0.62, 0.05, 0.46), wood, 0, 1.08, 0, -0.35); return 1.15; },
+  (g) => { m(g, Cyl(0.3, 0.36, 0.06), wood, 0, 0.03); m(g, Cyl(0.04, 0.04, 0.95), brass, 0, 0.5); m(g, new THREE.TorusGeometry(0.34, 0.02, 8, 40), brass, 0, 1.3, 0, 0, 0, 0.4); m(g, Cyl(0.16, 0.05, 0.06), brass, 0, 0.98); return 1.0; },
+  (g) => { m(g, Box(0.62, 0.3, 0.52), wood, 0, 0.15); [0x7a2e2e, 0x2e4a7a, 0x6a5a2a, 0x2e6a4a, 0x5a2e6a].forEach((c, k) => m(g, Box(0.6 - k * 0.04, 0.13, 0.44 - k * 0.02), M(c), 0, 0.365 + k * 0.135, 0, 0, (k % 2 ? 0.25 : -0.18) * (k / 2))); return 0.98; },
+  (g) => { m(g, Cyl(0.42, 0.42, 0.05, 36), wood, 0, 0.8); m(g, Cyl(0.05, 0.07, 0.78), wood, 0, 0.4); m(g, Cyl(0.25, 0.3, 0.04), wood, 0, 0.02); [[-0.25, 0.1], [0.22, 0.18], [0.05, -0.27]].forEach(([x, z]) => { m(g, Cyl(0.03, 0.03, 0.18, 10), M(0xf3ead2), x, 0.92, z); const f = makeGlow(0xffc070, 0.22, 0.9); f.position.set(x, 1.05, z); g.add(f); }); return 0.83; },
+  (g) => { m(g, Box(0.62, 1.2, 0.62), marble, 0, 0.6); m(g, Box(0.74, 0.06, 0.74), marble, 0, 1.23); m(g, Box(0.74, 0.08, 0.74), marble, 0, 0.04); return 1.26; },
+  (g) => { m(g, Box(0.7, 0.6, 0.4), darkWood, 0, 0.3); const mi = m(g, new THREE.CircleGeometry(0.4, 40), M(0xcfd8ff, { metalness: 1, roughness: 0.08 }), 0, 1.3, -0.15); mi.scale.y = 1.4; const fr = m(g, new THREE.TorusGeometry(0.4, 0.03, 8, 48), brass, 0, 1.3, -0.15); fr.scale.y = 1.4; return 0.6; },
+  (g) => { m(g, Box(0.6, 0.75, 0.6), darkWood, 0, 0.375); m(g, Box(0.56, 0.62, 0.56), glass, 0, 1.06); m(g, Box(0.6, 0.04, 0.6), brass, 0, 1.39); return 0.75; },
+  (g) => { m(g, Box(1.05, 0.08, 0.42), darkWood, 0, 0.5); [[-0.45, -0.16], [0.45, -0.16], [-0.45, 0.16], [0.45, 0.16]].forEach(([x, z]) => m(g, Box(0.06, 0.46, 0.06), darkWood, x, 0.23, z)); return 0.54; },
+  (g) => { m(g, lathe([[0, 0], [0.3, 0], [0.3, 0.06], [0.12, 0.15], [0.1, 0.7], [0.16, 0.78], [0, 0.78]], 24), stoneMat); const bowl = new THREE.MeshStandardMaterial({ color: 0xcfc3aa, roughness: 0.9, side: THREE.DoubleSide }); m(g, lathe([[0, 0.78], [0.42, 0.84], [0.5, 0.95], [0.46, 0.96], [0.38, 0.88], [0, 0.86]], 32), bowl); m(g, new THREE.CircleGeometry(0.4, 32), water, 0, 0.9, 0, -Math.PI / 2); return 0.92; },
+  (g) => { m(g, lathe([[0, 0], [0.25, 0], [0.25, 0.08], [0.18, 0.14], [0.22, 0.3], [0.38, 0.6], [0.4, 0.8], [0.3, 1.0], [0.24, 1.06], [0.3, 1.12], [0, 1.12]], 28), clay); return 1.12; },
+  (g) => { m(g, Cyl(0.32, 0.38, 0.6, 8), stoneMat, 0, 0.3); m(g, Cyl(0.44, 0.44, 0.05, 36), brass, 0, 0.63); m(g, Box(0.03, 0.22, 0.32), brass, 0, 0.74, 0, 0.55); return 0.66; },
+  (g) => { m(g, Cyl(0.62, 0.66, 0.35, 36), stoneMat, 0, 0.175); m(g, new THREE.CircleGeometry(0.56, 36), water, 0, 0.33, 0, -Math.PI / 2); m(g, Cyl(0.08, 0.1, 0.6), stoneMat, 0, 0.6); m(g, Cyl(0.26, 0.08, 0.08, 24), stoneMat, 0, 0.92); return 0.96; },
+];
+const ringGeo = new THREE.RingGeometry(0.34, 0.44, 40);
+const clothGeo = (() => { const g = lathe([[0, 0.78], [0.1, 0.76], [0.3, 0.62], [0.44, 0.34], [0.52, 0.06], [0.56, 0]], 28); const a = g.attributes.position; for (let k = 0; k < a.count; k++) { const y = a.getY(k), r = Math.hypot(a.getX(k), a.getZ(k)); if (r > 0.2) { const t = Math.atan2(a.getZ(k), a.getX(k)), w = 1 + 0.07 * Math.sin(t * 7) * (1 - y); a.setX(k, a.getX(k) * w); a.setZ(k, a.getZ(k) * w); } } g.computeVertexNormals(); return g; })();
+const clothMat = new THREE.MeshStandardMaterial({ color: 0xe8dfcc, roughness: 1, transparent: true, side: THREE.DoubleSide });
+export const spots = [];
+for (let i = 0; i < SPOT_COUNT; i++) {
+  const grp = new THREE.Group(); grp.position.copy(bearingPos(SPOT_B[i], LOCUS_R)); grp.lookAt(0, 0, 0); palace.add(grp);
+  const top = SPOT_BUILD[i](grp), w = Math.floor(i / PER_WING);
+  const ring = m(grp, ringGeo, new THREE.MeshBasicMaterial({ color: WING_COLOR[w], transparent: true, opacity: 0, toneMapped: false, depthWrite: false }), 0, top + 0.02, 0, -Math.PI / 2);
   const proxy = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 2.95, 12), new THREE.MeshBasicMaterial({ visible: false }));
-  proxy.position.y = 1.47; proxy.userData.pick = { kind: 'locus', i }; grp.add(proxy); palacePick.push(proxy);
+  proxy.position.y = 1.47; proxy.userData.pick = { kind: 'spot', i }; grp.add(proxy); palacePick.push(proxy);
   const holder = new THREE.Group(); grp.add(holder);
-  const q = new THREE.Sprite(new THREE.SpriteMaterial({ map: questionTex, transparent: true, depthWrite: false, toneMapped: false })); q.scale.set(0.8, 0.8, 1); q.position.y = 1.85; q.visible = false; grp.add(q);
-  const L = { grp, ped, top, plate, proxy, holder, q, emoji: null, aura: null, label: null, hidden: false, hover: false, pop: 0 };
+  const cloth = new THREE.Mesh(clothGeo, clothMat.clone()); cloth.position.y = top; cloth.visible = false; grp.add(cloth);
+  const L = { grp, top, ring, proxy, holder, cloth, wing: w, emoji: null, aura: null, label: null, sil: null, itemY: top + 0.5, hidden: false, hover: false, pop: 0, lift: 0 };
   proxy.userData.hover = (on) => { L.hover = on; };
-  loci.push(L);
+  spots.push(L);
 }
-export function locusItemWorld(i) { return loci[i].grp.localToWorld(new THREE.Vector3(0, 1.85, 0)); }
+export function spotItemWorld(i) { return spots[i].grp.localToWorld(new THREE.Vector3(0, spots[i].itemY, 0)); }
 function clearHolder(L) {
-  while (L.holder.children.length) { const o = L.holder.children.pop(); if (o.material) { if (o.material.map && !emojiCache.has(o.userData.emoji) && o !== L.aura) o.material.map.dispose(); o.material.dispose(); } }
-  L.emoji = L.aura = L.label = null;
+  if (L.sil) { L.grp.remove(L.sil); L.sil.material.dispose(); }
+  L.holder.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && !emojiCache.has(o.userData.emoji) && o !== L.aura) o.material.map.dispose(); o.material.dispose(); } });
+  while (L.holder.children.length) L.holder.remove(L.holder.children[0]);
+  L.emoji = L.aura = L.label = L.sil = null;
 }
-export function renderLocus(i, pop) {
-  const L = loci[i], p = state.placed[i]; clearHolder(L);
+// pose: on the spot, inside a glass dome on it, or hanging from a bracket above it
+export function renderSpot(i, pop) {
+  const L = spots[i], p = placedAt(i); clearHolder(L);
   if (p) {
-    const node = NODES[p.id];
-    L.aura = makeGlow(0xb48fd0, 1.55, 0.55); L.aura.position.y = 1.85; L.holder.add(L.aura);
-    L.emoji = makeEmoji(p.img, 0.9); L.emoji.userData.emoji = p.img; L.emoji.position.y = 1.85; L.holder.add(L.emoji);
-    L.label = makeLabel(node.title, 0.4); L.label.position.y = 2.7; L.holder.add(L.label);
-    L.top.material.color.set(0xb993d6); L.top.material.opacity = 0.65;
-    if (pop) L.pop = 1;
-  } else {
-    L.top.material.color.set(0xf2b84b); L.top.material.opacity = 0.5;
-  }
-  setLocusHidden(i, L.hidden);
+    const img = imgOf(p), t = L.top, y = t + (p.pose === 'hanging' ? 1.0 : p.pose === 'in' ? 0.3 : 0.5), sz = p.pose === 'in' ? 0.5 : 0.8;
+    L.aura = makeGlow(isGold(p) ? 0xf2b84b : 0xb48fd0, sz * 1.8, 0.55); L.aura.position.y = y; L.holder.add(L.aura);
+    L.emoji = makeEmoji(img, sz); L.emoji.userData.emoji = img; L.emoji.userData.size = sz; L.emoji.position.y = y; L.holder.add(L.emoji);
+    if (p.pose === 'in') m(L.holder, new THREE.SphereGeometry(0.4, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), glass.clone(), 0, t);
+    if (p.pose === 'hanging') { m(L.holder, Cyl(0.025, 0.025, 1.75, 8), brass.clone(), 0, t + 0.875, -0.45); m(L.holder, Cyl(0.02, 0.02, 0.45, 8), brass.clone(), 0, t + 1.72, -0.24, Math.PI / 2); m(L.holder, Cyl(0.006, 0.006, 0.34, 6), M(0x333333), 0, t + 1.55); }
+    L.sil = makeEmoji(img, sz); L.sil.material = L.sil.material.clone(); L.sil.material.color.set(0x000000); L.sil.userData.emoji = img; L.sil.position.y = y + 0.85; L.sil.visible = false; L.grp.add(L.sil);
+    L.label = makeLabel(NODES[p.world].title, 0.34); L.label.position.y = y + 0.72; L.holder.add(L.label);
+    L.itemY = y; if (pop) L.pop = 1;
+  } else L.itemY = L.top + 0.5;
+  setSpotHidden(i, L.hidden);
 }
-export function setLocusHidden(i, hidden) {
-  const L = loci[i]; L.hidden = hidden; L.holder.visible = !hidden; L.q.visible = hidden && !!state.placed[i];
+export function setSpotHidden(i, hidden) {
+  const L = spots[i], has = !!placedAt(i); L.hidden = hidden; L.holder.visible = !hidden;
+  L.cloth.visible = hidden && has; L.cloth.position.y = L.top; L.cloth.material.opacity = 1; L.lift = 0;
+  if (L.sil) L.sil.visible = false;
+}
+export function showSilhouette(i) { const L = spots[i]; if (L.sil) { L.sil.visible = true; L.sil.position.y = L.top + 1.1; L.sil.scale.set(0.5, 0.5, 1); } }
+export function liftCloth(i) { const L = spots[i]; L.lift = 0.001; L.holder.visible = true; if (L.sil) L.sil.visible = false; }
+export function renderAllSpots() { for (let i = 0; i < SPOT_COUNT; i++) renderSpot(i); renderLinks(); }
+
+// threads of light between linked ideas, with the verb at the middle
+export const linkGroup = new THREE.Group(); palace.add(linkGroup);
+export function renderLinks() {
+  linkGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+  while (linkGroup.children.length) linkGroup.remove(linkGroup.children[0]);
+  for (const p of state.placed) for (const l of p.links) {
+    const q = state.placed.find((x) => x.world === l.to); if (!q) continue;
+    const a = spotItemWorld(spotIndex(p.wing, p.spot)), b = spotItemWorld(spotIndex(q.wing, q.spot)), mid = a.clone().lerp(b, 0.5).multiplyScalar(0.7).setY(Math.max(a.y, b.y) + 1.1);
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    linkGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.018, 6, false), new THREE.MeshBasicMaterial({ color: 0xf2c86b, transparent: true, opacity: 0.75, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false })));
+    const lab = makeLabel(l.verb, 0.26, { weight: 400, bg: 'rgba(40,30,20,.75)' }); lab.position.copy(curve.getPoint(0.5)).add(new THREE.Vector3(0, 0.12, 0)); linkGroup.add(lab);
+  }
 }
 
 // the rabbit hole
@@ -216,12 +269,12 @@ export const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', ne
 const holeMotes = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.06, map: dotTexture, color: 0xf2b84b, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
 holeGroup.add(holeMotes);
 
-// the walking route (lantern dots on the floor, pedestal 1 to 6)
-const ROUTE_R = 4.3, ROUTE_N = 40;
+// the lantern route (dots on the floor, from the study round to the garden court)
+const ROUTE_R = 4.3, ROUTE_N = 64;
 const routeDots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.06, 12), new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.7, toneMapped: false }), ROUTE_N);
 {
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), sc = new THREE.Vector3(1, 1, 1);
-  for (let k = 0; k < ROUTE_N; k++) { m4.compose(bearingPos(LOCI_B[0] + ((LOCI_B[5] - LOCI_B[0]) * k) / (ROUTE_N - 1), ROUTE_R, 0.014), q, sc); routeDots.setMatrixAt(k, m4); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), sc = new THREE.Vector3(1, 1, 1), b0 = SPOT_B[0], b1 = SPOT_B[SPOT_COUNT - 1];
+  for (let k = 0; k < ROUTE_N; k++) { m4.compose(bearingPos(b0 + ((b1 - b0) * k) / (ROUTE_N - 1), ROUTE_R, 0.014), q, sc); routeDots.setMatrixAt(k, m4); }
 }
 palace.add(routeDots);
 
@@ -229,7 +282,7 @@ palace.add(routeDots);
 palace.add(new THREE.HemisphereLight(0x5d62a6, 0x6e5440, 0.55));
 palace.add(new THREE.AmbientLight(0xffffff, 0.08));
 const holeLight = new THREE.PointLight(0xa478e6, 2.4, 7.5, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
-const warmA = new THREE.PointLight(0xffc77a, 1.5, 15, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
+const warmA = new THREE.PointLight(0xffc77a, 1.0, 15, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
 const warmB = new THREE.PointLight(0xffc77a, 0.7, 12, 2); warmB.position.set(0, 3.4, 3.8); palace.add(warmB);
 
 /* ================================================================== WORLDS: every idea is a place you stand in */
@@ -239,7 +292,18 @@ export let W = null, vrPanel = null;
 export const WORLD_EYE = new THREE.Vector3(0, 1.6, 0);
 export const SHARED_TEX = new Set([glowTexture, dotTexture, questionTex]);
 
+// paints the hall's canvas textures once the fonts are in
+export function paintPalace() {
+  floor.material.map = floorTexture(); floor.material.needsUpdate = true;
+  wall.material.map = plasterTexture(); wall.material.needsUpdate = true;
+  dome.material.map = skyTexture(); dome.material.needsUpdate = true;
+  well.material.map = wellTexture(); well.material.needsUpdate = true;
+  const tex = WINGS.map((_, k) => nicheTexture(k));
+  nicheBacks.forEach((b, i) => { b.material.map = tex[Math.floor(i / PER_WING)]; b.material.needsUpdate = true; });
+  for (let i = 0; i < SPOT_COUNT; i++) renderSpot(i);
+  renderLinks();
+}
+
 // 다른 모듈에서 값을 바꿀 때 쓰는 setter
-export function setNicheTex(v) { return (nicheTex = v); }
 export function setW(v) { return (W = v); }
 export function setVrPanel(v) { return (vrPanel = v); }

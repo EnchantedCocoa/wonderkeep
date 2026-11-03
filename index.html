@@ -13,7 +13,7 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="scene" tabindex="-1" role="img" aria-label="A round hall at night with six numbered pedestals around a glowing hole in the floor. Use the buttons to dig, keep, place and recall."></canvas>
+  <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night with three wings, a study, a moonlit gallery and a garden court, around a glowing hole in the floor. Use the buttons to go into the question, keep, place and recall."></canvas>
 
   <div class="hud" id="hud">
     <header class="title">
@@ -29,8 +29,8 @@
     <aside class="satchel" id="satchel" aria-labelledby="satchelTitle">
       <h2 id="satchelTitle">Satchel <small id="satchelCount"></small></h2>
       <ul id="satchelList"></ul>
-      <p class="empty" id="satchelEmpty">Empty. Dig into the hole and keep what sparks something.</p>
-      <button class="btn small quiet" id="btnPlaceNext" hidden>Place on the next empty pedestal</button>
+      <p class="empty" id="satchelEmpty">Empty. Go into the question and keep what sparks something.</p>
+      <button class="btn small quiet" id="btnPlaceNext" hidden>Place it on the next open spot</button>
     </aside>
 
     <aside class="worldcard" id="worldcard" aria-labelledby="wcTitle">
@@ -54,21 +54,48 @@
     <div class="actions" id="actions"></div>
 
     <section class="panel" id="keepPanel" hidden aria-labelledby="keepTitle">
-      <h3 id="keepTitle">Keep this discovery</h3>
-      <p>Pick an image to remember it by. Strange and vivid works best.</p>
+      <h3 id="keepTitle">Keep this idea</h3>
+      <p>Pick a prop to remember it by. You'll place it in the Keep.</p>
       <div class="choices" id="keepChoices"></div>
-      <label for="keepCue">A cue in your own words (optional)</label>
-      <input type="text" id="keepCue" maxlength="80" autocomplete="off" placeholder="e.g. clocks melting like cheese">
+      <label for="keepCue">Your cue, in your own words (up to 12)</label>
+      <input type="text" id="keepCue" autocomplete="off" placeholder="e.g. my eyes racing while my body sleeps" aria-describedby="keepCount">
+      <p class="count" id="keepCount"></p>
       <div class="row">
         <button class="btn small quiet" id="keepCancel">Cancel</button>
         <button class="btn small primary" id="keepConfirm">Put it in my satchel</button>
       </div>
     </section>
 
+    <section class="panel" id="posePanel" hidden aria-labelledby="poseTitle">
+      <h3 id="poseTitle"></h3>
+      <div class="row start" id="poseRow"></div>
+    </section>
+
+    <section class="panel" id="linkPanel" hidden aria-labelledby="linkTitle">
+      <h3 id="linkTitle"></h3>
+      <div class="linkrow">
+        <label class="sr" for="linkVerb">Verb</label><select id="linkVerb"></select>
+        <label class="sr" for="linkTo">Idea</label><select id="linkTo"></select>
+      </div>
+      <p class="cue" id="linkSentence" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn small quiet" id="linkSkip">Skip</button>
+        <button class="btn small primary" id="linkMake">Link them</button>
+      </div>
+    </section>
+
+    <section class="panel" id="tourPanel" hidden aria-labelledby="tourTitle">
+      <div class="dots" id="tourDots" aria-hidden="true"></div>
+      <h3 id="tourTitle">A lantern walk through the Keep</h3>
+      <p id="tourText" aria-live="polite"></p>
+      <div class="row"><button class="btn small quiet" id="tourSkip">Skip the tour</button></div>
+    </section>
+
     <section class="panel side" id="inspectPanel" hidden aria-labelledby="inspectTitle">
       <h3 id="inspectTitle"></h3>
       <p id="inspectText"></p>
       <p class="cue" id="inspectCue"></p>
+      <p id="inspectLinks"></p>
       <div class="row">
         <button class="btn small quiet" id="inspectReturn">Move back to satchel</button>
         <button class="btn small primary" id="inspectClose">Done</button>
@@ -78,19 +105,26 @@
     <section class="panel" id="recallPanel" hidden aria-labelledby="recallTitle">
       <div class="dots" id="recallDots" aria-hidden="true"></div>
       <h3 id="recallTitle"></h3>
-      <p id="recallText"></p>
-      <div class="row" id="recallRow"></div>
+      <div id="recallBody"></div>
     </section>
+
+    <section class="panel center" id="dialog" hidden role="dialog" aria-labelledby="dialogTitle">
+      <h3 id="dialogTitle"></h3>
+      <div id="dialogBody"></div>
+      <div class="row" id="dialogRow"></div>
+    </section>
+
+    <div class="timer" id="timer" hidden role="timer" aria-live="off"><span id="timerText"></span><button class="btn small quiet" id="timerGo"></button></div>
 
     <section class="panel center" id="helpPanel" hidden aria-labelledby="helpTitle">
       <h3 id="helpTitle">How to try it</h3>
       <ol>
-        <li>Click the glowing hole to dig into the question.</li>
-        <li>Every idea is a place you stand in. Look around: anything glowing leads to the next idea. Keep what sparks something and choose an image for it.</li>
-        <li>Climb back up and place it on a pedestal. You decide where each idea lives.</li>
-        <li>Start a recall walk. The objects vanish, and you rebuild the palace from memory.</li>
+        <li>Go into the question through the glowing hole. Its words are doors: point at one to see where it leads.</li>
+        <li>Every idea is a place you stand in. Read its card, then follow a thread: deeper, sideways or a leap. Keep what sparks something, with a prop and a cue in your own words.</li>
+        <li>Back in the Keep, place each idea in the wing for its word, choose how it sits, and link it to another idea with a verb.</li>
+        <li>Start a recall walk. Cloths cover your props; type what you kept at each spot before you look.</li>
       </ol>
-      <p>Drag to look around. On a keyboard, W A S D walks and the arrow keys turn. On a Quest headset, open this page in the browser and choose Enter VR.</p>
+      <p>Drag to look around. Keys: Tab moves between doors and threads, Enter follows one, Esc goes back, H goes home to the question, I hides the card. In the Keep, W A S D walks and the arrow keys turn.</p>
       <div class="row"><button class="btn small primary" id="helpClose">Got it</button></div>
     </section>
 
@@ -98,9 +132,15 @@
       <button role="menuitem" id="mHelp">How to try it</button>
       <button role="menuitem" id="mVR" disabled>Enter VR (needs a headset browser)</button>
       <hr>
-      <button role="menuitem" id="mTop">Dig again from the top of the question</button>
+      <button role="menuitem" id="mTop">Go to the top of the question</button>
+      <button role="menuitem" id="mTour">Take the lantern tour of the Keep</button>
+      <hr>
+      <button role="menuitem" id="mCode">Copy my palace code</button>
+      <button role="menuitem" id="mLoad">Load a palace code</button>
+      <button role="menuitem" id="mTest">Start test mode</button>
+      <hr>
       <button role="menuitem" id="mEmpty">Start an empty palace</button>
-      <button role="menuitem" id="mDemo">Restore the demo palace</button>
+      <button role="menuitem" id="mDemo">Load the demo palace</button>
     </div>
   </div>
 

@@ -1,6 +1,6 @@
 # Data formats
 
-These are the formats the build will implement. Nothing here is live yet except the v1 save the game still uses. Everything stays on the device unless the tester copies a code out by hand.
+These are the formats the game uses (`src/store.js`, `src/codes.js`, `src/log.js`, `src/test.js`). Spots are numbered 0 to 3 within each wing. Everything stays on the device unless the tester copies a code out by hand.
 
 ## Saved progress, v2
 

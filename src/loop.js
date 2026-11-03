@@ -1,9 +1,11 @@
 // 프레임 루프와 화면 크기 조정
 import { reduceMotion } from './env.js';
-import { holdingId, state } from './store.js';
+import { PER_WING, WINGS, holdingId, isDue, placedAt } from './store.js';
+import { WORLD } from './content.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, renderer, scene, yaw } from './renderer.js';
-import { PN, W, holeGlow, holeHover, loci, pGeo, pSpd, palace, rim, vortexMat, world } from './palace-scene.js';
+import { PN, W, holeGlow, holeHover, pGeo, pSpd, palace, rim, spots, vortexMat, world } from './palace-scene.js';
+import { placing, tour } from './keep.js';
 import { fadeSpeed, fadeSphere, fadeTarget, mode, stepTween, tween } from './travel.js';
 import { renderTrail } from './ui.js';
 import { annotOn, positionAnnotations } from './annotate.js';
@@ -30,13 +32,17 @@ export function frame(now) {
     const pa = pGeo.attributes.position;
     for (let i = 0; i < PN; i++) { let y = pa.array[i * 3 + 1] + pSpd[i] * dt * slow; if (y > 2.4) y = -0.1; pa.array[i * 3 + 1] = y; }
     pa.needsUpdate = true;
-    loci.forEach((L, i) => {
-      const bob = reduceMotion ? 0 : Math.sin(t * 1.3 + i * 1.7) * 0.05;
-      if (L.emoji) { const s = 1 + (L.pop > 0 ? Math.sin(L.pop * Math.PI) * 0.45 : 0); L.emoji.position.y = 1.85 + bob; L.emoji.scale.set(0.9 * s, 0.9 * s, 1); L.aura.position.y = 1.85 + bob; }
+    const want = holdingId && mode === 'palace' && !tour && !placing ? WORLD[holdingId].word : null;
+    spots.forEach((L, i) => {
+      const bob = reduceMotion ? 0 : Math.sin(t * 1.3 + i * 1.7) * 0.04, p = placedAt(i);
+      if (L.emoji) { const s0 = L.emoji.userData.size, s = s0 * (1 + (L.pop > 0 ? Math.sin(L.pop * Math.PI) * 0.45 : 0)); L.emoji.position.y = L.itemY + bob; L.emoji.scale.set(s, s, 1); L.aura.position.y = L.itemY + bob; }
       if (L.pop > 0) L.pop = Math.max(0, L.pop - dt * 1.8);
-      L.q.position.y = 1.85 + bob;
-      const empty = !state.placed[i], holding = empty && mode === 'palace' && !!holdingId;
-      L.top.material.opacity = empty ? (holding ? 0.45 + 0.3 * (0.5 + 0.5 * Math.sin(t * 3 + i)) : 0.32) + (L.hover ? 0.25 : 0) : 0.6 + (L.hover ? 0.3 : 0);
+      // ideas due for a walk flicker
+      if (L.aura && p) L.aura.material.opacity = mode === 'palace' && isDue(p) ? 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t * 5 + i)) : 0.55;
+      // the open spots of the held idea's wing glow
+      const target = !p && want && WINGS[Math.floor(i / PER_WING)].word === want;
+      L.ring.material.opacity = target ? 0.45 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3 + i)) + (L.hover ? 0.2 : 0) : L.hover && mode === 'palace' ? 0.25 : 0;
+      if (L.lift > 0) { L.lift = Math.min(1, L.lift + dt * (reduceMotion ? 4 : 1.4)); L.cloth.position.y = L.top + L.lift * 1.4; L.cloth.material.opacity = 1 - L.lift; if (L.lift >= 1) { L.cloth.visible = false; L.holder.visible = true; L.lift = 0; } }
     });
   }
   if (world.visible && W) { const tt = t * slow, dd = dt * slow; W.updates.forEach((f) => f(tt, dd)); }

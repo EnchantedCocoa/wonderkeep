@@ -11,6 +11,7 @@ import { WORLDS, portalUpdate, wisps } from './worlds.js';
 import { closePanels, refreshUI } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, setCardOpen } from './card.js';
+import { startTour } from './keep.js';
 import { track } from './log.js';
 
 /* ------------------------------------------------------------------ building and clearing worlds */
@@ -145,7 +146,7 @@ export function home() { if (mode === 'burrow') goTunnel('root', 'home'); }
 export function climb() {
   if (mode !== 'burrow' || busy) return;
   busy = true; closePanels(); setHover(null);
-  const go = () => fade(true, () => { enterPalace(); fade(false, () => { busy = false; refreshUI(); }); });
+  const go = () => fade(true, () => { enterPalace(); fade(false, () => { busy = false; refreshUI(); if (!state.tourDone && state.satchel.length) startTour(); }); });
   const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)).multiplyScalar(0.6);
   if (inVR) go(); else tweenTo(camera.position.clone().setY(camera.position.y + 1.6), camera.position.clone().add(fwd).setY(camera.position.y + 9), 600, go);
 }
