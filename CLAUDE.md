@@ -1,0 +1,85 @@
+# Wonderkeep
+
+An immersive learning tool for the web where you follow your curiosity from idea to idea, stepping into each one, and keep what you want to remember in a memory palace you build and walk through.
+
+Owner: B (Bryce), HGSE T550 Designing for Learning by Creating, Fall 2026. B decides; you build. The full plan, with its research and sources, is `docs/plan.md`. Read the section you're working on before you change that part of the game.
+
+## Hard rules
+
+- Never use a paid service, API key or connector credit without B's explicit approval first. Free libraries and free (CC0) assets are fine.
+- No build step. Plain HTML, CSS and ES modules, with libraries from a CDN, so the site runs on GitHub Pages as-is.
+- Keep Three.js at r128 unless B approves an upgrade (the 10 built worlds depend on it).
+- Every factual claim on screen needs a source in the content file. Unverified claims are marked `"checked": false` and never ship.
+- Keep the experience working with no sound, by keyboard, and with reduced motion (see the accessibility checklist in the plan).
+- One feature per session, tested, committed with a clear message. Show B before starting something the plan doesn't cover.
+
+## What exists
+
+- `prototype/rabbit-hole-palace.html`: the working prototype, one file (~160 KB). Three.js r128 from cdnjs, Google Fonts (IM Fell English, Atkinson Hyperlegible).
+  - `NODES` (title, text, next[], images[]), `TEASE['from>to']` teasers, `PLACES[id]` place names.
+  - `WORLDS[id](g)` builds each world's scene and returns `{look, fog, bg}`. `portal(g, id, obj, opts)` makes a clickable object that leads to another world. Shared helpers: `seeded`, `put`, `wGroup`, `flat`, `canvasTex`, `skyDome`, `room`, `framed`, `motes`, `cloudSea`, `puffs`, `fakeShadow`, `archShape`, `makePlaque`, and texture functions.
+  - Ten worlds: root (floating islands), rem, paralysis, nightmare, surreal, replay, loci, threat, lucid, temples.
+  - Palace: a round hall, `R=6.8`, `LOCUS_R=5.25`, six loci at `LOCI_B=[-96,-58,-19,19,58,96]` degrees. Modes: `palace`, `burrow`, `recall`. Progress in localStorage key `rabbit-hole-palace:v1`.
+  - Test hook: `window.__palace` (`portalAt, visit, dig, keep, climb, place, startRecall, revealStop, markStop, endRecall, resetTo, DEMO, EMPTY, state, mode`).
+- `prototype/worlds.js`, `prototype/maze.js`: the world code before it was merged into the HTML. Reference only.
+- `content/questions.json`: the 14-question bank (doors and the question each opens, threads into other questions, wave) and the dream question's 15 worlds with places, teasers, status and sources.
+- `tools/legacy/`: the old headless tests (Playwright with SwiftShader flags, `file://` pages, local three). Port them; don't run them as they are.
+- `reference/`: screenshots of the built worlds and the palace, for keeping the look.
+
+## Target design (details in docs/plan.md)
+
+- **Hook, "the keeper who forgot":** a path to the Keep with one lit window; an empty hall with questions under dust cloths; a fading journal ("I kept everything I wondered about here. Now I can't remember why."). The lantern is the one tool used throughout. First choice at about 80 s. Skippable from 0:05. Silent until the first cloth lifts. See "The hook".
+- **Navigation:** a shelf of questions. Each question's meaningful words are doors.
+  - **Door rule:** a door is a word or phrase that carries meaning and opens a question you could write in under ten words. Never "do", "is", "the" or "?". Hovering a door shows its question.
+  - Each world has an idea card (80–140 words, 2–4 linked words) and 3–5 threads, typed as deeper, sideways (same word) or leap (different word or question).
+  - A map drawn as a hierarchy (question → word → world), plus Back, Home, a breadcrumb and a depth meter.
+- **Sound:** Tone.js 15.1.22 from jsDelivr, procedural, started by the Enter click.
+  - Instrumental only. While an idea card is open, the melody drops out and ambience plays about 10 dB down.
+  - One motif per world, which returns in the palace and in the recall walk.
+  - At most 8 voices and one shared reverb. Mute (M), volume control, captions.
+- **The Keep (palace):** one wing per door word, each wing distinct, unique spots along one lantern route.
+  - Keep: choose a prop, write your own cue (≤ 12 words), place it, pose it, link it with a verb.
+  - Recall walk: typed recall before any reveal, then a cue ladder (motif → silhouette → place card), a confidence rating, feedback, and redrawing links.
+  - Walks on the day, after 1–2 days and after about a week.
+- **Data:** content in JSON; progress in localStorage with a new v2 key that migrates v1 palaces; a palace code to move devices.
+  - Test mode: consent, tester code, self-guided timers, four ratings, a results code to paste into B's form.
+  - No server, no platform database. Dream text never leaves the device.
+- **Hosting:** GitHub Pages from this repo, so testers open a plain public link.
+
+## Current choices
+
+These are the plan's recommendations. B hasn't marked them yet, so edit this list when B decides.
+
+- D1 Hook: the keeper who forgot (lite first; the journal that fills in, the outdoor path and each question's entrance after).
+- D2 Guide: the Rabbit, text only at first.
+- D3 Sound: procedural Tone.js.
+- D4 Palace: the Keep, with wings mirroring the question's words.
+- D5 Questions: dream first, then wave 1 (forget, sky, alone, dinosaurs, pyramids, seven days, writing), then wave 2.
+- D6 Test data: results code pasted into B's form; nothing stored online.
+- D7 Scope: build in the order below; B sets the pace and dates.
+- D8 Ask-your-own-question mode: later.
+- D9 One-line description: as at the top of this file.
+
+## Build order
+
+The cut order, if time runs short, is the reverse.
+
+1. Restructure the prototype into `index.html` + `src/` modules + `content/` without changing behavior, and port the smoke test.
+2. Navigation engine and writing: content file, word doors, linked words, typed threads, Back/Home; idea cards for the dream worlds.
+3. The Keep, the recall walk, test mode, follow-up walk.
+4. Sound engine and palettes.
+5. Lite hook.
+6. Two new dream worlds (overnight therapy, Jouvet's cats).
+7. Map, breadcrumb, depth meter.
+8. Checks: reachability (no dead-end threads), accessibility checklist, a run on a low-end laptop.
+9. Then wave-1 questions (about 0.9 session each), generated backdrops and props only if B approves the spend, the full hook.
+
+## Milestones (course)
+
+User test and memo draft 1 on Nov 4 (Week 9); memo draft 2 on Nov 18; final presentation Dec 2; submission Dec 4. B may move faster.
+
+## Testing
+
+- `npm install`, then `npm test` runs `tools/smoke.mjs`. It serves the repo over http, opens the page in headless Chromium, fails on any page error, and visits every world. Extend it with each feature.
+- Headless WebGL needs `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. Render at pixel ratio 1 in tests, or screenshots time out.
+- Before calling a feature done, check it against the plan section and the accessibility checklist, and take a screenshot to look at.

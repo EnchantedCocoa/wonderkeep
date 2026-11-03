@@ -1,0 +1,478 @@
+{
+  "_note": "Question bank from docs/plan.md. Door rule: a door is a word or phrase of the question that carries meaning and opens a question writable in under ten words; never 'do', 'is', 'the' or '?'. Thread notes in the plan are leads to fact-check, not facts.",
+  "questions": [
+    {
+      "id": "dream",
+      "text": "Why do we dream?",
+      "field": "Mind",
+      "status": "built",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What could dreaming be for?"
+        },
+        {
+          "word": "we",
+          "opens": "What happens to us, and who else dreams?"
+        },
+        {
+          "word": "dream",
+          "opens": "What are dreams like, and what have people made of them?"
+        }
+      ],
+      "threadsInto": [
+        "forget"
+      ]
+    },
+    {
+      "id": "forget",
+      "text": "Why do we forget?",
+      "field": "Memory",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "Why would a brain throw memories away?"
+        },
+        {
+          "word": "we",
+          "opens": "Does everyone forget?"
+        },
+        {
+          "word": "forget",
+          "opens": "Where does a lost memory go?"
+        }
+      ],
+      "threadsInto": [
+        "dream",
+        "writing",
+        "seven-days"
+      ]
+    },
+    {
+      "id": "sky",
+      "text": "Why is the sky blue?",
+      "field": "Physics, color",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What turns sunlight blue?"
+        },
+        {
+          "word": "sky",
+          "opens": "What color are other skies?"
+        },
+        {
+          "word": "blue",
+          "opens": "Why was blue so hard to name and to make?"
+        }
+      ],
+      "threadsInto": [
+        "pyramids",
+        "alone"
+      ]
+    },
+    {
+      "id": "alone",
+      "text": "Are we alone in the universe?",
+      "field": "Space, life",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "we",
+          "opens": "What counts as life?"
+        },
+        {
+          "word": "alone",
+          "opens": "Has anyone ever called?"
+        },
+        {
+          "word": "universe",
+          "opens": "Where could life be hiding?"
+        }
+      ],
+      "threadsInto": [
+        "dinosaurs",
+        "languages"
+      ]
+    },
+    {
+      "id": "dinosaurs",
+      "text": "Why did the dinosaurs disappear?",
+      "field": "Deep time",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What wiped them out?"
+        },
+        {
+          "word": "dinosaurs",
+          "opens": "What were they really like?"
+        },
+        {
+          "word": "disappear",
+          "opens": "Did they really disappear?"
+        }
+      ],
+      "threadsInto": [
+        "birds",
+        "alone"
+      ]
+    },
+    {
+      "id": "pyramids",
+      "text": "How did Egyptians build the pyramids?",
+      "field": "History, engineering",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "How",
+          "opens": "How do you move a two-ton block?"
+        },
+        {
+          "word": "Egyptians",
+          "opens": "Who did the work?"
+        },
+        {
+          "word": "pyramids",
+          "opens": "Why build pyramids at all?"
+        }
+      ],
+      "threadsInto": [
+        "writing",
+        "sky"
+      ]
+    },
+    {
+      "id": "seven-days",
+      "text": "Why are there seven days in a week?",
+      "field": "History, astronomy",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "Who decided on seven?"
+        },
+        {
+          "word": "seven",
+          "opens": "Why does seven show up everywhere?"
+        },
+        {
+          "word": "days",
+          "opens": "Where do the day names come from?"
+        },
+        {
+          "word": "week",
+          "opens": "Has a week always been seven days?"
+        }
+      ],
+      "threadsInto": [
+        "forget",
+        "languages"
+      ]
+    },
+    {
+      "id": "writing",
+      "text": "Why did people start writing?",
+      "field": "History, language",
+      "status": "wave1",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What was the first thing anyone wrote?"
+        },
+        {
+          "word": "people",
+          "opens": "Who invented writing, and how many times?"
+        },
+        {
+          "word": "writing",
+          "opens": "How did pictures become letters?"
+        }
+      ],
+      "threadsInto": [
+        "forget",
+        "pyramids",
+        "languages"
+      ]
+    },
+    {
+      "id": "languages",
+      "text": "Why do we speak different languages?",
+      "field": "Language",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "we",
+          "opens": "Did everyone once speak one language?"
+        },
+        {
+          "word": "speak",
+          "opens": "Can animals talk?"
+        },
+        {
+          "word": "languages",
+          "opens": "How are languages born, and how do they die?"
+        }
+      ],
+      "threadsInto": [
+        "writing",
+        "birds",
+        "alone"
+      ]
+    },
+    {
+      "id": "roman",
+      "text": "Why do Roman buildings still stand?",
+      "field": "History, materials",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "Roman",
+          "opens": "How did the Romans build?"
+        },
+        {
+          "word": "buildings",
+          "opens": "Which ones are still standing?"
+        },
+        {
+          "word": "still stand",
+          "opens": "Why haven't they crumbled?"
+        }
+      ],
+      "threadsInto": [
+        "pyramids"
+      ]
+    },
+    {
+      "id": "mona-lisa",
+      "text": "Why is the Mona Lisa so famous?",
+      "field": "Art",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What makes a painting famous?"
+        },
+        {
+          "word": "Mona Lisa",
+          "opens": "Who was she?"
+        },
+        {
+          "word": "famous",
+          "opens": "What does fame do to a painting?"
+        }
+      ],
+      "threadsInto": [
+        "laugh",
+        "sky"
+      ]
+    },
+    {
+      "id": "laugh",
+      "text": "Why do we laugh?",
+      "field": "Mind, animals",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "What is laughter for?"
+        },
+        {
+          "word": "we",
+          "opens": "Who else laughs?"
+        },
+        {
+          "word": "laugh",
+          "opens": "What makes something funny?"
+        }
+      ],
+      "threadsInto": [
+        "music",
+        "mona-lisa"
+      ]
+    },
+    {
+      "id": "music",
+      "text": "Why does music give us chills?",
+      "field": "Mind, sound",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "Why",
+          "opens": "Why would sound move us?"
+        },
+        {
+          "word": "music",
+          "opens": "What turns sound into music?"
+        },
+        {
+          "word": "chills",
+          "opens": "What are chills, exactly?"
+        }
+      ],
+      "threadsInto": [
+        "laugh",
+        "birds"
+      ]
+    },
+    {
+      "id": "birds",
+      "text": "How do birds find their way?",
+      "field": "Animals, senses",
+      "status": "wave2",
+      "doors": [
+        {
+          "word": "How",
+          "opens": "What senses steer them?"
+        },
+        {
+          "word": "birds",
+          "opens": "Which birds fly farthest?"
+        },
+        {
+          "word": "their way",
+          "opens": "Who teaches them the route?"
+        }
+      ],
+      "threadsInto": [
+        "dinosaurs",
+        "music"
+      ]
+    }
+  ],
+  "dreamWorlds": {
+    "_note": "World ids match NODES/WORLDS in prototype/rabbit-hole-palace.html for built worlds. 'root' is the dream question's island. Status: built, new (next to build), later.",
+    "worlds": [
+      {
+        "id": "replay",
+        "door": "Why",
+        "title": "Memory replay",
+        "place": "A rat maze seen from a ledge",
+        "status": "built",
+        "teaser": "What is the rat doing in its sleep?"
+      },
+      {
+        "id": "loci",
+        "door": "Why",
+        "title": "Memory palaces",
+        "place": "A Roman atrium",
+        "status": "built",
+        "teaser": "Can you store a memory in a room?"
+      },
+      {
+        "id": "threat",
+        "door": "Why",
+        "title": "Threat rehearsal",
+        "place": "A forest at night",
+        "status": "built",
+        "teaser": "Is your brain rehearsing danger?",
+        "source": "https://cambridge.org/core/journals/behavioral-and-brain-sciences/article/reinterpretation-of-dreams-an-evolutionary-hypothesis-of-the-function-of-dreaming/EE0E7DB39E361540D2DDA79C262EDA7E"
+      },
+      {
+        "id": "overnight",
+        "door": "Why",
+        "title": "Overnight therapy",
+        "place": "A bedroom at dawn",
+        "status": "new",
+        "teaser": "Does sleep take the sting out of a bad day?",
+        "source": "https://walkerlab.berkeley.edu/reprints/WalkerVanDerHelm_PsychBull_2009.pdf"
+      },
+      {
+        "id": "sparks",
+        "door": "Why",
+        "title": "Random sparks",
+        "place": "To design",
+        "status": "later",
+        "teaser": "Are dreams noise the brain tries to read?",
+        "source": "https://en.wikipedia.org/wiki/Activation-synthesis_hypothesis"
+      },
+      {
+        "id": "wishes",
+        "door": "Why",
+        "title": "Hidden wishes",
+        "place": "A Vienna study, 1899",
+        "status": "later",
+        "teaser": "Was Freud right that every dream is a wish?",
+        "source": "https://en.wikipedia.org/wiki/Die_Traumdeutung"
+      },
+      {
+        "id": "rem",
+        "door": "we",
+        "title": "REM sleep",
+        "place": "A sleep lab, 4:10 a.m.",
+        "status": "built",
+        "teaser": "What is your brain doing at 4 a.m.?"
+      },
+      {
+        "id": "paralysis",
+        "door": "we",
+        "title": "Sleep paralysis",
+        "place": "A bedroom, 3:07 a.m.",
+        "status": "built",
+        "teaser": "Why can't you move when you wake at 3 a.m.?"
+      },
+      {
+        "id": "cats",
+        "door": "we",
+        "title": "Jouvet's cats",
+        "place": "A sleep lab in Lyon, 1960s",
+        "status": "new",
+        "teaser": "What happens when a sleeping cat's brakes fail?",
+        "source": "https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368"
+      },
+      {
+        "id": "babies",
+        "door": "we",
+        "title": "Babies' sleep",
+        "place": "A nursery",
+        "status": "later",
+        "teaser": "Who spends half of sleep in REM?",
+        "source": "https://www.sleepfoundation.org/baby-sleep/baby-sleep-cycle"
+      },
+      {
+        "id": "blind",
+        "door": "we",
+        "title": "Blind dreamers",
+        "place": "A world made of sound",
+        "status": "later",
+        "teaser": "What do you dream if you've never seen?",
+        "source": "https://research.regionh.dk/en/publications/the-sensory-construction-of-dreams-and-nightmare-frequency-in-con/"
+      },
+      {
+        "id": "nightmare",
+        "door": "dream",
+        "title": "The Nightmare",
+        "place": "The Royal Academy, 1782",
+        "status": "built",
+        "teaser": "Who painted a demon on a sleeper's chest?"
+      },
+      {
+        "id": "surreal",
+        "door": "dream",
+        "title": "Surrealism",
+        "place": "A Catalan shore",
+        "status": "built",
+        "teaser": "Why are the clocks melting?"
+      },
+      {
+        "id": "lucid",
+        "door": "dream",
+        "title": "Lucid dreaming",
+        "place": "Above the clouds",
+        "status": "built",
+        "teaser": "Can you know you're dreaming, and steer?"
+      },
+      {
+        "id": "temples",
+        "door": "dream",
+        "title": "Dream temples",
+        "place": "Epidaurus",
+        "status": "built",
+        "teaser": "Would you sleep in a temple for an answer?"
+      }
+    ]
+  }
+}

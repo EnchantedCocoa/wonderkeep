@@ -1,0 +1,13 @@
+{
+  "name": "wonderkeep",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/smoke.mjs",
+    "serve": "npx http-server -p 8000 -c-1 ."
+  },
+  "devDependencies": {
+    "playwright": "1.64.1",
+    "three": "0.128.0"
+  }
+}
