@@ -12,6 +12,7 @@ import { closePanels, refreshUI } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, setCardOpen } from './card.js';
 import { startTour } from './keep.js';
+import { noteDig } from './hook.js';
 import { track } from './log.js';
 
 /* ------------------------------------------------------------------ building and clearing worlds */
@@ -123,6 +124,7 @@ export function dig(fromTop) {
   if (mode !== 'palace' || busy) return;
   busy = true; closePanels(); setHover(null);
   if (fromTop) { state.current = 'root'; state.path = ['root']; state.trail.push('root'); save(); }
+  noteDig();
   const go = () => fade(true, () => { enterBurrow(); fade(false, () => { busy = false; refreshUI(); }); });
   if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.4, 1.5), new THREE.Vector3(0, -1.5, 0), 650, go);
 }

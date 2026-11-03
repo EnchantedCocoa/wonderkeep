@@ -4,7 +4,7 @@ import { PER_WING, WINGS, holdingId, isDue, placedAt } from './store.js';
 import { WORLD } from './content.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, renderer, scene, yaw } from './renderer.js';
-import { PN, W, holeGlow, holeHover, pGeo, pSpd, palace, rim, spots, vortexMat, world } from './palace-scene.js';
+import { PN, W, holeGlow, holeHover, pGeo, pSpd, palace, palaceUpdates, rim, spots, vortexMat, world } from './palace-scene.js';
 import { placing, tour } from './keep.js';
 import { fadeSpeed, fadeSphere, fadeTarget, mode, stepTween, tween } from './travel.js';
 import { renderTrail } from './ui.js';
@@ -44,6 +44,7 @@ export function frame(now) {
       L.ring.material.opacity = target ? 0.45 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3 + i)) + (L.hover ? 0.2 : 0) : L.hover && mode === 'palace' ? 0.25 : 0;
       if (L.lift > 0) { L.lift = Math.min(1, L.lift + dt * (reduceMotion ? 4 : 1.4)); L.cloth.position.y = L.top + L.lift * 1.4; L.cloth.material.opacity = 1 - L.lift; if (L.lift >= 1) { L.cloth.visible = false; L.holder.visible = true; L.lift = 0; } }
     });
+    palaceUpdates.forEach((f) => f(t, dt));
   }
   if (world.visible && W) { const tt = t * slow, dd = dt * slow; W.updates.forEach((f) => f(tt, dd)); }
   const fm = fadeSphere.material; fm.opacity += clamp(fadeTarget - fm.opacity, -fadeSpeed * dt, fadeSpeed * dt);

@@ -24,14 +24,14 @@ export const closeDialog = () => { $('#dialog').hidden = true; };
 // phase minutes from the plan's 20-minute session
 const PHASES = { explore: { min: 8, name: 'Explore' }, keep: { min: 4, name: 'The Keep' }, recall: { min: 2.5, name: 'Recall walk' } };
 const T = () => state.test;
-export function askConsent() {
+export function askConsent(after) {
   const inp = el('input'); inp.type = 'text'; inp.id = 'testerCode'; inp.maxLength = 8; inp.autocomplete = 'off'; inp.placeholder = 'e.g. T07';
   const lab = el('label', null, 'Your tester code (no names)'); lab.htmlFor = 'testerCode';
   dialog('Before you start', [
     el('p', null, 'This is a class test of Wonderkeep for T550. It takes about 20 minutes: explore a question, keep at least 4 ideas, place them in the Keep, then walk them from memory.'),
     el('p', null, 'The page counts what you do (places visited, ideas kept, recall right or wrong, your ratings) on this device only. It never records what you type. At the end it shows a short results code that you paste into the form yourself.'),
     lab, inp,
-  ], [['Not now', 'quiet', closeDialog], ['I agree, start', 'primary', () => { const c = inp.value.trim().toUpperCase(); if (!/^[A-Z0-9-]{1,8}$/.test(c)) { inp.focus(); say('Type your tester code first, like T07.'); return; } startTest(c); }, 'btnConsent']]);
+  ], [['Not now', 'quiet', () => { closeDialog(); if (after) after(); }], ['I agree, start', 'primary', () => { const c = inp.value.trim().toUpperCase(); if (!/^[A-Z0-9-]{1,8}$/.test(c)) { inp.focus(); say('Type your tester code first, like T07.'); return; } startTest(c); if (after) after(); }, 'btnConsent']]);
 }
 export function startTest(code) {
   closeDialog(); clearLog(); const at = iso();

@@ -107,6 +107,8 @@ async function flow(p) {
   must(walks.rem === '0sY' && walks.paralysis === '3gY' && walks.nightmare === '0gN', 'walks: ' + JSON.stringify(walks));
   console.log('recall ok:', JSON.stringify(walks));
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 }); await wait(1200);
+  must(await p.isVisible('#threshold'), 'a return visit does not open at the threshold'); await p.click('#btnEnterQuiet'); await wait(600);
+  must(await p.isHidden('#btnSkipIntro') && await p.isHidden('#journal'), 'the intro replays on a return visit');
   s = await S(); must(s.placed.length === 3 && s.placed.find((x) => x.world === 'paralysis').links[0].to === 'rem', 'the Keep did not survive a reload');
   // due ideas a day later, and gold after correct recall on two later days
   const day = 864e5;
@@ -140,7 +142,10 @@ async function testMode(p) {
   await p.evaluate(() => localStorage.clear());
   await p.goto(base + page + '?test', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 }); await wait(900);
   must(/Before you start/.test(await p.textContent('#dialogTitle')), 'consent is not first');
-  await p.fill('#testerCode', 't99'); await p.click('#btnConsent'); await wait(500);
+  await p.fill('#testerCode', 't99'); await p.click('#btnConsent'); await wait(300);
+  must(await p.isVisible('#threshold'), 'the threshold does not follow consent'); await p.click('#btnEnterQuiet'); await wait(1000);
+  must(await p.isHidden('#btnSkipIntro'), 'skip shows before 0:05'); await wait(4800);
+  must(await p.isVisible('#btnSkipIntro'), 'skip is not there at 0:05'); await p.click('#btnSkipIntro'); await wait(800);
   must(/^Explore · [78]:\d\d left/.test(await p.textContent('#timerText')), 'timer: ' + await p.textContent('#timerText'));
   const SECRET = 'zebracorn';
   await p.evaluate(async (SECRET) => {
@@ -161,9 +166,28 @@ async function testMode(p) {
   const code = await p.inputValue('#resultsCode');
   const r = await p.evaluate((c) => window.__palace.decode(c, 'WR1'), code);
   const log = JSON.stringify(await p.evaluate(() => window.__palace.readLog()));
+  must(r.hook.skipped === true && r.hook.firstChoiceSec >= 6, 'hook: ' + JSON.stringify(r.hook));
   must(r.code === 'T99' && r.session === 1 && r.explore.worlds === 3 && r.explore.keeps === 2 && r.explore.backs === 1 && r.explore.words.includes('Why') && r.explore.threads.sideways === 1 && r.explore.threads.leap === 1 && r.keep.placeSec.length === 2 && r.keep.links === 1 && r.recall.items === 2 && r.recall.confidence.join() === 'think,think' && r.ratings.join() === '4,3,2,5', 'results: ' + JSON.stringify(r));
   must(!code.includes(SECRET) && !JSON.stringify(r).includes(SECRET) && !log.includes(SECRET), 'typed text leaked into the code or log');
   console.log('test mode ok:', JSON.stringify(r));
+}
+
+// The lite hook: threshold, covered hall, the lantern lifting the first cloth, the journal, the shelf, the first choice.
+async function hookFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('hook: ' + m); };
+  await p.evaluate(() => localStorage.clear());
+  await p.goto(base + page, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 }); await p.waitForTimeout(800);
+  must(await p.isVisible('#btnEnter') && await p.isVisible('#btnEnterQuiet'), 'no threshold');
+  await p.click('#btnEnterQuiet'); await p.waitForTimeout(1500);
+  must(await p.evaluate(() => [...document.querySelectorAll('#app .actions button')].length === 0), 'buttons show during the intro');
+  await p.evaluate(() => window.__palace.liftFirst()); await p.waitForTimeout(5500);
+  must(await p.isVisible('#shelf') && /keep\?/.test(await p.textContent('#journal')), 'the shelf and the journal line do not follow the cloth');
+  const n = await p.$$eval('#shelfList button', (b) => [b.length, b.filter((x) => x.disabled).length]);
+  must(n[0] === 14 && n[1] === 13, 'shelf: ' + n);
+  await p.click('#shelfList button:not([disabled])'); await settle(p, 600);
+  const s = await p.evaluate(() => ({ mode: window.__palace.mode(), cur: window.__palace.state().current, done: window.__palace.state().hookDone }));
+  must(s.mode === 'burrow' && s.cur === 'root' && s.done, 'first choice: ' + JSON.stringify(s));
+  console.log('hook ok: threshold, lantern, journal, shelf, first choice');
 }
 
 // Sound: silent until clicked, at most 8 voices and one reverb, ducked under an open card; and it survives Tone.js failing.
@@ -171,7 +195,8 @@ async function sound(p) {
   const must = (ok, m) => { if (!ok) throw new Error('sound: ' + m); };
   const st = () => p.evaluate(() => window.__palace.sound());
   must(!(await p.evaluate(() => !!window.Tone)) && !(await st()).ready, 'Tone.js loaded before any click');
-  await p.click('#btnSound'); await p.waitForFunction(() => window.__palace.sound().ready || window.__palace.sound().failed, null, { timeout: 20000 });
+  await p.click('#btnEnter'); await p.waitForFunction(() => window.__palace.sound().ready || window.__palace.sound().failed, null, { timeout: 20000 });
+  await p.evaluate(() => window.__palace.skipHook());
   let s = await st(); must(s.ready && s.voices <= 8 && s.reverbs === 1, JSON.stringify(s));
   await p.evaluate(() => window.__palace.visit('rem')); await settle(p, 3200);
   s = await st(); must(s.scene === 'rem' && s.ducked && s.melodyMuted && Math.abs(s.ambienceDb - -14) < 0.5, 'card open: ' + JSON.stringify(s));
@@ -238,6 +263,7 @@ try {
   await p.click('#btnSound'); await p.waitForFunction(() => window.__palace.sound().failed, null, { timeout: 20000 });
   if ((await p.textContent('#btnSound')) !== 'Sound unavailable') throw new Error('sound: a failed Tone.js load is not shown');
   console.log('sound ok without Tone.js');
+  await hookFlow(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 if (errors.length) { failed = true; console.error('Page errors:\n' + errors.join('\n')); }

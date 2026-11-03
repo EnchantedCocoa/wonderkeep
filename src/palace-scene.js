@@ -284,12 +284,16 @@ palace.add(new THREE.AmbientLight(0xffffff, 0.08));
 const holeLight = new THREE.PointLight(0xa478e6, 2.4, 7.5, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
 const warmA = new THREE.PointLight(0xffc77a, 1.0, 15, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
 const warmB = new THREE.PointLight(0xffc77a, 0.7, 12, 2); warmB.position.set(0, 3.4, 3.8); palace.add(warmB);
+// the intro dims the hall to near dark; 1 is full light
+const hallLights = palace.children.filter((o) => o.isLight).map((l) => [l, l.intensity]);
+export function setHallLight(k) { hallLights.forEach(([l, base]) => { l.intensity = base * k; }); wingLabels.forEach((w) => { w.visible = k >= 1; }); }
 
 /* ================================================================== WORLDS: every idea is a place you stand in */
 export const world = new THREE.Group(); world.visible = false; scene.add(world);
 export const worldPick = [];
 export let W = null, vrPanel = null;
 export const WORLD_EYE = new THREE.Vector3(0, 1.6, 0);
+export const palaceUpdates = []; // per-frame updates for things in the hall, such as the intro's lantern
 export const SHARED_TEX = new Set([glowTexture, dotTexture, questionTex]);
 
 // paints the hall's canvas textures once the fonts are in

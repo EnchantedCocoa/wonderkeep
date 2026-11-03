@@ -7,6 +7,7 @@ import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.j
 import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
 import { back, busy, climb, dig, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
 import { cardOpen, setCardOpen } from './card.js';
+import { hook, liftFirst } from './hook.js';
 import { openKeep, place } from './keep.js';
 import { endRecall } from './recall.js';
 import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
@@ -42,6 +43,7 @@ function hoverAt(x, y) {
 }
 export function activate(m) {
   if (!m || busy) return; const p = m.userData.pick;
+  if (hook) { if (p.kind === 'spot' && p.i === hook.target) liftFirst(); return; }
   if (p.kind === 'hole') dig(false);
   else if (p.kind === 'spot') { if (mode === 'palace') place(p.i); }
   else if (p.kind === 'portal') goTunnel(p.id);

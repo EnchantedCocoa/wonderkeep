@@ -54,7 +54,7 @@ Each feature passes when every check does. `Auto` means `npm test` covers it; `H
 
 ## Hook
 
-- [ ] Auto: skippable from 0:05, and first choice is logged
+- [x] Auto: skippable from 0:05, and first choice is logged
 - [ ] Hand: first choice at about 80 seconds; silent until the first cloth lifts
 
 ## New worlds and map

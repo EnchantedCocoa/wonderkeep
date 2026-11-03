@@ -11,6 +11,7 @@ import { endRecall, recall, renderRecall, startRecall, statusEl } from './recall
 import { askConsent, closeDialog, loadPalaceCode, replaceState, showPalaceCode } from './test.js';
 import { annotOn, setAnnotate } from './annotate.js';
 import { enterVR } from './xr.js';
+import { hook, startHook } from './hook.js';
 
 export function toggleHints() { if (!W) return; W.hint = !W.hint; renderActions(); say(W.hint ? 'Hints on: every path from here is labeled.' : defaultMsg()); }
 export let baseMsg = '', hoverMsg = '';
@@ -58,6 +59,7 @@ export function renderActions() {
   const box = $('#actions'); box.innerHTML = '';
   if (mode === 'palace') {
     if (tour) { box.append(button('Skip the tour', 'primary', () => endTour(true), 'btnSkipTour')); return; }
+    if (hook) return;
     box.append(button('Go into the question', state.satchel.length ? '' : 'primary', () => dig(false), 'btnDig'));
     const r = button('Start recall walk', state.satchel.length || !state.placed.length ? '' : 'primary', startRecall, 'btnRecall'); r.disabled = !state.placed.length || !!placing; box.append(r);
   } else if (mode === 'burrow') {
@@ -91,6 +93,7 @@ $('#linkMake').addEventListener('click', () => makeLink(false)); $('#linkSkip').
 $('#tourSkip').addEventListener('click', () => endTour(true));
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
 $('#mTop').addEventListener('click', () => { closePanels(); if (mode === 'recall') endRecall(); if (mode === 'burrow') home(); else dig(true); });
+$('#mReplay').addEventListener('click', () => { closePanels(); if (mode === 'palace') startHook(); else say('The intro plays in the Keep. Go back to the Keep first.'); });
 $('#mTour').addEventListener('click', () => { closePanels(); if (mode === 'palace') startTour(); else say('The tour starts in the Keep. Go back to the Keep first.'); });
 $('#mCode').addEventListener('click', showPalaceCode);
 $('#mLoad').addEventListener('click', loadPalaceCode);

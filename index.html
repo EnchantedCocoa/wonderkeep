@@ -140,6 +140,7 @@
       <button role="menuitem" id="mVR" disabled>Enter VR (needs a headset browser)</button>
       <hr>
       <button role="menuitem" id="mTop">Go to the top of the question</button>
+      <button role="menuitem" id="mReplay">Replay the intro</button>
       <button role="menuitem" id="mTour">Take the lantern tour of the Keep</button>
       <hr>
       <button role="menuitem" id="mCode">Copy my palace code</button>
@@ -151,6 +152,23 @@
     </div>
   </div>
 
+  <p class="journal" id="journal" hidden aria-live="polite"></p>
+  <button class="btn small quiet skipintro" id="btnSkipIntro" hidden>Skip intro</button>
+  <section class="shelf" id="shelf" hidden aria-labelledby="shelfTitle">
+    <h2 id="shelfTitle">The shelf of questions</h2>
+    <ul id="shelfList"></ul>
+    <p class="opens" id="shelfOpens" aria-live="polite"></p>
+    <button class="btn small quiet" id="shelfClose">Not yet</button>
+  </section>
+  <div class="threshold" id="threshold" hidden role="dialog" aria-labelledby="thTitle">
+    <h1 id="thTitle">Wonderkeep</h1>
+    <p>Best with headphones, lights low.</p>
+    <div class="row">
+      <button class="btn primary" id="btnEnter">Enter</button>
+      <button class="btn quiet" id="btnEnterQuiet">Enter without sound</button>
+      <button class="btn quiet" id="btnFull">Fullscreen</button>
+    </div>
+  </div>
   <div class="banner" id="banner" aria-hidden="true"><p class="bp" id="bnPlace"></p><p class="bt" id="bnTitle"></p></div>
   <div class="annot" id="annot" hidden aria-hidden="true"><svg id="annotSvg"></svg></div>
   <div id="fade" aria-hidden="true"></div>
