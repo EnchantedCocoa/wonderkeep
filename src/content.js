@@ -1,9 +1,35 @@
-// content/nodes.json을 불러와 월드 제목, 본문, 티저, 장소 이름을 내보내는 모듈
-const res = await fetch(new URL('../content/nodes.json', import.meta.url));
-if (!res.ok) throw new Error(`content/nodes.json: HTTP ${res.status}`);
-const data = await res.json();
+// content/dream.json과 questions.json을 불러와 월드, 문, 스레드, 소품을 내보내는 모듈
+const load = async (f) => {
+  const res = await fetch(new URL(`../content/${f}`, import.meta.url));
+  if (!res.ok) throw new Error(`content/${f}: HTTP ${res.status}`);
+  return res.json();
+};
+const [dream, bank, fallback] = await Promise.all([load('dream.json'), load('questions.json'), load('nodes.json')]);
 
-export const QUESTION = data.question;
-export const NODES = data.nodes;
-export const PLACES = data.places;
-export const TEASE = data.teasers;
+// ?drafts shows cards whose claims are not checked yet, for review only
+export const DRAFTS = new URLSearchParams(location.search).has('drafts');
+export const BANK = bank.questions;
+export const Q = BANK.find((q) => q.id === dream.question);
+export const QUESTION = Q.text;
+export const DOORS = Q.doors; // [{ word, opens }]
+export const WORLD = Object.fromEntries(dream.worlds.map((w) => [w.id, w]));
+const info = Object.fromEntries(bank.dreamWorlds.worlds.map((w) => [w.id, w]));
+export const live = (id) => id === 'root' || !!WORLD[id];
+
+// The island's four portals open one world each, under that world's word.
+const ISLAND = ['rem', 'replay', 'threat', 'temples'];
+export function threadsOf(id) {
+  if (id === 'root') return ISLAND.map((to) => ({ to, type: 'door', word: WORLD[to].word, tease: info[to].teaser }));
+  return WORLD[id].threads.filter((t) => live(t.to));
+}
+export const threadTo = (from, to) => threadsOf(from).find((t) => t.to === to) || null;
+export const worldsUnder = (word) => dream.worlds.filter((w) => w.word === word).map((w) => ({ ...w, tease: info[w.id].teaser }));
+export const cardShown = (id) => id !== 'root' && (WORLD[id].checked || DRAFTS);
+
+export const NODES = { root: { title: dream.island.title, text: dream.island.text, next: ISLAND, images: fallback.nodes.root.images } };
+export const PLACES = { root: dream.island.place };
+for (const w of dream.worlds) {
+  NODES[w.id] = { title: w.title, text: cardShown(w.id) ? w.card : fallback.nodes[w.id].text, next: threadsOf(w.id).map((t) => t.to), images: w.props.map((p) => p.img) };
+  PLACES[w.id] = w.place;
+}
+export const TYPE = { deeper: { icon: '↓', word: 'Deeper' }, sideways: { icon: '↔', word: 'Sideways' }, leap: { icon: '↗', word: 'Leap' }, door: { icon: '→', word: 'Door' } };

@@ -1,15 +1,17 @@
 // 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
 import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
-import { NODES, PLACES } from './content.js';
+import { NODES, PLACES, threadTo } from './content.js';
 import { holdingId, isKept, save, state, setHoldingId } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
 import { emojiCache } from './textures.js';
 import { SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
 import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
-import { WORLDS, portalUpdate } from './worlds.js';
+import { WORLDS, portalUpdate, wisps } from './worlds.js';
 import { closePanels, refreshUI } from './ui.js';
 import { setHover } from './input.js';
+import { renderCard, setCardOpen } from './card.js';
+import { track } from './log.js';
 
 /* ------------------------------------------------------------------ building and clearing worlds */
 function clearWorld() {
@@ -29,16 +31,13 @@ function buildWorld(id) {
   const out = WORLDS[id](world) || {};
   setRNG(Math.random);
   if (out.look) W.look = out.look;
+  wisps(world);
   scene.background.set(out.bg != null ? out.bg : 0x101020);
   const f = out.fog || [0x101020, 30, 90]; scene.fog.color.set(f[0]); scene.fog.near = f[1]; scene.fog.far = f[2];
   W.updates.push(portalUpdate);
   buildVRPanel();
 }
-export function refreshWorldInfo() {
-  const id = state.current, node = NODES[id], n = node.next.length;
-  $('#wcPlace').textContent = PLACES[id]; $('#wcTitle').textContent = node.title; $('#wcText').textContent = node.text;
-  $('#wcFind').textContent = (isKept(id) ? 'Kept. ' : '') + `Look around: ${n} glowing things here lead deeper.`;
-}
+export function refreshWorldInfo() { renderCard(); }
 let bannerTimer = 0;
 function showBanner() {
   const b = $('#banner'); $('#bnPlace').textContent = PLACES[state.current]; $('#bnTitle').textContent = NODES[state.current].title;
@@ -117,26 +116,32 @@ export function enterBurrow() {
   buildWorld(state.current);
   $('#app').classList.add('inworld');
   if (inVR) { rig.position.set(0, 0, 0); rig.rotation.set(0, anglesFor(WORLD_EYE, W.look).yaw, 0); } else setView(WORLD_EYE, W.look);
-  refreshWorldInfo(); refreshUI(); showBanner();
+  setCardOpen(true); refreshWorldInfo(); refreshUI(); showBanner();
 }
 export function dig(fromTop) {
   if (mode !== 'palace' || busy) return;
   busy = true; closePanels(); setHover(null);
-  if (fromTop) { state.current = 'root'; state.trail.push('root'); save(); }
+  if (fromTop) { state.current = 'root'; state.path = ['root']; state.trail.push('root'); save(); }
   const go = () => fade(true, () => { enterBurrow(); fade(false, () => { busy = false; refreshUI(); }); });
   if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.4, 1.5), new THREE.Vector3(0, -1.5, 0), 650, go);
 }
-export function goTunnel(id) {
-  if (mode !== 'burrow' || busy) return;
+// via: object, link, door, back or home. path is the thread from the question down to here.
+export function goTunnel(id, via = 'object') {
+  if (mode !== 'burrow' || busy || !NODES[id] || id === state.current) return;
   busy = true; closePanels(); setHover(null);
-  const P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
+  const from = state.current, th = threadTo(from, id), P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
   const go = () => fade(true, () => {
-    state.current = id; state.trail.push(id); save(); enterBurrow();
+    if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else state.path.push(id);
+    state.current = id; state.trail.push(id); save();
+    track('visit', { world: id, from, via, threadType: th ? th.type : null, depth: state.path.length - 1 });
+    enterBurrow();
     fade(false, () => { busy = false; refreshUI(); });
   }, 360);
-  if (inVR || !target) go();
+  if (inVR || !target || via === 'back' || via === 'home') go();
   else tweenTo(camera.position.clone().lerp(target, 0.5), target, 750, go);
 }
+export function back() { if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }
+export function home() { if (mode === 'burrow') goTunnel('root', 'home'); }
 export function climb() {
   if (mode !== 'burrow' || busy) return;
   busy = true; closePanels(); setHover(null);

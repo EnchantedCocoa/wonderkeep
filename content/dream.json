@@ -1,6 +1,11 @@
 {
-  "_note": "Content for the dream question, built worlds only. Not yet read by the game; the navigation engine reads it next. Claims with checked:false must be verified or cut before they ship. tools/check-content.mjs enforces the card and thread rules. Threads to worlds not yet built (see content/questions.json) stay hidden until those worlds exist.",
+  "_note": "Content for the dream question, built worlds only. The game reads it through src/content.js. Claims with checked:false must be verified or cut before they ship: until a world's card is checked, the game shows its fallback text from content/nodes.json (add ?drafts to the URL to preview the full card). tools/check-content.mjs enforces the card and thread rules. Threads to worlds not yet built (see content/questions.json) stay hidden until those worlds exist.",
   "question": "dream",
+  "island": {
+    "title": "Why do we dream?",
+    "place": "The question island",
+    "text": "No one knows for sure. Scientists still argue over several rival explanations. Look around, and follow whatever catches your eye."
+  },
   "worlds": [
     {
       "id": "rem",

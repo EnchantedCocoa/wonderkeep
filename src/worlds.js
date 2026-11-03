@@ -1,6 +1,6 @@
 // 월드 씬 빌더 WORLDS와 다른 월드로 이어지는 포털
 import { FONT_DISPLAY } from './env.js';
-import { NODES, TEASE } from './content.js';
+import { NODES, threadTo, threadsOf } from './content.js';
 import { clamp } from './helpers.js';
 import { dotTexture, glowTexture, makeGlow, makeLabel } from './textures.js';
 import { W, WORLD_EYE, archFrameShape, worldPick } from './palace-scene.js';
@@ -10,6 +10,7 @@ import { amphora, bedWithSleeper, bigEye, dartEye, greekTemple, island, meltingC
 
 /* ------------------------------------------------------------------ portals: objects in the world that lead deeper */
 function portal(g, id, obj, o) {
+  const th = threadTo(W.id, id); if (!th) return null; // only threads in the content file glow
   const at = o.at, r = o.r || 0.9;
   const pick = put(g, new THREE.SphereGeometry(r, 10, 8), wBasic(0x000000, { visible: false }), at.x, at.y, at.z);
   const glow = makeGlow(0xffd27a, r * 2.6, 0.2); glow.position.copy(at); g.add(glow);
@@ -19,9 +20,21 @@ function portal(g, id, obj, o) {
   const lh = clamp(at.distanceTo(WORLD_EYE) * 0.055, 0.22, 1.0);
   const label = makeLabel(NODES[id].title, lh); label.position.copy(at).add(v3(0, o.labelY != null ? o.labelY : r + lh * 0.8, 0)); label.visible = false; label.material.depthTest = false; label.renderOrder = 20; g.add(label);
   const P = { id, obj, pick, glow, sp, label, r, hover: false, s: 1, phase: rnd(0, 6), base: obj.scale.clone() };
-  pick.userData.pick = { kind: 'portal', id, tease: TEASE[`${W.id}>${id}`] || '' };
+  pick.userData.pick = { kind: 'portal', id, type: th.type, tease: th.tease };
   pick.userData.hover = (on) => { P.hover = on; };
   worldPick.push(pick); W.portals.push(P); return P;
+}
+// threads whose scene has no object of their own get a floating wisp near the eye
+export function wisps(g) {
+  const fwd = Math.atan2(W.look.x - WORLD_EYE.x, -(W.look.z - WORLD_EYE.z)), ang = [38, -38, 62, -62, 20];
+  threadsOf(W.id).filter((t) => !W.portals.some((P) => P.id === t.to)).forEach((t, k) => {
+    const a = fwd + (ang[k % ang.length] * Math.PI) / 180, at = v3(Math.sin(a) * 2.3, 1.75 + (k % 2) * 0.35, -Math.cos(a) * 2.3);
+    const w = wGroup(g, at.x, at.y, at.z);
+    put(w, new THREE.IcosahedronGeometry(0.13, 1), wBasic(0xffe6b0, { toneMapped: false }), 0, 0, 0);
+    const halo = makeGlow(0xffc070, 0.7, 0.8); w.add(halo);
+    W.updates.push((tt) => { w.position.y = at.y + Math.sin(tt * 1.4 + k) * 0.06; halo.material.opacity = 0.6 + 0.25 * Math.sin(tt * 3 + k); });
+    portal(g, t.to, w, { at, r: 0.42 });
+  });
 }
 export function portalUpdate(t, dt) {
   W.portals.forEach((P) => {

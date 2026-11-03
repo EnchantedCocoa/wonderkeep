@@ -4,7 +4,8 @@ import { NODES } from './content.js';
 import { DEMO, EMPTY, LOCI_COUNT, clone, holdingId, isKept, save, state, setHoldingId, setState } from './store.js';
 import { inVR } from './renderer.js';
 import { W, loci, renderLocus } from './palace-scene.js';
-import { PALACE_EYE, PALACE_LOOK, climb, dig, enterBurrow, enterPalace, mode, recallPlaques, travel } from './travel.js';
+import { PALACE_EYE, PALACE_LOOK, back, climb, dig, enterPalace, goTunnel, home, mode, recallPlaques, travel } from './travel.js';
+import { cardOpen, setCardOpen } from './card.js';
 import { inspecting, keep, keepChoice, nextEmptyLocus, openKeep, place, returnToSatchel, setInspecting } from './keep.js';
 import { endRecall, markStop, recall, revealStop, startRecall, statusEl, walkAgain, setRecall } from './recall.js';
 import { annotOn, setAnnotate } from './annotate.js';
@@ -15,17 +16,24 @@ export let baseMsg = '', hoverMsg = '';
 export function say(t) { baseMsg = t; statusEl.textContent = hoverMsg || baseMsg; }
 export function refreshStatus() { statusEl.textContent = hoverMsg || baseMsg; }
 function defaultMsg() {
-  if (mode === 'burrow') return 'Drag to look around. Anything that glows leads deeper: hover to see where, click to follow.';
+  if (mode === 'burrow') return state.current === 'root' ? 'Each glowing word of the question is a door. Point at one to see where it leads.' : 'Drag to look around. The threads on the card and anything glowing here lead on.';
   if (mode === 'recall') return '';
   if (state.satchel.length) return `Click an empty pedestal to place ${state.satchel.find((s) => s.id === holdingId)?.img || ''} \u2018${NODES[holdingId || state.satchel[0].id].title}\u2019.`;
   if (state.placed.some(Boolean)) return 'Drag to look around. Dig for more, or start a recall walk.';
   return 'Drag to look around, then click the glowing hole to dig into the question.';
 }
+// the breadcrumb: the thread from the question down to here, with a depth meter
 export function renderTrail() {
   const ol = $('#trailList'); ol.innerHTML = '';
-  const t = state.trail, max = window.innerWidth < 760 ? 2 : 5, start = Math.max(0, t.length - max);
+  const t = state.path, max = window.innerWidth < 760 ? 2 : 5, start = Math.max(0, t.length - max);
   if (start > 0) { const li = document.createElement('li'); li.className = 'more'; li.innerHTML = '<span>\u2026</span>'; ol.appendChild(li); }
-  t.slice(start).forEach((id, k, arr) => { const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = NODES[id].title; li.appendChild(s); if (k === arr.length - 1) li.setAttribute('aria-current', 'step'); ol.appendChild(li); });
+  t.slice(start).forEach((id, k, arr) => {
+    const li = document.createElement('li'), last = k === arr.length - 1;
+    const s = document.createElement(last || mode !== 'burrow' ? 'span' : 'button'); s.textContent = NODES[id].title;
+    if (!last && mode === 'burrow') { s.type = 'button'; s.addEventListener('click', () => { state.path.length = start + k + 2; goTunnel(id, 'back'); }); }
+    li.appendChild(s); if (last) li.setAttribute('aria-current', 'step'); ol.appendChild(li);
+  });
+  const d = t.length - 1; $('#depth').textContent = d ? `Depth ${d}` : 'At the question'; $('#depth').dataset.d = Math.min(d, 6);
 }
 function renderSatchel() {
   const ul = $('#satchelList'); ul.innerHTML = ''; const n = state.satchel.length;
@@ -53,7 +61,10 @@ export function renderActions() {
     box.append(button(annotOn ? 'Hide notes' : 'Show notes', 'quiet', () => setAnnotate(!annotOn), 'btnAnnot'));
   } else if (mode === 'burrow') {
     if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Already kept' : 'Keep this', 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current); box.append(k); }
-    box.append(button('Back to the palace', '', climb, 'btnBack'));
+    const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
+    if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
+    const c = button(cardOpen ? 'Hide card' : 'Show idea card', 'quiet', () => setCardOpen(!cardOpen), 'btnCard'); c.setAttribute('aria-expanded', String(cardOpen)); c.setAttribute('aria-keyshortcuts', 'I'); box.append(c);
+    box.append(button('Back to the palace', 'quiet', climb, 'btnBack'));
     box.append(button(W && W.hint ? 'Hide hints' : 'Show hints', 'quiet', toggleHints, 'btnHint'));
   } else if (mode === 'recall') {
     box.append(button('End walk', 'quiet', endRecall, 'btnEnd'));
@@ -96,7 +107,7 @@ $('#inspectReturn').addEventListener('click', () => { if (inspecting >= 0) retur
 $('#helpClose').addEventListener('click', closePanels);
 $('#btnPlaceNext').addEventListener('click', () => { const i = nextEmptyLocus(); if (i >= 0) place(i); });
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
-$('#mTop').addEventListener('click', () => { closePanels(); if (mode === 'recall') endRecall(); if (mode === 'burrow') { state.current = 'root'; state.trail.push('root'); save(); enterBurrow(); } else dig(true); });
+$('#mTop').addEventListener('click', () => { closePanels(); if (mode === 'recall') endRecall(); if (mode === 'burrow') home(); else dig(true); });
 $('#mEmpty').addEventListener('click', () => resetTo(EMPTY));
 $('#mDemo').addEventListener('click', () => resetTo(DEMO));
 $('#mVR').addEventListener('click', () => { closePanels(); enterVR(); });

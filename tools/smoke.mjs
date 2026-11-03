@@ -38,6 +38,7 @@ async function flow(p) {
     return { mode: window.__palace.mode(), current: s.current, trail: s.trail.join('>'), satchel: s.satchel.map(k => k.id), placed: s.placed.map(k => k && k.id) };
   })));
   const clickPortal = async (id) => {
+    await p.evaluate(() => window.__palace.card(false)); // the card can cover an object
     const at = await p.evaluate(w => window.__palace.portalAt(w), id);
     await p.mouse.move(at.x, at.y); await p.waitForTimeout(500);
     await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(3500);
@@ -63,6 +64,43 @@ async function flow(p) {
   if (s.placed[0]?.id !== 'rem' || s.placed[0].cue !== 'a spiral behind closed eyes' || s.placed[1]?.id !== 'paralysis') throw new Error('palace did not survive the keep, place and reload loop');
 }
 
+// Navigation: word doors on the island, typed threads on the card, Back (Esc), Home (H) and the breadcrumb.
+async function nav(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('nav: ' + m); };
+  const cur = () => p.evaluate(() => ({ id: window.__palace.state().current, path: window.__palace.state().path.join('>'), depth: document.querySelector('#depth').textContent }));
+  const live = await p.evaluate(() => Object.keys(window.__palace.content.WORLD));
+  await p.evaluate(() => window.__palace.visit('root')); await p.waitForTimeout(900);
+  const doors = await p.$$eval('#qText .door', (b) => b.map((x) => x.textContent));
+  must(doors.join() === 'Why,we,dream', `doors are ${doors}`);
+  await p.focus('#qText .door:nth-of-type(2)');
+  must(/^we: /.test(await p.textContent('#qOpens')), 'focusing a door does not show its question');
+  await p.hover('#qText .door:nth-of-type(1)');
+  must(/^Why: /.test(await p.textContent('#qOpens')), 'hovering a door does not show its question');
+  await p.click('#qText .door:nth-of-type(2)');
+  const under = await p.$$eval('#qWorlds .thread', (b) => b.map((x) => x.dataset.to));
+  must(under.join() === 'rem,paralysis', `worlds under "we" are ${under}`);
+  await p.click('#qWorlds .thread[data-to="rem"]'); await p.waitForTimeout(1500);
+  let c = await cur(); must(c.id === 'rem' && c.path === 'root>rem' && c.depth === 'Depth 1', JSON.stringify(c));
+  await p.click('#wcText .link:has-text("still")'); await p.waitForTimeout(1500);
+  await p.click('#wcThreads .thread[data-to="nightmare"]'); await p.waitForTimeout(1500);
+  c = await cur(); must(c.path.split('>').length === 4 && c.depth === 'Depth 3', 'link: ' + JSON.stringify(c));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(1500);
+  c = await cur(); must(c.id === 'paralysis' && c.path === 'root>rem>paralysis' && c.depth === 'Depth 2', 'Esc: ' + JSON.stringify(c));
+  await p.click('#trailList button'); await p.waitForTimeout(1500);
+  c = await cur(); must(c.id === 'root' && c.path === 'root', 'breadcrumb: ' + JSON.stringify(c));
+  await p.evaluate(() => window.__palace.visit('lucid')); await p.waitForTimeout(900);
+  await p.keyboard.press('h'); await p.waitForTimeout(1500);
+  c = await cur(); must(c.id === 'root' && c.depth === 'At the question', 'H: ' + JSON.stringify(c));
+  for (const id of live) {
+    await p.evaluate((w) => window.__palace.visit(w), id); await p.waitForTimeout(500);
+    const t = await p.$$eval('#wcThreads .thread', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
+    must(t.length >= 2 && t.every(([to, ty]) => live.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
+    const glowing = await p.evaluate(() => window.__palace.portals());
+    must(t.every(([to]) => glowing.includes(to)), `${id}: a thread has no glowing object (${glowing})`);
+  }
+  console.log('nav ok: doors, threads, links, Back, Home, breadcrumb, depth;', live.length, 'worlds');
+}
+
 let failed = false;
 try {
   await p.goto(base + page, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -73,6 +111,7 @@ try {
     console.log('visited', id, '->', await p.evaluate(() => window.__palace.state().current));
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, id + '.png'), timeout: 90000 });
   }
+  await nav(p);
   await flow(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }

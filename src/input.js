@@ -1,11 +1,12 @@
 // 포인터와 키보드 입력, 시선 조작을 처리하는 모듈
 import { $ } from './env.js';
-import { NODES, QUESTION } from './content.js';
+import { NODES, QUESTION, TYPE } from './content.js';
 import { holdingId, state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
 import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
-import { busy, climb, dig, goTunnel, mode, recallPick, tween, setTween } from './travel.js';
+import { back, busy, climb, dig, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
+import { cardOpen, setCardOpen } from './card.js';
 import { openKeep, place } from './keep.js';
 import { endRecall, markStop, revealStop, walkAgain } from './recall.js';
 import { closePanels, hoverMsg, refreshStatus, setHoverMsg } from './ui.js';
@@ -19,7 +20,7 @@ function hintFor(p) {
   if (!p) return '';
   if (p.kind === 'hole') return state.trail.length > 1 && state.current !== 'root' ? `Click to climb back down to \u2018${NODES[state.current].title}\u2019.` : `Click to dig into \u2018${QUESTION}\u2019.`;
   if (p.kind === 'locus') { const it = state.placed[p.i]; if (it) return `Pedestal ${p.i + 1}: ${it.img} ${NODES[it.id].title}. Click to look closer.`; const h = state.satchel.find((s) => s.id === holdingId); return h ? `Click to place ${h.img} \u2018${NODES[h.id].title}\u2019 on pedestal ${p.i + 1}.` : `Pedestal ${p.i + 1} is empty.`; }
-  if (p.kind === 'portal') return `${p.tease} Click to follow it to \u2018${NODES[p.id].title}\u2019.`;
+  if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
   if (p.kind === 'plaque') return { keep: 'Keep this idea in your satchel.', back: 'Climb back up to the palace.' }[p.action] || '';
   return '';
 }
@@ -57,7 +58,14 @@ canvas.addEventListener('pointerleave', () => { if (!down) setHover(null); });
 const keys = {};
 window.addEventListener('keydown', (e) => {
   if (e.target.closest && e.target.closest('input,textarea')) return;
-  if (e.key === 'Escape') { closePanels(); if (annotOn) setAnnotate(false); return; }
+  if (e.key === 'Escape') {
+    const open = ['#keepPanel', '#inspectPanel', '#helpPanel', '#menu'].some((q) => !$(q).hidden);
+    closePanels(); if (annotOn) setAnnotate(false); if (!open && mode === 'burrow') back(); return;
+  }
+  if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    if (e.key === 'h' || e.key === 'H') { home(); return; }
+    if (e.key === 'i' || e.key === 'I') { setCardOpen(!cardOpen); return; }
+  }
   keys[e.key.toLowerCase()] = true;
 });
 window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });

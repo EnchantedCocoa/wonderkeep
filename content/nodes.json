@@ -1,5 +1,5 @@
 {
-  "_note": "The prototype's world text, moved here unchanged from prototype/rabbit-hole-palace.html. The game reads this file until the navigation engine switches to content/dream.json.",
+  "_note": "Fallback text from the prototype. The game shows a world's text from here only while its card in content/dream.json still has unchecked claims.",
   "question": "Why do we dream?",
   "nodes": {
     "root": {

@@ -28,10 +28,12 @@ function load() {
 }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep going in memory */ } }
 
-export let state = load() || clone(DEMO);
+export let state = withPath(load() || clone(DEMO));
+// path: the thread from the question down to the current world, for Back and the breadcrumb
+export function withPath(s) { if (!Array.isArray(s.path) || s.path[s.path.length - 1] !== s.current) s.path = s.current === 'root' ? ['root'] : ['root', s.current]; return s; }
 export let holdingId = state.satchel.length ? state.satchel[0].id : null;
 export const isKept = (id) => state.satchel.some((s) => s.id === id) || state.placed.some((p) => p && p.id === id);
 
 // 다른 모듈에서 값을 바꿀 때 쓰는 setter
-export function setState(v) { return (state = v); }
+export function setState(v) { return (state = withPath(v)); }
 export function setHoldingId(v) { return (holdingId = v); }

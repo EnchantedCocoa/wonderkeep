@@ -19,10 +19,10 @@ Each feature passes when every check does. `Auto` means `npm test` covers it; `H
 
 ## Navigation
 
-- [ ] Auto: the game reads `content/dream.json`, and no world text remains in code
-- [ ] Auto: every world is reachable from the question, and every thread leads to a live world, with unbuilt targets hidden
-- [ ] Auto: a door shows its question on hover and on keyboard focus; "do", "is", "the" and "?" are never doors
-- [ ] Auto: Back, Home, breadcrumb and depth meter stay correct along a scripted path
+- [x] Auto: the game reads `content/dream.json`, and no world text remains in code
+- [x] Auto: every world is reachable from the question, and every thread leads to a live world, with unbuilt targets hidden
+- [x] Auto: a door shows its question on hover and on keyboard focus; "do", "is", "the" and "?" are never doors
+- [x] Auto: Back, Home, breadcrumb and depth meter stay correct along a scripted path
 - [ ] Hand: thread types show an icon and a word
 
 ## The Keep

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rabbit-hole memory palace (prototype 2)</title>
-<meta name="description" content="A browser prototype that turns a curiosity rabbit hole into a memory palace you build yourself, then walk from memory.">
+<title>Wonderkeep</title>
+<meta name="description" content="An immersive learning tool for the web where you follow your curiosity from idea to idea, stepping into each one, and keep what you want to remember in a memory palace you build and walk through.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -17,12 +17,12 @@
 
   <div class="hud" id="hud">
     <header class="title">
-      <h1>Rabbit-hole memory palace</h1>
-      <p>Prototype 2 for T550, Fall 2026</p>
+      <h1>Wonderkeep</h1>
+      <p>Follow a question, keep what you find</p>
     </header>
 
-    <nav class="trail" id="trail" aria-label="Your trail">
-      <span class="trail-lead">Your trail</span>
+    <nav class="trail" id="trail" aria-label="Where you are">
+      <span class="depth" id="depth"></span>
       <ol id="trailList"></ol>
     </nav>
 
@@ -36,8 +36,18 @@
     <aside class="worldcard" id="worldcard" aria-labelledby="wcTitle">
       <p class="place" id="wcPlace"></p>
       <h2 id="wcTitle"></h2>
-      <p id="wcText"></p>
-      <p class="find" id="wcFind"></p>
+      <div id="islandBox">
+        <p class="q" id="qText"></p>
+        <p class="opens" id="qOpens" aria-live="polite"></p>
+        <ul class="threads" id="qWorlds" aria-label="Places behind this word"></ul>
+      </div>
+      <div id="cardBox">
+        <p class="text" id="wcText"></p>
+        <p class="draft" id="wcDraft" hidden>The full idea card for this place is still being fact-checked.</p>
+        <h3>Threads from here</h3>
+        <ul class="threads" id="wcThreads"></ul>
+        <p class="find" id="wcFind"></p>
+      </div>
     </aside>
 
     <p class="status" id="status" role="status" aria-live="polite"></p>
