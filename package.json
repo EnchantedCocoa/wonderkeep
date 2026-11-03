@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tools/smoke.mjs",
+    "test": "node tools/check-content.mjs && node tools/smoke.mjs",
     "serve": "npx http-server -p 8000 -c-1 ."
   },
   "devDependencies": {
