@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "playwright": "1.64.1",
-    "three": "0.128.0"
+    "three": "0.128.0",
+    "tone": "^15.1.22"
   }
 }

@@ -74,7 +74,7 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 .trail li[aria-current="step"] span{background:#f2b84b;color:#1d1e3c;font-weight:700}
 .trail li.more span{background:none;padding:4px 2px;color:#c9bfdc}
 
-.satchel{position:absolute;right:22px;top:68px;width:226px;padding:14px 12px 12px;background:var(--panel);color:var(--text);border:1px solid var(--panel-line);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.satchel{position:absolute;right:22px;top:116px;width:226px;padding:14px 12px 12px;background:var(--panel);color:var(--text);border:1px solid var(--panel-line);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
 .satchel h2{margin:0 4px 10px;font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1;display:flex;justify-content:space-between;align-items:baseline}
 .satchel h2 small{font-family:var(--font-ui);font-size:13px;color:var(--text-soft)}
 .satchel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -86,6 +86,11 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 .satchel .empty{margin:0 4px;font-size:14px;line-height:1.4;color:var(--text-soft)}
 .satchel .btn{margin-top:10px;width:100%}
 
+.soundbox{position:absolute;right:22px;top:66px;display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(18,19,42,.6);border:1px solid rgba(239,230,210,.16)}
+.soundbox .btn{background:transparent;color:#efe6d2;border-color:rgba(239,230,210,.3);padding:6px 11px;font-size:13.5px}
+.soundbox .btn[aria-pressed="true"]{background:#f2b84b;color:#1d1e3c;border-color:#f2b84b}
+.soundbox input[type=range]{width:86px;accent-color:#f2b84b}
+.caption{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:8px;background:rgba(10,10,24,.82);color:#fff6e4;font-size:17px;max-width:min(80vw,640px);text-align:center;z-index:5;pointer-events:none}
 .status{position:absolute;left:22px;bottom:18px;max-width:min(54ch,48vw);margin:0;padding:11px 15px;border-radius:14px;background:var(--panel);color:var(--text);border:1px solid var(--panel-line);font-size:15.5px;line-height:1.4;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
 .status:empty{display:none}
 
@@ -196,6 +201,8 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
   .title{max-width:60vw}
   .title p{display:none}
   .trail{left:12px;right:12px;top:118px;bottom:auto;max-width:none}
+  .soundbox{right:12px;top:166px}
+  .caption{bottom:200px}
   .satchel{left:12px;right:12px;top:auto;bottom:118px;width:auto;padding:8px 10px}
   .satchel h2{display:none}
   .satchel ul{flex-direction:row;overflow-x:auto}

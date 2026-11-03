@@ -110,14 +110,14 @@ export function enterPalace() {
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
   if (!holdingId && state.satchel.length) setHoldingId(state.satchel[0].id);
-  refreshUI();
+  refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' }));
 }
 export function enterBurrow() {
   mode = 'burrow'; palace.visible = false; world.visible = true;
   buildWorld(state.current);
   $('#app').classList.add('inworld');
   if (inVR) { rig.position.set(0, 0, 0); rig.rotation.set(0, anglesFor(WORLD_EYE, W.look).yaw, 0); } else setView(WORLD_EYE, W.look);
-  setCardOpen(true); refreshWorldInfo(); refreshUI(); showBanner();
+  setCardOpen(true); refreshWorldInfo(); refreshUI(); showBanner(); window.dispatchEvent(new CustomEvent('scene', { detail: state.current }));
 }
 export function dig(fromTop) {
   if (mode !== 'palace' || busy) return;

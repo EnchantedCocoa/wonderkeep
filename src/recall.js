@@ -28,7 +28,7 @@ export function startRecall() {
   if (!order.length) { say('Place at least one idea before you start a recall walk.'); return; }
   closePanels(); setHover(null); setMode('recall');
   recall = { order, k: 0, results: [], drawn: [], t0: now() };
-  order.forEach((i) => setSpotHidden(i, true)); linkGroup.visible = false; gotoStop(); refreshUI();
+  order.forEach((i) => setSpotHidden(i, true)); linkGroup.visible = false; gotoStop(); refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'recall' }));
 }
 function gotoStop() { Object.assign(recall, { stage: 'ask', answer: '', passed: false, cueLevel: 0, confidence: null, auto: false, final: false }); viewSpot(recall.order[recall.k], 1100); renderRecall(); }
 const cur = () => placedAt(recall.order[recall.k]);
@@ -74,7 +74,7 @@ function finishWalk() { window.dispatchEvent(new CustomEvent('walk-end', { detai
 export function endRecall() {
   if (recall) for (const p of state.placed) { const i = spotIndex(p.wing, p.spot); setSpotHidden(i, false); renderSpot(i); }
   recall = null; setMode('palace'); linkGroup.visible = true; renderLinks(); recallPlaques.visible = false; closePanels(); travel(PALACE_EYE, PALACE_LOOK, 1000); refreshUI();
-  window.dispatchEvent(new Event('walk-closed'));
+  window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' })); window.dispatchEvent(new Event('walk-closed'));
 }
 export function buildRecallPlaques() { recallPlaques.visible = false; } // the recall walk needs typing, so it has no headset version
 

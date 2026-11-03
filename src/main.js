@@ -16,6 +16,7 @@ import { setAnnotate } from './annotate.js';
 import { setCardOpen } from './card.js';
 import { detectVR } from './xr.js';
 import { frame, resize } from './loop.js';
+import { enableSound, renderControls, soundStats } from './sound.js';
 
 const { NODES } = content;
 const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; };
@@ -27,7 +28,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   resize(); enterPalace();
   renderer.setAnimationLoop(frame);
   loaderEl.classList.add('gone'); setTimeout(() => loaderEl.remove(), 600);
-  detectVR(); resumeTest();
+  detectVR(); resumeTest(); renderControls();
   if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(); else welcomeBack();
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
@@ -36,7 +37,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     hints: toggleHints, dig, goTunnel, back, home, content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, climb, place, setPose, makeLink, inspect, startTour, endTour,
     startRecall, askCue, answer, rate, overrule, nextStop, drawLink, linksDone, endRecall, recall: () => recall,
-    startTest, results, showPalaceCode, encode, decode, migrate, readLog, welcomeBack, due: () => state.placed.filter(isDue).map((p) => p.world), gold: () => state.placed.filter(isGold).map((p) => p.world),
+    startTest, results, showPalaceCode, encode, decode, migrate, readLog, welcomeBack, sound: soundStats, enableSound, due: () => state.placed.filter(isDue).map((p) => p.world), gold: () => state.placed.filter(isGold).map((p) => p.world),
     setAnnotate, resetTo, DEMO, EMPTY, state: () => state, mode: () => mode, idle: () => !busy, setView: (p, l) => setView(new THREE.Vector3(...p), new THREE.Vector3(...l)),
   };
   window.dispatchEvent(new Event('palace-ready'));

@@ -32,6 +32,7 @@ function hintFor(p) {
 export function setHover(m) {
   if (m === hovered) return; if (hovered && hovered.userData.hover) hovered.userData.hover(false);
   hovered = m; if (m && m.userData.hover) m.userData.hover(true);
+  const pk = m && m.userData.pick, near = pk && pk.kind === 'spot' && mode === 'palace' && placedAt(pk.i); if (near) window.dispatchEvent(new CustomEvent('spot-near', { detail: near.world }));
   canvas.classList.toggle('pointer', !!m); setHoverMsg(m && mode !== 'recall' ? hintFor(m.userData.pick) : ''); refreshStatus();
 }
 export function rayHit(list) { const hits = raycaster.intersectObjects(list, false); for (const h of hits) if (h.object.userData.pick) return h.object; return null; }

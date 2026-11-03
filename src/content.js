@@ -4,11 +4,12 @@ const load = async (f) => {
   if (!res.ok) throw new Error(`content/${f}: HTTP ${res.status}`);
   return res.json();
 };
-const [dream, bank, fallback] = await Promise.all([load('dream.json'), load('questions.json'), load('nodes.json')]);
+const [dream, bank, fallback, sound] = await Promise.all([load('dream.json'), load('questions.json'), load('nodes.json'), load('sound.json')]);
 
 // ?drafts shows cards whose claims are not checked yet, for review only
 export const DRAFTS = new URLSearchParams(location.search).has('drafts');
 export const BANK = bank.questions;
+export const SOUND = sound.palettes;
 export const Q = BANK.find((q) => q.id === dream.question);
 export const QUESTION = Q.text;
 export const DOORS = Q.doors; // [{ word, opens }]

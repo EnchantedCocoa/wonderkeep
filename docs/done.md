@@ -48,8 +48,8 @@ Each feature passes when every check does. `Auto` means `npm test` covers it; `H
 
 ## Sound
 
-- [ ] Auto: nothing plays before the Enter click, and everything works if Tone.js fails to load
-- [ ] Auto: at most 8 voices and one reverb; the melody drops and ambience falls about 10 dB while a card is open
+- [x] Auto: nothing plays before the Enter click, and everything works if Tone.js fails to load
+- [x] Auto: at most 8 voices and one reverb; the melody drops and ambience falls about 10 dB while a card is open
 - [ ] Hand: each world's motif returns in the palace and the recall walk; mute, volume and captions work
 
 ## Hook

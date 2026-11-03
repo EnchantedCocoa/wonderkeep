@@ -26,6 +26,13 @@
       <ol id="trailList"></ol>
     </nav>
 
+    <div class="soundbox" id="soundbox" role="group" aria-label="Sound">
+      <button class="btn small quiet off" id="btnSound" aria-pressed="false" aria-keyshortcuts="M">Sound off</button>
+      <label class="sr" for="vol">Volume</label><input type="range" id="vol" min="0" max="100" step="5" value="80" disabled>
+      <button class="btn small quiet" id="btnCC" aria-pressed="false" title="Captions">CC</button>
+    </div>
+    <p class="caption" id="caption" hidden></p>
+
     <aside class="satchel" id="satchel" aria-labelledby="satchelTitle">
       <h2 id="satchelTitle">Satchel <small id="satchelCount"></small></h2>
       <ul id="satchelList"></ul>

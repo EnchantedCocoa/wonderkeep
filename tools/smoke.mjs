@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 
 const localThree = path.join(root, 'node_modules/three/build/three.min.js');
+const localTone = path.join(root, 'node_modules/tone/build/Tone.js');
 const content = JSON.parse(fs.readFileSync(path.join(root, 'content/questions.json'), 'utf8'));
 const worlds = ['root', ...content.dreamWorlds.worlds.filter(w => w.status === 'built').map(w => w.id)];
 
@@ -25,6 +26,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const p = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 })).newPage();
 // Serve three r128 locally when installed, so the test also runs offline; drop web fonts.
 if (fs.existsSync(localThree)) await p.route('**/three.js/r128/three.min.js', r => r.fulfill({ path: localThree, contentType: 'text/javascript' }));
+if (fs.existsSync(localTone)) await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.fulfill({ path: localTone, contentType: 'text/javascript' }));
 await p.route('**/fonts.googleapis.com/**', r => r.abort());
 await p.route('**/fonts.gstatic.com/**', r => r.abort());
 const errors = [];
@@ -164,6 +166,23 @@ async function testMode(p) {
   console.log('test mode ok:', JSON.stringify(r));
 }
 
+// Sound: silent until clicked, at most 8 voices and one reverb, ducked under an open card; and it survives Tone.js failing.
+async function sound(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('sound: ' + m); };
+  const st = () => p.evaluate(() => window.__palace.sound());
+  must(!(await p.evaluate(() => !!window.Tone)) && !(await st()).ready, 'Tone.js loaded before any click');
+  await p.click('#btnSound'); await p.waitForFunction(() => window.__palace.sound().ready || window.__palace.sound().failed, null, { timeout: 20000 });
+  let s = await st(); must(s.ready && s.voices <= 8 && s.reverbs === 1, JSON.stringify(s));
+  await p.evaluate(() => window.__palace.visit('rem')); await settle(p, 3200);
+  s = await st(); must(s.scene === 'rem' && s.ducked && s.melodyMuted && Math.abs(s.ambienceDb - -14) < 0.5, 'card open: ' + JSON.stringify(s));
+  await p.keyboard.press('i'); await p.waitForTimeout(1500);
+  s = await st(); must(!s.ducked && !s.melodyMuted && Math.abs(s.ambienceDb - -4) < 0.5, 'card closed: ' + JSON.stringify(s));
+  await p.keyboard.press('m'); await p.waitForTimeout(200);
+  must((await p.evaluate(() => window.__palace.state().settings.muted)) && (await p.textContent('#btnSound')) === 'Sound off', 'M does not mute');
+  await p.keyboard.press('m'); await p.keyboard.press('i');
+  console.log('sound ok:', JSON.stringify(s));
+}
+
 // Navigation: word doors on the island, typed threads on the card, Back (Esc), Home (H) and the breadcrumb.
 async function nav(p) {
   const must = (ok, m) => { if (!ok) throw new Error('nav: ' + m); };
@@ -211,9 +230,14 @@ try {
     console.log('visited', id, '->', await p.evaluate(() => window.__palace.state().current));
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, id + '.png'), timeout: 90000 });
   }
+  await sound(p);
   await nav(p);
   await flow(p);
+  await p.unroute('**/npm/tone@15.1.22/build/Tone.js'); await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.abort());
   await testMode(p);
+  await p.click('#btnSound'); await p.waitForFunction(() => window.__palace.sound().failed, null, { timeout: 20000 });
+  if ((await p.textContent('#btnSound')) !== 'Sound unavailable') throw new Error('sound: a failed Tone.js load is not shown');
+  console.log('sound ok without Tone.js');
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 if (errors.length) { failed = true; console.error('Page errors:\n' + errors.join('\n')); }
