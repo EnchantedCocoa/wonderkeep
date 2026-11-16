@@ -61,7 +61,7 @@ export function playCutscene(done) {
 }
 // the wordmark: its second letter is drawn as an o with the stem of an a, so it reads wonder and wander
 export function wordmark() {
-  return 'W<svg class="oa" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="27" cy="38" rx="20" ry="22" fill="none" stroke="currentColor" stroke-width="8"/><path class="stem" d="M50 18 V52 q0 8 9 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>nderkeep';
+  return 'W<svg class="oa" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="27" cy="39" rx="19" ry="20" fill="none" stroke="currentColor" stroke-width="8.5"/><path class="stem" d="M49.5 20 V52 q0 6 7 6" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/></svg>nderkeep';
 }
 export function stopCutscene(silent) {
   if (!run) return; const r = run; run = null;
