@@ -50,3 +50,5 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] `plan.md`, `done.md`, `CLAUDE.md` updated
 - [ ] Accessibility checklist by hand; run on an older laptop
 - [ ] GitHub repository and Pages; private-window check
+
+The function-level build spec for steps 0, 2a–2c and 3 is `docs/revision/spec-plumbing.md`.
