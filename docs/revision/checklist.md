@@ -1,0 +1,52 @@
+# Revision checklist
+
+The full plan is the Claude Doc "Wonderkeep revision plan" (tabs: plan, Implementation, Intro frame prompts):
+https://claude.ai/artifact/4efEJqUHeQwHjBttW2aro1
+Tick a box only after seeing it pass. One step per session, each its own commit, shown to B before the next.
+
+## Intro (done first, Nov 15–16)
+- [x] Cutscene from B's eight painted frames, about 25 s, ending on the title
+- [x] Wordmark with the o/a letter, matched to B's edit
+- [ ] Swap in the redone door frame (unlit version of image 5) when B sends it
+- [ ] Restyle the hall so the cut into 3D matches the paintings; remove unused 3D intro props
+
+## Step 0. Room framework (0.5)
+- [ ] `src/room.js`: stages arrive, predict, do, see, read, leave; `stage` window event
+- [ ] Rooms split into `src/rooms/<id>.js` (`build`, `interaction`), loaded with `import()`
+- [ ] Card opens at `read`; sound ducks at `read`
+- [ ] `dream.json`: `tier`, `predict`, `keyPoints`; `check-content.mjs` rules for them
+- [ ] Emoji props and 3D labels out; HTML tooltip in
+- [ ] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion
+
+## Step 1. Render pipeline and REM slice (1.5)
+- [ ] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md`
+- [ ] `src/post.js`: bloom, vignette, grain, depth of field, ink-edge pass; off in XR
+- [ ] Quality tiers that drop by themselves above 33 ms a frame
+- [ ] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md`
+- [ ] REM interaction: drag the clock through the night; smoke test drives it
+
+## Step 2. Journey, map, glimpses (2)
+- [ ] Hole and island removed; question words are doors in the hall; one Back, Home is the hall
+- [ ] Outward-only threads and objects; Surface when a room has none
+- [ ] `src/map.js` on M (mute moves to N); seen, reachable, dark; trail line; screen-reader list
+- [ ] Glimpse tier and `src/rooms/glimpse.js`; prompts for about 12 frames for B
+- [ ] Fact-check every open and new claim; quote and date beside each; list for B
+- [ ] Tests: reachability, no door to a seen place, always a next step, map states
+
+## Step 3. Trail as palace (1.5)
+- [ ] Keep is one sentence (up to 25 words) at `leave`; tour, satchel, wings, spots, poses, links removed
+- [ ] Hall shows kept places as doorways along the lantern route, in order
+- [ ] Recall walk: typed recall, cue ladder (sound, picture, own sentence), confidence, key-point ticks, connect question
+- [ ] Save v3 with v2 migration; `WK3` and `WR2` codes; `docs/formats.md` updated
+- [ ] Test mode phases: Explore 10 min, Recall 4 min
+- [ ] Tests: migration, per-point walk, faked clock, results code without typed text
+
+## Step 4. Three hero rooms (3)
+- [ ] Memory replay: steer the rat, then watch the replay
+- [ ] Memory palaces: five objects along a route, then walk and name them
+- [ ] Lucid dreaming: signal left-right-left-right, answer a sum (ships as a glimpse if time runs out)
+
+## Step 5. Checks and release (1)
+- [ ] `plan.md`, `done.md`, `CLAUDE.md` updated
+- [ ] Accessibility checklist by hand; run on an older laptop
+- [ ] GitHub repository and Pages; private-window check
