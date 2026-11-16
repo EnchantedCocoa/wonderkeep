@@ -198,7 +198,7 @@ async function sound(p) {
   await p.click('#btnEnter'); await p.waitForFunction(() => window.__palace.sound().ready || window.__palace.sound().failed, null, { timeout: 20000 });
   await p.evaluate(() => window.__palace.skipHook());
   let s = await st(); must(s.ready && s.voices <= 8 && s.reverbs === 1, JSON.stringify(s));
-  await p.evaluate(() => window.__palace.visit('rem')); await settle(p, 3200);
+  await p.evaluate(() => window.__palace.visit('rem')); await settle(p, 3200); await p.waitForFunction(() => Math.abs(window.__palace.sound().ambienceDb + 14) < 0.5, null, { timeout: 15000 }).catch(() => {});
   s = await st(); must(s.scene === 'rem' && s.ducked && s.melodyMuted && Math.abs(s.ambienceDb - -14) < 0.5, 'card open: ' + JSON.stringify(s));
   await p.keyboard.press('i'); await p.waitForTimeout(1500);
   s = await st(); must(!s.ducked && !s.melodyMuted && Math.abs(s.ambienceDb - -4) < 0.5, 'card closed: ' + JSON.stringify(s));

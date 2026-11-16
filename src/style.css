@@ -192,6 +192,30 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 .banner.on{opacity:1}
 .banner .bp{margin:0 0 6px;font:italic 23px/1.25 var(--font-display);color:#f6dca4}
 .banner .bt{margin:0;font:400 clamp(38px,5.2vw,68px)/1.05 var(--font-display)}
+.cutscene{position:absolute;inset:0;z-index:8;background:#07070f;overflow:hidden;transition:opacity 1.2s ease}
+.cutscene.out{opacity:0;pointer-events:none}
+.cutscene .stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 1.8373));aspect-ratio:1920/1045;transform:translate(-50%,-50%)}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.shot.on{opacity:1}
+.shot .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .over{opacity:0;transition:opacity 2.2s ease}
+.shot .over.on{opacity:1}
+.shot .trees{mix-blend-mode:multiply;transform-origin:50% 45%}
+.shot .glow{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.75),rgba(255,170,60,0) 68%);mix-blend-mode:screen}
+.shot .glow.flicker{animation:flick 2.7s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.75}38%{opacity:1}52%{opacity:.6}70%{opacity:.95}}
+.shot .dim{position:absolute;left:58%;top:40%;width:26%;height:36%;background:radial-gradient(ellipse,rgba(22,20,52,.9),rgba(22,20,52,0) 70%);mix-blend-mode:multiply}
+.ink{position:absolute;left:24%;top:30%;width:52%;display:flex;gap:6%;font:italic clamp(15px,2.1vw,34px)/1.5 var(--font-display);color:#2b2038;transition:opacity 4.5s ease-in}
+.ink p{margin:0;flex:1 1 0;padding:0 2%;transform:rotate(-1.2deg);clip-path:inset(0 100% 0 0)}
+.ink.write p{animation:write 2.6s ease-out forwards}
+.ink.write .l2{animation-delay:2.6s}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.ink.fade{opacity:.08}
+.question{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(26px,4.4vw,72px)/1 var(--font-display);color:#ffe9bd;text-shadow:0 0 24px rgba(255,190,90,.95),0 0 60px rgba(255,170,60,.7);opacity:0;transition:opacity 2.4s ease}
+.question.on{opacity:1}
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skipintro{z-index:9 !important}
+@media (prefers-reduced-motion:reduce){.ink p{clip-path:none}.shot .glow.flicker{animation:none}}
 .threshold{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#07070f;color:#efe6d2;text-align:center;padding:24px}
 .threshold h1{margin:0;font:400 clamp(44px,7vw,84px)/1 var(--font-display);color:#f6e7c4}
 .threshold p{margin:0 0 18px;font:italic 20px/1.4 var(--font-display);color:#c9bfdc}

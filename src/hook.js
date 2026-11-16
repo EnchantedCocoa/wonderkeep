@@ -1,11 +1,12 @@
-// 도입부(lite) "잊어버린 관리인": 문턱 화면, 덮개 덮인 홀, 등불, 사라지는 일지, 질문 선반
+// 도입부 "잊어버린 관리인": 문턱 화면, 컷신(cutscene.js) 뒤 덮개 걷힌 홀, 등불, 질문 선반
 import { $, FONT_DISPLAY, reduceMotion } from './env.js';
 import { BANK, DOORS, Q } from './content.js';
 import { SPOT_COUNT, now, save, state } from './store.js';
 import { bearingPos } from './helpers.js';
 import { makeGlow, makeLabel } from './textures.js';
 import { palace, palaceUpdates, setHallLight, spots } from './palace-scene.js';
-import { PALACE_EYE, PALACE_LOOK, dig, mode, travel } from './travel.js';
+import { PALACE_EYE, PALACE_LOOK, dig, mode, setView, travel } from './travel.js';
+import { playCutscene, stopCutscene } from './cutscene.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { enableSound, motif, setScene } from './sound.js';
 import { track } from './log.js';
@@ -72,25 +73,16 @@ export function startHook() {
   lantern.position.set(0, 1.4, 0); setScene('hook');
   travel(PALACE_EYE.clone().setY(1.75), new THREE.Vector3(0, 1.2, -2), reduceMotion ? 1 : 2500);
   const at = (sec, fn) => hook.timers.push(setTimeout(() => { if (hook) fn(); }, sec * 1000));
-  at(2.5, () => { flare(); });
   at(5, () => { $('#btnSkipIntro').hidden = false; });
-  at(9, () => journal('I kept everything I wondered about here. Now I can’t remember why.', true));
-  at(22, () => { drift(); });
-  at(34, () => { if (hook && hook.target != null) liftFirst(); }); // a cloth you don't light lifts by itself
+  // the painted cutscene plays over the hall; when it ends you stand at the lifted cloth with the lantern
+  playCutscene(() => { if (!hook) return; hook.lantern = 1; lantern.position.copy(bearingPos(-12.5, 3.6, 1.6)); setView(bearingPos(-12.5, 1.6, 1.75), bearingPos(-12.5, 5.25, spots[FIRST].top + 0.3)); liftFirst(); });
   refreshUI();
 }
-function flare() { const t0 = performance.now(); const up = () => { if (!hook) return; hook.lantern = Math.min(1, (performance.now() - t0) / 1500); if (hook.lantern < 1) requestAnimationFrame(up); }; up(); }
-function drift() {
-  const L = spots[FIRST], to = bearingPos(-12.5, 3.6, 1.6), from = lantern.position.clone(), t0 = performance.now(), dur = reduceMotion ? 10 : 3500;
-  const go = () => { if (!hook) return; const k = Math.min(1, (performance.now() - t0) / dur); lantern.position.lerpVectors(from, to, k * k * (3 - 2 * k)); if (k < 1) requestAnimationFrame(go); };
-  go(); hook.target = FIRST; travel(bearingPos(-12.5, 1.6, 1.75), bearingPos(-12.5, 5.25, L.top + 0.3), reduceMotion ? 1 : 3500);
-  $('#journal').classList.add('hint');
-}
 export function liftFirst() {
-  if (!hook || hook.lifted) return; hook.lifted = true; const L = spots[FIRST]; spots[FIRST].ring.material.opacity = 0; hook.target = null;
+  if (!hook || hook.lifted) return; hook.lifted = true; stopCutscene(true); const L = spots[FIRST]; spots[FIRST].ring.material.opacity = 0; hook.target = null;
   L.lift = 0.001; stir = 1; motif('root'); setScene('palace');
   question = makeLabel(Q.text, 0.5, { family: FONT_DISPLAY, weight: 400, bg: 'rgba(20,18,40,.78)' }); question.position.copy(bearingPos(-12.5, 5.0, L.top + 1.15)); props.add(question);
-  hook.timers.push(setTimeout(() => { if (hook) { journal('Which one would you keep?'); openShelf(); } }, reduceMotion ? 1500 : 4500));
+  hook.timers.push(setTimeout(() => { if (hook) { journal('Which one would you keep?'); openShelf(); } }, reduceMotion ? 800 : 2200));
 }
 // the journal: at most three lines, in someone else's hand, fading as you read
 function journal(text, fades) {
@@ -118,7 +110,7 @@ function choose() { endHook(false); dig(true); }
 export function skipHook() { endHook(true); say('Go into the question through the glowing hole, or pick it from the shelf.'); }
 export function endHook(skipped) {
   if (!hook) { $('#shelf').hidden = true; return; }
-  hook.timers.forEach(clearTimeout); hook.skipped = skipped; state.hookDone = true; save();
+  hook.timers.forEach(clearTimeout); stopCutscene(true); hook.skipped = skipped; state.hookDone = true; save();
   hook = null; props.visible = false; if (question) { props.remove(question); question.material.map.dispose(); question.material.dispose(); question = null; }
   spots.forEach((L) => { L.cloth.rotation.y = 0; }); drape(false); hall = 1; setHallLight(1);
   for (let i = 0; i < SPOT_COUNT; i++) spots[i].ring.material.opacity = 0;
