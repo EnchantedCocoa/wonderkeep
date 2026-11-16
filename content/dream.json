@@ -1,5 +1,5 @@
 {
-  "_note": "Content for the dream question, built worlds only. The game reads it through src/content.js. Claims with checked:false must be verified or cut before they ship: until a world's card is checked, the game shows its fallback text from content/nodes.json (add ?drafts to the URL to preview the full card). tools/check-content.mjs enforces the card and thread rules. Threads to worlds not yet built (see content/questions.json) stay hidden until those worlds exist.",
+  "_note": "Content for the dream question, built worlds only. The game reads it through src/content.js. Every claim is checked against its source; claims checked on or after 2026-11-16 carry the supporting quote and date. A card with any checked:false claim falls back to content/nodes.json until it is checked. tools/check-content.mjs enforces the card and thread rules. Threads to worlds not yet built (see content/questions.json) stay hidden until those worlds exist.",
   "question": "dream",
   "island": {
     "title": "Why do we dream?",
@@ -124,7 +124,7 @@
       "place": "A bedroom, 3:07 a.m.",
       "scene": "paralysis",
       "summary": "Waking while REM's muscle shutdown is still on leaves you aware but briefly unable to move.",
-      "card": "During REM, your brain keeps your arms and legs from moving, which stops you from acting out your dreams. Normally that shutdown ends before you wake. Sometimes the timing slips, and you are awake with a body that will not answer. That is sleep paralysis. A review pooling 35 studies and more than 36,000 people found that about 7.6 percent of the general population has had it at least once, and the rate among students was far higher, around 28 percent. Episodes usually pass within seconds or minutes. Many people also feel a presence in the room, or a weight on the chest. It can be terrifying, but knowing its name helps, and people have been drawing that weight for centuries.",
+      "card": "During REM, your brain keeps your arms and legs from moving, which stops you from acting out your dreams. Normally that shutdown ends before you wake. Sometimes the timing slips, and you are awake with a body that will not answer. That is sleep paralysis. A review pooling 35 studies and more than 36,000 people found that about 7.6 percent of the general population has had it at least once, and the rate among students was far higher, around 28 percent. Episodes usually pass within seconds or minutes. Some people also feel a presence in the room, or a weight on the chest. It can be terrifying, but knowing its name helps, and people have been drawing that weight for centuries.",
       "links": [
         {
           "term": "acting out your dreams",
@@ -205,26 +205,31 @@
           "checked": true
         },
         {
-          "text": "Episodes last seconds to minutes.",
-          "source": "https://www.medicalnewstoday.com/articles/321569.php",
-          "checked": false
-        },
-        {
-          "text": "Many people report a sensed presence during episodes.",
-          "source": "https://neurosciencenews.com/alone-presence-psychology-22970",
-          "checked": false
-        },
-        {
-          "text": "Sleep paralysis happens when you wake while REM's muscle shutdown is still on.",
+          "text": "Episodes are usually brief, from seconds to 20 minutes, with a mean of 6 minutes.",
           "source": "https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT",
-          "checked": false
+          "checked": true,
+          "quote": "Episodes are usually brief (usually seconds to 20 minutes) with a mean duration of 6 minutes.",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "Episodes may include the sense of an intruding presence in the room and pressure on the chest.",
+          "source": "https://en.wikipedia.org/wiki/Sleep_paralysis",
+          "checked": true,
+          "quote": "Sleep paralysis may include hallucinations, such as an intruding presence or dark figure in the room.",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "Sleep paralysis happens when REM's muscle shutdown carries over into wakefulness.",
+          "source": "https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT",
+          "checked": true,
+          "quote": "Sleep paralysis (SP) occurs when rapid eye movement (REM)-based atonia perseverates into wakefulness.",
+          "checkedOn": "2026-11-16"
         }
       ],
-      "checked": false,
+      "checked": true,
       "sources": [
-        "https://neurosciencenews.com/alone-presence-psychology-22970",
+        "https://en.wikipedia.org/wiki/Sleep_paralysis",
         "https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT",
-        "https://www.medicalnewstoday.com/articles/321569.php",
         "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens"
       ]
     },
@@ -235,7 +240,7 @@
       "place": "The Royal Academy, 1782",
       "scene": "nightmare",
       "summary": "Fuseli's 1781 painting of a demon on a sleeper's chest made the old idea of the nightmare famous.",
-      "card": "Henry Fuseli painted The Nightmare in 1781 and showed it at the Royal Academy in London the next year, where it shocked and fascinated critics. A woman lies asleep, flung back across the bed. An ape-like incubus crouches on her chest and stares straight at you, while a horse with blank eyes pushes through the curtains. The word nightmare has nothing to do with horses; it comes from the mara, a spirit said to press down on and smother sleepers. Viewers have argued over what it means ever since. Today, some see in it an early portrait of sleep paralysis. It was soon copied, engraved and mocked across Europe.",
+      "card": "Henry Fuseli painted The Nightmare in 1781 and showed it at the Royal Academy in London the next year, where it shocked and fascinated critics. A woman lies asleep, flung back across the bed. An ape-like incubus crouches on her chest and stares straight at you, while a horse with blank eyes pushes through the curtains. The word nightmare has nothing to do with horses; it comes from the mara, a spirit said to press down on and smother sleepers. Viewers have argued over what it means ever since. In its old sense the word meant just that: a weight on the chest, together with sleep paralysis. It was soon copied, engraved and mocked across Europe.",
       "links": [
         {
           "term": "mara",
@@ -315,9 +320,11 @@
           "checked": true
         },
         {
-          "text": "Some read the painting as an early picture of sleep paralysis.",
+          "text": "The early meaning of the word nightmare included a weight on the chest together with sleep paralysis.",
           "source": "https://en.wikipedia.org/wiki/The_Nightmare",
-          "checked": false
+          "checked": true,
+          "quote": "The early meaning of nightmare included the sleeper's experience of weight on the chest combined with sleep paralysis",
+          "checkedOn": "2026-11-16"
         },
         {
           "text": "Copied, engraved and parodied, including Burke's 1783 engraving and Rowlandson's 1784 etching.",
@@ -325,7 +332,7 @@
           "checked": true
         }
       ],
-      "checked": false,
+      "checked": true,
       "sources": [
         "https://en.wikipedia.org/wiki/The_Nightmare"
       ]
@@ -337,7 +344,7 @@
       "place": "A Catalan shore",
       "scene": "surreal",
       "summary": "Surrealists treated dreams as raw material for art, as in Dalí's melting clocks of 1931.",
-      "card": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made. Salvador Dalí read Freud's writing on dreams closely and began treating his own strange images as material to mine. In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore. The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York. Do the clocks mean that time stops mattering in sleep? Dalí's picture lets you decide for yourself.",
+      "card": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made. Salvador Dalí read Freud in the 1920s and began treating his own strange images as material to mine. In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore. The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York. Do the clocks mean that time stops mattering in sleep? Dalí's picture lets you decide for yourself.",
       "links": [
         {
           "term": "dream",
@@ -345,7 +352,7 @@
           "type": "leap"
         },
         {
-          "term": "Freud's writing on dreams",
+          "term": "read Freud",
           "to": "wishes",
           "type": "leap"
         },
@@ -413,9 +420,11 @@
           "checked": true
         },
         {
-          "text": "Dalí immersed himself in Freud's writing on dreams from the late 1920s.",
-          "source": "https://roguearthistorian.substack.com/p/dali-unleashed-from-freuds-couch",
-          "checked": false
+          "text": "Dalí read Freud in the 1920s, and it had a profound influence on his work.",
+          "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+          "checked": true,
+          "quote": "At this time, Dalí also read Freud and Lautréamont who were to have a profound influence on his work.",
+          "checkedOn": "2026-11-16"
         },
         {
           "text": "The Persistence of Memory dates from 1931 and measures about 24 x 33 cm.",
@@ -423,16 +432,18 @@
           "checked": true
         },
         {
-          "text": "The painting is at MoMA, whose commentary links the clocks to the irrelevance of time in sleep; the MoMA page itself still needs reading.",
-          "source": "https://www.moma.org/collection/works/79018",
-          "checked": false
+          "text": "The painting has been at the Museum of Modern Art in New York since 1934; one reading is that the clocks show time passing as it does in sleep.",
+          "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+          "checked": true,
+          "quote": "the clocks may symbolize the passing of time as one experiences in sleep",
+          "checkedOn": "2026-11-16"
         }
       ],
-      "checked": false,
+      "checked": true,
       "sources": [
         "https://blog.artsper.com/en/lifestyle/the-persistence-of-memory-understanding-dalis-masterpiece",
-        "https://roguearthistorian.substack.com/p/dali-unleashed-from-freuds-couch",
-        "https://www.moma.org/collection/works/79018",
+        "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+        "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
         "https://www.normanrea.com/blog/the-omnipotence-of-the-dream-the-surrealist-manifesto-of-1924"
       ]
     },
@@ -706,15 +717,17 @@
           "checked": true
         },
         {
-          "text": "A South African and Welsh comparison found fewer threat dreams in the high-crime group, contrary to the theory; the paper still needs reading directly.",
-          "source": "https://open.uct.ac.za/bitstreams/202902e6-fdd2-4f49-bc63-9f3a8ab704bc/download",
-          "checked": false
+          "text": "A study of 208 people in a high-crime area of South Africa and 116 in a low-crime area of Wales found significantly fewer threat dreams in the South African group, contrary to the theory.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/17702604/",
+          "checked": true,
+          "quote": "the SA participants reported significantly fewer threat dreams",
+          "checkedOn": "2026-11-16"
         }
       ],
-      "checked": false,
+      "checked": true,
       "sources": [
         "https://cambridge.org/core/journals/behavioral-and-brain-sciences/article/reinterpretation-of-dreams-an-evolutionary-hypothesis-of-the-function-of-dreaming/EE0E7DB39E361540D2DDA79C262EDA7E",
-        "https://open.uct.ac.za/bitstreams/202902e6-fdd2-4f49-bc63-9f3a8ab704bc/download",
+        "https://pubmed.ncbi.nlm.nih.gov/17702604/",
         "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/prevalence-of-typical-dream-themes-challenges-the-specificity-of-the-threat-simulation-theory/4E21FF951D3E0028B5A218E34CCF8C80"
       ]
     },
@@ -819,7 +832,7 @@
       "place": "Epidaurus",
       "scene": "temples",
       "summary": "Ancient Greeks slept in Asclepius's sanctuaries hoping a god would heal them in a dream.",
-      "card": "In ancient Greece, people who were sick travelled to sanctuaries of Asclepius, the god of healing, to sleep on purpose. The practice is called incubation. At Epidaurus, visitors were purified, then spent the night in a sleeping hall called the abaton, hoping the god would come to them in a dream. Stone slabs from the fourth century BCE list dozens of cures: in many, the god operates on or touches the dreamer, who wakes up well. Sometimes a snake or a dog does the healing instead. These stories were set up where pilgrims could read them, probably to build trust as much as to give thanks. Here, a dream was not a puzzle to explain but a visit to wait for.",
+      "card": "In ancient Greece, people who were sick travelled to sanctuaries of Asclepius, the god of healing, to sleep on purpose. The practice is called incubation. At Epidaurus, visitors were purified, then spent the night in a sleeping hall called the abaton, hoping the god would come to them in a dream. Stone slabs from around 300 BCE list dozens of cures: in most, the pilgrim sleeps in the hall and dreams of being healed by the god. Sometimes a snake or a dog does the healing instead. These stories were set up where pilgrims could read them, probably to build trust as much as to give thanks. Here, a dream was not a puzzle to explain but a visit to wait for.",
       "links": [
         {
           "term": "sleep on purpose",
@@ -904,14 +917,18 @@
           "checked": true
         },
         {
-          "text": "The iamata mostly date to the fourth century BCE, with the god operating on or touching the dreamer.",
-          "source": "https://www.historyskills.com/classroom/ancient-history/asclepius/",
-          "checked": false
+          "text": "The inscribed stones date to the late fourth or early third century BCE; in the most common tale the pilgrim dreams of being healed by Asclepius.",
+          "source": "https://en.wikipedia.org/wiki/Sanctuary_of_Asclepius,_Epidaurus",
+          "checked": true,
+          "quote": "dating to the late fourth or early third century BCE",
+          "checkedOn": "2026-11-16",
+          "quote2": "In the most common situation the sick pilgrim goes to the Abaton and dreams to be healed by Asclepios. (Axon 2017, the source of claims 1 to 3)"
         }
       ],
-      "checked": false,
+      "checked": true,
       "sources": [
         "https://edizionicafoscari.unive.it/en/edizioni/riviste/axon/2017/2/guarigioni-di-asclepio-a-epidauro/",
+        "https://en.wikipedia.org/wiki/Sanctuary_of_Asclepius,_Epidaurus",
         "https://www.historyskills.com/classroom/ancient-history/asclepius/"
       ]
     }

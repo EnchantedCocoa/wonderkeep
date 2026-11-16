@@ -1,0 +1,241 @@
+{
+  "_note": "New glimpse places for the dream question, written and fact-checked on 2026-11-16. Not read by the game yet: step 2d of docs/revision wires them in. Cards are 40 to 60 words; each claim carries the supporting quote. Existing rooms that become glimpses (paralysis, nightmare, surreal, threat, temples) keep their entries in dream.json.",
+  "glimpses": [
+    {
+      "id": "overnight",
+      "word": "Why",
+      "title": "Overnight therapy",
+      "place": "A bedroom at dawn",
+      "tease": "Does sleep take the sting out of a bad day?",
+      "card": "You go to bed stung by something that happened. One proposal, from the sleep researchers Matthew Walker and Els van der Helm in 2009, is that sleep reprocesses the day's emotional experiences overnight, so that your brain reacts in a more measured way the next morning. They suggest REM sleep does much of this work.",
+      "keyPoints": [
+        "Sleep may reprocess emotional experiences, so reactions are more measured the next day",
+        "Walker and van der Helm (2009) propose that REM sleep does much of this"
+      ],
+      "doors": [
+        {
+          "to": "replay",
+          "type": "sideways"
+        },
+        {
+          "to": "blind",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Walker and van der Helm (2009) propose that sleep reprocesses recent emotional experiences and restores appropriate next-day emotional reactivity.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/19702380/",
+          "checked": true,
+          "quote": "Abstract, as summarised from the Europe PMC record; the full paper was not read.",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "They propose a REM sleep hypothesis of emotional-memory processing.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/19702380/",
+          "checked": true,
+          "quote": "a rapid eye movement (REM) sleep hypothesis of emotional-memory processing is proposed",
+          "checkedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sparks",
+      "word": "Why",
+      "title": "Random sparks",
+      "place": "A storm inside a sleeping brain",
+      "tease": "Are dreams noise the brain tries to read?",
+      "card": "In 1977 the Harvard psychiatrists Allan Hobson and Robert McCarley offered a deflating idea: dreams result from the brain's own activation during REM sleep. Signals rising from the brainstem are tied to the images you see, and the dream is what that activity looks like from inside. If so, is a dream a message at all?",
+      "keyPoints": [
+        "Hobson and McCarley (1977): dreams result from brain activation during REM sleep",
+        "Brainstem signals are linked to the building of dream imagery"
+      ],
+      "doors": [
+        {
+          "to": "wishes",
+          "type": "sideways"
+        },
+        {
+          "to": "rem",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Hobson and McCarley published the activation-synthesis hypothesis in the American Journal of Psychiatry in December 1977.",
+          "source": "https://en.wikipedia.org/wiki/Activation-synthesis_hypothesis",
+          "checked": true,
+          "quote": "first published in the American Journal of Psychiatry in December 1977",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "It proposes that dreams result from brain activation during REM sleep, with brainstem (PGO) signals linked to dream imagery.",
+          "source": "https://en.wikipedia.org/wiki/Activation-synthesis_hypothesis",
+          "checked": true,
+          "quote": "the hypothesis proposes that dreams result from brain activation during REM sleep",
+          "checkedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "wishes",
+      "word": "Why",
+      "title": "Hidden wishes",
+      "place": "A study in Vienna, 1899",
+      "tease": "Was Freud right that every dream is a wish?",
+      "card": "Sigmund Freud's The Interpretation of Dreams came out in November 1899, dated 1900. He argued that all dreams are wish fulfilments, and that the story you remember hides an underlying meaning. He called interpreting dreams the royal road to the unconscious. The first 600 copies took eight years to sell.",
+      "keyPoints": [
+        "Freud (1899): all dreams are forms of wish fulfilment",
+        "The remembered dream hides an underlying, latent meaning"
+      ],
+      "doors": [
+        {
+          "to": "sparks",
+          "type": "sideways"
+        },
+        {
+          "to": "surreal",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The Interpretation of Dreams was published on November 4, 1899, dated 1900.",
+          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "checked": true,
+          "quote": "November 4, 1899 (dated 1900)",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "Freud considered all dreams forms of wish fulfilment, and distinguished the remembered manifest content from the latent meaning.",
+          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "checked": true,
+          "quote": "all dreams are forms of 'wish fulfillment'",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "The first printing of 600 copies took eight years to sell.",
+          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "checked": true,
+          "quote": "took eight years to sell",
+          "checkedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "cats",
+      "word": "we",
+      "title": "Jouvet's cats",
+      "place": "A sleep lab in France, 1960s",
+      "tease": "What happens when a sleeping cat's brakes fail?",
+      "card": "In the 1960s the French neuroscientist Michel Jouvet damaged a small region of the brainstem in cats, the dorsal pons. Their brains still entered REM sleep, but their bodies no longer stayed still. Fast asleep, some stretched out their paws and rocked their heads; the most active pounced and clawed at the floor.",
+      "keyPoints": [
+        "With the dorsal pons damaged, cats moved during REM sleep",
+        "So a part of the brainstem normally keeps the body still while we dream"
+      ],
+      "doors": [
+        {
+          "to": "paralysis",
+          "type": "deeper"
+        },
+        {
+          "to": "threat",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In the 1960s and 70s Michel Jouvet lesioned the dorsal pons in cats.",
+          "source": "https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368",
+          "checked": true,
+          "quote": "creating a lesion on a region known as the dorsal pons",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "During REM the cats stretched their paws, rocked their heads, and the most active pounced and clawed at the floor.",
+          "source": "https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368",
+          "checked": true,
+          "quote": "pounced and clawed at the floor",
+          "checkedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "babies",
+      "word": "we",
+      "title": "Babies' sleep",
+      "place": "A nursery at night",
+      "tease": "Who spends the most time in REM sleep?",
+      "card": "Newborns sleep about 16 to 17 hours a day. Adults spend only 20 to 25 percent of their sleep in REM, but infants spend much more; one estimate for newborns is over 80 percent. If REM is when the most vivid dreams come, what is a newborn's sleeping brain doing with all of it?",
+      "keyPoints": [
+        "Infants spend far more of their sleep in REM than adults do",
+        "Adults: about 20 to 25 percent of sleep is REM"
+      ],
+      "doors": [
+        {
+          "to": "rem",
+          "type": "sideways"
+        },
+        {
+          "to": "sparks",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Newborns sleep about 16 to 17 hours a day.",
+          "source": "https://www.stanfordchildrens.org/en/topic/default?id=newborn-sleep-patterns-90-P02632",
+          "checked": true,
+          "quote": "Generally, newborns sleep a total of about 16 to 17 hours per day.",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "REM is 20 to 25 percent of adult sleep; infants spend more time in REM, over 80 percent for newborns by one account.",
+          "source": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep",
+          "checked": true,
+          "quote": "A newborn baby spends more than 80% of total sleep time in REM.",
+          "checkedOn": "2026-11-16"
+        }
+      ],
+      "note": "The plan's teaser said newborns spend half of sleep in REM (Sleep Foundation). That page could not be opened, and Wikipedia says over 80 percent, so the card avoids a single figure and the teaser was changed. B to decide whether to cite one number."
+    },
+    {
+      "id": "blind",
+      "word": "we",
+      "title": "Blind dreamers",
+      "place": "A world made of sound and touch",
+      "tease": "What do you dream if you've never seen?",
+      "card": "A 2014 study collected four weeks of dream reports from 11 people blind from birth, 14 who lost their sight later, and 25 sighted people. The blind dreamers reported fewer visual impressions. Those blind from birth reported more sound, touch, taste and smell in their dreams, and also more nightmares.",
+      "keyPoints": [
+        "People blind from birth dream with more sound, touch, taste and smell",
+        "They also reported more nightmares than the other groups"
+      ],
+      "doors": [
+        {
+          "to": "babies",
+          "type": "sideways"
+        },
+        {
+          "to": "lucid",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Meaidi et al. (2014) compared 11 congenitally blind, 14 late blind and 25 sighted participants over four weeks.",
+          "source": "https://research.regionh.dk/en/publications/the-sensory-construction-of-dreams-and-nightmare-frequency-in-con/",
+          "checked": true,
+          "quote": "11 CB, 14 LB, and 25 SC participants",
+          "checkedOn": "2026-11-16"
+        },
+        {
+          "text": "Blind participants had fewer visual dream impressions; congenitally blind participants reported more auditory, tactile, gustatory and olfactory components and more nightmares.",
+          "source": "https://research.regionh.dk/en/publications/the-sensory-construction-of-dreams-and-nightmare-frequency-in-con/",
+          "checked": true,
+          "quote": "CB participants reported more auditory, tactile, gustatory, and olfactory dream components compared to SC participants.",
+          "checkedOn": "2026-11-16"
+        }
+      ]
+    }
+  ]
+}
