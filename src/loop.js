@@ -10,13 +10,14 @@ import { fadeSpeed, fadeSphere, fadeTarget, mode, stepTween, tween } from './tra
 import { renderTrail } from './ui.js';
 import { annotOn, positionAnnotations } from './annotate.js';
 import { setHover, walk } from './input.js';
+import { render, sizePost } from './post.js';
 import { controllerHit, controllers } from './xr.js';
 
 /* ------------------------------------------------------------------ loop */
 export function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.9 ? 78 : 66; camera.updateProjectionMatrix();
-  renderTrail(); if (annotOn) positionAnnotations();
+  sizePost(); renderTrail(); if (annotOn) positionAnnotations();
 }
 window.addEventListener('resize', resize);
 let last = performance.now();
@@ -49,6 +50,6 @@ export function frame(now) {
   if (world.visible && W) { const tt = t * slow, dd = dt * slow; W.updates.forEach((f) => f(tt, dd)); }
   const fm = fadeSphere.material; fm.opacity += clamp(fadeTarget - fm.opacity, -fadeSpeed * dt, fadeSpeed * dt);
   if (inVR) { let best = null; for (const c of controllers) { const m = controllerHit(c); if (m) best = m; } setHover(best); }
-  renderer.render(scene, camera);
+  render(t, dt);
   if (annotOn) positionAnnotations();
 }

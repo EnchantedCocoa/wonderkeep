@@ -27,6 +27,7 @@ const p = await (await browser.newContext({ viewport: { width: 1280, height: 720
 // Serve three r128 locally when installed, so the test also runs offline; drop web fonts.
 if (fs.existsSync(localThree)) await p.route('**/three.js/r128/three.min.js', r => r.fulfill({ path: localThree, contentType: 'text/javascript' }));
 if (fs.existsSync(localTone)) await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.fulfill({ path: localTone, contentType: 'text/javascript' }));
+await p.route('**/npm/three@0.128.0/examples/js/**', r => r.fulfill({ path: path.join(root, 'node_modules/three/examples/js', new URL(r.request().url()).pathname.split('/examples/js/')[1]), contentType: 'text/javascript' }));
 await p.route('**/fonts.googleapis.com/**', r => r.abort());
 await p.route('**/fonts.gstatic.com/**', r => r.abort());
 const errors = [];
