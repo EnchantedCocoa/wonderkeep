@@ -6,7 +6,7 @@ import { bearingPos } from './helpers.js';
 import { makeGlow, makeLabel } from './textures.js';
 import { palace, palaceUpdates, setHallLight, spots } from './palace-scene.js';
 import { PALACE_EYE, PALACE_LOOK, dig, mode, setView, travel } from './travel.js';
-import { playCutscene, stopCutscene } from './cutscene.js';
+import { playCutscene, stopCutscene, wordmark } from './cutscene.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { enableSound, motif, setScene } from './sound.js';
 import { track } from './log.js';
@@ -17,7 +17,7 @@ let enteredAt = 0, logged = false;
 
 /* ------------------------------------------------------------------ the threshold: the click that starts the sound */
 export function threshold(after) {
-  const t = $('#threshold'); t.hidden = false; $('#btnFull').hidden = !document.fullscreenEnabled;
+  const t = $('#threshold'); t.hidden = false; $('#thTitle').innerHTML = wordmark(); $('#btnFull').hidden = !document.fullscreenEnabled;
   const go = (withSound) => {
     t.hidden = true; enteredAt = now();
     if (withSound) enableSound(); else { state.settings.muted = true; save(); }
