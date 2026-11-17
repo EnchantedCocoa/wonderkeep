@@ -29,7 +29,7 @@ const asWorld = (g) => ({
   id: g.id, word: g.word, title: g.title, place: g.place, tier: 'glimpse', frame: !!g.frame, card: g.card, summary: g.keyPoints[0],
   keyPoints: g.keyPoints.map((text) => ({ text })), links: [], props: [], keyTerms: [],
   threads: g.doors.map((d) => ({ to: d.to, type: d.type, tease: teaseOf(d.to) })),
-  claims: g.claims, checked: g.claims.every((c) => c.checked),
+  claims: g.claims, checked: g.claims.every((c) => c.checked), across: g.across || null,
 });
 export const WORLD = IS_DREAM
   ? Object.fromEntries([...dream.worlds.map((w) => [w.id, w]), ...glimpses.glimpses.map((g) => [g.id, asWorld(g)])])
@@ -45,6 +45,8 @@ export function threadsOf(id) {
   return WORLD[id].threads.filter((t) => live(t.to));
 }
 export const threadTo = (from, to) => threadsOf(from).find((t) => t.to === to) || null;
+// a door from a place into another question's place: { q, to, tease, text } with text the other question, or null
+export const acrossOf = (id) => { const a = WORLD[id] && WORLD[id].across, q = a && BANK.find((x) => x.id === a.q); return q ? { ...a, text: q.text } : null; };
 export const cardShown = (id) => id !== 'root' && (WORLD[id].checked || DRAFTS);
 
 const island = IS_DREAM ? dream.island : { title: Q.text, place: own.island.place || 'The Keep', text: own.island.text };
@@ -54,4 +56,4 @@ for (const w of Object.values(WORLD)) {
   NODES[w.id] = { title: w.title, text: cardShown(w.id) || !fallback.nodes[w.id] ? w.card : fallback.nodes[w.id].text, next: threadsOf(w.id).map((t) => t.to), images: w.props.map((p) => p.img) };
   PLACES[w.id] = w.place;
 }
-export const TYPE = { deeper: { icon: '↓', word: 'Deeper' }, sideways: { icon: '↔', word: 'Sideways' }, leap: { icon: '↗', word: 'Leap' }, door: { icon: '→', word: 'Door' } };
+export const TYPE = { deeper: { icon: '↓', word: 'Deeper' }, sideways: { icon: '↔', word: 'Sideways' }, leap: { icon: '↗', word: 'Leap' }, across: { icon: '⇢', word: 'Another question' }, door: { icon: '→', word: 'Door' } };

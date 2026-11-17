@@ -312,6 +312,29 @@ async function holeFlow(p) {
   console.log('hole ok: tooltip, click falls into', want);
 }
 
+// a door between questions: the card shows it, and taking it opens the other question's hall and falls into its place
+async function acrossFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('across: ' + m); };
+  const bank = JSON.parse(fs.readFileSync(path.join(root, 'content/questions.json'), 'utf8')).questions;
+  const from = bank.map((q) => q.id).find((id) => id !== 'dream' && fs.existsSync(path.join(root, 'content/questions', `${id}.json`)) && JSON.parse(fs.readFileSync(path.join(root, 'content/questions', `${id}.json`), 'utf8')).places.some((x) => x.across));
+  if (!from) { console.log('across: no door between questions yet'); return; }
+  const place = JSON.parse(fs.readFileSync(path.join(root, 'content/questions', `${from}.json`), 'utf8')).places.find((x) => x.across), a = place.across;
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await p.goto(base + page + (page.includes('?') ? '&' : '?') + 'q=' + from, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 });
+  await p.click('#btnEnterQuiet'); await p.waitForTimeout(600); await p.evaluate(() => { window.__palace.skipHook(); window.__palace.endHook(true); }); await p.waitForTimeout(400);
+  await p.evaluate((w) => window.__palace.visit(w), place.id); await p.waitForFunction((w) => window.__palace.mode() === 'burrow' && window.__palace.state().current === w && window.__palace.idle(), place.id, { timeout: 20000 });
+  await p.evaluate(() => window.__palace.card(true)); await p.waitForTimeout(300);
+  const btn = '#wcThreads .thread.across';
+  must(await p.isVisible(btn), `${place.id}: no door to ${a.q} on the card`);
+  must((await p.textContent(btn)).includes(a.tease), `${place.id}: the door does not show ${a.to}'s tease`);
+  await Promise.all([p.waitForNavigation(), p.click(btn)]);
+  await p.waitForFunction(() => window.__palace, null, { timeout: 60000 });
+  await p.click('#btnEnterQuiet');
+  await p.waitForFunction(([q, w]) => window.__palace.state().question === q && window.__palace.mode() === 'burrow' && window.__palace.state().current === w && window.__palace.idle(), [a.q, a.to], { timeout: 20000 });
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  console.log(`across ok: ${from}/${place.id} -> ${a.q}/${a.to}, fell in`);
+}
+
 // every other question: picking it on the shelf reloads into its hall with its door words lit, and one place under each word opens
 async function questions(p) {
   const must = (ok, m) => { if (!ok) throw new Error('questions: ' + m); };
@@ -395,7 +418,7 @@ async function nav(p) {
   // every room: threads are typed, lead only to places not seen, and each glows; otherwise Surface
   for (const id of live) {
     await p.evaluate((w) => window.__palace.visit(w), id); await settle(p);
-    const t = await p.$$eval('#wcThreads .thread', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
+    const t = await p.$$eval('#wcThreads .thread:not(.across)', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
     const seen = (await p.evaluate(() => window.__palace.state().seen)), glowing = await p.evaluate(() => window.__palace.portals());
     must(t.length <= 3 && t.every(([to, ty]) => live.includes(to) && !seen.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
     must(t.length || await p.isVisible('#btnSurface'), `${id}: no door and no Surface`);
@@ -491,6 +514,7 @@ try {
   await hookFlow(p);
   await holeFlow(p);
   await questions(p);
+  await acrossFlow(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 if (errors.length) { failed = true; console.error('Page errors:\n' + errors.join('\n')); }

@@ -72,9 +72,11 @@ export function openShelf() {
 }
 // another question: save the choice and reload into its own hall, with its own progress; the intro is not played again
 export const SKIP_INTRO = 'wonderkeep:skipIntro';
-export function switchQuestion(id) {
-  track('question_switch', { from: Q.id, to: id }); save();
-  try { localStorage.setItem(QUESTION_KEY, id); sessionStorage.setItem(SKIP_INTRO, '1'); } catch (e) { /* storage unavailable: ?q= still works */ }
+// arrive: a place there to fall into once its hall is up (a door between questions)
+export const ARRIVE = 'wonderkeep:arrive';
+export function switchQuestion(id, arrive) {
+  track('question_switch', { from: Q.id, to: id, arrive: arrive || null }); save();
+  try { localStorage.setItem(QUESTION_KEY, id); sessionStorage.setItem(SKIP_INTRO, '1'); if (arrive) sessionStorage.setItem(ARRIVE, arrive); } catch (e) { /* storage unavailable: ?q= still works */ }
   const u = new URL(location.href); u.searchParams.set('q', id); location.assign(u.href);
 }
 // Skip ends the cutscene early; the shelf still opens

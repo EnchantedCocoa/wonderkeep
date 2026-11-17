@@ -1,11 +1,12 @@
 // The idea card (text, linked words, the doors on), and the question in the hall whose words are doors
 import { $ } from './env.js';
-import { DOORS, NODES, PLACES, TYPE, WORLD, cardShown, live, threadsOf, worldsUnder } from './content.js';
+import { DOORS, NODES, PLACES, TYPE, WORLD, acrossOf, cardShown, live, threadsOf, worldsUnder } from './content.js';
 import { isKept, isSeen, state } from './store.js';
 import { W } from './palace-scene.js';
 import { track } from './log.js';
 import { goTunnel, surface } from './travel.js';
 import { room } from './room.js';
+import { switchQuestion } from './hook.js';
 
 export let cardOpen = false;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -75,6 +76,13 @@ export function renderCard() {
   const ul = $('#wcThreads'); ul.textContent = '';
   const doors = doorsFrom(id), been = seenFrom(id);
   doors.forEach((t) => { const li = el('li'); li.append(threadButton(t)); ul.append(li); });
+  const a = acrossOf(id);
+  if (a) {
+    const li = el('li'), b = el('button', 'thread across'); b.type = 'button'; b.dataset.q = a.q; b.dataset.to = a.to;
+    b.append(el('span', 'ty', `${TYPE.across.icon} ${TYPE.across.word}`), el('span', 'tz', a.tease), el('span', 'seen', a.text));
+    b.addEventListener('click', () => { track('across', { from: id, q: a.q, to: a.to }); switchQuestion(a.q, a.to); });
+    li.append(b); ul.append(li);
+  }
   if (!doors.length) { const li = el('li'), b = el('button', 'btn primary', 'Surface'); b.type = 'button'; b.id = 'btnSurface'; b.addEventListener('click', surface); li.append(b, el('p', 'small', 'Every door from here leads somewhere you have been. Surface to the map to find a place still dark.')); ul.append(li); }
   $('#wcBeen').textContent = been.length ? `You have been to: ${been.map((t) => NODES[t.to].title).join(', ')}.` : '';
   $('#wcFind').textContent = isKept(id) ? 'You kept this idea.' : doors.length ? 'Glowing things in this place lead on too.' : '';

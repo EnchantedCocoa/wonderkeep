@@ -20,7 +20,7 @@ import { detectVR } from './xr.js';
 import { frame, resize } from './loop.js';
 import { initPost, postStats, setLook, setQuality } from './post.js';
 import { enableSound, renderControls, soundStats } from './sound.js';
-import { SKIP_INTRO, endHook, skipHook, startHook, threshold } from './hook.js';
+import { ARRIVE, SKIP_INTRO, endHook, skipHook, startHook, threshold } from './hook.js';
 import { choose, finishRoom, next as nextStage, room, showMe } from './room.js';
 
 const { NODES } = content;
@@ -38,7 +38,9 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   // a question picked on the shelf reloads straight into its hall
   const switched = (() => { try { const s = sessionStorage.getItem(SKIP_INTRO); sessionStorage.removeItem(SKIP_INTRO); return !!s; } catch (e) { return false; } })();
   if (switched && !state.hookDone) { state.hookDone = true; save(); }
-  const begin = () => threshold(() => { if (!state.hookDone) startHook(); else welcomeBack(); });
+  // a door from another question: fall down this hall's hole into its place
+  const arrive = (() => { try { const s = sessionStorage.getItem(ARRIVE); sessionStorage.removeItem(ARRIVE); return s; } catch (e) { return null; } })();
+  const begin = () => threshold(() => { if (!state.hookDone) startHook(); else if (arrive && NODES[arrive]) enter(arrive, 'hole'); else welcomeBack(); });
   if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
