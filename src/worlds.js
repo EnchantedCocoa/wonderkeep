@@ -12,7 +12,7 @@ export function portal(g, id, obj, o) {
   const pick = put(g, new THREE.SphereGeometry(r, 10, 8), wBasic(0x000000, { visible: false }), at.x, at.y, at.z);
   const glow = makeGlow(0xffd27a, r * 2.6, 0.2); glow.position.copy(at); g.add(glow);
   const n = 7, pos = new Float32Array(n * 3), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const sp = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.11, map: dotTexture, color: 0xffe0a0, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  const sp = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.06, map: dotTexture, color: 0xff9a30, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   sp.position.copy(at); g.add(sp);
   const P = { id, obj, pick, glow, sp, r, hover: false, s: 1, phase: rnd(0, 6), base: obj.scale.clone() };
   pick.userData.pick = { kind: 'portal', id, type: th.type, tease: th.tease };
@@ -23,12 +23,13 @@ export function portal(g, id, obj, o) {
 export function wisps(g) {
   const fwd = Math.atan2(W.look.x - WORLD_EYE.x, -(W.look.z - WORLD_EYE.z)), ang = [38, -38, 62, -62, 20];
   threadsOf(W.id).filter((t) => !isSeen(t.to) && !W.portals.some((P) => P.id === t.to)).forEach((t, k) => {
-    const a = fwd + (ang[k % ang.length] * Math.PI) / 180, at = v3(Math.sin(a) * 2.3, 1.75 + (k % 2) * 0.35, -Math.cos(a) * 2.3);
+    // a small amber ember, like the lantern light in the paintings: a hot core in a soft halo, a little way off
+    const a = fwd + (ang[k % ang.length] * Math.PI) / 180, at = v3(Math.sin(a) * 3, 1.7 + (k % 2) * 0.3, -Math.cos(a) * 3);
     const w = wGroup(g, at.x, at.y, at.z);
-    put(w, new THREE.IcosahedronGeometry(0.13, 1), wBasic(0xffe6b0, { toneMapped: false }), 0, 0, 0);
-    const halo = makeGlow(0xffc070, 0.7, 0.8); w.add(halo);
-    W.updates.push((tt) => { w.position.y = at.y + Math.sin(tt * 1.4 + k) * 0.06; halo.material.opacity = 0.6 + 0.25 * Math.sin(tt * 3 + k); });
-    portal(g, t.to, w, { at, r: 0.42 });
+    put(w, new THREE.SphereGeometry(0.03, 12, 8), wBasic(0xffb45a, { toneMapped: false, fog: false }), 0, 0, 0);
+    const halo = makeGlow(0xff9a30, 0.42, 0.75); w.add(halo);
+    W.updates.push((tt) => { w.position.y = at.y + Math.sin(tt * 1.1 + k) * 0.05; halo.material.opacity = 0.55 + 0.2 * Math.sin(tt * 2.4 + k); });
+    portal(g, t.to, w, { at, r: 0.32 });
   });
 }
 export function portalUpdate(t, dt) {
