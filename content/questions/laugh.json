@@ -1,0 +1,230 @@
+{
+  "_note": "Places for Why do we laugh?, written and fact-checked on 2026-11-17.",
+  "id": "laugh",
+  "island": {
+    "text": "No one knows for sure. Scientists still argue over why we laugh, what makes something funny, and which other animals do it too. Some of the clues are tickled apes, laughing rats and old philosophers. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "laugh-bond",
+      "word": "Why",
+      "title": "Laughing eases pain",
+      "place": "Edinburgh Fringe comedy show",
+      "tease": "Can a good laugh make pain easier to bear?",
+      "card": "At a comedy show, a crowd roars. In a 2011 study led by the Oxford scientist Robin Dunbar, people who watched comedy together could stand about ten per cent more pain afterwards, on average. One idea is that hard laughing is such an effort that the body releases endorphins, brain chemicals that ease pain and help friends bond.",
+      "keyPoints": [
+        "Watching comedy with others raised pain tolerance by about ten per cent",
+        "Hard laughing may release endorphins, which ease pain and help bonding"
+      ],
+      "doors": [
+        { "to": "laugh-social", "type": "sideways" },
+        { "to": "laugh-apes", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Dunbar's team found that watching 15 minutes of comedy with others raised pain threshold by about ten per cent on average.",
+          "source": "https://royalsociety.org/news/2011/laughter-is-the-best-medicine/",
+          "checked": true,
+          "quote": "watching just 15 minutes of comedy with others increased the pain threshold by an average of about ten per cent",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The researchers suggest that proper laughing triggers endorphins, brain chemicals that help manage pain and promote well-being.",
+          "source": "https://royalsociety.org/news/2011/laughter-is-the-best-medicine/",
+          "checked": true,
+          "quote": "the physical exertion leaves us exhausted and thereby triggers the release of protective endorphins, brain chemicals that help us to manage pain",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-social",
+      "word": "Why",
+      "title": "Laughing together",
+      "place": "A caf\u00e9 table, any day",
+      "tease": "Do we mostly laugh because something is funny?",
+      "card": "Think of the last time you laughed. Was it at a joke? Probably not. A 2014 science review reports that we are about 30 times more likely to laugh when someone else is with us, and that most laughter in conversation follows ordinary remarks, not jokes. Laughter may be more about staying close than being amused.",
+      "keyPoints": [
+        "People are about 30 times more likely to laugh with someone else than alone",
+        "Most conversational laughter follows ordinary comments, not jokes"
+      ],
+      "doors": [
+        { "to": "laugh-bond", "type": "sideways" },
+        { "to": "laugh-expect", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "A 2014 review in Trends in Cognitive Sciences says people are 30 times more likely to laugh with someone else than alone.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4255480/",
+          "checked": true,
+          "quote": "we are 30 times more likely to laugh if we are with someone else than if we are on our own",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In conversations, most laughter goes with statements and comments, not jokes.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4255480/",
+          "checked": true,
+          "quote": "within those conversations most laughter is associated with statements and comments, rather than jokes",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Laughter is described as a social emotion linked with bonding.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4255480/",
+          "checked": true,
+          "quote": "laughter is a social emotion, occurring most often in interactions, where it is associated with bonding, agreement, affection and emotional regulation",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-apes",
+      "word": "we",
+      "title": "Ticklish apes",
+      "place": "A European zoo, 2009",
+      "tease": "Do apes laugh when they are tickled?",
+      "card": "Tickle a baby orangutan, gorilla, chimp or bonobo and it makes grunting sounds. In 2009 Marina Davila Ross and her team recorded these sounds and compared them with human babies' laughter. They argue it is the same kind of laughter, handed down from a shared ancestor at least 10 to 16 million years ago.",
+      "keyPoints": [
+        "Tickled great apes make sounds the researchers call laughter",
+        "They suggest laughter's roots go back at least 10 to 16 million years"
+      ],
+      "doors": [
+        { "to": "laugh-rats", "type": "sideways" },
+        { "to": "laugh-bond", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Davila Ross's team analysed the sounds of tickled great apes and human babies and traced a shared family tree of laugh sounds.",
+          "source": "https://www.sciencenews.org/article/tickling-apes-reveals-laughters-origins",
+          "checked": true,
+          "quote": "She and her colleagues analyzed sounds of ticklish great apes as well as human babies and traced a shared family tree of laugh sounds.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "They suggest laughter's roots go back at least 10 to 16 million years.",
+          "source": "https://www.sciencenews.org/article/tickling-apes-reveals-laughters-origins",
+          "checked": true,
+          "quote": "Laughter\u2019s roots go back at least 10 to 16 million years, Davila Ross and her colleagues suggest online June 4 in Current Biology.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The apes were recorded in European zoos.",
+          "source": "https://www.sciencenews.org/article/tickling-apes-reveals-laughters-origins",
+          "checked": true,
+          "quote": "she recorded tickle noises in European zoos and a Malaysian primate rehab center",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-rats",
+      "word": "we",
+      "title": "Chirping rats",
+      "place": "Jaak Panksepp's rat lab, Pullman",
+      "tease": "Could a tickled rat be laughing?",
+      "card": "The researcher Jaak Panksepp tickled young rats with his fingers. They gave high-pitched chirps, and when his hand pulled away they chased it, as if eager for more. He and a colleague suggested these chirps could be an ancient cousin of human laughter. Not everyone agrees, and no one is sure what the rats feel.",
+      "keyPoints": [
+        "Tickled rats chirp, and chase the hand that tickles them",
+        "Panksepp and Burgdorf suggested the chirps may be a form of laughter"
+      ],
+      "doors": [
+        { "to": "laugh-apes", "type": "sideways" },
+        { "to": "laugh-benign", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Panksepp studied high-pitched chirps from rats he tickles, and the rats chase his hand when he pulls it away.",
+          "source": "https://www.sciencenews.org/article/tickling-apes-reveals-laughters-origins",
+          "checked": true,
+          "quote": "When he pulls away his hand, the rats chase after it as if eager for more.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Panksepp and Burgdorf suggested the rat calls could be a homologue (an evolutionary relative) of human laughter.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9489288/",
+          "checked": true,
+          "quote": "Jaak Panksepp and Jeff Burgdorf emphasized the role of calling as an expression of a positive affective state, and suggested that this could be a homologue of human laughter",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A later study found that tickling is not the same as rat-to-rat play, so what the calls mean is still being argued.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9489288/",
+          "checked": true,
+          "quote": "The findings suggest that while conspecific and heterospecific play are positive experiences, tickling is not the equivalent of conspecific play.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-expect",
+      "word": "laugh",
+      "title": "Expecting something else",
+      "place": "Ancient Rome, an orator's lesson",
+      "tease": "Is a joke a surprise that lands softly?",
+      "card": "The Roman speaker Cicero wrote that the commonest joke is one where we expect one thing and hear another, so our own let-down expectation makes us laugh. Later thinkers, such as Kant, built on this. Today it is called incongruity theory, and many scholars treat it as the leading idea of why things are funny.",
+      "keyPoints": [
+        "Cicero: a joke often says something other than what we expected",
+        "Incongruity theory is now the leading theory of humor in philosophy and psychology"
+      ],
+      "doors": [
+        { "to": "laugh-benign", "type": "sideways" },
+        { "to": "laugh-social", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Cicero said the most common joke is one where we expect one thing and something else is said.",
+          "source": "https://plato.stanford.edu/entries/humor/",
+          "checked": true,
+          "quote": "The most common kind of joke is that in which we expect one thing and another is said; here our own disappointed expectation makes us laugh.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Incongruity theory is now the dominant theory of humor in philosophy and psychology, and Kant, Schopenhauer and others took this approach.",
+          "source": "https://plato.stanford.edu/entries/humor/",
+          "checked": true,
+          "quote": "It is now the dominant theory of humor in philosophy and psychology.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-benign",
+      "word": "laugh",
+      "title": "Wrong but okay",
+      "place": "A Colorado humor lab, 2010",
+      "tease": "Why is a tickle funny but a punch is not?",
+      "card": "Why does a tickle make you laugh, but a real attack does not? Psychologists Peter McGraw and Caleb Warren propose that something is funny only when it seems wrong or threatening and also safe at the same moment. Too tame, and nothing is funny. Too harmful, and it is not funny either. Other researchers still test this idea.",
+      "keyPoints": [
+        "Benign violation theory: funny things seem both wrong and safe at once",
+        "Tickling is a threatening attack that is harmless, so it can make us laugh"
+      ],
+      "doors": [
+        { "to": "laugh-expect", "type": "sideways" },
+        { "to": "laugh-rats", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "The theory says humor occurs when a situation is a violation, is benign, and both are seen at the same time.",
+          "source": "https://leeds-faculty.colorado.edu/mcgrawp/PDF/Benign_Violation_Theory.html",
+          "checked": true,
+          "quote": "humor occurs when and only when three conditions are satisfied: (1) a situation is a violation, (2) the situation is benign, and (3) both perceptions occur simultaneously",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Play fighting and tickling are given as examples of benign violations.",
+          "source": "https://leeds-faculty.colorado.edu/mcgrawp/PDF/Benign_Violation_Theory.html",
+          "checked": true,
+          "quote": "play fighting and tickling, which produce laughter in humans (and other primates), are benign violations because they are physically threatening but harmless attacks",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Tickling stops being funny when the attack stops or gets too aggressive.",
+          "source": "https://leeds-faculty.colorado.edu/mcgrawp/PDF/Benign_Violation_Theory.html",
+          "checked": true,
+          "quote": "play fighting and tickling cease to elicit laughter either when the attack stops (strictly benign) or becomes too aggressive (malign violation)",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

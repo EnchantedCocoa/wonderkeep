@@ -1,0 +1,238 @@
+{
+  "_note": "Places for the music question, written and fact-checked on 2026-11-17.",
+  "id": "music",
+  "island": {
+    "text": "No one knows for sure. Scientists still argue over several rival explanations for why a song can send a shiver down your back. Some point to brain chemistry, some to surprise, some to how each brain is wired. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "music-dopamine",
+      "word": "Why",
+      "title": "Dopamine at the peak",
+      "place": "Montreal Neurological Institute, 2011",
+      "tease": "Does your brain pay you for good music?",
+      "card": "In 2011, researchers in Montreal scanned listeners while they heard music that moved them. At peak moments, the brains released dopamine in a region called the striatum. Dopamine is a chemical tied to reward and craving, and music seems to act on the brain like tangible rewards. One idea is that this explains why music feels good.",
+      "keyPoints": [
+        "Peak moments in music released dopamine in the striatum",
+        "Music seems to act like tangible rewards"
+      ],
+      "doors": [
+        {
+          "to": "music-anticipation",
+          "type": "sideways"
+        },
+        {
+          "to": "music-surprise",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In a 2011 study, dopamine was released in the striatum at peak emotional arousal during music listening.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21217764%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "we found endogenous dopamine release in the striatum at peak emotional arousal during music listening",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors say music can arouse euphoria and craving, similar to tangible rewards that involve the striatal dopamine system.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21217764%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "Music, an abstract stimulus, can arouse feelings of euphoria and craving, similar to tangible rewards that involve the striatal dopaminergic system",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-anticipation",
+      "word": "Why",
+      "title": "Waiting for the peak",
+      "place": "Montreal Neurological Institute, 2011",
+      "tease": "Is waiting for the best part a thrill too?",
+      "card": "The same Montreal team asked when the thrill happens. They found two different parts of the brain at work. A region called the caudate was busier while listeners waited for a favourite moment, and the nucleus accumbens was busier during the peak itself. So the anticipation and the payoff seem to use separate paths. Why would the wait feel good?",
+      "keyPoints": [
+        "The caudate was more active during anticipation",
+        "The nucleus accumbens was more active at the peak"
+      ],
+      "doors": [
+        {
+          "to": "music-dopamine",
+          "type": "sideways"
+        },
+        {
+          "to": "music-wiring",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The caudate was more involved in anticipation and the nucleus accumbens in the experience of peak emotional responses to music.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21217764%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "the caudate was more involved during the anticipation and the nucleus accumbens was more involved during the experience of peak emotional responses to music",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors note that anticipating an abstract reward uses a different pathway from the peak pleasure itself.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21217764%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "the anticipation of an abstract reward can result in dopamine release in an anatomical pathway distinct from that associated with the peak pleasure itself",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-surprise",
+      "word": "music",
+      "title": "Surprise and pleasure",
+      "place": "A Leipzig brain lab, 2019",
+      "tease": "Do we love the notes we didn't expect?",
+      "card": "A German-led team in 2019 measured how predictable 80,000 chords from American pop songs were. Listeners gave high pleasure ratings to chords that broke their expectations in a predictable tune. They also liked chords that fit in a context where little could be predicted. So music may sit between the expected and the unexpected. No one is sure yet.",
+      "keyPoints": [
+        "Chords that broke strong expectations gave high pleasure",
+        "So did expected chords in an unpredictable context"
+      ],
+      "doors": [
+        {
+          "to": "music-everywhere",
+          "type": "sideways"
+        },
+        {
+          "to": "music-anticipation",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The study quantified uncertainty and surprise for 80,000 chords in US Billboard pop songs.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31708393%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "we used a machine-learning model [13] to mathematically quantify the uncertainty and surprise of 80,000 chords in US Billboard pop songs",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Chords were rated highly pleasurable when they deviated from expectation with low uncertainty, or conformed to expectation with high uncertainty.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31708393%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "chords elicited high pleasure ratings when they deviated substantially from what the listener had expected (low uncertainty, high surprise) or, conversely, when they conformed to expectations in an uninformative context",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-everywhere",
+      "word": "music",
+      "title": "Every society sings",
+      "place": "A world song archive, 2019",
+      "tease": "Is music found in every human culture?",
+      "card": "In 2019 an international team built a large collection of notes on how people around the world use music. Music turned up in every society they checked. It often appeared in the same kinds of moments: caring for babies, healing, dancing and love. Whatever turns sound into music, it seems to be something humans everywhere do.",
+      "keyPoints": [
+        "Music appears in every society observed",
+        "It is tied to infant care, healing, dance and love"
+      ],
+      "doors": [
+        {
+          "to": "music-surprise",
+          "type": "sideways"
+        },
+        {
+          "to": "music-arousal",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The 2019 Science study found music in every society observed.",
+          "source": "https://pure.psu.edu/en/publications/universality-and-diversity-in-human-song",
+          "checked": true,
+          "quote": "music (including songs with words) appears in every society observed",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Music is associated with contexts such as infant care, healing, dance and love.",
+          "source": "https://pure.psu.edu/en/publications/universality-and-diversity-in-human-song",
+          "checked": true,
+          "quote": "music is associated with certain behavioral contexts such as infant care, healing, dance, and love",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-arousal",
+      "word": "chills",
+      "title": "Chills from ugly sounds",
+      "place": "Greifswald, Germany, 2019",
+      "tease": "Can a horrible sound give you chills?",
+      "card": "Researchers describe a chill as a short burst of bodily arousal, and it marks an emotional peak when music causes it. A 2019 German study scanned 16 volunteers who heard pleasant and unpleasant sounds. Both kinds triggered chills and a rise in arousal. Only the unpleasant ones also involved a deep brain region called the amygdala.",
+      "keyPoints": [
+        "A chill is a short burst of bodily arousal",
+        "Pleasant and unpleasant sounds can both cause chills"
+      ],
+      "doors": [
+        {
+          "to": "music-wiring",
+          "type": "sideways"
+        },
+        {
+          "to": "music-dopamine",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A chill is a short-term bodily event of high arousal that marks an emotional peak when it occurs in response to music.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31812503%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "The term 'chill' refers to a short-term bodily event of high arousal, which marks an emotional peak experience when occurring in response to music.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Chills were associated with increased autonomic arousal whether the sounds were pleasant or unpleasant, and amygdala responses appeared only with unpleasant sounds.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31812503%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "amygdala responses were observed only in association with chills elicited by unpleasant sounds",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The study tested 16 healthy volunteers with fMRI.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31812503%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "used fMRI to test neural responses of 16 healthy volunteers to pleasant and unpleasant emotional sound material",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-wiring",
+      "word": "chills",
+      "title": "Wired for the shiver",
+      "place": "Boston and Cambridge, 2016",
+      "tease": "Why do some people feel music more?",
+      "card": "Not everyone feels music the same way. In 2016 a Harvard-linked team scanned brains and found that some people have stronger white-matter links between hearing areas and areas for emotion and social thinking. Those people reported stronger rewards from music. If so, a shiver may depend partly on how your own brain is connected.",
+      "keyPoints": [
+        "Stronger links between hearing and emotion areas matched stronger music reward",
+        "Brain wiring may explain why people differ"
+      ],
+      "doors": [
+        {
+          "to": "music-arousal",
+          "type": "sideways"
+        },
+        {
+          "to": "music-everywhere",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "White matter connectivity between auditory and emotional or social brain areas explained individual differences in reward sensitivity to music.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26966157%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "emotional and social processing areas in the insula and medial prefrontal cortex explains individual differences in reward sensitivity to music",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

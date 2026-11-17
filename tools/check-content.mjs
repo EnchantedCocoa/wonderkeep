@@ -79,5 +79,41 @@ for (const g of glimpses) {
 for (const id of [...glimpses.map((g) => g.id), ...dream.filter((w) => w.tier === 'glimpse').map((w) => w.id)]) {
   if (!fs.existsSync(path.join(root, 'assets/glimpse', `glimpse-${id}.jpg`))) errors.push(`${id}: no frame at assets/glimpse/glimpse-${id}.jpg`);
 }
+// every other question: content/questions/<id>.json, two places per door word (docs/revision/spec-questions.md)
+let qPlaces = 0, qFiles = 0;
+const allIds = new Set(places);
+for (const Qn of questions.questions.filter((q) => q.id !== dreamFile.question)) {
+  const f = path.join(root, 'content/questions', `${Qn.id}.json`);
+  if (!fs.existsSync(f)) { errors.push(`${Qn.id}: no content/questions/${Qn.id}.json`); continue; }
+  const qf = JSON.parse(fs.readFileSync(f, 'utf8')), ps = qf.places || [], qw = Qn.doors.map((d) => d.word), byId = Object.fromEntries(ps.map((p) => [p.id, p]));
+  qFiles++; qPlaces += ps.length;
+  const e = (id, m) => errors.push(`${Qn.id}/${id}: ${m}`);
+  if (qf.id !== Qn.id) e('-', `file id is ${qf.id}`);
+  if (!qf.island || !qf.island.text) e('-', 'no island text');
+  for (const w of qw) { const n = ps.filter((p) => p.word === w).length; if (n !== 2) e('-', `${n} places under "${w}", want 2`); }
+  for (const p of ps) {
+    if (allIds.has(p.id)) e(p.id, 'id is not unique'); allIds.add(p.id);
+    if (!p.id.startsWith(`${Qn.id}-`) || p.id !== p.id.toLowerCase()) e(p.id, `id must start with "${Qn.id}-" and be lower case`);
+    if (!qw.includes(p.word)) e(p.id, `word "${p.word}" is not a door word (${qw})`);
+    const tw = p.title ? words(p.title) : 0; if (tw < 2 || tw > 5) e(p.id, `title is ${tw} words`);
+    if (!p.place || words(p.place) >= 8) e(p.id, 'place missing or 8+ words');
+    if (!p.tease || words(p.tease) >= 12 || !p.tease.endsWith('?')) e(p.id, `teaser "${p.tease}" must be a question under 12 words`);
+    const n = p.card ? words(p.card) : 0; if (n < 40 || n > 60) e(p.id, `card is ${n} words`);
+    if (!Array.isArray(p.keyPoints) || p.keyPoints.length < 1 || p.keyPoints.length > 2) e(p.id, 'needs 1-2 key points');
+    if (!Array.isArray(p.doors) || p.doors.length !== 2) e(p.id, 'needs exactly 2 doors');
+    for (const d of p.doors || []) {
+      const to = byId[d.to];
+      if (!to || d.to === p.id) { e(p.id, `door to ${d.to}, which is not another place here`); continue; }
+      if ((to.word === p.word) !== (d.type !== 'leap') || !['deeper', 'sideways', 'leap'].includes(d.type)) e(p.id, `door to ${d.to} can't be ${d.type}`);
+    }
+    if (!(p.doors || []).some((d) => d.type === 'leap')) e(p.id, 'no leap door');
+    if (!Array.isArray(p.claims) || !p.claims.length) e(p.id, 'no claims');
+    for (const c of p.claims || []) {
+      if (!c.source || !/^https?:\/\//.test(c.source) || !c.checked || !c.quote || !c.checkedOn) e(p.id, `claim needs source, checked, quote, checkedOn: ${c.text}`);
+      else if (words(c.quote) > 30) e(p.id, `quote over 30 words: ${c.quote.slice(0, 40)}…`);
+    }
+  }
+}
+console.log(`questions: ${qFiles} files, ${qPlaces} places`);
 console.log(`content: ${dream.length} worlds and ${glimpses.length} glimpses,`, `${dream.flatMap((w) => w.claims).length + glimpses.flatMap((g) => g.claims).length} claims,`, `${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

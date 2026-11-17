@@ -1,0 +1,315 @@
+{
+  "_note": "Places for the languages question, written and fact-checked on 2026-11-17.",
+  "id": "languages",
+  "island": {
+    "text": "No one knows for sure. People have argued for centuries over where languages come from and why there are so many. Some have traced a family back thousands of years, and some have listened to monkeys or taught apes to sign. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "languages-steppe",
+      "word": "we",
+      "title": "The steppe homeland",
+      "place": "Southern Ukraine, about 3500 BCE",
+      "tease": "Where did the parent of so many languages live?",
+      "card": "Between 5,700 and 5,300 years ago, a few thousand people lived in a handful of villages, possibly in southern Ukraine. Their descendants herded livestock across open grassland and spread far. Ancient DNA suggests they carried an Indo-European language across Europe and toward India. Their ancestry shows up wherever those languages went.",
+      "keyPoints": [
+        "Yamnaya ancestry traces to a few thousand people living about 5,500 years ago",
+        "Their DNA turns up wherever Indo-European languages spread"
+      ],
+      "doors": [
+        {
+          "to": "languages-first",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-nicaragua",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The Yamnaya descend from a few thousand people in a handful of neighbouring villages 5,700 to 5,300 years ago.",
+          "source": "https://hms.harvard.edu/news/ancient-dna-study-identifies-originators-indo-european-language-family",
+          "checked": true,
+          "quote": "We found that the Yamnaya descend from just a few thousand people living in a handful of neighboring villages from 5,700 to 5,300 years ago",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "One study places the Yamnaya culture's roots near Mykhailivka in southern Ukraine.",
+          "source": "https://hms.harvard.edu/news/ancient-dna-study-identifies-originators-indo-european-language-family",
+          "checked": true,
+          "quote": "It finds evidence that the culture may have taken root somewhere near the present-day small town of Mykhailivka in the southern part of Ukraine.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A 2015 paper credited the Yamnaya with carrying Indo-European languages across Europe and into the Indian subcontinent.",
+          "source": "https://hms.harvard.edu/news/ancient-dna-study-identifies-originators-indo-european-language-family",
+          "checked": true,
+          "quote": "The 2015 paper credited the far-traveling Yamnaya with carrying Indo-European languages across Europe and into the Indian subcontinent.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Their descendants followed livestock herds into open steppe lands.",
+          "source": "https://hms.harvard.edu/news/ancient-dna-study-identifies-originators-indo-european-language-family",
+          "checked": true,
+          "quote": "Their descendants developed a radically new economy that allowed them to follow their herds of livestock into previously inaccessible open steppe lands.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Their ancestry appears everywhere these languages went.",
+          "source": "https://hms.harvard.edu/news/ancient-dna-study-identifies-originators-indo-european-language-family",
+          "checked": true,
+          "quote": "You can actually see Yamnaya ancestry everywhere these languages went.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-first",
+      "word": "we",
+      "title": "One mother tongue?",
+      "place": "Africa, Middle Stone Age",
+      "tease": "Did all the world's languages start as one?",
+      "card": "No one is sure. Linguists sort languages into families by ancestry, but whether every family joins at a single trunk is still hotly debated. One study used counts of speech sounds to guess that today's languages reach back to the Middle Stone Age in Africa. A key assumption behind it is not widely accepted by linguists.",
+      "keyPoints": [
+        "Whether all languages share one ancestor is still debated",
+        "One sound-counting study points to Africa, but its method is contested"
+      ],
+      "doors": [
+        {
+          "to": "languages-steppe",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-vervets",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Linguists group languages by ancestry.",
+          "source": "https://www.reed.edu/reed-magazine/articles/2013/katelyn-best-nicaragua-lingustics.html",
+          "checked": true,
+          "quote": "Linguists categorize languages according to their ancestry.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Whether the language families converge into one ancestor is still debated.",
+          "source": "https://www.reed.edu/reed-magazine/articles/2013/katelyn-best-nicaragua-lingustics.html",
+          "checked": true,
+          "quote": "These questions are still hotly debated by linguists.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A study estimated that present-day languages date back to the Middle Stone Age in Africa.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338724/",
+          "checked": true,
+          "quote": "we estimate that present-day languages date back to the Middle Stone Age in Africa.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "An assumption behind that estimate is not widely accepted among linguists.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338724/",
+          "checked": true,
+          "quote": "However, this hypothesis is not widely accepted among linguists.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-vervets",
+      "word": "speak",
+      "title": "Monkeys with alarm calls",
+      "place": "African savanna, today",
+      "tease": "Can a monkey's call mean a leopard?",
+      "card": "Vervet monkeys give acoustically distinct calls to different predators, and the monkeys who hear them respond in fitting ways. Researchers call this the classic textbook example of semantic communication in animals, meaning calls that carry a specific meaning. How close that comes to human words is a question no one has settled.",
+      "keyPoints": [
+        "Vervets give different alarm calls for different predators",
+        "Listeners react in ways that fit each call"
+      ],
+      "doors": [
+        {
+          "to": "languages-washoe",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-first",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Vervets give acoustically distinct calls to different predators.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4541072/",
+          "checked": true,
+          "quote": "vervet monkeys give acoustically distinct calls to different predators",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Other vervets respond appropriately to those calls.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4541072/",
+          "checked": true,
+          "quote": "these calls elicit appropriate responses in conspecifics.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The calls are the classic textbook example of semantic communication in animals.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4541072/",
+          "checked": true,
+          "quote": "constitute the classic textbook example of semantic communication in nonhuman animals",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-washoe",
+      "word": "speak",
+      "title": "Washoe learns to sign",
+      "place": "Reno, Nevada, 1967",
+      "tease": "Could a chimpanzee learn a human language?",
+      "card": "In 1967, the Gardners began teaching a young chimpanzee named Washoe American Sign Language. By her death, her vocabulary stood at 245 signs. Her adopted son Loulis picked up signs from Washoe and other chimpanzees. Some scientists argued that her sign combinations were not true sentences, so the debate is still open.",
+      "keyPoints": [
+        "Washoe was taught American Sign Language from 1967",
+        "Loulis learned signs from chimpanzees, not from humans"
+      ],
+      "doors": [
+        {
+          "to": "languages-vervets",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-nicaragua",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In 1967 the Gardners started a project to teach Washoe ASL at the University of Nevada, Reno.",
+          "source": "https://en.wikipedia.org/wiki/Washoe_(chimpanzee)",
+          "checked": true,
+          "quote": "In 1967, R. Allen Gardner and Beatrix Gardner established a project to teach Washoe ASL at the University of Nevada, Reno.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Washoe's vocabulary was 245 signs at her death.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10668751/",
+          "checked": true,
+          "quote": "Washoe’s was 245",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Loulis learned signs from Washoe and other chimpanzees.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10668751/",
+          "checked": true,
+          "quote": "Tatu from humans and Loulis from Washoe and other chimpanzees.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Herbert Terrace argued her seeming sign combinations were separate signs, not single composite meanings.",
+          "source": "https://en.wikipedia.org/wiki/Washoe_(chimpanzee)",
+          "checked": true,
+          "quote": "Herbert S. Terrace contended that seeming sign combinations did not stand for a single item but rather represented three individual signs.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-nicaragua",
+      "word": "languages",
+      "title": "A language children invented",
+      "place": "Managua, Nicaragua, 1980s",
+      "tease": "Can children invent a language from scratch?",
+      "card": "In Managua in the 1980s, deaf children were gathered into new schools where teachers tried lip-reading Spanish. The pupils ignored this and used their own gestures on the playground and the bus. Out of it grew Nicaraguan Sign Language, which scholars call one of the few times anyone has witnessed a new language's birth.",
+      "keyPoints": [
+        "Nicaraguan Sign Language grew among deaf schoolchildren in Managua",
+        "Linguists rarely get to watch a language being born"
+      ],
+      "doors": [
+        {
+          "to": "languages-eyak",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-steppe",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Nicaragua's first school for deaf children opened in Managua in 1977, and a larger one followed.",
+          "source": "https://www.reed.edu/reed-magazine/articles/2013/katelyn-best-nicaragua-lingustics.html",
+          "checked": true,
+          "quote": "In 1977, the government of Nicaragua established that nation’s first school for deaf children in the capital, Managua.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Teachers used lip-reading Spanish, but students used their own gestures outside lessons.",
+          "source": "https://www.reed.edu/reed-magazine/articles/2013/katelyn-best-nicaragua-lingustics.html",
+          "checked": true,
+          "quote": "the students were using their own system of gestures to communicate in the playground, on the bus, and in the classroom",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Nicaraguan Sign Language is one of the few times scholars have witnessed a new language's birth.",
+          "source": "https://www.reed.edu/reed-magazine/articles/2013/katelyn-best-nicaragua-lingustics.html",
+          "checked": true,
+          "quote": "it represents one of the few times that scholars have been able to witness the birth of a completely new language.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-eyak",
+      "word": "languages",
+      "title": "The last Eyak speaker",
+      "place": "Anchorage, Alaska, 2008",
+      "tease": "What happens when the last speaker dies?",
+      "card": "In January 2008, Marie Smith Jones died in Anchorage at 89. She was the last fluent speaker of Eyak, an Alaskan language. She had helped researchers create a dictionary and a grammar, so the language is recorded. Since then a student in France taught himself Eyak from archived materials, though it still has no native speakers.",
+      "keyPoints": [
+        "Eyak lost its last native speaker in 2008",
+        "Recordings and a dictionary let a new learner reach fluency"
+      ],
+      "doors": [
+        {
+          "to": "languages-nicaragua",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-washoe",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Marie Smith Jones, 89, the last fluent speaker of Eyak, died in Anchorage.",
+          "source": "https://www.npr.org/2008/01/24/18391658/last-fluent-speaker-of-eyak-language-dies",
+          "checked": true,
+          "quote": "she was the last full-blooded member of Alaska's Eyak tribe, and she was the last fluent speaker of the Eyak language.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "She helped researchers make a dictionary and formalize grammar.",
+          "source": "https://www.npr.org/2008/01/24/18391658/last-fluent-speaker-of-eyak-language-dies",
+          "checked": true,
+          "quote": "She helped researchers create a dictionary and formalize grammar.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Guillaume Leduey taught himself Eyak from Alaska Native Language Center materials and is regarded as fluent.",
+          "source": "https://en.wikipedia.org/wiki/Eyak_language",
+          "checked": true,
+          "quote": "he had taught himself Eyak, utilizing print and audio instructional materials he obtained from the Alaska Native Language Center.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Eyak is still classed as dormant because it has no native speakers.",
+          "source": "https://en.wikipedia.org/wiki/Eyak_language",
+          "checked": true,
+          "quote": "Eyak remains classified as \"dormant\" as there are no native speakers.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

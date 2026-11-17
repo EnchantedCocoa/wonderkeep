@@ -1,0 +1,266 @@
+{
+  "_note": "Places for \"Why is the sky blue?\", written and fact-checked on 2026-11-17.",
+  "id": "sky",
+  "island": {
+    "text": "The sky looks simple, but its colors have many stories, from bending light to old words and costly paint. Look around the hall, and follow whatever catches your eye. Some rooms hold settled science, and some hold ideas that people still argue over.",
+    "place": "The Hall of Skies"
+  },
+  "places": [
+    {
+      "id": "sky-rayleigh",
+      "word": "Why",
+      "title": "Rayleigh's blue sky",
+      "place": "England, 1869 to 1871",
+      "tease": "What did the air do to the sunlight?",
+      "card": "Sunlight looks white, but it holds every color. Air molecules scatter light in all directions, and blue light scatters most because its waves are shorter. In 1869 John Tyndall saw scattered light turn faintly blue in his lab. In 1871 Lord Rayleigh published papers on the color of skylight.",
+      "keyPoints": [
+        "Air scatters short blue waves more than long red ones",
+        "Tyndall (1869) and Rayleigh (1871) worked out the reason"
+      ],
+      "doors": [
+        {
+          "to": "sky-violet",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-mars",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Air molecules scatter blue light more than other colors because blue has shorter waves.",
+          "source": "https://spaceplace.nasa.gov/blue-sky/en/",
+          "checked": true,
+          "quote": "Blue is scattered more than other colors because it travels as shorter, smaller waves.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In 1869 Tyndall found that light scattered by tiny particles was faintly blue.",
+          "source": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+          "checked": true,
+          "quote": "John Tyndall discovered that bright light scattering off nanoscopic particulates was faintly blue-tinted.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Rayleigh published papers on the color of skylight in 1871.",
+          "source": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+          "checked": true,
+          "quote": "In 1871, Lord Rayleigh published two papers on the color and polarization of skylight",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "sky-violet",
+      "word": "Why",
+      "title": "Why not violet?",
+      "place": "Under a clear noon sky",
+      "tease": "Violet scatters even more, so why blue?",
+      "card": "Violet light is scattered even more than blue light, so you might expect a violet sky. You see blue for two reasons. Sunlight contains less violet than blue, and human eyes are less sensitive to violet. Your eyes read the mix of colors coming from the sky as blue mixed with white.",
+      "keyPoints": [
+        "Violet scatters more than blue, yet the sky looks blue",
+        "Sunlight has less violet, and our eyes respond weakly to it"
+      ],
+      "doors": [
+        {
+          "to": "sky-rayleigh",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-wine",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Violet scatters more than blue, but the sky looks blue because our eyes respond less to violet and sunlight has less of it.",
+          "source": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+          "checked": true,
+          "quote": "the daytime sky is perceived as blue because human vision is less sensitive to violet wavelengths and sunlight contains less violet than blue light.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The eye reads the sky's mix of wavelengths as blue plus white.",
+          "source": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+          "checked": true,
+          "quote": "The human eye responds to this wavelength combination as if it were a combination of blue and white light.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "sky-mars",
+      "word": "sky",
+      "title": "A butterscotch Martian sky",
+      "place": "Mars, a dusty plain by day",
+      "tease": "Would the sky be blue on Mars?",
+      "card": "Mars has a thin atmosphere of mostly carbon dioxide, filled with fine dust. By day the dust scatters light differently than Earth's air does, so the sky looks orange or reddish. At sunset the pattern flips. Cameras on NASA's Pathfinder lander saw a blue-gray tone gather around the setting Sun.",
+      "keyPoints": [
+        "Dust gives the Martian daytime sky an orange or reddish tint",
+        "At sunset the sky near the Sun turns blue-gray"
+      ],
+      "doors": [
+        {
+          "to": "sky-titan",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-rayleigh",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "To human eyes the Martian sky would look hazy and red from suspended dust.",
+          "source": "https://science.nasa.gov/mars/facts/",
+          "checked": true,
+          "quote": "To our eyes, the sky would be hazy and red because of suspended dust instead of the familiar blue tint we see on Earth.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Pathfinder images show Mars's sky turning blue-gray near the Sun at sunset.",
+          "source": "https://spaceplace.nasa.gov/blue-sky/en/",
+          "checked": true,
+          "quote": "But as the Sun sets, the sky around the Sun begins to take on a blue-gray tone.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Mars's air is thin, mostly carbon dioxide, and full of fine dust.",
+          "source": "https://spaceplace.nasa.gov/blue-sky/en/",
+          "checked": true,
+          "quote": "Mars has a very thin atmosphere made mostly of carbon dioxide and filled with fine dust particles.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "sky-titan",
+      "word": "sky",
+      "title": "Titan's orange shroud",
+      "place": "Orbit above Titan, Saturn's moon",
+      "tease": "What hides a whole moon in orange?",
+      "card": "Titan, a moon of Saturn, wears a thick shroud of organic haze that permanently hides its surface from view in visible light. The haze is orange. It forms when sunlight breaks down methane and nitrogen in the atmosphere. Its orange look comes from that haze.",
+      "keyPoints": [
+        "Titan's haze comes from sunlight breaking down methane and nitrogen",
+        "The haze permanently hides the surface in visible light"
+      ],
+      "doors": [
+        {
+          "to": "sky-mars",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-ultramarine",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A thick organic haze permanently hides Titan's surface in visible light.",
+          "source": "https://en.wikipedia.org/wiki/Titan_(moon)",
+          "checked": true,
+          "quote": "A thick shroud of organic haze permanently obscures Titan's surface from viewing in visible light.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Titan's orange color comes from haze made when sunlight breaks down methane and nitrogen.",
+          "source": "https://en.wikipedia.org/wiki/Titan_(moon)",
+          "checked": true,
+          "quote": "Titan's orange color comes from a thick atmospheric haze created by sunlight breaking down methane and nitrogen.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "sky-wine",
+      "word": "blue",
+      "title": "The wine-dark sea",
+      "place": "Ancient Greece, a shore at dawn",
+      "tease": "Did the Greeks see blue differently?",
+      "card": "Ancient Greek poets called the sea green, brown or wine-colored, and almost never blue. One idea is that blue was hard to make as a dye, so people rarely had a word for it. Language studies find a pattern too: a language with six color words has a word for blue.",
+      "keyPoints": [
+        "Greek poets described the sea as green, brown or wine-colored",
+        "Languages tend to name blue late, after other colors"
+      ],
+      "doors": [
+        {
+          "to": "sky-ultramarine",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-violet",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Ancient Greek poets described the sea as green, brown or wine-colored.",
+          "source": "https://en.wikipedia.org/wiki/Blue",
+          "checked": true,
+          "quote": "The Ancient Greek poets described the sea as green, brown or \"the colour of wine\".",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Blue's rarity is probably due to the difficulty of making blue dyes and pigments.",
+          "source": "https://en.wikipedia.org/wiki/Blue",
+          "checked": true,
+          "quote": "This is probably due to the perennial difficulty of making blue dyes and pigments.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Berlin and Kay's pattern puts a term for blue in languages with six color terms.",
+          "source": "https://en.wikipedia.org/wiki/Linguistic_relativity_and_the_color_naming_debate",
+          "checked": true,
+          "quote": "If a language contains six terms, then it contains a term for blue.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "sky-ultramarine",
+      "word": "blue",
+      "title": "Worth more than gold",
+      "place": "Renaissance Italy, a painter's workshop",
+      "tease": "Why was one blue paint so costly?",
+      "card": "Ultramarine came from lapis lazuli, a stone mined in Afghanistan for over three thousand years. Grinding it into pigment made it the finest blue of the Renaissance, and it cost more than gold. In 1826 chemist Jean Baptiste Guimet won a prize for an artificial version, which later replaced the natural one.",
+      "keyPoints": [
+        "Ultramarine was ground from lapis lazuli and cost more than gold",
+        "Guimet won a prize in 1826 for an artificial ultramarine"
+      ],
+      "doors": [
+        {
+          "to": "sky-wine",
+          "type": "sideways"
+        },
+        {
+          "to": "sky-titan",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Lapis lazuli has been mined in Afghanistan for over three thousand years.",
+          "source": "https://en.wikipedia.org/wiki/Blue",
+          "checked": true,
+          "quote": "Lapis lazuli, mined in Afghanistan for more than three thousand years",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Ultramarine was more expensive than gold in the Renaissance.",
+          "source": "https://en.wikipedia.org/wiki/Blue",
+          "checked": true,
+          "quote": "Ultramarine was the most prestigious blue of the Renaissance, being more expensive than gold.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Guimet won the 1826 prize for artificial ultramarine.",
+          "source": "https://en.wikipedia.org/wiki/Blue",
+          "checked": true,
+          "quote": "The prize was won in 1826 by a chemist named Jean Baptiste Guimet, but he refused to reveal the formula of his colour.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

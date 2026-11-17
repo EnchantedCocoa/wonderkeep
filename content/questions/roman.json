@@ -1,0 +1,272 @@
+{
+  "_note": "Places for Why do Roman buildings still stand?, written and fact-checked on 2026-11-17.",
+  "id": "roman",
+  "island": {
+    "text": "Nobody has one tidy answer. Engineers and chemists still test rival ideas about the recipe the Romans used, the shapes they built, and the places they built them. Some clues sit in volcanic ash, some in lab samples, and some in standing stone. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "roman-ash",
+      "word": "Roman",
+      "title": "Volcanic sand from Pozzuoli",
+      "place": "Pozzuoli, Bay of Naples, 25 BC",
+      "tease": "Why did Romans ship sand across an empire?",
+      "card": "Around 25 BC the architect Vitruvius recommended mixing the strongest mortar with pozzolana, a volcanic sand from Pozzuoli, near Naples. Romans valued it so much that it was shipped across their empire for building. For years, researchers assumed this ash was the secret of Roman concrete. A 2023 study suggests another ingredient mattered just as much.",
+      "keyPoints": [
+        "Vitruvius recommended volcanic sand from Pozzuoli for strong mortar",
+        "Researchers long assumed the ash alone explained the durability"
+      ],
+      "doors": [
+        { "to": "roman-hotmix", "type": "sideways" },
+        { "to": "roman-sea", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Vitruvius, writing around 25 BC, recommended pozzolana, the volcanic sand from Pozzuoli, for structural mortars.",
+          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "checked": true,
+          "quote": "he recommended pozzolana (pulvis puteolanus in Latin), the volcanic sand from the beds of Pozzuoli",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "This ash was shipped across the Roman empire for construction.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "This specific kind of ash was even shipped all across the vast Roman empire to be used in construction",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Researchers long assumed one ingredient, volcanic ash, was the key to the durability.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "For many years, researchers have assumed that the key to the ancient concrete’s durability was based on one ingredient: pozzolanic material",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A 2023 study concluded that hot mixing was the key to the durability.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "Hot mixing, the team has now concluded, was actually the key to the super-durable nature.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-hotmix",
+      "word": "Roman",
+      "title": "Hot mixing with quicklime",
+      "place": "A building site, Italy, about 100 BC",
+      "tease": "Did Roman builders mix their lime while it was hot?",
+      "card": "Roman builders may have used quicklime, a very reactive form of lime, instead of only the soft slaked paste. A 2023 study led by MIT found white lumps in Roman concrete that seem to have formed at extreme temperatures. Heat makes concrete set faster, so crews could build quickly. Those same lumps may matter again, centuries later.",
+      "keyPoints": [
+        "White lumps in Roman concrete seem to have formed at extreme temperatures",
+        "Hot mixing sets concrete faster, so building goes faster"
+      ],
+      "doors": [
+        { "to": "roman-ash", "type": "sideways" },
+        { "to": "roman-heal", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "The white lumps in Roman concrete appear to have formed at extreme temperatures, consistent with quicklime being used.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "spectroscopic examination provided clues that these had been formed at extreme temperatures",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Higher temperature speeds up setting and allows faster construction.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "this increased temperature significantly reduces curing and setting times since all the reactions are accelerated, allowing for much faster construction",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Roman concrete was in widespread use from about 150 BC.",
+          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "checked": true,
+          "quote": "Roman concrete was in widespread use from about 150 BC",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-pantheon",
+      "word": "buildings",
+      "title": "The Pantheon's dome",
+      "place": "Rome, 128 AD",
+      "tease": "How does a giant concrete dome stay up?",
+      "card": "The Pantheon in Rome was dedicated in 128 AD, and its concrete dome is still the world's largest without metal reinforcing. The builders changed the mix as the walls rose. Heavy travertine went into the foundation, while the upper dome used alternating layers of light tuff and pumice. Lighter stone sits high, and heavier stone sits low.",
+      "keyPoints": [
+        "The Pantheon has the world's largest unreinforced concrete dome",
+        "Light tuff and pumice near the top, heavy travertine in the foundation"
+      ],
+      "doors": [
+        { "to": "roman-aqueduct", "type": "sideways" },
+        { "to": "roman-ash", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "The Pantheon has the world's largest unreinforced concrete dome, was dedicated in 128 CE and is still intact.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "Rome’s famed Pantheon, which has the world’s largest unreinforced concrete dome and was dedicated in 128 C.E., is still intact",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The upper dome used layers of light tuff and pumice, giving a lighter concrete.",
+          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "checked": true,
+          "quote": "the aggregate of the upper dome region consists of alternating layers of light tuff and pumice, giving the concrete a density of 1,350 kilograms per cubic metre",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The foundation used travertine, a denser aggregate.",
+          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "checked": true,
+          "quote": "The foundation of the structure used travertine as an aggregate, having a much higher density of 2,200 kilograms per cubic metre",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-aqueduct",
+      "word": "buildings",
+      "title": "A bridge for water",
+      "place": "Pont du Gard, France, 1st century AD",
+      "tease": "How did Romans carry water over a valley?",
+      "card": "In the middle of the 1st century, Romans built the Pont du Gard to carry water to the city of Nîmes. Three levels of arches lift it nearly 49 metres over the Gardon River. Builders marked numbers and letters on the stones to show where each one went, and you can still see them. Repairs have kept it standing.",
+      "keyPoints": [
+        "The Pont du Gard is a three-storey arched bridge nearly 49 metres high",
+        "Stones carry assembly marks, and the bridge has been repeatedly restored"
+      ],
+      "doors": [
+        { "to": "roman-pantheon", "type": "sideways" },
+        { "to": "roman-sea", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "The aqueduct was built in the middle of the 1st century to supply the city of Nîmes.",
+          "source": "https://whc.unesco.org/en/list/344/",
+          "checked": true,
+          "quote": "built in the middle of the 1st century to supply the city of Nîmes, the ancient Roman colony of Nemausus",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The bridge has three storeys of arches and rises nearly 49 metres.",
+          "source": "https://whc.unesco.org/en/list/344/",
+          "checked": true,
+          "quote": "A three-storey aqueduct bridge rising to nearly 48.77 m",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Stones still bear letters and figures showing where they belong in the assembly.",
+          "source": "https://whc.unesco.org/en/list/344/",
+          "checked": true,
+          "quote": "the coding of the stones, with figures and letters, showing their position in the assembly schema",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The bridge has been restored many times since the end of the 17th century.",
+          "source": "https://whc.unesco.org/en/list/344/",
+          "checked": true,
+          "quote": "Since the end of the 17th century and up to the present day, the Pont du Gard has been the subject of numerous restoration campaigns",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-heal",
+      "word": "still stand",
+      "title": "Cracks that mend themselves",
+      "place": "An MIT laboratory, Cambridge, 2023",
+      "tease": "Can concrete repair its own cracks?",
+      "card": "White lumps of lime in Roman concrete may work like a repair kit. One idea is that water seeping into a crack dissolves calcium from the lime, which then turns into hard calcium carbonate and fills the gap. In a test, a deliberately cracked hot-mixed sample sealed within two weeks. A copy made without quicklime never healed.",
+      "keyPoints": [
+        "Lime lumps may dissolve in seeping water and refill cracks with calcium carbonate",
+        "A hot-mixed test sample sealed in two weeks; one without quicklime did not"
+      ],
+      "doors": [
+        { "to": "roman-sea", "type": "sideways" },
+        { "to": "roman-hotmix", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "The lime lumps may react with water and recrystallize as calcium carbonate that fills a crack.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "This material can then react with water, creating a calcium-saturated solution, which can recrystallize as calcium carbonate and quickly fill the crack",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In the team's test, deliberately cracked hot-mixed samples sealed within two weeks.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "Within two weeks the cracks had completely healed and the water could no longer flow.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A sample made without quicklime never healed.",
+          "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "checked": true,
+          "quote": "An identical chunk of concrete made without quicklime never healed",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-sea",
+      "word": "still stand",
+      "title": "Concrete that feeds on seawater",
+      "place": "Caesarea harbour, about 20 BC",
+      "tease": "Can seawater make concrete stronger?",
+      "card": "Modern concrete can rapidly deteriorate in seawater. Roman harbour concrete was made from volcanic ash, lime and seawater. Researchers found that seawater seeping through it keeps growing new minerals, including aluminous tobermorite, which reinforce the cement over thousands of years. They suggest a modern version could be tested for seawalls. No one is sure it will match the Romans.",
+      "keyPoints": [
+        "Seawater seeping through Roman harbour concrete grows new reinforcing minerals",
+        "Modern concrete can rapidly deteriorate in seawater"
+      ],
+      "doors": [
+        { "to": "roman-heal", "type": "sideways" },
+        { "to": "roman-pantheon", "type": "leap" }
+      ],
+      "claims": [
+        {
+          "text": "Modern concrete can deteriorate quickly in seawater, while Roman concrete was made from volcanic ash, lime and seawater.",
+          "source": "https://als.lbl.gov/ancient-roman-secret-concrete-resilience-seawater/",
+          "checked": true,
+          "quote": "Roman concrete was made from volcanic ash, lime (calcium oxide), and seawater.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Modern concrete can rapidly deteriorate in marine environments.",
+          "source": "https://als.lbl.gov/ancient-roman-secret-concrete-resilience-seawater/",
+          "checked": true,
+          "quote": "Unlike modern concrete, which can rapidly deteriorate in marine environments",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Al-tobermorite and phillipsite keep forming over millennia as seawater percolates, reinforcing the cement.",
+          "source": "https://als.lbl.gov/ancient-roman-secret-concrete-resilience-seawater/",
+          "checked": true,
+          "quote": "Al-tobermorite and a related zeolite mineral called phillipsite continue to form over millennia as seawater percolates through the massive structures, reinforcing the cementing matrix",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Researchers suggest a reformulated recipe could be tested for seawalls.",
+          "source": "https://als.lbl.gov/ancient-roman-secret-concrete-resilience-seawater/",
+          "checked": true,
+          "quote": "a reformulated recipe for Roman concrete could be tested for applications such as seawalls",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The harbour at Caesarea (22-15 BC) is an example of large-scale underwater Roman concrete.",
+          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "checked": true,
+          "quote": "The harbour of Caesarea is an example (22-15 BC) of the use of underwater Roman concrete technology on a large scale",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

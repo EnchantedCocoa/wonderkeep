@@ -1,0 +1,294 @@
+{
+  "_note": "Places for How do birds find their way?, written and fact-checked on 2026-11-17.",
+  "id": "birds",
+  "island": {
+    "text": "No one knows for sure how every bird does it. Scientists still study the clues birds use, from stars to magnetic fields, and how much of each route is born in them or learned. Look around, and follow whatever catches your eye.",
+    "place": "The Aviary"
+  },
+  "places": [
+    {
+      "id": "birds-compass",
+      "word": "How",
+      "title": "A compass in the eye",
+      "place": "Northern Europe, a first autumn night",
+      "tease": "How does a bird sense north?",
+      "card": "A young songbird on its first journey south flies in roughly the right direction. Researchers think it reads the Earth's magnetic field. With experience it also learns landmarks, and the field's strength may tell it how far it has come. Details are still being studied.",
+      "keyPoints": [
+        "A first-time migrant can head the right way using Earth's magnetic field",
+        "With experience, birds add landmarks and field strength to their sense of place"
+      ],
+      "doors": [
+        {
+          "to": "birds-stars",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-tern",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A young bird on its first migration flies in the correct direction according to the Earth's magnetic field, but does not know how far the journey will be.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "A young bird on its first migration flies in the correct direction according to the Earth's magnetic field, but does not know how far the journey will be.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "With experience, birds learn landmarks, and a magnetite-based sense of field strength is proposed to help them map their position.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "With experience, it learns various landmarks and this \"mapping\" is done by magnetites in the trigeminal system, which tell the bird how strong the field is.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "birds-stars",
+      "word": "How",
+      "title": "Steering by starlight",
+      "place": "Eastern North America, a clear night",
+      "tease": "Can a bird read the night sky?",
+      "card": "The indigo bunting is a small songbird that often travels at night. Experiments with caged birds in outdoor funnels and in planetariums suggest it uses the stars to find south in autumn. It does not follow one bright star. Instead it uses the pattern of the northern sky, and cloud makes it less sure.",
+      "keyPoints": [
+        "Indigo buntings often migrate at night, using the stars to navigate",
+        "They use the northern sky as a clue, not one single star"
+      ],
+      "doors": [
+        {
+          "to": "birds-compass",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-storks",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Indigo buntings often migrate by night and use the stars to navigate.",
+          "source": "https://en.wikipedia.org/wiki/Indigo_bunting",
+          "checked": true,
+          "quote": "It often migrates by night, using the stars to navigate.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Indigo buntings use the northern sky to help them navigate in both autumn and spring.",
+          "source": "https://en.wikipedia.org/wiki/Indigo_bunting",
+          "checked": true,
+          "quote": "Indigo buntings do use the northern sky to help navigate both in the fall and in the spring.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Buntings in funnel cages outdoors on cloudless autumn nights, or in planetariums, made more southern choices.",
+          "source": "https://en.wikipedia.org/wiki/Indigo_bunting",
+          "checked": true,
+          "quote": "Research indicates that indigo buntings placed in funnel cages outside on cloudless autumn nights or in artificial planetariums made more southern directional choices.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "With increasingly overcast nights, buntings became worse at choosing south.",
+          "source": "https://en.wikipedia.org/wiki/Indigo_bunting",
+          "checked": true,
+          "quote": "When introduced to increasingly overcast nights, many bunting's abilities to distinctively make southern directional changes decreased",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Buntings do not rely on individual stars or the general brightness of groups of stars.",
+          "source": "https://en.wikipedia.org/wiki/Indigo_bunting",
+          "checked": true,
+          "quote": "Indigo buntings do not rely on individual stars or the general brightness of groups of stars",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "birds-tern",
+      "word": "birds",
+      "title": "Pole to pole and back",
+      "place": "The Farne Islands, Northumberland",
+      "tease": "How far can one bird fly?",
+      "card": "Each year the Arctic tern flies from the Arctic to Antarctic waters and back, taking winding routes that use the winds. Tracked terns from Greenland and Iceland averaged about 70,900 kilometres a year. One from the Farne Islands logged 96,000 in ten months.",
+      "keyPoints": [
+        "Arctic terns make the longest migration known in animals",
+        "Tracked terns from Greenland and Iceland averaged about 70,900 km a year"
+      ],
+      "doors": [
+        {
+          "to": "birds-godwit",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-compass",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Eleven tracked Arctic terns from Greenland or Iceland averaged 70,900 km in a year.",
+          "source": "https://en.wikipedia.org/wiki/Arctic_tern",
+          "checked": true,
+          "quote": "Eleven birds that bred in Greenland or Iceland covered 70,900 km (38,300 nmi) on average in a year, with a maximum of 81,600 km (44,100 nmi).",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Arctic tern's migration is the longest known in the animal kingdom.",
+          "source": "https://en.wikipedia.org/wiki/Arctic_tern",
+          "checked": true,
+          "quote": "These are by far the longest migrations known in the animal kingdom.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "One tagged tern from the Farne Islands covered 96,000 km in ten months.",
+          "source": "https://en.wikipedia.org/wiki/Arctic_tern",
+          "checked": true,
+          "quote": "an individual from the Farne Islands in Northumberland with a light level geolocator tag covered a staggering 96,000 km (52,000 nmi) in ten months",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Arctic tern flies from its Arctic breeding grounds to the Antarctic and back each year.",
+          "source": "https://en.wikipedia.org/wiki/Arctic_tern",
+          "checked": true,
+          "quote": "it flies from its Arctic breeding grounds to the Antarctic and back again each year.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The terns' routes wind rather than run straight, to use prevailing winds.",
+          "source": "https://en.wikipedia.org/wiki/Arctic_tern",
+          "checked": true,
+          "quote": "The birds follow a somewhat convoluted course in order to take advantage of prevailing winds.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "birds-godwit",
+      "word": "birds",
+      "title": "Across the open Pacific",
+      "place": "The Pacific Ocean, mid-flight",
+      "tease": "Who crosses an ocean without land?",
+      "card": "Bar-tailed godwits that nest in Alaska head straight across the Pacific Ocean to Australasia, a trip of about 11,000 kilometres. Godwits that breed in Siberia instead follow the coast of Asia, so the Alaska birds take the bolder route. When researchers tracked a godwit by satellite on another long route, it flew 11,026 kilometres in nine days.",
+      "keyPoints": [
+        "Alaska-breeding godwits fly straight across the Pacific, about 11,000 km",
+        "One satellite-tracked godwit flew 11,026 km in nine days"
+      ],
+      "doors": [
+        {
+          "to": "birds-tern",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-genes",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Bar-tailed godwits breeding in Alaska migrate directly across the Pacific to Australasia, about 11,000 km away.",
+          "source": "https://en.wikipedia.org/wiki/Bar-tailed_godwit",
+          "checked": true,
+          "quote": "those breeding in Alaska migrate directly across the Pacific to Australasia 11,000 km (7,000 mi) away.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Godwits breeding in Siberia follow the coast of Asia north and south.",
+          "source": "https://en.wikipedia.org/wiki/Bar-tailed_godwit",
+          "checked": true,
+          "quote": "Birds breeding in Siberia follow the coast of Asia northwards and southwards",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A satellite-tracked godwit's flight path was 11,026 km and took nine days.",
+          "source": "https://en.wikipedia.org/wiki/Bar-tailed_godwit",
+          "checked": true,
+          "quote": "the actual track flown by one bird was 11,026 km (6,851 mi), taking nine days.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "birds-storks",
+      "word": "their way",
+      "title": "Follow the elders",
+      "place": "Europe, a stork flock in autumn",
+      "tease": "Do young birds learn the route?",
+      "card": "Some birds are taught. In white storks, flocks are often led by the oldest members, and young storks learn the route on their first journey. Older birds also seem to fly better: tracked ospreys and honey buzzards improved at correcting for wind drift with age. People have even used small aircraft to teach cranes a route.",
+      "keyPoints": [
+        "Young white storks learn the route from older flock leaders",
+        "Older raptors correct for wind drift better than young ones"
+      ],
+      "doors": [
+        {
+          "to": "birds-genes",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-stars",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In white storks, flocks are often led by the oldest members and the young learn the route on their first journey.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "flocks are often led by the oldest members and young storks learn the route on their first journey.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Satellite tracking of ospreys and honey buzzards showed older birds are better at correcting for wind drift.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "older individuals are better at making corrections for wind drift.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Microlight aircraft have been used in the US to teach migration routes to reintroduced whooping cranes.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "microlight aircraft were used in the US to teach safe migration routes to reintroduced whooping cranes",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "birds-genes",
+      "word": "their way",
+      "title": "A route in the genes",
+      "place": "Central Europe, a blackcap's first autumn",
+      "tease": "Can a route be inherited?",
+      "card": "Not every bird needs a teacher; some seem born knowing. Blackcaps and yellow-billed cuckoos migrate alone. Their first-year route is genetically determined, and breeders have been able to change it. Routes may be inherited, learned, or a mix, depending on the species.",
+      "keyPoints": [
+        "Lone migrants like blackcaps follow a genetically set route in their first year",
+        "Routes may be inherited or learned, to varying degrees"
+      ],
+      "doors": [
+        {
+          "to": "birds-storks",
+          "type": "sideways"
+        },
+        {
+          "to": "birds-godwit",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In lone-migrating species such as blackcaps and yellow-billed cuckoos, first-year birds follow a genetically determined route that selective breeding can alter.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "first-year migrants follow a genetically determined route that is alterable with selective breeding.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Specific routes may be genetically programmed or learned to varying degrees.",
+          "source": "https://en.wikipedia.org/wiki/Bird_migration",
+          "checked": true,
+          "quote": "The specific routes may be genetically programmed or learned to varying degrees.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

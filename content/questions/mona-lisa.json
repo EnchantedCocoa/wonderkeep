@@ -1,0 +1,273 @@
+{
+  "_note": "Places for the Mona Lisa question, written and fact-checked on 2026-11-17. Single source for all claims: the English Wikipedia article on the Mona Lisa, opened in full. The 'Everyone knowing the image' key point is an interpretation, not a claim.",
+  "id": "mona-lisa",
+  "island": {
+    "text": "No one can point to one single reason. Historians describe several things that happened to this small painting and no one is sure which mattered most. People who study it still argue about the order. Look around, and follow whatever catches your eye.",
+    "place": "The Louvre"
+  },
+  "places": [
+    {
+      "id": "mona-lisa-critics",
+      "word": "Why",
+      "title": "Critics find a masterwork",
+      "place": "Paris, 1860s",
+      "tease": "Does a painting need admirers before it needs a crowd?",
+      "card": "For a long time the Mona Lisa was not widely known outside the art world. Then, in the 1860s, a group of French thinkers began praising it as a masterwork of Renaissance painting. Fame can start small, with a few people who care about a picture and say so, long before a crowd arrives.",
+      "keyPoints": [
+        "Outside the art world, the painting was little known for a long time",
+        "In the 1860s some French thinkers began to hail it as a masterwork"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-theft",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-sitter",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Before the 1860s the Mona Lisa was not widely known outside the art world.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "Although the Mona Lisa was not widely known outside the art world",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In the 1860s part of the French intelligentsia began to hail it as a Renaissance masterwork.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "in the 1860s, a portion of the French intelligentsia began to hail it as a masterwork of Renaissance painting",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-theft",
+      "word": "Why",
+      "title": "The empty wall",
+      "place": "The Louvre, Paris, 1911",
+      "tease": "Can a crime turn a painting into a star?",
+      "card": "In 1911 the painting was still not popular among ordinary people. Then, on 21 August, it was stolen from the Louvre by a museum worker named Vincenzo Peruggia. The thief was caught, and when it returned to the Louvre in 1914, the publicity was unlike anything an art theft had produced before.",
+      "keyPoints": [
+        "In 1911 the painting was not yet popular with the public",
+        "Its theft and recovery brought unprecedented publicity"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-critics",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-glass",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In 1911 the painting was not yet popular among the general public.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "In 1911, the painting was still not popular among the lay public.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It was stolen from the Louvre on 21 August 1911 by Vincenzo Peruggia, a Louvre employee.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "The real culprit was Louvre employee Vincenzo Peruggia",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The theft and recovery in 1914 generated unprecedented publicity for an art theft.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "The theft and subsequent recovery in 1914 generated unprecedented publicity for an art theft",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-sitter",
+      "word": "Mona Lisa",
+      "title": "A note in a margin",
+      "place": "Florence, October 1503",
+      "tease": "How do we know who she was?",
+      "card": "A scholar at Heidelberg University found a note in the margin of an old book. Written in October 1503 by Agostino Vespucci, a contemporary of Leonardo, it says Leonardo was then painting a portrait of Lisa del Giocondo. It is a rare record from the time the painting was made.",
+      "keyPoints": [
+        "A 1503 margin note says Leonardo was painting Lisa del Giocondo",
+        "It was found at Heidelberg University"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-doubt",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-moustache",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A marginal note dated October 1503 by Agostino Vespucci was found in a book at Heidelberg University.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "Dated October 1503, the note was written by Leonardo's contemporary Agostino Vespucci.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The note states that Leonardo was then working on a painting of Lisa del Giocondo.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "states that Leonardo was at that time working on a painting of Lisa del Giocondo",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-doubt",
+      "word": "Mona Lisa",
+      "title": "Vasari's late account",
+      "place": "Florence, 1550",
+      "tease": "Can we be completely sure of the sitter?",
+      "card": "The best-known story of who sat for Leonardo comes from Giorgio Vasari, who wrote that Leonardo painted Mona Lisa, the wife of Francesco del Giocondo. But Vasari published it in 1550, long after Leonardo died. Some scholars have proposed other women, so the likeness is still called uncertain.",
+      "keyPoints": [
+        "Vasari wrote in 1550 that the sitter was Francesco del Giocondo's wife",
+        "Some scholars have proposed other sitters, so the likeness is uncertain"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-sitter",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-theft",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Vasari wrote that Leonardo painted the portrait of Mona Lisa, wife of Francesco del Giocondo.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "Leonardo undertook to paint, for Francesco del Giocondo, the portrait of Mona Lisa, his wife.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Vasari's account was published in 1550, 31 years after Leonardo's death.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "published in 1550, 31 years after the artist's death",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The sitter's likeness is uncertain, and other people have been proposed as the subject.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "although her likeness is uncertain",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Several other people have been proposed as the subject.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "Several other people have been proposed as the subject of the painting",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-glass",
+      "word": "famous",
+      "title": "Behind the glass",
+      "place": "Salle des États, Louvre, 2005",
+      "tease": "What does it cost a painting to be adored?",
+      "card": "Today the Mona Lisa hangs in a climate-controlled case behind bulletproof glass. About ten million people come to see it each year, and a group gets only about thirty seconds in front of it. The glass was added after a man cut the painting with a razor blade, and a rock was thrown in 1956.",
+      "keyPoints": [
+        "Fame put the painting behind bulletproof glass",
+        "Visitors get about 30 seconds each, among about 10 million a year"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-moustache",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-doubt",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The painting is displayed in a climate-controlled enclosure behind bulletproof glass.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "displayed in a purpose-built, climate-controlled enclosure behind bulletproof glass",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "About 10.2 million people view it at the Louvre each year (as of 2019).",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "about 10.2 million people view the painting at the Louvre each year",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "After the 2019 queuing system, a group has about 30 seconds to see it.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "a group has about 30 seconds to see the painting",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Glass was added after a man in love with the painting cut it with a razor blade and tried to steal it.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "a man who claimed to be in love with the painting had cut it with a razor blade and tried to steal it",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In 1956 a rock was thrown at the painting at the Louvre.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "threw a rock at the Mona Lisa while it was on display at the Louvre",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-moustache",
+      "word": "famous",
+      "title": "A moustache for Mona",
+      "place": "Paris, 1919",
+      "tease": "Does fame make a painting fair game for jokes?",
+      "card": "Fame also makes a painting something people play with. In 1919 the artist Marcel Duchamp took a cheap copy of the Mona Lisa and added a moustache and goatee. He called it L.H.O.O.Q. Only a picture everyone recognised could make that joke work.",
+      "keyPoints": [
+        "Duchamp added a moustache on a copy of the painting in 1919",
+        "Everyone knowing the image is what makes the joke work"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-glass",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-critics",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In 1919 Marcel Duchamp made L.H.O.O.Q., a parody using a cheap reproduction with a moustache and goatee.",
+          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "checked": true,
+          "quote": "created L.H.O.O.Q., a Mona Lisa parody made by adorning a cheap reproduction with a moustache and goatee",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

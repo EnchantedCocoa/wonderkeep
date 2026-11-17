@@ -1,0 +1,329 @@
+{
+  "_note": "Places for How did Egyptians build the pyramids?, written and fact-checked on 2026-11-17.",
+  "id": "pyramids",
+  "island": {
+    "text": "No one left a full building manual. Historians and engineers still argue over some details, and new discoveries keep changing the picture. Some clues are in stone, some in old papyrus, and some in tomb paintings. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "pyramids-sand",
+      "word": "How",
+      "title": "Water on the sand",
+      "place": "A desert track near Giza, 2550 BC",
+      "tease": "Did a splash of water make sledges slide?",
+      "card": "Picture a two-ton block on a wooden sledge. In one modern experiment, 12 to 20 men could tow a stone that size. A tomb painting shows a man pouring water on the sand just ahead of a sledge. Physicists found that damp sand, in the right amount, halves the pulling force. The Egyptians probably used this trick.",
+      "keyPoints": [
+        "Damp desert sand halves the force needed to pull a sledge",
+        "A tomb painting shows water poured ahead of a sledge"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-boats",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-gangs",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Physicists found that the right amount of damp in desert sand halves the pulling force on a sledge.",
+          "source": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html",
+          "checked": true,
+          "quote": "Experiments have demonstrated that the correct amount of dampness in the sand halves the pulling force required.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A wall painting in the tomb of Djehutihotep shows someone pouring water on the sand in front of a sledge.",
+          "source": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html",
+          "checked": true,
+          "quote": "A wall painting in the tomb of Djehutihotep clearly shows a person standing on the front of the pulled sledge and pouring water",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Researchers say the Egyptians probably wetted the sand.",
+          "source": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html",
+          "checked": true,
+          "quote": "the Egyptians probably made the desert sand in front of the sledge wet",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Lehner and Hopkins towed a two-ton stone on a wooden sledge with 12 to 20 men.",
+          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "checked": true,
+          "quote": "they were able to tow a two-ton stone with 12 to 20 men",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-boats",
+      "word": "How",
+      "title": "Limestone by river",
+      "place": "The Nile at Tura, 2560 BC",
+      "tease": "How did white stone cross the river?",
+      "card": "Not every block crossed sand. The white casing stones came from quarries at Tura and travelled by boat on the Nile. In 2013, archaeologists found the logbook of an inspector named Merer, the oldest papyrus with text yet known. His crew of about forty boatmen shipped perhaps thirty blocks of two to three tonnes per trip.",
+      "keyPoints": [
+        "Casing limestone came by boat from Tura",
+        "Merer's logbook, found in 2013, records the boat crews' work"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-sand",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-first",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The white casing limestone was carried by boat across the Nile from the Tura quarries.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "The white limestone used for the casing was transported by boat across the Nile from the Tura quarries",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Merer's diary documents shipping limestone from Tura to the Great Pyramid.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "documents the transportation of white limestone blocks from Tura to the Great Pyramid",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Diary of Merer papyri are the oldest known papyri with text.",
+          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "checked": true,
+          "quote": "They are the oldest known papyri with text",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "About forty boatmen worked under Merer.",
+          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "checked": true,
+          "quote": "About forty boatmen worked under Merer.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Trips shipped perhaps 30 blocks of 2 to 3 tonnes each (Tallet's estimate as reported).",
+          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "checked": true,
+          "quote": "shipping perhaps 30 blocks of 2–3 tonnes each",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-gangs",
+      "word": "Egyptians",
+      "title": "Gangs with names",
+      "place": "Giza building site, 2560 BC",
+      "tease": "Who signed the blocks?",
+      "card": "Look closely at the stones and you find marks in red or black ink. The builders painted the names of their gangs on blocks, and the names included the king's. One account describes crews split into named gangs, each group with its own leader and a set task. Work was organised, not a crowd hauling at random.",
+      "keyPoints": [
+        "Builders marked blocks with their gang names, which included the king's name",
+        "One account describes gangs with leaders and set tasks"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-free",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-sand",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Workers marked blocks with gang names that included the pharaoh's name.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "The workers who were building the pyramid had marked the blocks with the names of their gangs, which included the pharaoh's name",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The marks were made in red or black ink.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "all done in red or black ink",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "One account describes crews divided into named gangs, each group with its own leader and task.",
+          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "checked": true,
+          "quote": "with each group having their own project leader and a specific task",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-free",
+      "word": "Egyptians",
+      "title": "Not slaves",
+      "place": "Giza workers' camp, about 2550 BC",
+      "tease": "Were the builders really slaves?",
+      "card": "A popular story says slaves built the pyramids. Greek writers repeated it, but they lived many years later. Archaeologists now think skilled workers did the job. They camped near the pyramids and worked for a salary or as a form of tax. Their cemeteries, found in 1990, point the same way.",
+      "keyPoints": [
+        "Archaeologists now think skilled, camped workers built the Great Pyramid",
+        "Workers' cemeteries found in 1990 support this"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-gangs",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-afterlife",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Greek writers, many years after the event, believed slaves built the pyramids.",
+          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "checked": true,
+          "quote": "many years after the event, believed that the pyramids were built by slave labour",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Archaeologists now believe skilled workers who camped near the site built the Great Pyramid, paid a salary or working as a form of tax.",
+          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "checked": true,
+          "quote": "built by tens of thousands of skilled workers who camped near the pyramids and worked for a salary or as a form of tax payment",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Workers' cemeteries were discovered in 1990.",
+          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "checked": true,
+          "quote": "pointing to workers' cemeteries discovered in 1990",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Egyptologist Zahi Hawass says workmen were paid by the king.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+          "checked": true,
+          "quote": "They were paid by the king and these are the technicians who cut the stones",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-first",
+      "word": "pyramids",
+      "title": "The first giant",
+      "place": "Saqqara, about 2650 BC",
+      "tease": "Who built the very first pyramid?",
+      "card": "Before pyramids, Egyptian kings had tombs of mud-brick. Then King Djoser's tomb at Saqqara became the first colossal stone building in Egypt. Most Egyptologists credit his official Imhotep with the design. It grew in stages from a flat-topped tomb into six steps. The idea of a pyramid started here.",
+      "keyPoints": [
+        "Djoser's step pyramid was the first Egyptian pyramid",
+        "Most Egyptologists credit Imhotep with the design"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-afterlife",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-boats",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Djoser's step pyramid was the first Egyptian pyramid and the earliest colossal stone building in Egypt.",
+          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checked": true,
+          "quote": "It was the first Egyptian pyramid to be built. The six-tier, four-sided structure is the earliest colossal stone building in Egypt.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Limestone replaced mudbrick as the staple building material.",
+          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checked": true,
+          "quote": "replacing mudbrick which had been the staple building material prior",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Most Egyptologists credit Imhotep with the design.",
+          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checked": true,
+          "quote": "most Egyptologists credit Djoser's vizier Imhotep with the design and construction of the complex",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It began as a mastaba and was altered into a stepped pyramid.",
+          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checked": true,
+          "quote": "In the early stages (M1 to M3) the structure had the form of a mastaba before alterations (P1 to P2) were made to create its step pyramidal form.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-afterlife",
+      "word": "pyramids",
+      "title": "A tomb for rebirth",
+      "place": "Giza, Khufu's pyramid, about 2560 BC",
+      "tease": "Why spend decades on a tomb?",
+      "card": "A pyramid was more than a grave. Its purpose was to help the king have a good afterlife and be reborn forever. The Great Pyramid held the body of Khufu, kept it safe, and showed his status and his family's. Its ancient name, Akhet-Khufu, meant Horizon of Khufu.",
+      "keyPoints": [
+        "Pyramids were meant to help the king reach a successful afterlife",
+        "The Great Pyramid was Khufu's tomb; its ancient name meant Horizon of Khufu"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-first",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-free",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A pyramid's purpose was to help the king have a successful afterlife and be reborn.",
+          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checked": true,
+          "quote": "Its purpose was to facilitate a successful afterlife for the king so that he could be eternally reborn.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Like other elite tombs, it housed and protected the body.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "It housed the body of the deceased and kept it safe.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It also showed the status of the deceased and his family.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "It demonstrated the status of the deceased and his family.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Great Pyramid was the tomb of Khufu.",
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checked": true,
+          "quote": "The Great Pyramid of Giza was the tomb of pharaoh Khufu",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Its original name was Akhet-Khufu, Horizon of Khufu.",
+          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "checked": true,
+          "quote": "Akhet-Khufu, meaning \"Horizon of Khufu\"",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

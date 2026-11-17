@@ -1,0 +1,315 @@
+{
+  "_note": "Places for the dinosaurs question, written and fact-checked on 2026-11-17.",
+  "id": "dinosaurs",
+  "island": {
+    "text": "No one knows for sure. Scientists still argue over several rival explanations for why the great dinosaurs vanished, and even over what counts as vanishing. Here are six places to stand in. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "dinosaurs-impact",
+      "word": "Why",
+      "title": "The asteroid strike",
+      "place": "Yucatán coast, 66 million years ago",
+      "tease": "Could one rock change the whole planet?",
+      "card": "About 66 million years ago, an asteroid roughly ten kilometers wide struck what is now Mexico's Yucatán Peninsula. Many scientists think it set off a long impact winter, when particles in the air blocked sunlight and plants and plankton stopped making food. Rock layers around the world hold extra iridium, an early clue to the strike.",
+      "keyPoints": [
+        "An asteroid about ten kilometers wide hit Earth 66 million years ago",
+        "Blocked sunlight may have starved plants and plankton"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-volcano",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-feathers",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The Chicxulub crater formed slightly over 66 million years ago when an asteroid about ten kilometers wide struck Earth.",
+          "source": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+          "checked": true,
+          "quote": "formed slightly over 66 million years ago when an asteroid, about ten kilometers (six miles) in diameter, struck Earth",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Chicxulub crater lies on Mexico's Yucatán Peninsula.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "the discovery of the 180 km (112 mi) Chicxulub crater in the Gulf of Mexico's Yucatán Peninsula",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The impact is generally thought to have devastated the environment through a lingering impact winter that halted photosynthesis.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "devastating the global environment primarily through a lingering impact winter which halted photosynthesis in plants and plankton",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Rock layers worldwide at the boundary hold far more iridium than normal, a clue found in 1980.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "contain a concentration of iridium many times greater than normal",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-volcano",
+      "word": "Why",
+      "title": "Fire from the Deccan",
+      "place": "Deccan Plateau, India, 66 million years ago",
+      "tease": "Did volcanoes help end the dinosaurs?",
+      "card": "While the asteroid story is the famous one, some scientists point to enormous volcanic eruptions in what is now India, called the Deccan Traps. Some researchers see them as the real cause, and others as one pressure among several. No one is sure how much each event mattered, or how they combined. Look at both stories and weigh them yourself.",
+      "keyPoints": [
+        "The Deccan Traps are a rival explanation for the extinction",
+        "Experts still disagree about how the causes combined"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-impact",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-nests",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The Deccan Traps volcanic eruptions have been cited as an alternate explanation for the mass extinction.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "have been cited as an alternate explanation for the mass extinction",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Other proposed causes or contributing factors include the Deccan Traps and other volcanic eruptions.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "Other proposed causal or contributing factors to the extinction have included the Deccan Traps and other volcanic eruptions",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Some researchers, such as Gerta Keller, argue for the Deccan Traps as the cause.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "A leading proponent of the Deccan Traps causation is Gerta Keller.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Deccan Traps are an eroded volcanic formation, shown at Rajgad Fort in India.",
+          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "checked": true,
+          "quote": "Rajgad Fort's Citadel, an eroded hill from the Deccan Traps",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A museum summary says an asteroid strike and massive volcanic eruptions together caused disastrous changes to the environment.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "a huge asteroid strike and massive volcanic eruptions caused disastrous changes to the environment",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-feathers",
+      "word": "dinosaurs",
+      "title": "Feathers before flight",
+      "place": "Liaoning, China, 124 million years ago",
+      "tease": "Did some dinosaurs wear feathers?",
+      "card": "In 1996 a farmer in Liaoning, China, found a small dinosaur called Sinosauropteryx. Its fossil showed filaments covering its body. Most paleontologists read them as simple feathers, and it was the first dinosaur outside the bird family found with evidence of feathers. Pigment traces suggest a banded tail and a raccoon-like mask.",
+      "keyPoints": [
+        "Sinosauropteryx was the first non-bird dinosaur found with feather evidence",
+        "Fossil pigment hints at a masked face and banded tail"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-nests",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-impact",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Sinosauropteryx was the first dinosaur outside birds and their immediate relatives found with evidence of feathers.",
+          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "checked": true,
+          "quote": "the first dinosaur taxon outside of Avialae (birds and their immediate relatives) to be found with evidence of feathers",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The first fossil was uncovered in August 1996 by Li Yumin, a farmer and part-time fossil hunter in Liaoning Province.",
+          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "checked": true,
+          "quote": "uncovered in August 1996 by Li Yumin",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The fossils date to roughly 124.6 to 122 million years ago.",
+          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "checked": true,
+          "quote": "dated to 124.6–122 million years ago",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Some researchers argued the filaments were collagen fibres, but this has not been widely accepted.",
+          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "checked": true,
+          "quote": "Some contention has arisen with an alternative interpretation of the filamentous impression as remains of collagen fibres, but this has not been widely accepted.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Research on three specimens indicates a raccoon-like bandit mask and countershading.",
+          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "checked": true,
+          "quote": "raccoon-like bandit mask and countershading patterns",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-nests",
+      "word": "dinosaurs",
+      "title": "Mother on the nest",
+      "place": "Gobi Desert, 75 million years ago",
+      "tease": "Did dinosaurs sit on their eggs?",
+      "card": "In Mongolia's Gobi Desert, paleontologists found Citipati, an emu-sized dinosaur, fossilized sitting on a nest of eggs. Its arms were spread around the circle of eggs, the way some birds sit today. This posture hints that it brooded its eggs, and that its arms may have carried feathers.",
+      "keyPoints": [
+        "Citipati fossils were found sitting over nests of eggs",
+        "The brooding pose is seen today only in birds"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-feathers",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-birds",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Citipati lived about 75 to 71 million years ago.",
+          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "checked": true,
+          "quote": "approximately 75 to 71 million years ago",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Citipati adults brooded circular nests of eggs by sitting over them with their arms around the edge.",
+          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "checked": true,
+          "quote": "where adults brooded them by sitting over the nest and extending their arms around its perimeter",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "This brooding posture is seen today only in birds, linking birds and theropod dinosaurs.",
+          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "checked": true,
+          "quote": "This brooding posture is found today only in birds and supports a behavioral link between birds and theropod dinosaurs.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The largest Citipati individuals were emu-sized.",
+          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "checked": true,
+          "quote": "with the largest individuals being emu-sized animals",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-birds",
+      "word": "disappear",
+      "title": "Dinosaurs at the feeder",
+      "place": "A city park, today",
+      "tease": "Is that pigeon a dinosaur?",
+      "card": "Not every dinosaur vanished. Birds evolved from small meat-eating dinosaurs called theropods, the same big group that held Tyrannosaurus rex. After the asteroid and volcanic upheaval, most dinosaurs went extinct, but birds remained. Today there are at least 11,000 bird species, so in one sense dinosaurs never left.",
+      "keyPoints": [
+        "Birds evolved from small theropod dinosaurs",
+        "At least 11,000 bird species live today"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-survivors",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-nests",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Birds evolved from meat-eating dinosaurs called theropods, the group that included Tyrannosaurus rex.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "Birds evolved from a group of meat-eating dinosaurs called theropods.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Most dinosaurs went extinct, and only birds remained.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "Most dinosaurs went extinct. Only birds remained.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "There are at least 11,000 bird species today.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "Today there are at least 11,000 bird species.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-survivors",
+      "word": "disappear",
+      "title": "Why birds made it",
+      "place": "A coastal cliff, today",
+      "tease": "Why did birds survive when others didn't?",
+      "card": "Why did birds make it through? The museum answer is probably a mix of causes. Birds were small, so they needed little food. They could eat many kinds of food when favorites ran out. And they could fly. No one knows exactly how much each of these mattered.",
+      "keyPoints": [
+        "Small size, varied diet and flight may have helped birds survive",
+        "No single reason is certain"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-birds",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-volcano",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The answer probably lies in a combination of small size, a varied diet and the ability to fly.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "their small size, the fact they can eat a lot of different foods and their ability to fly",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The museum says the answer 'probably' lies in a combination of things, so it is not settled.",
+          "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+          "checked": true,
+          "quote": "The answer probably lies in a combination of things",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

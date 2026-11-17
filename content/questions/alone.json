@@ -1,0 +1,287 @@
+{
+  "_note": "Places for the alone question, written and fact-checked on 2026-11-17.",
+  "id": "alone",
+  "island": {
+    "text": "No one knows for sure. Scientists still argue over what life even is, and over where else it might be hiding. Some have listened for a call from the sky, and some have wondered about oceans under ice. Look around, and follow whatever catches your eye.",
+    "place": "The Keep"
+  },
+  "places": [
+    {
+      "id": "alone-nasa-life",
+      "word": "we",
+      "title": "What NASA calls life",
+      "place": "A NASA astrobiology lab, today",
+      "tease": "Can anyone say exactly what life is?",
+      "card": "Before NASA can search for life elsewhere, it needs a working idea of what to look for. Its definition says life is a self-sustaining chemical system capable of Darwinian evolution. That is one working answer, not the last word. The same NASA page notes that for generations the definition of life has eluded scientists and philosophers.",
+      "keyPoints": [
+        "NASA's definition: a self-sustaining chemical system capable of Darwinian evolution",
+        "Scientists and philosophers have never settled on one definition"
+      ],
+      "doors": [
+        {
+          "to": "alone-viruses",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-ozma",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "NASA's working definition of life is a self-sustaining chemical system capable of Darwinian evolution.",
+          "source": "https://astrobiology.nasa.gov/research/life-detection/about/",
+          "checked": true,
+          "quote": "Life is a self-sustaining chemical system capable of Darwinian evolution",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The definition of life has long eluded scientists and philosophers.",
+          "source": "https://astrobiology.nasa.gov/research/life-detection/about/",
+          "checked": true,
+          "quote": "For generations the definition of life has eluded scientists and philosophers.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-viruses",
+      "word": "we",
+      "title": "The edge of life",
+      "place": "Inside a human cell, today",
+      "tease": "Is a virus alive?",
+      "card": "A virus carries genes, but it cannot copy itself on its own. Outside a host cell it cannot naturally reproduce. So is it alive? Scientists disagree. Some call viruses a form of life, and others call them organic structures that interact with living organisms. If we cannot settle this on Earth, how would we judge a stranger from space?",
+      "keyPoints": [
+        "Viruses cannot naturally reproduce outside a host cell",
+        "Scientists differ on whether viruses are a form of life"
+      ],
+      "doors": [
+        {
+          "to": "alone-nasa-life",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-europa",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Viruses cannot naturally reproduce outside a host cell.",
+          "source": "https://en.wikipedia.org/wiki/Virus",
+          "checked": true,
+          "quote": "They therefore cannot naturally reproduce outside a host cell",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Scientists disagree on whether viruses count as life.",
+          "source": "https://en.wikipedia.org/wiki/Virus",
+          "checked": true,
+          "quote": "Scientific opinions differ on whether viruses are a form of life or organic structures that interact with living organisms.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-ozma",
+      "word": "alone",
+      "title": "Project Ozma",
+      "place": "Green Bank, West Virginia, 1960",
+      "tease": "Who did Frank Drake try to call?",
+      "card": "In 1960 the astronomer Frank Drake aimed an 85-foot radio dish at two nearby Sun-like stars, Tau Ceti and Epsilon Eridani. He listened on and off for about 150 hours over four months, hoping for a message. He found nothing recognisable. One false alarm turned out to be a high-flying aircraft.",
+      "keyPoints": [
+        "Drake listened to Tau Ceti and Epsilon Eridani in 1960",
+        "He heard no recognisable signals"
+      ],
+      "doors": [
+        {
+          "to": "alone-wow",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-nasa-life",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Drake used an 85-foot radio telescope to examine Tau Ceti and Epsilon Eridani, two nearby Sun-like stars.",
+          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "checked": true,
+          "quote": "Drake used a radio telescope with a diameter of 85 feet (26 m) to examine the stars Tau Ceti and Epsilon Eridani",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The project began in 1960 at the National Radio Astronomy Observatory in Green Bank, West Virginia.",
+          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "checked": true,
+          "quote": "started in 1960 by Cornell University astronomer Frank Drake, at the National Radio Astronomy Observatory, Green Bank at Green Bank, West Virginia",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "About 150 hours of observation over four months found no recognisable signals.",
+          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "checked": true,
+          "quote": "Some 150 hours of intermittent observation during a four-month period detected no recognizable signals.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A false signal on April 8, 1960 came from a high-flying aircraft.",
+          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "checked": true,
+          "quote": "it was determined to have originated from a high-flying aircraft",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-wow",
+      "word": "alone",
+      "title": "The Wow! signal",
+      "place": "Delaware, Ohio, 1977",
+      "tease": "What did Big Ear hear for 72 seconds?",
+      "card": "On 15 August 1977, Ohio State's Big Ear radio telescope caught a strong, narrow radio signal. Days later astronomer Jerry Ehman spotted it in the printout and wrote \"Wow!\" beside it. It lasted 72 seconds. It has never been heard again, and no one has confirmed what made it.",
+      "keyPoints": [
+        "Big Ear detected a strong radio signal on 15 August 1977",
+        "It has never recurred and no explanation is confirmed"
+      ],
+      "doors": [
+        {
+          "to": "alone-ozma",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-zone",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Ohio State's Big Ear telescope detected the signal on August 15, 1977.",
+          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "checked": true,
+          "quote": "detected on August 15, 1977, by Ohio State University's Big Ear radio telescope",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Ehman wrote \"Wow!\" beside the reading, which gave the signal its name.",
+          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "checked": true,
+          "quote": "wrote the comment \"Wow!\" beside it, leading to the event's widely used name",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The signal lasted the full 72-second observing window.",
+          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "checked": true,
+          "quote": "The entire signal sequence lasted for the full 72-second window",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The signal has never recurred and no explanation has been confirmed.",
+          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "checked": true,
+          "quote": "the signal has never recurred, and no explanation, terrestrial or otherwise, has been confirmed",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-europa",
+      "word": "universe",
+      "title": "The sea under Europa",
+      "place": "Jupiter's moon Europa, today",
+      "tease": "Could an ocean hide beneath the ice?",
+      "card": "Jupiter's moon Europa has a young, smooth, icy surface. One idea is that it sits on top of a water ocean. A leading model says heat from tidal flexing keeps that water liquid. Sea salt from below may even coat some surface features. Europa could conceivably harbor life, though no one knows.",
+      "keyPoints": [
+        "Europa's surface may cover a subsurface ocean",
+        "Tidal flexing may keep the water liquid"
+      ],
+      "doors": [
+        {
+          "to": "alone-zone",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-viruses",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Europa's smooth, young surface is explained by an ocean beneath it that could conceivably harbor life.",
+          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "checked": true,
+          "quote": "The apparent youth and smoothness of the surface is due to a water ocean beneath the surface, which could conceivably harbor extraterrestrial life.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The predominant model says tidal flexing heat keeps the ocean liquid.",
+          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "checked": true,
+          "quote": "The predominant model suggests that heat from tidal flexing causes the ocean to remain liquid",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Sea salt from the subsurface ocean may coat some features on Europa.",
+          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "checked": true,
+          "quote": "Sea salt from a subsurface ocean may be coating some geological features on Europa",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-zone",
+      "word": "universe",
+      "title": "The Goldilocks zone",
+      "place": "Around a distant red dwarf star",
+      "tease": "Where around a star could water pool?",
+      "card": "Liquid water is essential for life as we know it, so astronomers begin with the habitable zone. That is the distance from a star where planets could hold liquid water. Near small red dwarf stars the zone sits close in, where flares might sterilize planets. And life might be nothing like Earth's.",
+      "keyPoints": [
+        "The habitable zone is where a planet could have liquid water",
+        "Life elsewhere might be like nothing on Earth"
+      ],
+      "doors": [
+        {
+          "to": "alone-europa",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-wow",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The habitable zone is the distance from a star where liquid water could exist on planets' surfaces.",
+          "source": "https://science.nasa.gov/exoplanets/habitable-zone/",
+          "checked": true,
+          "quote": "the distance from a star at which liquid water could exist on orbiting planets",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Liquid water is essential for life as we know it.",
+          "source": "https://science.nasa.gov/exoplanets/habitable-zone/",
+          "checked": true,
+          "quote": "liquid water being essential for life as we know it",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Flares from red dwarfs could sterilize closely orbiting planets.",
+          "source": "https://science.nasa.gov/exoplanets/habitable-zone/",
+          "checked": true,
+          "quote": "These could sterilize closely orbiting planets where life had only begun to get a toehold.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Life elsewhere might be like nothing on Earth.",
+          "source": "https://science.nasa.gov/exoplanets/habitable-zone/",
+          "checked": true,
+          "quote": "Life on other planets might be like nothing on Earth",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "_note": "Places for the writing question, written and fact-checked on 2026-11-17.",
+  "id": "writing",
+  "island": {
+    "text": "No one knows for sure. Writing was invented more than once, and scholars still argue about where, when and why it began. Look around, follow whatever catches your eye, and notice what the oldest signs were used for and how pictures turned into letters.",
+    "place": "The Scriptorium"
+  },
+  "places": [
+    {
+      "id": "writing-beer",
+      "word": "Why",
+      "title": "Counting beer for workers",
+      "place": "Uruk, Mesopotamia, about 3100 BC",
+      "tease": "Was early writing just bookkeeping?",
+      "card": "Some of the earliest writing we have is not a poem or a prayer. It is a clay tablet from southern Iraq, made around 3100 BC, that records beer handed out to workers as their daily rations. It is not an alphabet. Hundreds of different signs stand for goods, animals, places, jobs and numbers.",
+      "keyPoints": [
+        "One of the earliest writing tablets records beer rations for workers",
+        "Early signs stood for goods, animals, jobs and numbers, not letters"
+      ],
+      "doors": [
+        {
+          "to": "writing-tokens",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-oracle",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A clay tablet made around 3100–3000 BC in southern Iraq records beer given to workers as daily rations.",
+          "source": "https://artsandculture.google.com/asset/the-first-writing-counting-beer-for-the-workers/fgF9ioy89DC2Uw",
+          "checked": true,
+          "quote": "The text records beer given to workers as part of their daily rations.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "This early writing is not an alphabet; hundreds of signs stand for goods, animals, places, jobs and numbers.",
+          "source": "https://artsandculture.google.com/asset/the-first-writing-counting-beer-for-the-workers/fgF9ioy89DC2Uw",
+          "checked": true,
+          "quote": "Instead hundreds of different characters represent goods, animals, places or jobs, as well as numbers",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-tokens",
+      "word": "Why",
+      "title": "Clay tokens before tablets",
+      "place": "Southern Mesopotamia, before 3000 BC",
+      "tease": "Did little clay tokens come before writing?",
+      "card": "Before tablets, people in southern Mesopotamia used small clay tokens to track and trade goods. In 1977 the archaeologist Denise Schmandt-Besserat proposed that these tokens led to cuneiform writing. It is a tidy story, but no one is sure it is true. Many researchers who study writing systems still contest it.",
+      "keyPoints": [
+        "In 1977 Schmandt-Besserat linked clay tokens to the start of cuneiform",
+        "Many writing researchers contest the link"
+      ],
+      "doors": [
+        {
+          "to": "writing-beer",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-sounds",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In 1977 Denise Schmandt-Besserat proposed that cuneiform developed from clay tokens used to track and exchange commodities.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "proposed a theory that linked the development of cuneiform to a system of clay tokens used to track and exchange commodities",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The token theory is widely contested by researchers of writing systems.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "The theory is widely contested among researchers of writing systems",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-oracle",
+      "word": "people",
+      "title": "Questions for the ancestors",
+      "place": "Shang China, about 1200 BC",
+      "tease": "What did a king ask the dead?",
+      "card": "In Shang China, a king asked a question and a diviner heated a prepared ox bone or tortoise shell until it cracked. The cracks gave the answer, and the question was often carved beside them. The king asked about everything from weather to hunts and battles. These carvings are the oldest known Chinese characters.",
+      "keyPoints": [
+        "Shang kings asked ancestors questions on heated bones and shells",
+        "The earliest known Chinese characters are carved on such bones"
+      ],
+      "doors": [
+        {
+          "to": "writing-egypt",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-beer",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The king asked about subjects from the weather to births, hunts and battles, and questions and answers were often recorded on the bone.",
+          "source": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-object/inscribed-tortoise-shell-oracle-bone/",
+          "checked": true,
+          "quote": "The king asked about everything, from the weather to the outcome of births, hunts, and battles.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The earliest attested Chinese characters are inscriptions on oracle bones and bronze vessels of the Late Shang period.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "The earliest attested Chinese characters comprise the body of inscriptions on oracle bones and bronze vessels dating to the Late Shang period",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Written Chinese is considered an independent development, with no evidence of contact with Near Eastern literate civilizations.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "written Chinese is considered to be an independent development.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-egypt",
+      "word": "people",
+      "title": "Egypt's open question",
+      "place": "Abydos, Egypt, about 3300 BC",
+      "tease": "Did Egypt invent writing on its own?",
+      "card": "At Abydos in Egypt, symbols were inscribed between 3400 and 3200 BC, close to the time of Mesopotamia's earliest tablets. Did Egyptians learn the idea of writing from Sumer, or invent it themselves? Scholars point to early differences between the two systems. Even so, experts say no one has settled exactly where hieroglyphs came from.",
+      "keyPoints": [
+        "Early symbols at Abydos date to about 3400–3200 BC",
+        "Experts have not settled where hieroglyphs came from"
+      ],
+      "doors": [
+        {
+          "to": "writing-oracle",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-tokens",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Symbols inscribed between 3400 and 3200 BC were found at Abydos.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "symbols inscribed between 3400 and 3200 BC were discovered at Abydos",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Scholars cite early differences in structure and style as a reason the Egyptian and Sumerian systems developed independently.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "in structure and style",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "No definitive determination has been made about where hieroglyphs came from.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "no definitive determination has been made as to the origin of hieroglyphics in ancient Egypt.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-sounds",
+      "word": "writing",
+      "title": "Pictures that say sounds",
+      "place": "Sumer, about 2800 BC",
+      "tease": "How can a picture stand for a sound?",
+      "card": "At first a picture of a thing meant that thing. Around 2800 BC in Sumer, some picture signs began to be used for their sound instead. That let scribes write personal names and abstract ideas that are hard to draw. Over time the number of signs shrank from some 1,500 to some 600, and writing followed speech more closely.",
+      "keyPoints": [
+        "Around 2800 BC some picture signs began to stand for sounds",
+        "That made names and abstract ideas writable"
+      ],
+      "doors": [
+        {
+          "to": "writing-ox",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-egypt",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "About 2800 BC some pictographic signs began to be used for their sound value, which allowed writing of abstract ideas and personal names.",
+          "source": "https://en.wikipedia.org/wiki/Cuneiform",
+          "checked": true,
+          "quote": "About 2800 BC some pictographic elements started to be used for their phonetic syllabic value",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The sign inventory shrank from some 1,500 to some 600 signs.",
+          "source": "https://en.wikipedia.org/wiki/Cuneiform",
+          "checked": true,
+          "quote": "The sign inventory was reduced from some 1,500 signs to some 600 signs",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-ox",
+      "word": "writing",
+      "title": "An ox becomes A",
+      "place": "Sinai Peninsula, about 1800 BC",
+      "tease": "Is the letter A really an ox?",
+      "card": "Our letter A began as a picture. Workers in the Sinai Peninsula, around 1800 BC, made the first alphabetic writing, borrowing ideas from Egyptian hieroglyphs. Their sign for the sound at the start of the word for ox is believed to come from an ox's head. Turned and tidied over centuries, it became Greek alpha and then our A.",
+      "keyPoints": [
+        "The first alphabet was made by workers in Sinai around 1800 BC",
+        "The letter A is believed to come from an ox head"
+      ],
+      "doors": [
+        {
+          "to": "writing-sounds",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-oracle",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The first alphabetic writing was developed by workers in the Sinai Peninsula around 1800 BC.",
+          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "checked": true,
+          "quote": "The first alphabetic writing was developed by workers in the Sinai Peninsula to write West Semitic languages c. 1800 BC",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Aleph, the ancestor of A, is believed to derive from an Egyptian hieroglyph of an ox's head.",
+          "source": "https://en.wikipedia.org/wiki/Aleph",
+          "checked": true,
+          "quote": "These letters are believed to have derived from an Egyptian hieroglyph depicting the head of an ox",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Phoenician letter gave rise to Greek alpha and hence Latin A.",
+          "source": "https://en.wikipedia.org/wiki/Aleph",
+          "checked": true,
+          "quote": "The Phoenician variant gave rise to the Greek alpha",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}
