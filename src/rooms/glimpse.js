@@ -7,8 +7,26 @@ const loader = new THREE.TextureLoader();
 let px = 0, py = 0; // the pointer, -1 to 1
 window.addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; });
 
+// a real artwork set into a frame's empty space, letterboxed to keep its shape: rect is x, y, width, height in frame pixels
+const INSET = { nightmare: { src: 'assets/glimpse/nightmare-painting.jpg', rect: [842, 324, 240, 380] } };
+const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function frameTexture(id) {
+  const src = `assets/glimpse/glimpse-${id}.jpg`, inset = INSET[id];
+  if (!inset) { const t = loader.load(src); t.encoding = THREE.sRGBEncoding; return t; }
+  const c = document.createElement('canvas'); c.width = 1920; c.height = 1045;
+  const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+  Promise.all([img(src), img(inset.src)]).then(([frame, art]) => {
+    const g = c.getContext('2d'), [x, y, w, h] = inset.rect, k = Math.min(w / art.width, h / art.height), aw = art.width * k, ah = art.height * k;
+    g.drawImage(frame, 0, 0, 1920, 1045);
+    g.fillStyle = '#0d0b14'; g.fillRect(x, y, w, h); // the bars
+    g.drawImage(art, x + (w - aw) / 2, y + (h - ah) / 2, aw, ah);
+    tex.needsUpdate = true;
+  }).catch(() => {});
+  return tex;
+}
+
 export function build(g, id) {
-  const tex = loader.load(`assets/glimpse/glimpse-${id}.jpg`); tex.encoding = THREE.sRGBEncoding;
+  const tex = frameTexture(id);
   // 8 m away, a little larger than the view, so it can move without showing its edges (frames are 1920 x 1045)
   const D = 8, H = 11.4, Wd = H * (1920 / 1045);
   const plane = put(g, new THREE.PlaneGeometry(Wd, H), wBasic(0xffffff, { map: tex, toneMapped: false, fog: false }), 0, 1.6, -D);
