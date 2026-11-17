@@ -275,7 +275,7 @@ async function nav(p) {
   must(/^Why: /.test(await p.textContent('#qOpens')), 'hovering a door does not show its question');
   await p.click('#qText .door:nth-of-type(2)');
   const under = await p.$$eval('#qWorlds .thread', (b) => b.map((x) => x.dataset.to));
-  must(under.join() === 'rem,paralysis', `worlds under "we" are ${under}`);
+  must(under.join() === 'rem,paralysis,cats,babies,blind', `worlds under "we" are ${under}`);
   await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p);
   let c = await cur(); must(c.id === 'rem' && c.path === 'root>rem' && c.depth === 'Depth 1', JSON.stringify(c));
   await p.click('#wcText .link:has-text("still")'); await settle(p);

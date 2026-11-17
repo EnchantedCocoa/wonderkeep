@@ -29,8 +29,11 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Hole and island removed; question words are doors in the hall; one Back, Home is the hall
 - [x] Outward-only threads and objects; Surface when a room has none
 - [x] `src/map.js` on M (mute moves to N); seen, reachable, dark; trail line; screen-reader list
-- [ ] Glimpse tier and `src/rooms/glimpse.js` (frames from B are in `assets/glimpse/`; cards in `content/glimpses.json`)
-- [ ] Fact-check every open and new claim; quote and date beside each; list for B
+- [x] Glimpse tier and `src/rooms/glimpse.js` (frames from B are in `assets/glimpse/`; cards in `content/glimpses.json`)
+  - [ ] The Fuseli painting in the Nightmare gallery's empty frame (the frame is portrait, the painting landscape: B to decide)
+  - [ ] Shorten the five converted glimpse cards (paralysis, nightmare, surreal, threat, temples) to 40–60 words; they are still 80–140
+  - [ ] Sound palettes for the six new glimpses (they use the hall's for now)
+- [x] Fact-check every open and new claim; quote and date beside each; list for B (done Nov 16, in the plan doc's third tab)
 - [x] Tests: reachability, no door to a seen place, always a next step, map states (glimpse word counts wait for 2d)
 
 ## Step 3. Trail as palace (1.5)

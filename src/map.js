@@ -34,11 +34,13 @@ function pick(id) {
 }
 export function renderMap() {
   const svg = $('#mapSvg'); svg.textContent = '';
-  const pos = { root: [450, 64] }, colX = DOORS.map((_, k) => 150 + k * 300);
+  // rows close up when a word has many places, so the tallest column still fits
+  const rows = Math.max(...DOORS.map((d) => worldsUnder(d.word).length)), gap = Math.min(80, 360 / Math.max(1, rows - 1));
+  const pos = { root: [450, 64] }, colX = DOORS.map((_, k) => 50 + k * 300); // each node sits at the left of its column, its label beside it
   svg.append(svgEl('text', { x: 450, y: 46, 'text-anchor': 'middle', class: 'q' }, QUESTION));
   DOORS.forEach((d, k) => {
-    svg.append(svgEl('text', { x: colX[k], y: 110, 'text-anchor': 'middle', class: 'word' }, d.word));
-    worldsUnder(d.word).forEach((w, j) => { pos[w.id] = [colX[k], 160 + j * 96]; });
+    svg.append(svgEl('text', { x: colX[k] - 14, y: 120, class: 'word' }, d.word));
+    worldsUnder(d.word).forEach((w, j) => { pos[w.id] = [colX[k], 165 + j * gap]; });
   });
   // the trail, in the order you went
   const pts = state.trail.filter((id) => pos[id]).map((id) => pos[id].join(',')).join(' ');
@@ -49,9 +51,10 @@ export function renderMap() {
     worldsUnder(d.word).forEach((w) => {
       const s = nodeState(w.id), [x, y] = pos[w.id], cur = w.id === state.current, label = s === 'seen' ? NODES[w.id].title : w.tease;
       const g = svgEl('g', { class: `node ${s}${cur ? ' current' : ''}${opts.suggest === w.id ? ' suggest' : ''}`, tabindex: '0', 'data-id': w.id, 'data-state': s });
-      if (cur) g.append(svgEl('circle', { cx: x, cy: y, r: 24, class: 'ring' }));
-      g.append(svgEl('circle', { cx: x, cy: y, r: 15 }));
-      wrap(label, 30).forEach((l, i) => g.append(svgEl('text', { x, y: y + 36 + i * 17, 'text-anchor': 'middle', class: 'lab' }, l)));
+      if (cur) g.append(svgEl('circle', { cx: x, cy: y, r: 21, class: 'ring' }));
+      g.append(svgEl('circle', { cx: x, cy: y, r: 13 }));
+      const lines = wrap(label, 30);
+      lines.forEach((l, i) => g.append(svgEl('text', { x: x + 26, y: y + 5 + (i - (lines.length - 1) / 2) * 17, class: 'lab' }, l)));
       g.addEventListener('click', () => pick(w.id));
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(w.id); } });
       svg.append(g);

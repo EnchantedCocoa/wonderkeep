@@ -33,3 +33,7 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
   - Entering the hall always sets `current` to `root`, so a reload opens in the hall rather than "inside" the last place.
   - The map is off during the recall walk and the intro, because it would show seen places' names.
   - The purple light at the hall's centre stayed; the hole's rim, well, vortex and motes went. The floor inlay is now a medallion.
+- 2026-11-17. Step 2d built: 15 places. `content.js` loads `glimpses.json` and gives each new glimpse the same shape as a dream.json place. Every glimpse, new or converted, renders as its painted frame through `src/rooms/glimpse.js` (a large plane that drifts slowly and leans with the pointer, still with reduced motion). The five converted rooms keep their 3D scene files, so any can be promoted back to a hero room by changing its `tier`.
+  - Six threads in dream.json that pointed at unbuilt places (cats, babies, wishes, overnight, sparks, blind) are now live doors.
+  - The map puts labels beside the nodes, so six places fit under one word.
+  - Not done, for B: the Nightmare frame's empty frame is portrait and Fuseli's painting is landscape, so it would need a hard crop or a letterbox, or a new frame with a landscape space. The converted cards are still 80–140 words, against the plan's 40–60 for glimpses; `check-content` applies the 40–60 rule to new glimpses only. New glimpses play the hall's sound palette. The "Why do we forget?" edge card still needs a source.

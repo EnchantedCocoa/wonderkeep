@@ -1,6 +1,6 @@
 // 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
 import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
-import { NODES, PLACES, threadTo, threadsOf } from './content.js';
+import { NODES, PLACES, WORLD, threadTo, threadsOf } from './content.js';
 import { isKept, isSeen, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
@@ -29,11 +29,12 @@ function clearWorld() {
 }
 // rooms load on demand; the scene is built in one go once the module is here
 async function buildWorld(id) {
-  const mod = await import('./rooms/' + id + '.js');
+  // a glimpse is a painted frame; the five rooms that became glimpses keep their 3D scene files for later
+  const glimpse = WORLD[id] && WORLD[id].tier === 'glimpse', mod = await import(glimpse ? './rooms/glimpse.js' : './rooms/' + id + '.js');
   clearWorld();
   setW({ id, updates: [], portals: [], hint: false, look: v3(0, 1.5, -6) });
   setRNG(seeded(id));
-  const out = mod.build(world) || {};
+  const out = mod.build(world, id) || {};
   setRNG(Math.random);
   if (out.look) W.look = out.look;
   wisps(world);

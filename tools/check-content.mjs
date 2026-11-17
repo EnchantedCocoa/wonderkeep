@@ -57,5 +57,27 @@ for (const w of dream) {
   }
   for (const k of w.keyPoints || []) if (!(w.claims[k.claim] && w.claims[k.claim].checked)) e(`key point "${k.text}" has no checked claim`);
 }
-console.log(`content: ${dream.length} worlds, ${dream.flatMap((w) => w.claims).length} claims, ${unchecked} unchecked`);
+// new glimpses (content/glimpses.json): a 40-60 word card, 1-2 key points, 1-2 doors to real places, checked claims with sources, and a frame
+const glimpses = read('glimpses.json').glimpses, places = new Set([...dream.map((w) => w.id), ...glimpses.map((g) => g.id)]);
+const wordOf = Object.fromEntries([...dream.map((w) => [w.id, w.word]), ...glimpses.map((g) => [g.id, g.word])]);
+for (const g of glimpses) {
+  const e = (m) => errors.push(`${g.id}: ${m}`);
+  if (places.has(g.id) && dream.some((w) => w.id === g.id)) e('is both a glimpse and a dream.json world');
+  if (!doorWords.includes(g.word)) e(`word ${g.word} is not a door word`);
+  if (!info[g.id] || info[g.id].door !== g.word) e('not listed under its word in questions.json');
+  const n = words(g.card); if (n < 40 || n > 60) e(`glimpse card is ${n} words`);
+  if (g.keyPoints.length < 1 || g.keyPoints.length > 2) e(`${g.keyPoints.length} key points`);
+  if (g.doors.length < 1 || g.doors.length > 2) e(`${g.doors.length} doors`);
+  for (const d of g.doors) {
+    if (!places.has(d.to)) e(`door to ${d.to}, which is not a place`);
+    else if ((wordOf[d.to] === g.word) !== (d.type !== 'leap')) e(`door to ${d.to} can't be ${d.type}`);
+  }
+  if (!g.claims.length || g.claims.some((c) => !c.checked || !c.source)) e('every claim needs a source and checked: true');
+  if (!words(g.tease) || words(g.tease) >= 12 || !g.tease.endsWith('?')) e(`teaser "${g.tease}" must be a question under 12 words`);
+}
+// every glimpse, new or converted, needs its painted frame
+for (const id of [...glimpses.map((g) => g.id), ...dream.filter((w) => w.tier === 'glimpse').map((w) => w.id)]) {
+  if (!fs.existsSync(path.join(root, 'assets/glimpse', `glimpse-${id}.jpg`))) errors.push(`${id}: no frame at assets/glimpse/glimpse-${id}.jpg`);
+}
+console.log(`content: ${dream.length} worlds and ${glimpses.length} glimpses,`, `${dream.flatMap((w) => w.claims).length + glimpses.flatMap((g) => g.claims).length} claims,`, `${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
