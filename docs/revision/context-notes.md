@@ -53,3 +53,10 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Instead the drawn sleeper's head turns 0.75 rad toward the room (`turnHead` option), so the face shows from the player's spot.
 - Face features sit on the head's ellipsoid (`surf`): curved lash lines for shut eyes, arched brows, a nose ridge and tip, a soft mouth line, light cheeks. Skin emissive cut from 0.6 to 0.25 so the lamp no longer washes the face white.
 - Second pass (B: "both look terrible"): the small 3D face parts and EEG bumps broke up into specks under the paint look's ink pass. The head is now one smooth sphere with a painted canvas face (`faceTex` in `world-objects.js`): hair, brows, shut-eye lash lines, nose shading, mouth, and optional electrodes (`electrodes: true`). Darting eyes repaint the lid shading via `bed.look(v)`. The face texture is also its own emissive map at 0.3, so it reads even with the lamp behind the head.
+
+## Nov 17: step 1 finished
+- B picked **film**. It is the default; `?look=paint` keeps the painted look, untuned. The "paint smears small text" item is dropped with it.
+- Depth of field: r128 `BokehPass`, focus eased toward the distance to the room's look point, aperture 0.0016, max blur 0.005. r128's pass does not swap buffers, so `needsSwap = true` is set or later passes would read the unblurred image.
+- Quality tiers in `post.js`: high (DOF, bloom, pixel ratio up to 2), medium (no DOF, up to 1.5), low (no post, 1x, shadows redrawn twice a second). Drops one tier after frames average over 33 ms for 2 s; never climbs back, to avoid flicker. `?quality=` pins a tier. The swiftshader screenshots use `?quality=high`, or they drop to low.
+- Found while doing it: EffectComposer took the renderer's pixel ratio on top of the device pixels `sizePost` already passes, so retina screens rendered post at 4x the pixels. `composer.setPixelRatio(1)` fixes it.
+- `docs/style.md` written: look, light, objects, quality, text in the scene.

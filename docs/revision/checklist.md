@@ -19,10 +19,10 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion (both logged; no room has an interaction yet, step 1 adds the first)
 
 ## Step 1. Render pipeline and REM slice (1.5)
-- [ ] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md` (GLTFLoader via `src/assets.js` `swapIn`, 3 REM models credited; other rooms still boxes)
-- [ ] `src/post.js`: bloom, vignette, grain, depth of field, ink-edge pass; off in XR
-- [ ] Quality tiers that drop by themselves above 33 ms a frame
-- [ ] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md` (first comparison shown Nov 17 on the box-built room; CC0 bed, nightstand and lamp from Poly Haven in since Nov 17; `?models=off` shows the boxes)
+- [x] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md` (GLTFLoader via `src/assets.js` `swapIn`, 3 REM models credited; the hero rooms in step 4 get theirs then)
+- [x] `src/post.js`: bloom, vignette, grain, depth of field, ink-edge pass; off in XR
+- [x] Quality tiers that drop by themselves above 33 ms a frame (high, medium, low; `?quality=` pins one)
+- [x] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md` (B picked film on Nov 17) (first comparison shown Nov 17 on the box-built room; CC0 bed, nightstand and lamp from Poly Haven in since Nov 17; `?models=off` shows the boxes)
 - [x] REM interaction: move the clock through the night; smoke test drives it (drag the wall clock's hand, or the slider by keyboard; the monitor, a night bar and the sleeper's eyes follow)
 
 ## Step 2. Journey, map, glimpses (2)
