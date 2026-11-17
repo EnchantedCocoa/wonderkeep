@@ -84,3 +84,10 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - `CLAUDE.md`, `docs/plan.md` (a "Revision of Nov 15" section) and `docs/done.md` (new revision checklists in place of the old Keep and recall ones) updated.
 - Reading text in panels, the hint line and the status line went from 15.5 px to 18 px, the plan's minimum. The hint line now sizes to its content up to 880 px and sits 100 px up, so it no longer wraps into the status line. Contrast of the room panels measured 6.9:1 or better. Still small: the Kept panel (14 px), buttons (14 px), tooltips.
 - Not doable here: the older-laptop run, GitHub Pages (needs a repo name from B and a push).
+
+## Nov 17: the hall restyled after the intro paintings
+- The warm sandstone hall is now the moonlit violet-grey arcade of `intro-3-hall.jpg`: one round arch per bay (16 doorway bays and 3 behind the entrance), piers between, a ledge, small arched windows mirrored about the view in, two moon beams from the windows at ±28°, dome ribs, and a blue dome with painted four-point stars in place of the 2600-star field.
+- Walls are cut stone blocks with dark joints. The floor is moonlit stone with dust drifts, ink joints, a quieter inlay and a line of footprints from the entrance to the middle.
+- Each bay without a kept place holds a dust cloth; keeping a place lifts its cloth and the doorway stands in that arch. One candle on a stand right of the view in flickers and follows the intro's hall dimming.
+- Light: hemisphere 0.7, a cool moon directional light, the warm top light cut to 0.35, the second warm light removed.
+- The 3D intro props (lantern, pedestal, chair, cloth spots) were already gone since 3c66acc; nothing else from the old 3D intro is left in `hook.js` or `palace-scene.js`.

@@ -1,10 +1,10 @@
-// The Keep's hall: floor, walls, the hole, the lantern route, and a doorway for each kept place; plus the shared world group
+// The Keep's hall, styled after the intro's paintings: a moonlit round arcade, the lantern route, a doorway for each kept place; plus the shared world group
 import { FONT_DISPLAY, FONT_UI } from './env.js';
 import { NODES, QUESTION } from './content.js';
 import { state } from './store.js';
 import { bearingPos, makeCanvas, rad, speckle, wrapLines } from './helpers.js';
 import { scene, texFrom } from './renderer.js';
-import { dotTexture, glowTexture, questionTex } from './textures.js';
+import { dotTexture, glowTexture, makeGlow, questionTex } from './textures.js';
 
 /* ------------------------------------------------------------------ geometry helpers */
 export function archFrameShape(wi, hi, t) {
@@ -20,16 +20,24 @@ export const R = 6.8, WALL_H = 5.0, HOLE_R = 1.25;
 export const DOOR_B = Array.from({ length: 16 }, (_, i) => -140 + (i * 280) / 15), DOOR_R = R - 0.4;
 export const palace = new THREE.Group(); scene.add(palace);
 export const palacePick = [];
-const stoneMat = new THREE.MeshStandardMaterial({ color: 0xd6c9ae, roughness: 0.88, metalness: 0 });
+export const palaceUpdates = []; // per-frame updates for things in the hall
+const stoneMat = new THREE.MeshStandardMaterial({ color: 0x8a87a6, roughness: 0.88, metalness: 0 });
 
 export function floorTexture() {
   const W = 2048, c = makeCanvas(W, W), g = c.getContext('2d'), cx = W / 2, cy = W / 2, s = W / 2 / R;
+  // moonlit stone, as in the intro's paintings: pale violet in the middle, darker toward the walls
   const grd = g.createRadialGradient(cx, cy, HOLE_R * s, cx, cy, R * s);
-  grd.addColorStop(0, '#d8c9aa'); grd.addColorStop(0.55, '#c3b190'); grd.addColorStop(1, '#8f7e62');
+  grd.addColorStop(0, '#9a97b2'); grd.addColorStop(0.5, '#7f7b9a'); grd.addColorStop(1, '#4a4766');
   g.fillStyle = grd; g.fillRect(0, 0, W, W);
-  speckle(g, W, W, 70000, 'rgba(90,70,40,', 'rgba(255,250,235,', 0.07);
+  // soft drifts of dust, lighter, as if the moon lay on them
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() * Math.PI * 2, rr = Math.random() * R * 0.85 * s, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr, r = (40 + Math.random() * 160);
+    const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, Math.random() < 0.6 ? 'rgba(220,215,240,.10)' : 'rgba(40,34,70,.10)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  speckle(g, W, W, 70000, 'rgba(30,24,60,', 'rgba(235,230,255,', 0.08);
   const rings = [HOLE_R + 0.06, 1.95, 2.9, 3.75, 4.6, 5.45, 6.2, R];
-  g.lineWidth = 3; g.strokeStyle = 'rgba(112,94,66,.42)';
+  g.lineWidth = 3.5; g.strokeStyle = 'rgba(28,22,52,.55)'; // dark joints, like the paintings' ink lines
   rings.forEach((r) => { g.beginPath(); g.arc(cx, cy, r * s, 0, Math.PI * 2); g.stroke(); });
   for (let k = 3; k < rings.length; k++) {
     const r0 = rings[k - 1], r1 = rings[k], n = Math.round((2 * Math.PI * ((r0 + r1) / 2)) / 1.15), off = (k % 2) * 0.5;
@@ -43,7 +51,14 @@ export function floorTexture() {
   for (let j = 0; j < n; j++) {
     const a0 = (j / n) * Math.PI * 2, a1 = ((j + 1) / n) * Math.PI * 2;
     g.beginPath(); g.arc(cx, cy, b1 * s, a0, a1); g.arc(cx, cy, b0 * s, a1, a0, true); g.closePath();
-    g.fillStyle = j % 2 ? 'rgba(109,74,126,.62)' : 'rgba(205,160,80,.5)'; g.fill();
+    g.fillStyle = j % 2 ? 'rgba(70,56,104,.38)' : 'rgba(186,158,108,.22)'; g.fill();
+  }
+  // footprints in the dust, from the entrance to the middle: someone has been here
+  for (let k = 0; k < 18; k++) {
+    const side = k % 2 ? 1 : -1, y = cy + (R * 0.96 - k * 0.26) * s, x = cx + side * 0.08 * s + Math.sin(k * 0.7) * 5;
+    if (y < cy + 2.0 * s) break;
+    g.save(); g.translate(x, y); g.rotate(side * 0.08); g.fillStyle = 'rgba(38,30,66,.26)';
+    g.beginPath(); g.ellipse(0, -6, 8, 12, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(0, 13, 6, 6.5, 0, 0, Math.PI * 2); g.fill(); g.restore();
   }
   // the question, carved into the floor ring (near arc and far arc)
   const text = QUESTION;
@@ -55,35 +70,53 @@ export function floorTexture() {
     for (const ch of text) {
       const w = g.measureText(ch).width + 3, mid = th + (dir < 0 ? -w / rr / 2 : w / rr / 2);
       g.save(); g.translate(cx + Math.cos(mid) * rr, cy + Math.sin(mid) * rr); g.rotate(dir < 0 ? mid - Math.PI / 2 : mid + Math.PI / 2);
-      g.fillStyle = 'rgba(255,248,230,.55)'; g.fillText(ch, 1.5, 1.5); g.fillStyle = 'rgba(92,72,48,.92)'; g.fillText(ch, 0, 0); g.restore();
+      g.fillStyle = 'rgba(220,215,245,.45)'; g.fillText(ch, 1.5, 1.5); g.fillStyle = 'rgba(30,24,56,.9)'; g.fillText(ch, 0, 0); g.restore();
       th += dir < 0 ? -w / rr : w / rr;
     }
   };
   carve(90, -1); carve(270, 1);
   return texFrom(c);
 }
+// cut stone blocks with dark ink joints, violet-grey under moonlight (the intro's hall painting)
 export function plasterTexture() {
   const c = makeCanvas(512, 512), g = c.getContext('2d');
-  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#a99a7f'); gr.addColorStop(1, '#c2b395');
-  g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 40; i++) {
-    const x = Math.random() * 512, y = Math.random() * 512, r = 30 + Math.random() * 90, rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, Math.random() < 0.5 ? 'rgba(120,100,70,.06)' : 'rgba(255,250,235,.07)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2);
+  g.fillStyle = '#6c6988'; g.fillRect(0, 0, 512, 512);
+  const rowH = 64;
+  for (let r = 0; r < 512 / rowH; r++) {
+    const off = (r % 2) * 64;
+    for (let x = -off; x < 512; x += 128) {
+      const v = 0.9 + Math.random() * 0.2; g.fillStyle = `rgb(${Math.round(110 * v)},${Math.round(107 * v)},${Math.round(138 * v)})`;
+      g.fillRect(x + 2, r * rowH + 2, 124, rowH - 4);
+    }
   }
-  speckle(g, 512, 512, 9000, 'rgba(90,70,40,', 'rgba(255,250,235,', 0.06);
-  return texFrom(c, [10, 1]);
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * 512, y = Math.random() * 512, rr = 30 + Math.random() * 90, rg = g.createRadialGradient(x, y, 0, x, y, rr);
+    rg.addColorStop(0, Math.random() < 0.5 ? 'rgba(30,24,60,.10)' : 'rgba(220,215,245,.07)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+  }
+  g.strokeStyle = 'rgba(30,24,54,.7)'; g.lineWidth = 3;
+  for (let r = 0; r <= 512 / rowH; r++) { g.beginPath(); g.moveTo(0, r * rowH); g.lineTo(512, r * rowH); g.stroke(); }
+  for (let r = 0; r < 512 / rowH; r++) { const off = (r % 2) * 64; for (let x = -off; x <= 512; x += 128) { g.beginPath(); g.moveTo(x, r * rowH); g.lineTo(x, (r + 1) * rowH); g.stroke(); } }
+  speckle(g, 512, 512, 9000, 'rgba(30,24,60,', 'rgba(235,230,255,', 0.07);
+  return texFrom(c, [14, 2.5]);
 }
 export function skyTexture() {
   const W = 2048, H = 1024, c = makeCanvas(W, H), g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, H);
-  gr.addColorStop(0, '#0d0e29'); gr.addColorStop(0.55, '#1c1c46'); gr.addColorStop(0.86, '#3a2b5d'); gr.addColorStop(1, '#5b4064');
+  // deep blue night with a few painted four-point stars, as in the paintings (not a field of real stars)
+  gr.addColorStop(0, '#15143a'); gr.addColorStop(0.6, '#1e1c48'); gr.addColorStop(1, '#2c2858');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 2600; i++) {
-    const y = Math.pow(Math.random(), 0.8) * H * 0.93, x = Math.random() * W, r = Math.random() < 0.06 ? 1.8 + Math.random() * 1.6 : 0.5 + Math.random() * 1.1;
-    g.fillStyle = `rgba(255,${235 + Math.random() * 20},${200 + Math.random() * 55},${0.35 + Math.random() * 0.6})`;
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-    if (r > 2.4) { g.strokeStyle = 'rgba(255,240,210,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.stroke(); }
+  speckle(g, W, H, 30000, 'rgba(8,6,24,', 'rgba(120,115,180,', 0.08);
+  for (let i = 0; i < 420; i++) {
+    const y = Math.pow(Math.random(), 0.7) * H * 0.9, x = Math.random() * W;
+    g.fillStyle = `rgba(230,225,255,${0.25 + Math.random() * 0.45})`; g.beginPath(); g.arc(x, y, 0.8 + Math.random() * 1.2, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 46; i++) {
+    const y = 40 + Math.random() * H * 0.75, x = Math.random() * W, l = 7 + Math.random() * 12;
+    g.strokeStyle = 'rgba(235,225,255,.75)'; g.lineWidth = 1.6; g.beginPath();
+    g.moveTo(x - l, y); g.lineTo(x + l, y); g.moveTo(x, y - l); g.lineTo(x, y + l);
+    g.moveTo(x - l * 0.45, y - l * 0.45); g.lineTo(x + l * 0.45, y + l * 0.45); g.moveTo(x - l * 0.45, y + l * 0.45); g.lineTo(x + l * 0.45, y - l * 0.45); g.stroke();
+    g.fillStyle = '#fbf6ff'; g.beginPath(); g.arc(x, y, 1.6, 0, Math.PI * 2); g.fill();
   }
   return texFrom(c);
 }
@@ -96,9 +129,85 @@ export const dome = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 24, 0, Math.P
 dome.position.y = WALL_H; palace.add(dome);
 const cornice = new THREE.Mesh(new THREE.TorusGeometry(R - 0.08, 0.14, 8, 160), stoneMat); cornice.rotation.x = Math.PI / 2; cornice.position.y = WALL_H; palace.add(cornice);
 const skirting = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.09, 6, 160), stoneMat); skirting.rotation.x = Math.PI / 2; skirting.position.y = 0.06; palace.add(skirting);
-// two columns frame the ends of the doorway route
-const colGeo = lathe([[0, 0], [0.33, 0], [0.33, 0.12], [0.28, 0.2], [0.22, 0.3], [0.2, 0.55], [0.18, 4.5], [0.24, 4.62], [0.31, 4.74], [0.34, 4.92], [0, 4.92]], 28);
-[-152, 152].forEach((b) => { const col = new THREE.Mesh(colGeo, stoneMat); col.position.copy(bearingPos(b, R - 0.42)); palace.add(col); });
+/* ------------------------------------------------------------------ the arcade, as in the intro's hall painting */
+// one round-arched bay behind each doorway place, and three more behind the entrance; piers stand between them
+export const BAYS = [...DOOR_B, 160, 180, 200];
+const ARCH_W = 1.62, ARCH_H = 3.05, PIER_H = 2.25, ARC_R = R - 0.2;
+const archStone = new THREE.MeshStandardMaterial({ color: 0x8a87a6, roughness: 0.9 });
+const archGeo = new THREE.ExtrudeGeometry(archFrameShape(ARCH_W, ARCH_H, 0.26), { depth: 0.24, bevelEnabled: false, curveSegments: 18 });
+// the dark of each niche: an arch-shaped panel just in front of the wall, darker toward the top
+const nicheShape = (() => { const ri = ARCH_W / 2, s = new THREE.Shape(); s.moveTo(-ri, 0); s.lineTo(-ri, ARCH_H - ri); s.absarc(0, ARCH_H - ri, ri, Math.PI, 0, true); s.lineTo(ri, 0); s.lineTo(-ri, 0); return s; })();
+const nicheTex = (() => { const c = makeCanvas(64, 256), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#15122c'); gr.addColorStop(0.7, '#2c2848'); gr.addColorStop(1, '#433d60'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256); return texFrom(c); })();
+const nicheGeo = new THREE.ShapeGeometry(nicheShape, 18);
+{ // ShapeGeometry's uv is in shape units; stretch it to 0..1 so the gradient fills the arch
+  const uv = nicheGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / ARCH_W + 0.5, uv.getY(i) / ARCH_H);
+}
+const nicheMat = new THREE.MeshStandardMaterial({ map: nicheTex, roughness: 1 });
+const pierGeo = new THREE.BoxGeometry(0.5, PIER_H, 0.36), capGeo = new THREE.BoxGeometry(0.64, 0.14, 0.46), baseGeo = new THREE.BoxGeometry(0.62, 0.18, 0.44);
+const faceIn = (o) => { o.lookAt(0, o.position.y, 0); return o; };
+BAYS.forEach((b, i) => {
+  const arch = faceIn(new THREE.Mesh(archGeo, archStone)); arch.position.copy(bearingPos(b, ARC_R)); faceIn(arch); palace.add(arch);
+  const niche = faceIn(new THREE.Mesh(nicheGeo, nicheMat)); niche.position.copy(bearingPos(b, R - 0.06)); faceIn(niche); palace.add(niche);
+  const next = BAYS[(i + 1) % BAYS.length], mid = b + (((next - b + 360) % 360) / 2);
+  [[pierGeo, PIER_H / 2], [capGeo, PIER_H + 0.07], [baseGeo, 0.09]].forEach(([geo, y]) => { const m = new THREE.Mesh(geo, archStone); m.position.copy(bearingPos(mid, R - 0.2, y)); faceIn(m); palace.add(m); });
+});
+// a ledge above the arcade, then a band of small arched windows letting in the moon
+const ledge = new THREE.Mesh(new THREE.TorusGeometry(R - 0.14, 0.12, 6, 160), archStone); ledge.rotation.x = Math.PI / 2; ledge.position.y = ARCH_H + 0.45; palace.add(ledge);
+const winShape = (() => { const w = 0.2, h = 0.82, s = new THREE.Shape(); s.moveTo(-w, 0); s.lineTo(-w, h - w); s.absarc(0, h - w, w, Math.PI, 0, true); s.lineTo(w, 0); s.lineTo(-w, 0); return s; })();
+const winGeo = new THREE.ShapeGeometry(winShape, 12), winMat = new THREE.MeshBasicMaterial({ color: 0x9aa4dc, toneMapped: false, fog: false });
+const shaftTex = (() => { const c = makeCanvas(64, 256), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(200,210,255,.55)'); gr.addColorStop(1, 'rgba(200,210,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256); return texFrom(c); })();
+const shaftMat = new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+// windows over every second bay, mirrored about the view in (bearing 0), plus one over the entrance
+const WIN_B = BAYS.filter((b, i) => (i < 8 ? i % 2 === 0 : i < 16 ? i % 2 === 1 : i === 17)), WIN_Y = ARCH_H + 0.7;
+WIN_B.forEach((b) => {
+  const win = faceIn(new THREE.Mesh(winGeo, winMat)); win.position.copy(bearingPos(b, R - 0.03, WIN_Y)); faceIn(win); palace.add(win);
+});
+// two beams of moonlight slanting down from the windows either side of the view in, as in the painting
+[-28, 28].forEach((b) => {
+  const top = bearingPos(b, R - 0.25, WIN_Y + 0.45), foot = bearingPos(b * 0.55, R * 0.4, 0), len = top.distanceTo(foot);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.85, len, 16, 1, true), shaftMat);
+  beam.position.copy(top).add(foot).multiplyScalar(0.5); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), top.clone().sub(foot).normalize()); palace.add(beam);
+});
+// ribs up the dome, meeting at the top
+const ribMat = new THREE.MeshStandardMaterial({ color: 0x3a3660, roughness: 0.9 });
+for (let k = 0; k < 8; k++) {
+  const rib = new THREE.Mesh(new THREE.TorusGeometry(R - 0.06, 0.07, 6, 40, Math.PI / 2), ribMat);
+  rib.position.y = WALL_H; rib.rotation.y = (k / 8) * Math.PI * 2; palace.add(rib);
+}
+// cloth-covered shapes in the bays that hold no kept place yet; keeping a place lifts its cloth
+const clothMat = new THREE.MeshStandardMaterial({ color: 0xb2aec8, roughness: 1 });
+function clothGeo(h, w, seed) {
+  // profile: a hem that spreads on the floor, a body that narrows a little, a rounded head
+  const pts = [], N = 22;
+  for (let k = 0; k <= N; k++) {
+    const t = k / N, y = t * h;
+    const r = t < 0.06 ? w * (1.22 - t * 3) : t < 0.78 ? w * (1.04 - 0.3 * (t - 0.06)) : w * 0.82 * Math.cos(((t - 0.78) / 0.22) * Math.PI / 2) + 0.015;
+    pts.push(new THREE.Vector2(Math.max(0.015, r), y));
+  }
+  pts.push(new THREE.Vector2(0, h + 0.02));
+  const geo = new THREE.LatheGeometry(pts, 48), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { // folds that hang from the head and grow toward the hem, where the cloth pools
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), down = 1 - y / h;
+    const fold = Math.sin(a * 6 + seed) * 0.6 + Math.sin(a * 11 + seed * 2.3) * 0.4;
+    const f = 1 + (0.03 + 0.13 * down) * fold * Math.min(1, (h - y) * 2.5);
+    p.setXYZ(i, x * f, y, z * f);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+export const cloths = BAYS.map((b, i) => {
+  const h = 1.25 + ((i * 37) % 7) * 0.13, w = 0.32 + ((i * 53) % 5) * 0.03, m = new THREE.Mesh(clothGeo(h, w, i * 1.7), clothMat);
+  m.position.copy(bearingPos(b, DOOR_R - 0.15)); m.rotation.y = i; palace.add(m); return m;
+});
+// one candle on a stone stand by a pier, right of the view in: the hall's one warm light besides the lantern route
+const candleB = (BAYS[10] + BAYS[11]) / 2, candleAt = bearingPos(candleB, R - 0.75), STAND_H = 1.05;
+const stand = new THREE.Mesh(lathe([[0, 0], [0.2, 0], [0.2, 0.08], [0.09, 0.16], [0.07, STAND_H - 0.1], [0.14, STAND_H - 0.04], [0.14, STAND_H], [0, STAND_H]], 16), archStone);
+stand.position.copy(candleAt); palace.add(stand);
+const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.24, 12), new THREE.MeshStandardMaterial({ color: 0xefe4cc, roughness: 0.7, emissive: 0x6a3a10, emissiveIntensity: 0.4 }));
+candle.position.copy(candleAt).setY(STAND_H + 0.12); palace.add(candle);
+const flame = makeGlow(0xffb050, 0.8, 0.95); flame.position.copy(candleAt).setY(STAND_H + 0.32); palace.add(flame);
+const candleLight = new THREE.PointLight(0xffa850, 1.6, 5, 2); candleLight.position.copy(candleAt).setY(STAND_H + 0.45); palace.add(candleLight);
+let candleBase = 1.6, hallK = 1;
+palaceUpdates.push((t) => { const k = 1 + Math.sin(t * 11) * 0.06 + Math.sin(t * 6.3) * 0.05; flame.scale.setScalar(0.8 * k); candleLight.intensity = candleBase * k * hallK; });
 
 /* ------------------------------------------------------------------ doorways: one per kept place, in the order kept */
 // until step 1 supplies room thumbnails, a doorway shows its number and the place's name
@@ -136,6 +245,7 @@ export function renderDoorways() {
     plane.userData.pick = { kind: 'doorway', i }; plane.userData.hover = (on) => { D.hover = on; }; palacePick.push(plane);
     doorways.push(D);
   });
+  cloths.forEach((m, i) => (m.visible = i >= doorways.length || i >= DOOR_B.length)); // a kept place's cloth is lifted
 }
 // dark: black with only its number; glimpse (while dark): the picture at 35 % brightness
 export function setDoorway(i, o) {
@@ -154,21 +264,21 @@ const routeDots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.06, 12), ne
 palace.add(routeDots);
 
 // palace light
-palace.add(new THREE.HemisphereLight(0x5d62a6, 0x6e5440, 0.55));
-palace.add(new THREE.AmbientLight(0xffffff, 0.08));
-const holeLight = new THREE.PointLight(0xa478e6, 2.4, 7.5, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
-const warmA = new THREE.PointLight(0xffc77a, 1.0, 15, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
-const warmB = new THREE.PointLight(0xffc77a, 0.7, 12, 2); warmB.position.set(0, 3.4, 3.8); palace.add(warmB);
-// the intro dims the hall to near dark; 1 is full light
-const hallLights = palace.children.filter((o) => o.isLight).map((l) => [l, l.intensity]);
-export function setHallLight(k) { hallLights.forEach(([l, base]) => { l.intensity = base * k; }); }
+// palace light: cool moonlight from the windows above, a faint violet glow at the middle, and the one candle
+palace.add(new THREE.HemisphereLight(0x9096c8, 0x2a2440, 0.7));
+palace.add(new THREE.AmbientLight(0xb8b8ff, 0.1));
+const moon = new THREE.DirectionalLight(0xc0c8ff, 0.55); moon.position.set(-3, 9, 2); moon.target.position.set(0, 0, -1); palace.add(moon); palace.add(moon.target);
+const holeLight = new THREE.PointLight(0xa478e6, 1.1, 6, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
+const warmA = new THREE.PointLight(0xffc77a, 0.35, 12, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
+// the intro dims the hall to near dark; 1 is full light (the candle follows through hallK)
+const hallLights = palace.children.filter((o) => o.isLight && o !== candleLight).map((l) => [l, l.intensity]);
+export function setHallLight(k) { hallK = k; hallLights.forEach(([l, base]) => { l.intensity = base * k; }); }
 
 /* ================================================================== WORLDS: every idea is a place you stand in */
 export const world = new THREE.Group(); world.visible = false; scene.add(world);
 export const worldPick = [];
 export let W = null, vrPanel = null;
 export const WORLD_EYE = new THREE.Vector3(0, 1.6, 0);
-export const palaceUpdates = []; // per-frame updates for things in the hall
 export const SHARED_TEX = new Set([glowTexture, dotTexture, questionTex]);
 
 // paints the hall's canvas textures once the fonts are in

@@ -8,7 +8,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Cutscene from B's eight painted frames, about 25 s, ending on the title
 - [x] Wordmark with the o/a letter, matched to B's edit
 - [ ] Swap in the redone door frame (unlit version of image 5) when B sends it
-- [ ] Restyle the hall so the cut into 3D matches the paintings; remove unused 3D intro props
+- [x] Restyle the hall so the cut into 3D matches the paintings; remove unused 3D intro props
 
 ## Step 0. Room framework (0.5)
 - [x] `src/room.js`: stages arrive, predict, do, see, read, leave; `stage` window event
