@@ -36,6 +36,6 @@ export function frame(now) {
   if (world.visible && W) { const tt = t * slow, dd = dt * slow; W.updates.forEach((f) => f(tt, dd)); }
   const fm = fadeSphere.material; fm.opacity += clamp(fadeTarget - fm.opacity, -fadeSpeed * dt, fadeSpeed * dt);
   if (inVR) { let best = null; for (const c of controllers) { const m = controllerHit(c); if (m) best = m; } setHover(best); }
-  render(t, dt);
+  render(t, dt, world.visible && W ? camera.position.distanceTo(W.look) : 8);
   if (annotOn) positionAnnotations();
 }

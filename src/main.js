@@ -18,7 +18,7 @@ import { setAnnotate } from './annotate.js';
 import { setCardOpen } from './card.js';
 import { detectVR } from './xr.js';
 import { frame, resize } from './loop.js';
-import { initPost, postStats, setLook } from './post.js';
+import { initPost, postStats, setLook, setQuality } from './post.js';
 import { enableSound, renderControls, soundStats } from './sound.js';
 import { endHook, skipHook, startHook, threshold } from './hook.js';
 import { choose, finishRoom, next as nextStage, room, showMe } from './room.js';
@@ -46,7 +46,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     doorsFrom: (id) => doorsFrom(id).map((t) => t.to), seenFrom: (id) => seenFrom(id).map((t) => t.to), content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, unkeep, climb,
     startRecall, askCue, answer, rate, tick, confirmTicks, nextStop, endRecall, recall: () => recall,
-    startTest, results, showPalaceCode, readPalaceCode, encode, decode, migrateV1, migrateV2, readLog, welcomeBack, sound: soundStats, enableSound, post: postStats, setLook, skipHook, startHook, endHook, due: () => state.kept.filter(isDue).map((k) => k.world), gold: () => state.kept.filter(isGold).map((k) => k.world),
+    startTest, results, showPalaceCode, readPalaceCode, encode, decode, migrateV1, migrateV2, readLog, welcomeBack, sound: soundStats, enableSound, post: postStats, setLook, setQuality, skipHook, startHook, endHook, due: () => state.kept.filter(isDue).map((k) => k.world), gold: () => state.kept.filter(isGold).map((k) => k.world),
     setAnnotate, resetTo, DEMO, EMPTY, state: () => state, mode: () => mode, idle: () => !busy, setView: (p, l) => setView(new THREE.Vector3(...p), new THREE.Vector3(...l)),
   };
   window.dispatchEvent(new Event('palace-ready'));

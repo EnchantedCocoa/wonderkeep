@@ -86,7 +86,12 @@ async function rooms(p) {
   await p.mouse.move(5, 360); await p.waitForTimeout(200);
   must(await p.isHidden('#tip'), 'the tooltip stays after the pointer leaves');
   await p.evaluate(() => window.__palace.card(true));
-  console.log('rooms ok: predict, see, read, leave; glimpse; tooltip');
+  // film is the default look; each quality tier turns the right passes on and off
+  const tiers = await p.evaluate(() => ['high', 'medium', 'low'].map((t) => { window.__palace.setQuality(t); return window.__palace.post(); }));
+  must(tiers[0].look === 'film', 'the default look is ' + tiers[0].look);
+  must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
+  await p.evaluate(() => window.__palace.setQuality('high', false));
+  console.log('rooms ok: predict, see, read, leave; glimpse; tooltip; quality tiers');
 }
 
 // The trail as palace, by real clicks: keep three places in a sentence each, see them as doorways,
