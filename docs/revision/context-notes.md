@@ -18,3 +18,11 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - 2026-11-17. B dropped the rule that every new source file starts with a one-line Korean comment. New files get a short English header instead; existing Korean headers stay.
 - 2026-11-17. Step 0 built. Glimpses and the hall go straight through `read` to `leave`, so their card and doors show at once. The memory palaces prediction was changed from "Could you remember five objects?" (no right answer, and no checked claim behind one) to "how many of 72 words after 40 days of practice?", which rests on the checked Dresler claim. B can swap it back in step 4 when the room's own trial supplies the answer.
 - 2026-11-17. With the 3D labels gone, "Show hints" now lights every glowing object fully instead of labelling it.
+- 2026-11-17. Step 3 built (trail as palace). Choices the spec left open:
+  - A glimpse has no key points, so its one recall point is its summary line. Migration and gold use the same rule (`pointsOf` in `store.js`).
+  - The Kept list hides during the recall walk, because it shows every sentence.
+  - Skip intro now skips only the cutscene: the journal line and shelf still open. Choosing on the shelf (or any `dig`) ends the intro.
+  - Clicking a doorway in the hall enters that place directly (`goTunnel(id, 'map')`, path `root>id`). Step 2a's `enter()` can take this over.
+  - The niches, wing lights and two of the four columns went with the wings; two columns frame the ends of the doorway route.
+  - "Go into the question" stays in the hall until step 2a removes the hole.
+  - Doorways show their number and the place's name on a dark card. In headless screenshots they pick up a diagonal moiré from the film pass; check in real Chrome when step 1 adds room pictures.

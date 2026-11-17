@@ -2,7 +2,7 @@
 import { $ } from './env.js';
 import { clamp } from './helpers.js';
 import { camera } from './renderer.js';
-import { spotItemWorld } from './palace-scene.js';
+import { doorwayWorld } from './palace-scene.js';
 import { mode } from './travel.js';
 import { renderActions } from './ui.js';
 
@@ -11,9 +11,9 @@ export let annotOn = false;
 const ANN = [
   { n: 1, text: '<b>Go in.</b> The question\u2019s words are doors; each idea is a place.', at: () => project(new THREE.Vector3(0, 0.02, 0.9)), box: [-570, -25] },
   { n: 2, text: '<b>Trail.</b> The path your curiosity took.', at: () => { const d = domAt('#trailList', 'bottom'); d.y += 16; return d; }, box: [-250, 22] },
-  { n: 3, text: '<b>Keep.</b> Save what sparks something, with a prop and your own cue.', at: () => domAt('#satchel', 'left'), box: [-262, 44] },
-  { n: 4, text: '<b>Place.</b> Each word has a wing; you choose the spot, pose and links.', at: () => project(spotItemWorld(5)), box: [-150, -205] },
-  { n: 5, text: '<b>Recall walk.</b> Cloths cover your props; you type what you kept.', at: () => { const d = domAt('#btnRecall', 'top'); d.y -= 16; return d; }, box: [-150, -104] },
+  { n: 3, text: '<b>Keep.</b> Write what sparked something in one sentence of your own.', at: () => domAt('#kept', 'left'), box: [-262, 44] },
+  { n: 4, text: '<b>Doorways.</b> Each place you kept waits along the lantern route, in order.', at: () => project(doorwayWorld(0)), box: [-150, -205] },
+  { n: 5, text: '<b>Recall walk.</b> The doorways go dark; you say what each idea was, then tick what you got.', at: () => { const d = domAt('#btnRecall', 'top'); d.y -= 16; return d; }, box: [-150, -104] },
 ];
 function project(v) { const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight, ok: p.z < 1 }; }
 function domAt(sel, side) {

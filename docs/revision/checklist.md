@@ -34,12 +34,12 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Tests: reachability, no door to a seen place, always a next step, map states
 
 ## Step 3. Trail as palace (1.5)
-- [ ] Keep is one sentence (up to 25 words) at `leave`; tour, satchel, wings, spots, poses, links removed
-- [ ] Hall shows kept places as doorways along the lantern route, in order
-- [ ] Recall walk: typed recall, cue ladder (sound, picture, own sentence), confidence, key-point ticks, connect question
-- [ ] Save v3 with v2 migration; `WK3` and `WR2` codes; `docs/formats.md` updated
-- [ ] Test mode phases: Explore 10 min, Recall 4 min
-- [ ] Tests: migration, per-point walk, faked clock, results code without typed text
+- [x] Keep is one sentence (up to 25 words) at `leave`; tour, satchel, wings, spots, poses, links removed
+- [x] Hall shows kept places as doorways along the lantern route, in order (name cards until step 1 supplies room pictures)
+- [x] Recall walk: typed recall, cue ladder (sound, picture, own sentence), confidence, key-point ticks, connect question
+- [x] Save v3 with v2 migration; `WK3` and `WR2` codes; `docs/formats.md` updated
+- [x] Test mode phases: Explore 10 min, Recall 4 min
+- [x] Tests: migration, per-point walk, faked clock, results code without typed text
 
 ## Step 4. Three hero rooms (3)
 - [ ] Memory replay: steer the rat, then watch the replay

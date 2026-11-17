@@ -116,8 +116,6 @@ window.addEventListener('pointermove', (e) => {
 window.addEventListener('scene', (e) => setScene(e.detail));
 window.addEventListener('card', (e) => { cardOpen = e.detail; applyLevels(0.6); });
 window.addEventListener('motif', (e) => { motif(e.detail); caption(`♪ the motif of ${NODES[e.detail] ? NODES[e.detail].title : 'that place'}`); });
-// in the Keep, a placed idea plays its world's motif as you come near it
-window.addEventListener('spot-near', (e) => { if (scene === 'palace' && performance.now() - lastMotif > 2500) { lastMotif = performance.now(); motif(e.detail); caption(`♪ the motif of ${NODES[e.detail].title}`); } });
 
 /* ------------------------------------------------------------------ controls: mute (M), volume, captions */
 let capTimer = 0;

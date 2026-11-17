@@ -13,7 +13,7 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night with three wings, a study, a moonlit gallery and a garden court, around a glowing hole in the floor. Use the buttons to go into the question, keep, place and recall."></canvas>
+  <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night around a glowing hole in the floor, with a doorway along its lantern route for each place you kept. Use the buttons to go into the question, keep and recall."></canvas>
 
   <div class="hud" id="hud">
     <header class="title">
@@ -33,11 +33,10 @@
     </div>
     <p class="caption" id="caption" hidden></p>
 
-    <aside class="satchel" id="satchel" aria-labelledby="satchelTitle">
-      <h2 id="satchelTitle">Satchel <small id="satchelCount"></small></h2>
-      <ul id="satchelList"></ul>
-      <p class="empty" id="satchelEmpty">Empty. Go into the question and keep what sparks something.</p>
-      <button class="btn small quiet" id="btnPlaceNext" hidden>Place it on the next open spot</button>
+    <aside class="satchel" id="kept" aria-labelledby="keptTitle">
+      <h2 id="keptTitle">Kept <small id="keptCount"></small></h2>
+      <ul id="keptList"></ul>
+      <p class="empty" id="keptEmpty">Nothing kept yet. At the end of a place, keep its idea in one sentence of your own.</p>
     </aside>
 
     <aside class="worldcard" id="worldcard" aria-labelledby="wcTitle">
@@ -78,50 +77,13 @@
 
     <section class="panel" id="keepPanel" hidden aria-labelledby="keepTitle">
       <h3 id="keepTitle">Keep this idea</h3>
-      <p>Pick a prop to remember it by. You'll place it in the Keep.</p>
-      <div class="choices" id="keepChoices"></div>
-      <label for="keepCue">Your cue, in your own words (up to 12)</label>
-      <input type="text" id="keepCue" autocomplete="off" placeholder="e.g. my eyes racing while my body sleeps" aria-describedby="keepCount">
+      <p>It will wait for you as a doorway in the hall.</p>
+      <label for="keepSentence">The idea, in one sentence of your own (up to 25 words)</label>
+      <input type="text" id="keepSentence" autocomplete="off" placeholder="e.g. my eyes race under closed lids while my body is switched off" aria-describedby="keepCount">
       <p class="count" id="keepCount"></p>
       <div class="row">
         <button class="btn small quiet" id="keepCancel">Cancel</button>
-        <button class="btn small primary" id="keepConfirm">Put it in my satchel</button>
-      </div>
-    </section>
-
-    <section class="panel" id="posePanel" hidden aria-labelledby="poseTitle">
-      <h3 id="poseTitle"></h3>
-      <div class="row start" id="poseRow"></div>
-    </section>
-
-    <section class="panel" id="linkPanel" hidden aria-labelledby="linkTitle">
-      <h3 id="linkTitle"></h3>
-      <div class="linkrow">
-        <label class="sr" for="linkVerb">Verb</label><select id="linkVerb"></select>
-        <label class="sr" for="linkTo">Idea</label><select id="linkTo"></select>
-      </div>
-      <p class="cue" id="linkSentence" aria-live="polite"></p>
-      <div class="row">
-        <button class="btn small quiet" id="linkSkip">Skip</button>
-        <button class="btn small primary" id="linkMake">Link them</button>
-      </div>
-    </section>
-
-    <section class="panel" id="tourPanel" hidden aria-labelledby="tourTitle">
-      <div class="dots" id="tourDots" aria-hidden="true"></div>
-      <h3 id="tourTitle">A lantern walk through the Keep</h3>
-      <p id="tourText" aria-live="polite"></p>
-      <div class="row"><button class="btn small quiet" id="tourSkip">Skip the tour</button></div>
-    </section>
-
-    <section class="panel side" id="inspectPanel" hidden aria-labelledby="inspectTitle">
-      <h3 id="inspectTitle"></h3>
-      <p id="inspectText"></p>
-      <p class="cue" id="inspectCue"></p>
-      <p id="inspectLinks"></p>
-      <div class="row">
-        <button class="btn small quiet" id="inspectReturn">Move back to satchel</button>
-        <button class="btn small primary" id="inspectClose">Done</button>
+        <button class="btn small primary" id="keepConfirm">Keep it</button>
       </div>
     </section>
 
@@ -143,9 +105,9 @@
       <h3 id="helpTitle">How to try it</h3>
       <ol>
         <li>Go into the question through the glowing hole. Its words are doors: point at one to see where it leads.</li>
-        <li>Every idea is a place you stand in. Read its card, then follow a thread: deeper, sideways or a leap. Keep what sparks something, with a prop and a cue in your own words.</li>
-        <li>Back in the Keep, place each idea in the wing for its word, choose how it sits, and link it to another idea with a verb.</li>
-        <li>Start a recall walk. Cloths cover your props; type what you kept at each spot before you look.</li>
+        <li>Every idea is a place you stand in. Guess, look, read its card, then follow a thread: deeper, sideways or a leap. Keep what sparks something, in one sentence of your own.</li>
+        <li>Back in the Keep, each place you kept stands as a doorway along the lantern route, in the order you kept them.</li>
+        <li>Start a recall walk. The doorways go dark; type what each idea was before it lights, then tick the key points you had.</li>
       </ol>
       <p>Drag to look around. Keys: Tab moves between doors and threads, Enter follows one, Esc goes back, H goes home to the question, I hides the card. In the Keep, W A S D walks and the arrow keys turn.</p>
       <div class="row"><button class="btn small primary" id="helpClose">Got it</button></div>
@@ -157,7 +119,6 @@
       <hr>
       <button role="menuitem" id="mTop">Go to the top of the question</button>
       <button role="menuitem" id="mReplay">Replay the intro</button>
-      <button role="menuitem" id="mTour">Take the lantern tour of the Keep</button>
       <hr>
       <button role="menuitem" id="mCode">Copy my palace code</button>
       <button role="menuitem" id="mLoad">Load a palace code</button>

@@ -1,7 +1,7 @@
 // 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
 import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
 import { NODES, PLACES, threadTo } from './content.js';
-import { holdingId, isKept, save, state, setHoldingId } from './store.js';
+import { isKept, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
 import { emojiCache } from './textures.js';
@@ -12,8 +12,7 @@ import { enterRoom, leaveRoom } from './room.js';
 import { closePanels, refreshUI } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, setCardOpen } from './card.js';
-import { startTour } from './keep.js';
-import { noteDig } from './hook.js';
+import { endHook, hook, noteDig } from './hook.js';
 import { track } from './log.js';
 
 /* ------------------------------------------------------------------ building and clearing worlds */
@@ -114,7 +113,6 @@ export function enterPalace() {
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
-  if (!holdingId && state.satchel.length) setHoldingId(state.satchel[0].id);
   refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' }));
 }
 export async function enterBurrow() {
@@ -129,17 +127,20 @@ export function dig(fromTop) {
   if (mode !== 'palace' || busy) return;
   busy = true; closePanels(); setHover(null);
   if (fromTop) { state.current = 'root'; state.path = ['root']; state.trail.push('root'); save(); }
+  if (hook) endHook(!!hook.skipped); // going in from the intro's shelf ends the intro
   noteDig();
   const go = () => fade(true, () => { enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); })); });
   if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.4, 1.5), new THREE.Vector3(0, -1.5, 0), 650, go);
 }
-// via: object, link, door, back or home. path is the thread from the question down to here.
+// via: object, link, door, map, back or home. path is the thread from the question down to here.
+// From the hall, a kept doorway enters its place directly (via map).
 export function goTunnel(id, via = 'object') {
-  if (mode !== 'burrow' || busy || !NODES[id] || id === state.current) return;
+  const fromHall = mode === 'palace' && via === 'map';
+  if ((mode !== 'burrow' && !fromHall) || busy || !NODES[id] || (id === state.current && !fromHall)) return;
   busy = true; leaveRoom(); closePanels(); setHover(null);
-  const from = state.current, th = threadTo(from, id), P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
+  const from = fromHall ? 'root' : state.current, th = threadTo(from, id), P = !fromHall && W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
   const go = () => fade(true, () => {
-    if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else state.path.push(id);
+    if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else if (via === 'map') state.path = ['root', id]; else state.path.push(id);
     state.current = id; state.trail.push(id); save();
     track('visit', { world: id, from, via, threadType: th ? th.type : null, depth: state.path.length - 1 });
     enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
@@ -149,10 +150,11 @@ export function goTunnel(id, via = 'object') {
 }
 export function back() { if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }
 export function home() { if (mode === 'burrow') goTunnel('root', 'home'); }
-export function climb() {
+// back up to the hall; after() runs once you stand there
+export function climb(after) {
   if (mode !== 'burrow' || busy) return;
   busy = true; leaveRoom(); closePanels(); setHover(null);
-  const go = () => fade(true, () => { enterPalace(); fade(false, () => { busy = false; refreshUI(); if (!state.tourDone && state.satchel.length) startTour(); }); });
+  const go = () => fade(true, () => { enterPalace(); fade(false, () => { busy = false; refreshUI(); if (typeof after === 'function') after(); }); });
   const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)).multiplyScalar(0.6);
   if (inVR) go(); else tweenTo(camera.position.clone().setY(camera.position.y + 1.6), camera.position.clone().add(fwd).setY(camera.position.y + 9), 600, go);
 }

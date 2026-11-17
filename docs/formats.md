@@ -1,57 +1,68 @@
 # Data formats
 
-These are the formats the game uses (`src/store.js`, `src/codes.js`, `src/log.js`, `src/test.js`). Spots are numbered 0 to 3 within each wing. Everything stays on the device unless the tester copies a code out by hand.
+These are the formats the game uses (`src/store.js`, `src/codes.js`, `src/log.js`, `src/test.js`). Everything stays on the device unless the tester copies a code out by hand.
 
-## Saved progress, v2
+## Saved progress, v3
 
-Key: `wonderkeep:v2` in localStorage. The game reads v2 first, then migrates v1 if there is no v2.
+Key: `wonderkeep:v3` in localStorage. The game reads v3 first. With no v3 it migrates v2, and with no v2 it migrates v1 through v2.
 
 ```json
 {
-  "v": 2,
-  "createdAt": "2026-11-04T14:00:00Z",
+  "v": 3,
+  "createdAt": "2026-11-20T14:00:00Z",
   "question": "dream",
-  "trail": ["root", "rem"],
-  "current": "rem",
-  "satchel": [{ "world": "rem", "prop": "eeg-strip", "cue": "a spiral behind closed eyes", "keptAt": "..." }],
-  "placed": [{
-    "world": "paralysis", "prop": "stone", "cue": "a stone on my chest",
-    "wing": "we", "spot": 2, "pose": "on",
-    "links": [{ "to": "rem", "verb": "happens during" }],
-    "keptAt": "...", "walks": [{ "at": "...", "cueLevel": 0, "confidence": "sure", "correct": true }]
+  "trail": ["root", "rem", "replay"],
+  "path": ["root", "rem", "replay"],
+  "current": "replay",
+  "seen": ["rem", "replay"],
+  "kept": [{
+    "world": "rem",
+    "sentence": "my eyes race while my body is switched off",
+    "keptAt": "2026-11-20T15:00:00Z",
+    "walks": [{ "at": "...", "cueLevel": 1, "confidence": "think", "points": [true, true, false] }]
   }],
-  "tourDone": false,
+  "hookDone": true,
+  "pulled": ["we"],
   "settings": { "muted": false, "volume": 0.8, "captions": false },
   "test": null
 }
 ```
 
-- `pose` is `on`, `in` or `hanging`. `cueLevel` is 0 for none, 1 motif, 2 silhouette, 3 place card. `confidence` is `guessing`, `think` or `sure`.
-- `cue` is at most 12 words when typed in v2.
-- An idea turns gold once `walks` holds a correct recall on two later days.
-- If a save fails validation, the game starts fresh and leaves the bad value in place under `wonderkeep:v2:bad`, so it can still be recovered.
+- `kept` is in the order the places were kept. That order is the hall's doorway order and the recall walk's order.
+- `sentence` is at most 25 words when typed in v3.
+- `cueLevel` is 0 for none, 1 the place's sound, 2 a glimpse of its doorway, 3 the kept sentence. `confidence` is `guessing`, `think` or `sure`.
+- `points` has one entry per key point of that place (a glimpse, which has none, has one point: its summary). Each is whether the tester ticked it.
+- Gold: on at least two different days after the day it was kept, a walk has every point `true`. Due: not gold, kept before today, and not walked today.
+- `seen` is filled in by step 2b. Migration derives it from `trail`.
+- If a v3 save fails validation, the game starts fresh and leaves the bad value under `wonderkeep:v3:bad`, so it can still be recovered.
+
+## Migrating v2
+
+The v2 key is `wonderkeep:v2`: `{ v: 2, trail, path, current, satchel[], placed[], tourDone, hookDone, pulled, settings, test }`. Placed items carry `wing`, `spot`, `pose`, `links` and `walks` with `correct`.
+
+| v2 | v3 |
+| --- | --- |
+| `placed`, then `satchel` | `kept`, sorted by `keptAt` (ties keep that order) |
+| `cue` | `sentence`, copied as written |
+| A walk's `correct: true` or `false` | `points`: all `true` or all `false`, one per key point |
+| `wing`, `spot`, `pose`, `links`, `prop`, `tourDone` | Dropped |
+| `trail` | Copied; `seen` is its unique places other than `root` |
+| `path`, `current`, `hookDone`, `pulled`, `settings`, `test` | Copied |
+
+The v2 key is never deleted, so a failed migration loses nothing. An item whose world no longer exists is dropped.
 
 ## Migrating v1
 
-The v1 key is `rabbit-hole-palace:v1`: `{ v, trail, current, placed[6], satchel }`, where each item is `{ id, img, cue }`.
-
-| v1 | v2 |
-| --- | --- |
-| `trail`, `current` | Copied |
-| Satchel and placed `id` | `world` |
-| `img` | `prop`: the world's prop with that emoji, otherwise its first prop |
-| `cue` | Copied as written, even if over 12 words |
-| `placed[i]` | Goes in the wing for that world's word, at the next open spot, in pedestal order, with pose `on` and no links or walks |
-
-The v1 key is never deleted, so the prototype keeps working and a failed migration loses nothing. The migration runs once, because a v2 save then exists. An item whose world no longer exists is dropped and counted in the console.
+The v1 key is `rabbit-hole-palace:v1`: `{ v, trail, current, placed[6], satchel }`, where each item is `{ id, img, cue }`. It becomes a v2 save as before (each placed item goes in the wing for its word, at the next open spot, with pose `on`), and that v2 save then migrates to v3 as above. The v1 key is never deleted.
 
 ## Palace code
 
-Moves a palace to another device. Format: `WK2-` + base64url of the v2 save as JSON + `-` + a 4-character checksum (the first 4 base64url characters of its SHA-256).
+Moves a palace to another device. Format: `WK3-` + base64url of the v3 save as JSON + `-` + a 4-character checksum (the first 4 base64url characters of its SHA-256).
 
-- `settings` and `test` are left out, since they belong to the device.
+- `settings` and `test` are left out, since they belong to the device. The code carries `seen` and `kept` with the rest of the save.
+- An older `WK2-` code is decoded and then migrated as a v2 save.
 - Pasting a code shows what it holds and asks before replacing anything. A wrong checksum or version shows a plain message and changes nothing.
-- The code holds the tester's own cues, so the screen says so. The tester decides where it goes; the game never sends it.
+- The code holds the tester's own sentences, so the screen says so. The tester decides where it goes; the game never sends it.
 
 ## Event log
 
@@ -63,29 +74,28 @@ Kept on the device in `wonderkeep:v2:log`, only in test mode, as an array capped
 | `hook_end` | `skipped`, `firstChoiceSec` |
 | `word_pull` | `word` |
 | `visit` | `world`, `from`, `via` (`object`, `link`, `door`, `map`, `back`, `home`), `threadType`, `depth` |
-| `map_open`, `mute` | None |
+| `map_open`, `mute`, `surface` | None |
 | `predict` | `world`, `choice` (option index), `correct` |
 | `interact` | `world`, `sec`, `shown` (whether Show me was used) |
-| `keep` | `world`, `prop`, `cueWords` |
-| `tour_end` | `sec`, `skipped` |
-| `place`, `pose`, `link` | `world`, `sec`, plus `verb` for `link` |
-| `recall_item` | `world`, `cueLevel`, `confidence`, `autoCorrect`, `finalCorrect` |
-| `links_redrawn` | `made`, `correct` |
+| `keep` | `world`, `words` (the sentence's word count) |
+| `recall_item` | `world`, `cueLevel`, `confidence`, `points` (how many), `recalled` (how many ticked) |
 | `rating` | `q` (1 to 4), `value` |
 
-The log records word counts rather than typed text, so cues, recall answers and dream text stay out of it.
+The log records counts rather than typed text, so kept sentences, recall answers, the connect answers and dream text stay out of it.
 
 ## Results code
 
-The last test screen shows this for pasting into B's form. Format: `WR1-` + base64url of the JSON below + `-` + the same checksum.
+The last test screen shows this for pasting into B's form. Format: `WR2-` + base64url of the JSON below + `-` + the same checksum.
 
 ```json
 {
-  "v": 1, "code": "T07", "session": 1, "startedAt": "2026-11-04T14:00:00Z",
-  "hook": { "skipped": false, "firstChoiceSec": 74 },
-  "explore": { "worlds": 6, "words": ["why", "we"], "threads": { "deeper": 3, "sideways": 1, "leap": 2 }, "maxDepth": 4, "mapOpens": 2, "backs": 1, "keeps": 4 },
-  "keep": { "tourSec": 58, "placeSec": [9, 12, 8, 10], "poseSec": [7, 9, 6, 8], "linkSec": [15, 11, 13], "links": 3 },
-  "recall": { "items": 4, "correct": 3, "cueLevels": [0, 1, 0, 3], "confidence": ["sure", "think", "sure", "guessing"], "linksRedrawn": 2 },
+  "v": 2, "code": "T07", "session": 1, "startedAt": "2026-11-20T14:00:00Z",
+  "hook": { "skipped": false, "firstChoiceSec": 31 },
+  "explore": { "places": 7, "words": ["Why", "we"], "threads": { "deeper": 2, "sideways": 1, "leap": 3 }, "maxDepth": 4, "mapOpens": 2, "backs": 1, "surfaced": 1 },
+  "predict": { "asked": 3, "correct": 1 },
+  "interact": { "done": 3, "shown": 0, "sec": [41, 38, 55] },
+  "keep": { "kept": 4, "words": [9, 12, 7, 15] },
+  "recall": { "items": 4, "points": 11, "recalled": 8, "cueLevels": [0, 1, 0, 2], "confidence": ["sure", "think", "sure", "guessing"] },
   "ratings": [4, 3, 4, 5],
   "muted": false
 }

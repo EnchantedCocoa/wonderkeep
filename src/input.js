@@ -1,14 +1,14 @@
 // 포인터와 키보드 입력, 시선 조작을 처리하는 모듈
 import { $ } from './env.js';
-import { NODES, QUESTION, TYPE, WORLD } from './content.js';
-import { PER_WING, WINGS, holdingId, imgOf, placedAt, spotName, state } from './store.js';
+import { NODES, QUESTION, TYPE } from './content.js';
+import { state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
 import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
 import { back, busy, climb, dig, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
 import { cardOpen, setCardOpen } from './card.js';
-import { hook, liftFirst } from './hook.js';
-import { openKeep, place } from './keep.js';
+import { hook } from './hook.js';
+import { openKeep } from './keep.js';
 import { endRecall } from './recall.js';
 import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
 import { annotOn, setAnnotate } from './annotate.js';
@@ -16,26 +16,23 @@ import { room } from './room.js';
 
 /* ------------------------------------------------------------------ input */
 export const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
-let hovered = null, down = null;
+let hovered = null, down = null, lastMotif = 0;
 export function pickables() { return mode === 'palace' ? palacePick : mode === 'burrow' ? worldPick : mode === 'recall' ? recallPick : []; }
 function hintFor(p) {
   if (!p) return '';
   if (p.kind === 'hole') return state.current !== 'root' ? `Click to go back down to \u2018${NODES[state.current].title}\u2019.` : `Click to go into \u2018${QUESTION}\u2019.`;
-  if (p.kind === 'spot') {
-    const it = placedAt(p.i), name = spotName(p.i); if (it) return `${name}: ${imgOf(it)} ${NODES[it.world].title}. Click to look closer.`;
-    if (!holdingId) return `${name[0].toUpperCase() + name.slice(1)} is open.`;
-    const here = WINGS[Math.floor(p.i / PER_WING)].word, want = WORLD[holdingId].word;
-    return here === want ? `Click to place \u2018${NODES[holdingId].title}\u2019 at ${name}.` : `This is the ${here} wing. \u2018${NODES[holdingId].title}\u2019 goes in the ${want} wing.`;
-  }
+  if (p.kind === 'doorway') { const k = state.kept[p.i]; return k ? `${NODES[k.world].title}: ${k.sentence}` : ''; }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
   if (p.kind === 'room') return p.tip;
-  if (p.kind === 'plaque') return { keep: 'Keep this idea in your satchel.', back: 'Climb back up to the palace.' }[p.action] || '';
+  if (p.kind === 'plaque') return { keep: 'Keep this idea as a doorway in the hall.', back: 'Climb back up to the palace.' }[p.action] || '';
   return '';
 }
 export function setHover(m) {
   if (m === hovered) return; if (hovered && hovered.userData.hover) hovered.userData.hover(false);
   hovered = m; if (m && m.userData.hover) m.userData.hover(true);
-  const pk = m && m.userData.pick, near = pk && pk.kind === 'spot' && mode === 'palace' && placedAt(pk.i); if (near) window.dispatchEvent(new CustomEvent('spot-near', { detail: near.world }));
+  // a kept doorway plays its place's motif as you point at it, at most every 2.5 s
+  const pk = m && m.userData.pick, k = pk && pk.kind === 'doorway' && mode === 'palace' && state.kept[pk.i];
+  if (k && performance.now() - lastMotif > 2500) { lastMotif = performance.now(); window.dispatchEvent(new CustomEvent('motif', { detail: k.world })); }
   const msg = m && mode !== 'recall' ? hintFor(m.userData.pick) : '';
   canvas.classList.toggle('pointer', !!m); setHoverMsg(msg); refreshStatus(); // the status line keeps it for screen readers
   tipEl.textContent = msg; tipEl.hidden = !msg; if (msg) placeTip();
@@ -54,9 +51,9 @@ function hoverAt(x, y) {
 }
 export function activate(m) {
   if (!m || busy) return; const p = m.userData.pick;
-  if (hook) { if (p.kind === 'spot' && p.i === hook.target) liftFirst(); return; }
+  if (hook) return;
   if (p.kind === 'hole') dig(false);
-  else if (p.kind === 'spot') { if (mode === 'palace') place(p.i); }
+  else if (p.kind === 'doorway') { const k = state.kept[p.i]; if (k && mode === 'palace') goTunnel(k.world, 'map'); }
   else if (p.kind === 'portal') goTunnel(p.id);
   else if (p.kind === 'room') { if (m.userData.activate) m.userData.activate(); }
   else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
