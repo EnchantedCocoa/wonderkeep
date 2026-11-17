@@ -93,6 +93,18 @@ async function rooms(p) {
   await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
   must(/^You named [0-5] of 5 things at their places/.test(await p.textContent('#revealText')), 'loci note: ' + await p.textContent('#revealText'));
   await p.click('#btnRead'); await p.click('#btnContinue');
+  // the lucid dreaming room, by keyboard: signal left-right-left-right, then answer eight minus six with two left-rights and Enter
+  await p.evaluate(() => window.__palace.visit('lucid'));
+  await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'predict', null, { timeout: 15000 });
+  await p.click('#predictChoices .choice:nth-child(3)'); await p.evaluate(() => document.activeElement && document.activeElement.blur());
+  await p.waitForFunction(() => /The lab is listening/.test(document.querySelector('#hintText').textContent), null, { timeout: 8000 });
+  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(120); }
+  await p.waitForFunction(() => /eight minus six/.test(document.querySelector('#hintText').textContent), null, { timeout: 8000 });
+  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(120); }
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
+  must(/answered with 2 left-right swings, which is right/.test(await p.textContent('#revealText')), 'lucid note: ' + await p.textContent('#revealText'));
+  await p.click('#btnRead'); await p.click('#btnContinue');
   // a glimpse opens its card at once
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
   r = await R(); must(r.world === 'paralysis' && r.stage === 'leave' && await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'glimpse: ' + JSON.stringify(r));
@@ -109,7 +121,7 @@ async function rooms(p) {
   must(tiers[0].look === 'film', 'the default look is ' + tiers[0].look);
   must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
   await p.evaluate(() => window.__palace.setQuality('high', false));
-  console.log('rooms ok: predict, see, read, leave; replay run and sleep; loci by keyboard; glimpse; tooltip; quality tiers');
+  console.log('rooms ok: predict, see, read, leave; replay run and sleep; loci and lucid by keyboard; glimpse; tooltip; quality tiers');
 }
 
 // The trail as palace, by real clicks: keep three places in a sentence each, see them as doorways,

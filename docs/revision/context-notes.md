@@ -73,3 +73,9 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Then they vanish, the stops light one by one, and you name what was there (five buttons, or keys 1 to 5). Each answer shows the real thing, with the stop turning green or red. The reveal opens with "You named N of 5 things at their places after one look, by walking the route in your mind."
 - The room keeps the card's checked prediction (26 to 62 of 72 words) and not the plan's "five objects" question, since the card has the number.
 - Stops sit within about 35 degrees of the view axis. Further out, the two front columns hide them. Thin rings vanished on the bright floor at this low angle, so stops are solid amber discs.
+
+## Nov 17: step 4, lucid dreaming room
+- The arrow keys (or two buttons) swing the big eye left or right; it drifts back after 0.4 s. A chart strip hung in the sky, "The lab: your eye movements", draws the eye's position at 60 samples a second whatever the frame rate, with the lab's notes under the line (signal, 1, 2, answer).
+- Left, right, left, right is the signal; a wrong move restarts it. Then the floating sum turns to "8 − 6 = ?" and you answer with left-right swings, ended by Enter, the Done button, or 3 s of stillness. The sum then shows your answer.
+- The reveal opens with your answer and the 2021 study's dreamer, who answered eight minus six with two the same way (Konkoly et al. 2021, the card's checked claim).
+- The plan's "lab's trace next to yours" is the lab's notes on your own trace. No real recording is drawn, so nothing in the room is made-up data.
