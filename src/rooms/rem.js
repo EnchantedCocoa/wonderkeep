@@ -6,7 +6,9 @@ import { put, room, v3, wBasic, wGroup, wMat } from '../world-kit.js';
 import { NIGHT, clockFaceTex, hypnogramTex, monitorScreen, panelTex, tilesTex } from '../world-textures.js';
 import { bedWithSleeper } from '../world-objects.js';
 import { portal } from '../worlds.js';
+import { swapIn } from '../assets.js';
 
+const MODELS = new URLSearchParams(location.search).get('models') !== 'off';
 let R = null; // what the interaction moves: the monitor, the clock, the night bar
 
 export function build(g) {
@@ -45,9 +47,16 @@ export function build(g) {
   put(hp, new THREE.BoxGeometry(1.32, 0.84, 0.03), wMat(0x22262c), 0, 0, -0.01);
   put(hp, new THREE.PlaneGeometry(1.26, 0.79), wBasic(0x9a9ab0, { map: hypnogramTex() }), 0, 0, 0.01);
   // nightstand and the lamp: the one warm light in the room
-  put(g, new THREE.BoxGeometry(0.5, 0.6, 0.45), wMat(0x6a5a4a), -1.3, 0.3, -3.35);
-  put(g, new THREE.CylinderGeometry(0.05, 0.08, 0.3, 12), wMat(0x5a5f66), -1.3, 0.75, -3.35);
-  put(g, new THREE.CylinderGeometry(0.1, 0.17, 0.18, 16, 1, true), wBasic(0xffd9a0, { side: THREE.DoubleSide, toneMapped: false }), -1.3, 0.97, -3.35);
+  const stand = put(g, new THREE.BoxGeometry(0.5, 0.6, 0.45), wMat(0x6a5a4a), -1.3, 0.3, -3.35);
+  const lampBase = put(g, new THREE.CylinderGeometry(0.05, 0.08, 0.3, 12), wMat(0x5a5f66), -1.3, 0.75, -3.35);
+  const lampShade = put(g, new THREE.CylinderGeometry(0.1, 0.17, 0.18, 16, 1, true), wBasic(0xffd9a0, { side: THREE.DoubleSide, toneMapped: false }), -1.3, 0.97, -3.35);
+  // CC0 models from Poly Haven replace the simple shapes once they load (?models=off keeps the shapes, to compare)
+  if (MODELS) {
+    const here = W, stale = () => W !== here, M = 'assets/rooms/rem/';
+    swapIn(g, bed.frame, M + 'old_bed_frame/old_bed_frame_1k.gltf', { stale });
+    swapIn(g, [stand], M + 'painted_wooden_nightstand/painted_wooden_nightstand_1k.gltf', { stale, by: 'height' });
+    swapIn(g, [lampBase, lampShade], M + 'desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf', { stale, by: 'height', grow: 1.7 });
+  }
   const lamp = new THREE.PointLight(0xffa040, 2.6, 6, 2); lamp.position.set(-1.05, 1.2, -3.05); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.004; lamp.shadow.radius = 4; g.add(lamp);
   // a window on the right wall, and moonlight falling across the floor
   const win = wGroup(g, 2.79, 1.55, -1.6); win.rotation.y = -Math.PI / 2;

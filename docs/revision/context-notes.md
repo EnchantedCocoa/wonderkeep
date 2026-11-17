@@ -42,3 +42,8 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - 2026-11-17. Seen in screenshots: wisps (the floating orbs for threads with no object of their own) render as large white blobs near the eye, and more rooms have them now that six more places are live. Worth restyling in step 1's visual pass.
 - 2026-11-17. Room objects can be dragged (`ctx.pick(mesh, { drag })`); the REM clock hand uses it, a quarter turn of the hour hand being three hours. A room's own objects win the hit test over doors' wide hit spheres, which had swallowed the clock. The sleeper's eyes dart in REM only; at this distance the motion is small.
 - 2026-11-17. First film-versus-paint comparison of the REM room, after indigo walls, a dimmer lamp and smaller amber halos. Both still show a room built from boxes, so the choice is about the treatment (ink edges, smear, grain), not the models. In the paint look, small text such as the wall hypnogram's title smears out; that would need text drawn after the paint pass, or larger type.
+
+## Nov 17: CC0 models in the REM room
+- `src/assets.js` `swapIn(g, placeholders, url, {by, turn, lift, grow, stale})` loads GLTFLoader (r128, jsdelivr) on first use, fits the model into the placeholders' box and hides them. A failed load keeps the boxes.
+- REM uses Poly Haven old_bed_frame, painted_wooden_nightstand, desk_lamp_arm_01 (1k glTF, textures 512 px, 3.2 MB total). The lamp is grown 1.7x so it shows over the headboard.
+- `?models=off` keeps the box room for comparison. The sleeper is still primitives; a CC0 human is the next candidate.

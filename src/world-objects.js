@@ -40,8 +40,7 @@ export function island(g, x, y, z, r, grass) {
 export function bedWithSleeper(g, x, z, o = {}) {
   const b = wGroup(g, x, 0, z);
   const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xe8bca2, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.6 }), hair = wMat(o.hair || 0x4a3020);
-  put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0);
-  put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0);
+  const frame = [put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0), put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0)]; // a model can replace these
   put(b, new THREE.BoxGeometry(2.0, 0.2, 1.0), sheet, 0, 0.52, 0);
   // a soft pillow, dented where the head rests
   const pillow = put(b, new THREE.SphereGeometry(1, 24, 12), sheet, -0.78, 0.66, 0); pillow.scale.set(0.24, 0.075, 0.4);
@@ -73,7 +72,7 @@ export function bedWithSleeper(g, x, z, o = {}) {
   const hand = put(b, new THREE.SphereGeometry(0.04, 12, 8), skin, 0.1, 0.73, 0.13); hand.scale.set(1.3, 0.55, 0.9);
   // breathing: the chest rises and falls; amt is how much, speed how fast
   const breathe = (t, amt = 0.05, speed = 1.4) => { chest.scale.y = 1 + amt * Math.sin(t * speed); };
-  return { group: b, body: chest, head, breathe };
+  return { group: b, body: chest, head, breathe, frame };
 }
 export function amphora(s, tex) {
   const a = new THREE.Group();

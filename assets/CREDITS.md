@@ -5,5 +5,8 @@ Every file under `assets/` that the game did not make itself, with its source an
 | File | What | Source | License |
 | --- | --- | --- | --- |
 | `glimpse/nightmare-painting.jpg` | Henry Fuseli, *The Nightmare*, 1781 (Detroit Institute of Arts), 800 px wide copy | [Wikimedia Commons: John_Henry_Fuseli_-_The_Nightmare.JPG](https://commons.wikimedia.org/wiki/File:John_Henry_Fuseli_-_The_Nightmare.JPG) | Public domain |
+| `rooms/rem/old_bed_frame/` | Old iron bed frame, 1k glTF, textures cut to 512 px | [Poly Haven: old_bed_frame](https://polyhaven.com/a/old_bed_frame) | CC0 |
+| `rooms/rem/painted_wooden_nightstand/` | Painted wooden nightstand, 1k glTF, textures cut to 512 px | [Poly Haven: painted_wooden_nightstand](https://polyhaven.com/a/painted_wooden_nightstand) | CC0 |
+| `rooms/rem/desk_lamp_arm_01/` | Arm desk lamp, 1k glTF, textures cut to 512 px | [Poly Haven: desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01) | CC0 |
 
 The painted frames in `intro/` and `glimpse/glimpse-*.jpg` were made by B for this project.
