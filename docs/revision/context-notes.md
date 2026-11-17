@@ -91,3 +91,6 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Each bay without a kept place holds a dust cloth; keeping a place lifts its cloth and the doorway stands in that arch. One candle on a stand right of the view in flickers and follows the intro's hall dimming.
 - Light: hemisphere 0.7, a cool moon directional light, the warm top light cut to 0.35, the second warm light removed.
 - The 3D intro props (lantern, pedestal, chair, cloth spots) were already gone since 3c66acc; nothing else from the old 3D intro is left in `hook.js` or `palace-scene.js`.
+- Second pass, after B asked for softer cloths and a darker hall: cloths now have a small round head, sloping shoulders, a body that widens to an uneven hem, deeper folds, a slight lean and darker creases (vertex colours). Fold frequencies are whole numbers so the lathe seam does not crack.
+- Darker: hemisphere 0.3, ambient 0.05, centre glow 0.6, warm top light 0.2, floor tinted 0xa4a2b6 and darker toward the walls, stone 0x77748f, deeper niches. The candle went up to 2.2 so its warm pool reads. Moon beams 0.2 opacity.
+- Headless shots of the shelf view need about 8 s to settle: the hall rises from 18 % light at 0.25 a second after the cutscene.
