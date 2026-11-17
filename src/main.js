@@ -5,7 +5,7 @@ import { DEMO, EMPTY, isDue, isGold, migrateV1, migrateV2, save, state } from '.
 import { loadFonts } from './helpers.js';
 import { camera, renderer } from './renderer.js';
 import { W, doorwayWorld, doorways, paintPalace } from './palace-scene.js';
-import { back, busy, climb, enter, enterBurrow, enterPalace, goTunnel, home, mode, nearestUnseen, setBusy, setView, surface } from './travel.js';
+import { back, busy, climb, enter, enterBurrow, enterPalace, goTunnel, home, jumpIn, mode, nearestUnseen, setBusy, setView, surface } from './travel.js';
 import { closeMap, mapOpen, nodeState, openMap } from './map.js';
 import { doorsFrom, seenFrom } from './card.js';
 import { keep, openKeep, unkeep } from './keep.js';
@@ -45,7 +45,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     doorAt: (i) => screenOf(doorwayWorld(i)), toScreen: (v) => screenOf(new THREE.Vector3(...v)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
     visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); if (id === 'root') { enterPalace(); return; } state.current = id; state.path = ['root', id]; setBusy(true); enterBurrow().then(() => setBusy(false)); },
     room: () => room, choose, showMe, nextStage, finishRoom,
-    hints: toggleHints, enter, goTunnel, back, home, surface, nearestUnseen, openMap, closeMap, mapOpen: () => mapOpen, nodeState,
+    hints: toggleHints, enter, goTunnel, jumpIn, back, home, surface, nearestUnseen, openMap, closeMap, mapOpen: () => mapOpen, nodeState,
     doorsFrom: (id) => doorsFrom(id).map((t) => t.to), seenFrom: (id) => seenFrom(id).map((t) => t.to), content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, unkeep, climb,
     startRecall, askCue, answer, rate, tick, confirmTicks, nextStop, endRecall, recall: () => recall,

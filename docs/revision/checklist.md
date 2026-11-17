@@ -62,6 +62,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] 13 question files, two places per door word, every claim sourced and quoted
 - [x] `check-content.mjs` rules for question files; smoke test opens every question and one place in each
 - [x] Docs: drop the dated test plan and the waves
+- [x] The rabbit hole in the hall floor works: hover it, click it, fall to the nearest unseen place; picking a word also falls
 - [ ] Painted frames for the 80 new places (prompts in `docs/revision/frame-prompts.md`; B)
 
 The function-level build spec for steps 0, 2a–2c and 3 is `docs/revision/spec-plumbing.md`.

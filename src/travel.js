@@ -5,11 +5,11 @@ import { isKept, isSeen, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
 import { emojiCache } from './textures.js';
-import { SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
+import { HOLE_DOWN, SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
 import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
 import { portalUpdate, wisps } from './worlds.js';
 import { enterRoom, leaveRoom } from './room.js';
-import { closePanels, refreshUI } from './ui.js';
+import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, renderIsland, setCardOpen } from './card.js';
 import { endHook, hook, noteFirstChoice } from './hook.js';
@@ -138,7 +138,16 @@ export function enter(id, via = 'door') {
     noteFirstChoice();
     enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
   }, 360);
-  go();
+  // a place picked by its word, or the hole itself, is reached by falling down the rabbit hole; a kept doorway or the map just goes
+  if (inVR || (via !== 'door' && via !== 'hole')) { go(); return; }
+  tweenTo(new THREE.Vector3(0, 2.0, 1.2), new THREE.Vector3(0, -2, 0), 650, () => tweenTo(new THREE.Vector3(0, HOLE_DOWN, 0.02), new THREE.Vector3(0, HOLE_DOWN - 3, 0), 550, go));
+}
+// jumping into the hole itself: it takes you to the nearest place you have not seen
+export function jumpIn() {
+  if (mode !== 'palace' || busy) return;
+  const id = nearestUnseen();
+  if (!id) { say('You have seen every place under this question. Pick one on the map (M) to go back.'); return; }
+  enter(id, 'hole');
 }
 // via: object, link, door, map, back or home. path is the thread from the question down to here.
 // Moves room to room; from the hall it hands over to enter(), and toward the hall it climbs.

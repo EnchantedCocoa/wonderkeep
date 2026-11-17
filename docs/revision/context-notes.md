@@ -104,3 +104,11 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - A place without a painting shows a stand-in drawn in code (arch, word and place, title). A place gets its painting once the file is in `assets/glimpse/` and the place has `"frame": true`.
 - Threads between questions (`threadsInto`) are not wired yet: doors stay inside a question.
 - Removed from `docs/plan.md`: the Nov 4 test section, the schedule and timeline, decision D7, and the wave cost estimates. CLAUDE.md lost its course milestones.
+
+## Nov 17: the rabbit hole is back
+- Step 2a (48ddce2) removed the old hole. B asked for it back: the holes are literal rabbit holes, so you must be able to enter one.
+- Rebuilt, not restored, so it takes the hall palette: the floor is a ring around the hole, a dark well below it, a slow vortex shader at the bottom, a stone lip and a soft glow in `HALL.glow`.
+- Hover shows "Jump into the rabbit hole". A click runs `jumpIn()`, which picks `nearestUnseen()`. With every place seen, a line points to the map (M).
+- Picking a place by its word also falls: the camera leans over the hole, drops down the well, then fades into the place. The map, kept doorways and VR go straight there.
+- Walking stops at the lip, so you cannot walk over the hole.
+- The smoke test hovers the hole, checks the tip, clicks it and checks the landing.

@@ -298,6 +298,20 @@ async function hookFlow(p) {
   console.log('hook ok: threshold, cutscene, journal, shelf, first choice');
 }
 
+// the rabbit hole in the floor: pointing at it says what it does, clicking it falls into the nearest unseen place
+async function holeFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('hole: ' + m); };
+  await p.evaluate(() => { const P = window.__palace; P.resetTo(P.EMPTY); P.visit('root'); });
+  await p.waitForFunction(() => window.__palace.mode() === 'palace' && window.__palace.idle(), null, { timeout: 20000 }); await p.waitForTimeout(1200);
+  const want = await p.evaluate(() => window.__palace.nearestUnseen()), at = await p.evaluate(() => window.__palace.toScreen([0, 0.05, 0]));
+  await p.mouse.move(at.x, at.y); await p.waitForTimeout(200);
+  must(/rabbit hole/.test(await p.textContent('#tip')), 'no tooltip over the hole: ' + await p.textContent('#tip'));
+  await p.mouse.click(at.x, at.y);
+  await p.waitForFunction((w) => window.__palace.mode() === 'burrow' && window.__palace.state().current === w && window.__palace.idle(), want, { timeout: 20000 });
+  await p.evaluate(() => window.__palace.visit('root')); await p.waitForFunction(() => window.__palace.mode() === 'palace' && window.__palace.idle(), null, { timeout: 20000 });
+  console.log('hole ok: tooltip, click falls into', want);
+}
+
 // every other question: picking it on the shelf reloads into its hall with its door words lit, and one place under each word opens
 async function questions(p) {
   const must = (ok, m) => { if (!ok) throw new Error('questions: ' + m); };
@@ -475,6 +489,7 @@ try {
   if ((await p.textContent('#btnSound')) !== 'Sound unavailable') throw new Error('sound: a failed Tone.js load is not shown');
   console.log('sound ok without Tone.js');
   await hookFlow(p);
+  await holeFlow(p);
   await questions(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }

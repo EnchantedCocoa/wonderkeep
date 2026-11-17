@@ -123,13 +123,52 @@ export function skyTexture() {
   return texFrom(c);
 }
 // floor, walls, dome; the inlay at the centre is where the hole used to be
-export const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshStandardMaterial({ color: 0xa4a2b6, roughness: 0.9 }));
+export const floor = new THREE.Mesh(new THREE.RingGeometry(HOLE_R, R, 160, 2), new THREE.MeshStandardMaterial({ color: 0xa4a2b6, roughness: 0.9 }));
 floor.rotation.x = -Math.PI / 2; palace.add(floor);
 export const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, WALL_H, 128, 1, true), new THREE.MeshStandardMaterial({ side: THREE.BackSide, roughness: 0.95 }));
 wall.position.y = WALL_H / 2; palace.add(wall);
 export const dome = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }));
 dome.position.y = WALL_H; palace.add(dome);
 const cornice = new THREE.Mesh(new THREE.TorusGeometry(R - 0.08, 0.14, 8, 160), stoneMat); cornice.rotation.x = Math.PI / 2; cornice.position.y = WALL_H; palace.add(cornice);
+/* ------------------------------------------------------------------ the rabbit hole: the way down into the question */
+const HOLE_D = 2.6; // how deep the shaft goes before the swirl
+const wellTex = (() => {
+  const c = makeCanvas(64, 512), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512), [r, gg, b] = rgbOf(HALL.wall);
+  gr.addColorStop(0, `rgb(${r * 0.7},${gg * 0.7},${b * 0.7})`); gr.addColorStop(0.45, `rgb(${r * 0.3},${gg * 0.3},${b * 0.3})`); gr.addColorStop(1, '#040308');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; for (let y = 24; y < 300; y += 26 + (y % 7)) { g.beginPath(); g.moveTo(0, y); g.lineTo(64, y); g.stroke(); } // courses of stone, fading down
+  return texFrom(c);
+})();
+const well = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R, HOLE_R * 0.8, HOLE_D, 64, 1, true), new THREE.MeshBasicMaterial({ map: wellTex, side: THREE.BackSide, fog: false }));
+well.position.y = -HOLE_D / 2; palace.add(well);
+// a slow swirl at the bottom in the hall's glow colour; it quickens while you point at the hole
+const vortexMat = new THREE.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uBoost: { value: 0 }, uGlow: { value: new THREE.Color(HALL.glow) }, uDeep: { value: new THREE.Color(HALL.sky[0]).multiplyScalar(0.5) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: [
+    'uniform float uTime; uniform float uBoost; uniform vec3 uGlow; uniform vec3 uDeep; varying vec2 vUv;',
+    'void main(){',
+    '  vec2 p = vUv*2.0-1.0; float r = length(p); float a = atan(p.y, p.x);',
+    '  float s = clamp(0.5 + 0.38*sin(a*5.0 + r*14.0 - uTime*(1.2+uBoost*2.2)) + 0.14*sin(a*3.0 - r*9.0 + uTime*0.8), 0.0, 1.0);',
+    '  vec3 col = mix(uDeep, uGlow*0.8, s*(1.0-r*0.7));',
+    '  col += vec3(1.0,0.79,0.38) * pow(max(0.0, 1.0-r*1.6), 2.0) * (0.45+0.6*uBoost);',
+    '  gl_FragColor = vec4(col, 1.0 - smoothstep(0.96,1.0,r));',
+    '}',
+  ].join('\n'),
+  transparent: true, depthWrite: false, fog: false,
+});
+const vortex = new THREE.Mesh(new THREE.CircleGeometry(HOLE_R * 0.8, 80), vortexMat);
+vortex.rotation.x = -Math.PI / 2; vortex.position.y = -HOLE_D + 0.02; palace.add(vortex);
+const lip = new THREE.Mesh(new THREE.TorusGeometry(HOLE_R, 0.07, 10, 140), stoneMat); lip.rotation.x = Math.PI / 2; lip.position.y = 0.02; palace.add(lip);
+const holeGlow = makeGlow(HALL.glow, 3.0, 0.18); holeGlow.position.y = 0.15; palace.add(holeGlow);
+const holePick = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R + 0.15, HOLE_R + 0.15, 0.8, 24), new THREE.MeshBasicMaterial({ visible: false }));
+holePick.position.y = 0.1; holePick.userData.pick = { kind: 'hole' }; palace.add(holePick); palacePick.push(holePick);
+let holeHover = false; holePick.userData.hover = (on) => { holeHover = on; };
+palaceUpdates.push((t, dt) => {
+  const u = vortexMat.uniforms; u.uTime.value = t; u.uBoost.value += ((holeHover ? 1 : 0) - u.uBoost.value) * Math.min(1, dt * 6);
+  holeGlow.material.opacity = 0.18 + u.uBoost.value * 0.22;
+});
+export const HOLE_DOWN = -HOLE_D + 0.6; // where the fall ends, just above the swirl
 const skirting = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.09, 6, 160), stoneMat); skirting.rotation.x = Math.PI / 2; skirting.position.y = 0.06; palace.add(skirting);
 /* ------------------------------------------------------------------ the arcade, as in the intro's hall painting */
 // one round-arched bay behind each doorway place, and three more behind the entrance; piers stand between them

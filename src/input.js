@@ -4,8 +4,8 @@ import { NODES, TYPE } from './content.js';
 import { state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
-import { R, palacePick, worldPick } from './palace-scene.js';
-import { back, busy, climb, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
+import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
+import { back, busy, climb, goTunnel, home, jumpIn, mode, nearestUnseen, recallPick, tween, setTween } from './travel.js';
 import { toggleMap } from './map.js';
 import { cardOpen, setCardOpen } from './card.js';
 import { hook } from './hook.js';
@@ -23,6 +23,7 @@ function hintFor(p) {
   if (!p) return '';
   if (p.kind === 'doorway') { const k = state.kept[p.i]; return k ? `${NODES[k.world].title}: ${k.sentence}` : ''; }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
+  if (p.kind === 'hole') return nearestUnseen() ? 'Jump into the rabbit hole. It takes you to a place you have not seen.' : 'You have seen every place here. The map (M) takes you back to one.';
   if (p.kind === 'room') return p.tip;
   if (p.kind === 'plaque') return { keep: 'Keep this idea as a doorway in the hall.', back: 'Climb back up to the palace.' }[p.action] || '';
   return '';
@@ -59,6 +60,7 @@ export function activate(m) {
   if (hook) return;
   if (p.kind === 'doorway') { const k = state.kept[p.i]; if (k && mode === 'palace') goTunnel(k.world, 'map'); }
   else if (p.kind === 'portal') goTunnel(p.id);
+  else if (p.kind === 'hole') jumpIn();
   else if (p.kind === 'room') { if (m.userData.activate) m.userData.activate(); }
   else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
 }
@@ -110,4 +112,5 @@ export function walk(dt) {
   camera.position.addScaledVector(fw, f * dt * 2.4).addScaledVector(rt, s * dt * 2.4);
   const r = Math.hypot(camera.position.x, camera.position.z);
   if (r > R - 0.9) camera.position.multiplyScalar(((R - 0.9) / r));
+  else if (r < HOLE_R + 0.4) { const k = (HOLE_R + 0.4) / Math.max(r, 0.01); camera.position.x *= k; camera.position.z *= k; } // walking stops at the hole's edge
 }
