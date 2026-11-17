@@ -22,8 +22,8 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md`
 - [ ] `src/post.js`: bloom, vignette, grain, depth of field, ink-edge pass; off in XR
 - [ ] Quality tiers that drop by themselves above 33 ms a frame
-- [ ] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md`
-- [x] REM interaction: move the clock through the night; smoke test drives it (a slider in the hint line moves the wall clock, the monitor and a night bar; dragging the 3D hand itself and the sleeper's darting eyes are still to do)
+- [ ] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md` (first comparison shown Nov 17 on the box-built room; real models still to come)
+- [x] REM interaction: move the clock through the night; smoke test drives it (drag the wall clock's hand, or the slider by keyboard; the monitor, a night bar and the sleeper's eyes follow)
 
 ## Step 2. Journey, map, glimpses (2)
 - [x] Hole and island removed; question words are doors in the hall; one Back, Home is the hall
