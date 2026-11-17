@@ -18,7 +18,7 @@ export function build(g) {
   const wg = makeGlow(0x9fb8ff, 2.2, 0.3); wg.position.set(-3.0, 1.55, -3.3); g.add(wg);
   const patch = flat(put(g, new THREE.PlaneGeometry(1.0, 1.6), wBasic(0x9fb8ff, { transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }), -2.0, 0.012, -3.3)); patch.rotation.z = 0.25;
   const bed = bedWithSleeper(g, 0.1, -3.4, { blanket: 0x3c4a72, sheet: 0xbfc6d6, frame: 0x3a2a20 });
-  W.updates.push((t) => { bed.body.scale.y = 0.14 * (1 + 0.04 * Math.sin(t * 1.1)); });
+  W.updates.push((t) => bed.breathe(t, 0.04, 1.1));
   // the presence on the sleeper's chest
   const shadowM = wBasic(0x040408, { transparent: true, opacity: 0.88 });
   const sh = wGroup(g, -0.25, 0.78, -3.4);

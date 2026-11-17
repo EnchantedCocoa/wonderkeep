@@ -43,12 +43,37 @@ export function bedWithSleeper(g, x, z, o = {}) {
   put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0);
   put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0);
   put(b, new THREE.BoxGeometry(2.0, 0.2, 1.0), sheet, 0, 0.52, 0);
-  put(b, new THREE.BoxGeometry(0.42, 0.12, 0.7), sheet, -0.76, 0.68, 0);
-  put(b, new THREE.BoxGeometry(1.42, 0.08, 1.06), blanket, 0.28, 0.66, 0);
-  const body = put(b, new THREE.SphereGeometry(1, 20, 12), blanket, 0.2, 0.7, 0); body.scale.set(0.72, 0.14, 0.32);
-  put(b, new THREE.SphereGeometry(0.135, 20, 14), skin, -0.74, 0.86, 0);
-  put(b, new THREE.SphereGeometry(0.143, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), hair, -0.75, 0.855, 0).rotation.z = Math.PI * 0.75;
-  return { group: b, body };
+  // a soft pillow, dented where the head rests
+  const pillow = put(b, new THREE.SphereGeometry(1, 24, 12), sheet, -0.78, 0.66, 0); pillow.scale.set(0.24, 0.075, 0.4);
+  // the body as a shape under the blanket: shoulders, chest, hips, two legs, the feet lifting the cover at the end
+  const blob = (x, y, zz, sx, sy, sz) => { const m = put(b, new THREE.SphereGeometry(1, 20, 12), blanket, x, y, zz); m.scale.set(sx, sy, sz); return m; };
+  const chest = new THREE.Group(); chest.position.set(-0.22, 0.66, 0); b.add(chest);
+  // kept below the face, so the head rests on the pillow instead of sinking behind the chest
+  [[-0.2, 0.0, 0, 0.2, 0.08, 0.25], [0.06, 0.0, 0, 0.26, 0.075, 0.23]].forEach(([cx, cy, cz, sx, sy, sz]) => { const m = put(chest, new THREE.SphereGeometry(1, 20, 12), blanket, cx, cy, cz); m.scale.set(sx, sy, sz); });
+  blob(0.22, 0.65, 0, 0.26, 0.065, 0.22);
+  blob(0.58, 0.645, 0, 0.36, 0.05, 0.19); // the legs together, tapering to the feet
+  [-0.07, 0.07].forEach((zz) => blob(0.9, 0.67, zz, 0.06, 0.055, 0.055));
+  put(b, new THREE.BoxGeometry(1.5, 0.04, 1.06), blanket, 0.22, 0.63, 0); // the blanket's flat edges hang to the sides
+  put(b, new THREE.BoxGeometry(0.1, 0.045, 1.07), sheet, -0.5, 0.66, 0); // the sheet turned down over its top
+  // the sleeper: lying on the back, face up, the top of the head toward the headboard
+  const head = new THREE.Group(); head.position.set(-0.72, 0.8, 0); b.add(head);
+  put(head, new THREE.SphereGeometry(0.12, 24, 16), skin).scale.set(1.05, 0.85, 0.72);
+  const hairCap = put(head, new THREE.SphereGeometry(0.127, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hair); hairCap.scale.set(1.05, 0.88, 0.76); hairCap.rotation.z = Math.PI * 0.66; // over the back and top of the head, clear of the brows
+  const dark = wMat(0x6a4636, { roughness: 0.8 }), lip = wMat(0xb87a68, { roughness: 0.7 });
+  put(head, new THREE.ConeGeometry(0.016, 0.034, 10), skin, 0.045, 0.108, 0); // the nose, pointing up
+  [-0.03, 0.03].forEach((zz) => { put(head, new THREE.BoxGeometry(0.03, 0.004, 0.018), dark, -0.04, 0.098, zz).rotation.y = zz * 3; }); // the brows
+  put(head, new THREE.BoxGeometry(0.008, 0.004, 0.035), lip, 0.082, 0.078, 0); // the mouth, shut
+  [-1, 1].forEach((s) => { const ear = put(head, new THREE.SphereGeometry(0.024, 12, 8), skin, -0.005, 0.0, s * 0.085); ear.scale.set(1, 1.2, 0.45); });
+  put(b, new THREE.CylinderGeometry(0.045, 0.05, 0.1, 12), skin, -0.6, 0.74, 0).rotation.z = Math.PI / 2; // the neck
+  // one arm resting on the blanket, in a pyjama sleeve, the hand open
+  const sleeve = wMat(o.sleeve || 0x8a9cc4, { roughness: 0.8 });
+  const arm = (from, to, r, m) => { const d = to.clone().sub(from), c = put(b, new THREE.CylinderGeometry(r, r, d.length(), 12), m, ...from.clone().add(to).multiplyScalar(0.5).toArray()); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); put(b, new THREE.SphereGeometry(r, 12, 8), m, ...to.toArray()); return c; };
+  const shoulder = new THREE.Vector3(-0.44, 0.7, 0.22), elbow = new THREE.Vector3(-0.16, 0.72, 0.26), wrist = new THREE.Vector3(0.06, 0.73, 0.15);
+  put(b, new THREE.SphereGeometry(0.05, 12, 8), sleeve, ...shoulder.toArray()); arm(shoulder, elbow, 0.045, sleeve); arm(elbow, wrist, 0.04, sleeve);
+  const hand = put(b, new THREE.SphereGeometry(0.04, 12, 8), skin, 0.1, 0.73, 0.13); hand.scale.set(1.3, 0.55, 0.9);
+  // breathing: the chest rises and falls; amt is how much, speed how fast
+  const breathe = (t, amt = 0.05, speed = 1.4) => { chest.scale.y = 1 + amt * Math.sin(t * speed); };
+  return { group: b, body: chest, head, breathe };
 }
 export function amphora(s, tex) {
   const a = new THREE.Group();
