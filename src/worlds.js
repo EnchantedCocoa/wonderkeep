@@ -10,7 +10,7 @@ export function portal(g, id, obj, o) {
   const th = threadTo(W.id, id); if (!th || isSeen(id)) return null; // only threads in the content file glow, and only toward places not seen yet
   const at = o.at, r = o.r || 0.9;
   const pick = put(g, new THREE.SphereGeometry(r, 10, 8), wBasic(0x000000, { visible: false }), at.x, at.y, at.z);
-  const glow = makeGlow(0xffd27a, r * 2.6, 0.2); glow.position.copy(at); g.add(glow);
+  const glow = makeGlow(0xffa040, r * 1.9, 0.2); glow.position.copy(at); g.add(glow); // a warm halo, kept small so it doesn't wash the room out
   const n = 7, pos = new Float32Array(n * 3), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const sp = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.06, map: dotTexture, color: 0xff9a30, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   sp.position.copy(at); g.add(sp);

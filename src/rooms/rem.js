@@ -11,7 +11,7 @@ let R = null; // what the interaction moves: the monitor, the clock, the night b
 
 export function build(g) {
   // a small lab at night: one amber desk lamp by the sleeper, moonlight through a window, everything else in indigo
-  room(g, { w: 5.6, z0: -4.4, z1: 1.9, h: 2.8, floor: wMat(0x6a70a0, { map: tilesTex('#8d9aa8', '#6b7682', 8, [4, 4]), roughness: 0.5 }), wall: wMat(0x4a5288, { map: panelTex(), roughness: 0.9 }), ceil: wMat(0x23264a) });
+  room(g, { w: 5.6, z0: -4.4, z1: 1.9, h: 2.8, floor: wMat(0x4a5080, { map: tilesTex('#8d9aa8', '#6b7682', 8, [4, 4]), roughness: 0.5 }), wall: wMat(0x2e3462, { map: panelTex(), roughness: 0.9 }), ceil: wMat(0x171932) }); // indigo night, as in the intro paintings
   const bed = bedWithSleeper(g, 0.35, -2.9, { blanket: 0x5a6fa0, frame: 0x6a6f80 }); bed.group.scale.setScalar(1.18);
   // the eyes under closed lids: in REM they jump side to side, in other stages they rest
   const lidM = wMat(0xc9957c, { roughness: 0.7 }), eyes = new THREE.Group(); bed.group.add(eyes);
@@ -47,7 +47,7 @@ export function build(g) {
   put(g, new THREE.BoxGeometry(0.5, 0.6, 0.45), wMat(0x6a5a4a), -1.3, 0.3, -3.35);
   put(g, new THREE.CylinderGeometry(0.05, 0.08, 0.3, 12), wMat(0x5a5f66), -1.3, 0.75, -3.35);
   put(g, new THREE.CylinderGeometry(0.1, 0.17, 0.18, 16, 1, true), wBasic(0xffd9a0, { side: THREE.DoubleSide, toneMapped: false }), -1.3, 0.97, -3.35);
-  const lamp = new THREE.PointLight(0xffa040, 3.4, 6, 2); lamp.position.set(-1.05, 1.2, -3.05); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.004; lamp.shadow.radius = 4; g.add(lamp);
+  const lamp = new THREE.PointLight(0xffa040, 2.6, 6, 2); lamp.position.set(-1.05, 1.2, -3.05); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.004; lamp.shadow.radius = 4; g.add(lamp);
   // a window on the right wall, and moonlight falling across the floor
   const win = wGroup(g, 2.79, 1.55, -1.6); win.rotation.y = -Math.PI / 2;
   put(win, new THREE.PlaneGeometry(1.3, 1.5), wBasic(0x8fa4ff, { toneMapped: false }), 0, 0, 0);
