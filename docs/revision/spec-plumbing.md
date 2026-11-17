@@ -4,7 +4,7 @@ Written 2026-11-16 so these steps can be built by any capable model without desi
 
 Rules for whoever builds this:
 
-- Read `CLAUDE.md` first. No build step, Three.js r128, the cyclic module group may not use each other at top level, variables changed from another module get a `setX()` setter, a one-line Korean header comment on every new source file.
+- Read `CLAUDE.md` first. No build step, Three.js r128, the cyclic module group may not use each other at top level, variables changed from another module get a `setX()` setter.
 - The names of existing functions below were read from the code on 2026-11-16. Check each one still exists before editing; if it has moved, follow the code, not this file.
 - One step per session. `npm test` must pass before each commit. Take a screenshot and show B before the next step.
 - Order: step 0, then 3, then 2a–2c is safe (3 and 2 both depend only on 0). Step 1 and 4 (art) are not in this file.
