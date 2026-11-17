@@ -1,6 +1,6 @@
 // The intro, "the keeper who forgot": the threshold, the painted cutscene (cutscene.js), then the journal line and the shelf of questions
 import { $, reduceMotion } from './env.js';
-import { BANK, DOORS, Q } from './content.js';
+import { BANK, Q, QUESTION_KEY } from './content.js';
 import { now, save, state } from './store.js';
 import { palaceUpdates, setHallLight } from './palace-scene.js';
 import { PALACE_EYE, PALACE_LOOK, mode, travel } from './travel.js';
@@ -57,17 +57,25 @@ export function openShelf() {
   const box = $('#shelfList'); box.innerHTML = '';
   BANK.forEach((q) => {
     const li = el('li'), b = el('button', 'shelfq', q.text); b.type = 'button';
+    b.setAttribute('aria-describedby', 'shelfOpens');
+    const show = () => { $('#shelfOpens').textContent = q.doors.map((d) => `${d.word}: ${d.opens}`).join(' · '); };
+    b.addEventListener('pointerenter', show); b.addEventListener('focus', show);
     if (q.id === Q.id) {
-      b.setAttribute('aria-describedby', 'shelfOpens');
-      const show = () => { $('#shelfOpens').textContent = DOORS.map((d) => `${d.word}: ${d.opens}`).join(' · '); };
-      b.addEventListener('pointerenter', show); b.addEventListener('focus', show);
+      b.classList.add('current');
       // the question then hangs in the hall with its words lit
       b.addEventListener('click', () => { endHook(!!(hook && hook.skipped)); setTimeout(() => { const d = $('#qText .door'); if (d) d.focus({ preventScroll: true }); }, 60); });
-    } else { b.disabled = true; b.append(el('span', 'veil', ' still under its cloth')); }
+    } else b.addEventListener('click', () => switchQuestion(q.id));
     li.append(b); box.append(li);
   });
   $('#shelf').hidden = false; $('#shelfOpens').textContent = '';
   setTimeout(() => { const f = box.querySelector('button:not([disabled])'); if (f) f.focus({ preventScroll: true }); }, 60);
+}
+// another question: save the choice and reload into its own hall, with its own progress; the intro is not played again
+export const SKIP_INTRO = 'wonderkeep:skipIntro';
+export function switchQuestion(id) {
+  track('question_switch', { from: Q.id, to: id }); save();
+  try { localStorage.setItem(QUESTION_KEY, id); sessionStorage.setItem(SKIP_INTRO, '1'); } catch (e) { /* storage unavailable: ?q= still works */ }
+  const u = new URL(location.href); u.searchParams.set('q', id); location.assign(u.href);
 }
 // Skip ends the cutscene early; the shelf still opens
 export function skipHook() { if (!hook) return; hook.skipped = true; afterCutscene(); }

@@ -1,5 +1,8 @@
 // A glimpse: one painted frame (assets/glimpse/glimpse-<id>.jpg) that drifts slowly and leans with the pointer, in place of a built room
-import { reduceMotion } from '../env.js';
+import { FONT_DISPLAY, FONT_UI, reduceMotion } from '../env.js';
+import { HALL, IS_DREAM, WORLD } from '../content.js';
+import { speckle, wrapLines } from '../helpers.js';
+import { archPath } from '../textures.js';
 import { W } from '../palace-scene.js';
 import { put, v3, wBasic } from '../world-kit.js';
 
@@ -10,8 +13,26 @@ window.addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 
 // a real artwork set into a frame's empty space, letterboxed to keep its shape: rect is x, y, width, height in frame pixels
 const INSET = { nightmare: { src: 'assets/glimpse/nightmare-painting.jpg', rect: [842, 324, 240, 380] } };
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+// until a place has its painted frame, a stand-in in the hall's colours: an arch, the place, the title and the door word
+function standIn(g, id) {
+  const w = WORLD[id], cx = 960, gr = g.createLinearGradient(0, 0, 0, 1045);
+  gr.addColorStop(0, HALL.sky[0]); gr.addColorStop(0.6, HALL.sky[1]); gr.addColorStop(1, HALL.sky[2]); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1045);
+  speckle(g, 1920, 1045, 26000, 'rgba(0,0,0,', 'rgba(255,255,255,', 0.06);
+  const glow = g.createRadialGradient(cx, 560, 20, cx, 560, 520); glow.addColorStop(0, 'rgba(255,190,110,.28)'); glow.addColorStop(1, 'rgba(255,190,110,0)'); g.fillStyle = glow; g.fillRect(0, 0, 1920, 1045);
+  archPath(g, cx - 300, 170, 600, 760); g.lineWidth = 10; g.strokeStyle = 'rgba(242,217,166,.55)'; g.stroke();
+  g.textAlign = 'center'; g.fillStyle = 'rgba(242,217,166,.75)'; g.font = `34px ${FONT_UI}`; g.fillText(`${w.word}  ·  ${w.place}`, cx, 130);
+  g.fillStyle = '#f6ead0'; g.font = `84px ${FONT_DISPLAY}`; wrapLines(g, w.title, 520).forEach((l, k) => g.fillText(l, cx, 520 + k * 96));
+  g.fillStyle = 'rgba(242,217,166,.6)'; g.font = `italic 30px ${FONT_DISPLAY}`; g.fillText('a painting is still to come', cx, 880);
+}
 function frameTexture(id) {
   const src = `assets/glimpse/glimpse-${id}.jpg`, inset = INSET[id];
+  if (!IS_DREAM) { // the other questions have no frames yet: draw the stand-in; a place with "frame": true swaps in its painting
+    const c = document.createElement('canvas'); c.width = 1920; c.height = 1045;
+    const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; const g = c.getContext('2d');
+    standIn(g, id);
+    if (WORLD[id].frame) img(src).then((frame) => { g.drawImage(frame, 0, 0, 1920, 1045); tex.needsUpdate = true; }).catch(() => {});
+    return tex;
+  }
   if (!inset) { const t = loader.load(src); t.encoding = THREE.sRGBEncoding; return t; }
   const c = document.createElement('canvas'); c.width = 1920; c.height = 1045;
   const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;

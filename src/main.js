@@ -1,7 +1,7 @@
 // 앱을 시작하고 테스트 훅 window.__palace를 노출하는 진입 모듈
 import { loaderEl } from './env.js';
 import * as content from './content.js';
-import { DEMO, EMPTY, isDue, isGold, migrateV1, migrateV2, state } from './store.js';
+import { DEMO, EMPTY, isDue, isGold, migrateV1, migrateV2, save, state } from './store.js';
 import { loadFonts } from './helpers.js';
 import { camera, renderer } from './renderer.js';
 import { W, doorwayWorld, doorways, paintPalace } from './palace-scene.js';
@@ -20,7 +20,7 @@ import { detectVR } from './xr.js';
 import { frame, resize } from './loop.js';
 import { initPost, postStats, setLook, setQuality } from './post.js';
 import { enableSound, renderControls, soundStats } from './sound.js';
-import { endHook, skipHook, startHook, threshold } from './hook.js';
+import { SKIP_INTRO, endHook, skipHook, startHook, threshold } from './hook.js';
 import { choose, finishRoom, next as nextStage, room, showMe } from './room.js';
 
 const { NODES } = content;
@@ -35,6 +35,9 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   loaderEl.classList.add('gone'); setTimeout(() => loaderEl.remove(), 600);
   detectVR(); resumeTest(); renderControls();
   // the threshold comes first on every visit; the intro plays until it has been seen once
+  // a question picked on the shelf reloads straight into its hall
+  const switched = (() => { try { const s = sessionStorage.getItem(SKIP_INTRO); sessionStorage.removeItem(SKIP_INTRO); return !!s; } catch (e) { return false; } })();
+  if (switched && !state.hookDone) { state.hookDone = true; save(); }
   const begin = () => threshold(() => { if (!state.hookDone) startHook(); else welcomeBack(); });
   if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
   window.__palace = {

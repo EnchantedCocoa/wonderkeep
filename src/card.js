@@ -46,7 +46,9 @@ export let pulled = null;
 export function renderIsland() {
   const q = $('#qText'); q.textContent = '';
   const words = Object.fromEntries(DOORS.map((d) => [d.word, d]));
-  NODES.root.title.split(/(\s+|\?)/).filter(Boolean).forEach((part) => {
+  // door words can be phrases ("Mona Lisa", "still stand"), so split on the door words themselves, longest first
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp(`\\b(${DOORS.map((d) => d.word).sort((a, b) => b.length - a.length).map(esc).join('|')})\\b`);
+  NODES.root.title.split(re).filter(Boolean).forEach((part) => {
     const d = words[part];
     if (!d) { q.append(part); return; }
     const b = el('button', 'door', part); b.type = 'button'; b.setAttribute('aria-expanded', String(pulled === part)); b.setAttribute('aria-describedby', 'qOpens');

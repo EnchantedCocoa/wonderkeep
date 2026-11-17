@@ -291,11 +291,41 @@ async function hookFlow(p) {
   await p.evaluate(() => window.__palace.skipHook()); await p.waitForTimeout(600);
   must(await p.isVisible('#shelf') && /keep\?/.test(await p.textContent('#journal')), 'the shelf and the journal line do not follow the cutscene');
   const n = await p.$$eval('#shelfList button', (b) => [b.length, b.filter((x) => x.disabled).length]);
-  must(n[0] === 14 && n[1] === 13, 'shelf: ' + n);
-  await p.click('#shelfList button:not([disabled])'); await settle(p, 600);
+  must(n[0] === 14 && n[1] === 0 && await p.$$eval('#shelfList button.current', (b) => b.length) === 1, 'shelf: ' + n);
+  await p.click('#shelfList button.current'); await settle(p, 600);
   const s = await p.evaluate(() => ({ mode: window.__palace.mode(), cur: window.__palace.state().current, done: window.__palace.state().hookDone }));
   must(s.mode === 'palace' && s.cur === 'root' && s.done && await p.isVisible('#hallQuestion') && await p.isHidden('#shelf'), 'first choice: ' + JSON.stringify(s));
   console.log('hook ok: threshold, cutscene, journal, shelf, first choice');
+}
+
+// every other question: picking it on the shelf reloads into its hall with its door words lit, and one place under each word opens
+async function questions(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('questions: ' + m); };
+  const bank = JSON.parse(fs.readFileSync(path.join(root, 'content/questions.json'), 'utf8')).questions.filter((q) => q.id !== 'dream');
+  const ready = bank.filter((q) => fs.existsSync(path.join(root, 'content/questions', `${q.id}.json`)));
+  for (const [k, q] of ready.entries()) {
+    if (k === 0) { // the first one through the shelf itself, after the intro
+      await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+      await p.goto(base + page, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 });
+      await p.click('#btnEnterQuiet'); await p.waitForTimeout(1200); await p.evaluate(() => window.__palace.skipHook()); await p.waitForTimeout(400);
+      await Promise.all([p.waitForNavigation(), p.click(`#shelfList button:text-is("${q.text}")`)]);
+    } else await p.goto(base + page + (page.includes('?') ? '&' : '?') + 'q=' + q.id, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => window.__palace, null, { timeout: 60000 });
+    await p.click('#btnEnterQuiet'); await p.waitForTimeout(600);
+    if (k > 0) await p.evaluate(() => { window.__palace.skipHook(); window.__palace.endHook(true); });
+    await p.waitForTimeout(400);
+    const hall = await p.evaluate(() => ({ doors: [...document.querySelectorAll('#qText .door')].map((b) => b.textContent), hook: !!document.querySelector('#app.hooking'), q: window.__palace.state().question }));
+    must(!hall.hook, `${q.id}: the intro played again after switching`);
+    must(hall.q === q.id && JSON.stringify(hall.doors) === JSON.stringify(q.doors.map((d) => d.word)), `${q.id}: hall doors ${hall.doors}`);
+    for (const d of q.doors) {
+      const id = await p.evaluate((w) => (window.__palace.content.worldsUnder(w)[0] || {}).id, d.word);
+      must(id, `${q.id}: nothing under ${d.word}`);
+      await p.evaluate((w) => window.__palace.visit(w), id); await p.waitForFunction((w) => window.__palace.mode() === 'burrow' && window.__palace.state().current === w && window.__palace.idle(), id, { timeout: 20000 });
+      await p.evaluate(() => window.__palace.visit('root')); await p.waitForFunction(() => window.__palace.mode() === 'palace' && window.__palace.idle(), null, { timeout: 20000 });
+    }
+  }
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  console.log(`questions ok: ${ready.length} of ${bank.length} open from the shelf or ?q=, each word's place opens`);
 }
 
 // Sound: silent until clicked, at most 8 voices and one reverb, ducked under an open card; and it survives Tone.js failing.
@@ -445,6 +475,7 @@ try {
   if ((await p.textContent('#btnSound')) !== 'Sound unavailable') throw new Error('sound: a failed Tone.js load is not shown');
   console.log('sound ok without Tone.js');
   await hookFlow(p);
+  await questions(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 if (errors.length) { failed = true; console.error('Page errors:\n' + errors.join('\n')); }

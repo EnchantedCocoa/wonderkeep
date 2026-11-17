@@ -36,7 +36,7 @@ export function renderMap() {
   const svg = $('#mapSvg'); svg.textContent = '';
   // rows close up when a word has many places, so the tallest column still fits
   const rows = Math.max(...DOORS.map((d) => worldsUnder(d.word).length)), gap = Math.min(80, 360 / Math.max(1, rows - 1));
-  const pos = { root: [450, 64] }, colX = DOORS.map((_, k) => 50 + k * 300); // each node sits at the left of its column, its label beside it
+  const pos = { root: [450, 64] }, colX = DOORS.map((_, k) => 50 + k * (900 / DOORS.length)); // seven-days has four words; each node sits at the left of its column, its label beside it
   svg.append(svgEl('text', { x: 450, y: 46, 'text-anchor': 'middle', class: 'q' }, QUESTION));
   DOORS.forEach((d, k) => {
     svg.append(svgEl('text', { x: colX[k] - 14, y: 120, class: 'word' }, d.word));

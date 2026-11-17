@@ -1,6 +1,8 @@
 // The Keep's hall, styled after the intro's paintings: a moonlit round arcade, the lantern route, a doorway for each kept place; plus the shared world group
 import { FONT_DISPLAY, FONT_UI } from './env.js';
-import { NODES, QUESTION } from './content.js';
+import { HALL, NODES, QUESTION } from './content.js';
+const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); // '#rrggbb' to [r, g, b]
+const rgba = (hex, a) => `rgba(${rgbOf(hex).join(',')},${a})`;
 import { state } from './store.js';
 import { bearingPos, makeCanvas, rad, speckle, wrapLines } from './helpers.js';
 import { scene, texFrom } from './renderer.js';
@@ -21,13 +23,13 @@ export const DOOR_B = Array.from({ length: 16 }, (_, i) => -140 + (i * 280) / 15
 export const palace = new THREE.Group(); scene.add(palace);
 export const palacePick = [];
 export const palaceUpdates = []; // per-frame updates for things in the hall
-const stoneMat = new THREE.MeshStandardMaterial({ color: 0x77748f, roughness: 0.88, metalness: 0 });
+const stoneMat = new THREE.MeshStandardMaterial({ color: HALL.stone, roughness: 0.88, metalness: 0 });
 
 export function floorTexture() {
   const W = 2048, c = makeCanvas(W, W), g = c.getContext('2d'), cx = W / 2, cy = W / 2, s = W / 2 / R;
   // moonlit stone, as in the intro's paintings: pale violet in the middle, darker toward the walls
   const grd = g.createRadialGradient(cx, cy, HOLE_R * s, cx, cy, R * s);
-  grd.addColorStop(0, '#8e8ba8'); grd.addColorStop(0.45, '#6e6a8a'); grd.addColorStop(1, '#34314c');
+  grd.addColorStop(0, HALL.floor[0]); grd.addColorStop(0.45, HALL.floor[1]); grd.addColorStop(1, HALL.floor[2]);
   g.fillStyle = grd; g.fillRect(0, 0, W, W);
   // soft drifts of dust, lighter, as if the moon lay on them
   for (let i = 0; i < 70; i++) {
@@ -51,7 +53,7 @@ export function floorTexture() {
   for (let j = 0; j < n; j++) {
     const a0 = (j / n) * Math.PI * 2, a1 = ((j + 1) / n) * Math.PI * 2;
     g.beginPath(); g.arc(cx, cy, b1 * s, a0, a1); g.arc(cx, cy, b0 * s, a1, a0, true); g.closePath();
-    g.fillStyle = j % 2 ? 'rgba(70,56,104,.38)' : 'rgba(186,158,108,.22)'; g.fill();
+    g.fillStyle = j % 2 ? rgba(HALL.inlay[0], 0.38) : rgba(HALL.inlay[1], 0.22); g.fill();
   }
   // footprints in the dust, from the entrance to the middle: someone has been here
   for (let k = 0; k < 18; k++) {
@@ -80,12 +82,12 @@ export function floorTexture() {
 // cut stone blocks with dark ink joints, violet-grey under moonlight (the intro's hall painting)
 export function plasterTexture() {
   const c = makeCanvas(512, 512), g = c.getContext('2d');
-  g.fillStyle = '#55526f'; g.fillRect(0, 0, 512, 512);
+  const [wr, wg, wb] = rgbOf(HALL.wall); g.fillStyle = `rgb(${wr * 0.92},${wg * 0.92},${wb * 0.92})`; g.fillRect(0, 0, 512, 512);
   const rowH = 64;
   for (let r = 0; r < 512 / rowH; r++) {
     const off = (r % 2) * 64;
     for (let x = -off; x < 512; x += 128) {
-      const v = 0.9 + Math.random() * 0.2; g.fillStyle = `rgb(${Math.round(92 * v)},${Math.round(89 * v)},${Math.round(118 * v)})`;
+      const v = 0.9 + Math.random() * 0.2; g.fillStyle = `rgb(${Math.round(wr * v)},${Math.round(wg * v)},${Math.round(wb * v)})`;
       g.fillRect(x + 2, r * rowH + 2, 124, rowH - 4);
     }
   }
@@ -104,7 +106,7 @@ export function skyTexture() {
   const W = 2048, H = 1024, c = makeCanvas(W, H), g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, H);
   // deep blue night with a few painted four-point stars, as in the paintings (not a field of real stars)
-  gr.addColorStop(0, '#15143a'); gr.addColorStop(0.6, '#1e1c48'); gr.addColorStop(1, '#2c2858');
+  gr.addColorStop(0, HALL.sky[0]); gr.addColorStop(0.6, HALL.sky[1]); gr.addColorStop(1, HALL.sky[2]);
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
   speckle(g, W, H, 30000, 'rgba(8,6,24,', 'rgba(120,115,180,', 0.08);
   for (let i = 0; i < 420; i++) {
@@ -133,7 +135,7 @@ const skirting = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.09, 6, 160),
 // one round-arched bay behind each doorway place, and three more behind the entrance; piers stand between them
 export const BAYS = [...DOOR_B, 160, 180, 200];
 const ARCH_W = 1.62, ARCH_H = 3.05, PIER_H = 2.25, ARC_R = R - 0.2;
-const archStone = new THREE.MeshStandardMaterial({ color: 0x77748f, roughness: 0.9 });
+const archStone = new THREE.MeshStandardMaterial({ color: HALL.stone, roughness: 0.9 });
 const archGeo = new THREE.ExtrudeGeometry(archFrameShape(ARCH_W, ARCH_H, 0.26), { depth: 0.24, bevelEnabled: false, curveSegments: 18 });
 // the dark of each niche: an arch-shaped panel just in front of the wall, darker toward the top
 const nicheShape = (() => { const ri = ARCH_W / 2, s = new THREE.Shape(); s.moveTo(-ri, 0); s.lineTo(-ri, ARCH_H - ri); s.absarc(0, ARCH_H - ri, ri, Math.PI, 0, true); s.lineTo(ri, 0); s.lineTo(-ri, 0); return s; })();
@@ -175,7 +177,7 @@ for (let k = 0; k < 8; k++) {
   rib.position.y = WALL_H; rib.rotation.y = (k / 8) * Math.PI * 2; palace.add(rib);
 }
 // cloth-covered shapes in the bays that hold no kept place yet; keeping a place lifts its cloth
-const clothMat = new THREE.MeshStandardMaterial({ color: 0xaeaac2, roughness: 1, vertexColors: true });
+const clothMat = new THREE.MeshStandardMaterial({ color: HALL.cloth, roughness: 1, vertexColors: true });
 function clothGeo(h, w, seed) {
   // profile, as in the painting: a small round head, sloping shoulders, a body that widens down to a hem pooled on the floor
   const pts = [], N = 32, sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -273,10 +275,10 @@ palace.add(routeDots);
 
 // palace light
 // palace light: cool moonlight from the windows above, a faint violet glow at the middle, and the one candle
-palace.add(new THREE.HemisphereLight(0x9096c8, 0x1e1a34, 0.3));
+palace.add(new THREE.HemisphereLight(new THREE.Color(HALL.moon).multiplyScalar(0.78), 0x1e1a34, 0.3));
 palace.add(new THREE.AmbientLight(0xb8b8ff, 0.05));
-const moon = new THREE.DirectionalLight(0xc0c8ff, 0.6); moon.position.set(-3, 9, 2); moon.target.position.set(0, 0, -1); palace.add(moon); palace.add(moon.target);
-const holeLight = new THREE.PointLight(0xa478e6, 0.6, 6, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
+const moon = new THREE.DirectionalLight(HALL.moon, 0.6); moon.position.set(-3, 9, 2); moon.target.position.set(0, 0, -1); palace.add(moon); palace.add(moon.target);
+const holeLight = new THREE.PointLight(HALL.glow, 0.6, 6, 2); holeLight.position.set(0, 0.5, 0); palace.add(holeLight);
 const warmA = new THREE.PointLight(0xffc77a, 0.2, 12, 2); warmA.position.set(0, 4.3, -2.6); palace.add(warmA);
 // the intro dims the hall to near dark; 1 is full light (the candle follows through hallK)
 const hallLights = palace.children.filter((o) => o.isLight && o !== candleLight).map((l) => [l, l.intensity]);

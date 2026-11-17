@@ -1,9 +1,11 @@
 // Saved progress (v3), migration from v2 and v1, localStorage, and the due and gold rules.
-import { WORLD } from './content.js';
+import { IS_DREAM, QID, WORLD } from './content.js';
 
 export const SENT_MAX = 25; // a kept idea is one sentence of at most this many words
 
-const KEY = 'wonderkeep:v3', V2 = 'wonderkeep:v2', V1 = 'rabbit-hole-palace:v1';
+// the dream question keeps the old key, so earlier saves still open; each other question has its own
+export const keyFor = (qid) => (qid === 'dream' ? 'wonderkeep:v3' : `wonderkeep:v3:${qid}`);
+const KEY = keyFor(QID), V2 = 'wonderkeep:v2', V1 = 'rabbit-hole-palace:v1';
 // tests move the clock with window.__wkClockOffset (milliseconds)
 export const now = () => Date.now() + (window.__wkClockOffset || 0);
 export const iso = () => new Date(now()).toISOString();
@@ -14,11 +16,15 @@ export const words = (s) => (s || '').trim().split(/\s+/).filter(Boolean);
 export const pointsOf = (id) => (WORLD[id].keyPoints && WORLD[id].keyPoints.length ? WORLD[id].keyPoints.map((k) => k.text) : [WORLD[id].summary]);
 
 export function fresh() {
-  return { v: 3, createdAt: iso(), question: 'dream', trail: ['root'], path: ['root'], current: 'root', seen: [], kept: [], hookDone: false, pulled: [], settings: { muted: false, volume: 0.8, captions: false }, test: null };
+  return { v: 3, createdAt: iso(), question: QID, trail: ['root'], path: ['root'], current: 'root', seen: [], kept: [], hookDone: false, pulled: [], settings: { muted: false, volume: 0.8, captions: false }, test: null };
 }
 export const EMPTY = 'empty', DEMO = 'demo';
 export function demo() {
   const at = iso(), it = (world, sentence) => ({ world, sentence, keptAt: at, walks: [] });
+  if (!IS_DREAM) { // the first three places, each kept with its own first key point
+    const ids = Object.keys(WORLD).slice(0, 3);
+    return { ...fresh(), hookDone: true, trail: ['root', ...ids], seen: ids, kept: ids.map((id) => it(id, words(WORLD[id].summary).slice(0, SENT_MAX).join(' '))) };
+  }
   return { ...fresh(), hookDone: true, trail: ['root', 'rem', 'replay', 'loci'], seen: ['rem', 'replay', 'loci'],
     kept: [
       it('rem', 'my eyes race under closed lids while my body is switched off'),
@@ -77,6 +83,7 @@ function load() {
       localStorage.setItem(KEY + ':bad', raw); return fresh();
     }
     // older saves are migrated and copied; their keys are never deleted
+    if (!IS_DREAM) return fresh(); // v2 and v1 saves were all the dream question
     const v2 = localStorage.getItem(V2), v1 = localStorage.getItem(V1);
     const s = v2 ? migrateV2(JSON.parse(v2)) : v1 ? migrateV2(migrateV1(JSON.parse(v1))) : null;
     if (s) { localStorage.setItem(KEY, JSON.stringify(s)); return s; }
