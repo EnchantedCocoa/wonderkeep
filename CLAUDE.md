@@ -31,7 +31,7 @@ Owner: B (Bryce), HGSE T550 Designing for Learning by Creating, Fall 2026. B dec
   - Palace: a round hall, `R=6.8`, `LOCUS_R=5.25`, six loci at `LOCI_B=[-96,-58,-19,19,58,96]` degrees. Modes: `palace`, `burrow`, `recall`. Progress in localStorage key `rabbit-hole-palace:v1`.
   - Test hook (prototype): `window.__palace` (`portalAt, visit, dig, keep, climb, place, startRecall, revealStop, markStop, endRecall, resetTo, DEMO, EMPTY, state, mode`). The game's own hook is in `src/main.js` and adds `room, choose, showMe, post, setQuality, setLook, setView` among others.
 - `prototype/worlds.js`, `prototype/maze.js`: the world code before it was merged into the HTML. Reference only.
-- `content/questions.json`: the 14-question bank (doors and the question each opens, threads into other questions, wave) and the dream question's 15 worlds with places, teasers, status and sources.
+- `content/questions.json`: the 14-question bank (doors and the question each opens, threads into other questions, status) and the dream question's 15 worlds with places, teasers, status and sources.
 - `tools/legacy/`: the old headless tests (Playwright with SwiftShader flags, `file://` pages, local three). Port them; don't run them as they are.
 - `reference/`: screenshots of the built worlds and the palace, for keeping the look.
 
@@ -63,7 +63,7 @@ These are the plan's recommendations. B hasn't marked them yet, so edit this lis
 - D2 Guide: the Rabbit, text only at first.
 - D3 Sound: procedural Tone.js.
 - D4 Palace: the Keep, with wings mirroring the question's words.
-- D5 Questions: dream first, then wave 1 (forget, sky, alone, dinosaurs, pyramids, seven days, writing), then wave 2.
+- D5 Questions: all 14 are on the shelf. Dreams has 15 places; each other question has two per door word, in `content/questions/<id>.json`.
 - D6 Test data: results code pasted into B's form; nothing stored online.
 - D7 Scope: build in the order below; B sets the pace and dates.
 - D8 Ask-your-own-question mode: later.
@@ -81,11 +81,7 @@ The cut order, if time runs short, is the reverse.
 6. Two new dream worlds (overnight therapy, Jouvet's cats).
 7. Map, breadcrumb, depth meter.
 8. Checks: reachability (no dead-end threads), accessibility checklist, a run on a low-end laptop.
-9. Then wave-1 questions (about 0.9 session each), generated backdrops and props only if B approves the spend, the full hook.
-
-## Milestones (course)
-
-User test and memo draft 1 on Nov 4 (Week 9); memo draft 2 on Nov 18; final presentation Dec 2; submission Dec 4. B may move faster.
+9. All 14 questions on the shelf (done Nov 17); painted frames for the 80 new places when B makes them.
 
 ## Testing
 

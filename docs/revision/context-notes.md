@@ -94,3 +94,13 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Second pass, after B asked for softer cloths and a darker hall: cloths now have a small round head, sloping shoulders, a body that widens to an uneven hem, deeper folds, a slight lean and darker creases (vertex colours). Fold frequencies are whole numbers so the lathe seam does not crack.
 - Darker: hemisphere 0.3, ambient 0.05, centre glow 0.6, warm top light 0.2, floor tinted 0xa4a2b6 and darker toward the walls, stone 0x77748f, deeper niches. The candle went up to 2.2 so its warm pool reads. Moon beams 0.2 opacity.
 - Headless shots of the shelf view need about 8 s to settle: the hall rises from 18 % light at 0.25 a second after the cutscene.
+
+## Nov 17: every question on the shelf
+- B dropped the waves and the dated test plan: all 14 questions are playable now. Spec: `docs/revision/spec-questions.md`.
+- 13 helpers each wrote one `content/questions/<id>.json`: two places per door word (80 places, 247 claims), each claim with a source opened and an exact quote. About 150 of the claims cite Wikipedia; the rest cite PMC, MIT, the NHM, NASA, Harvard and others. One quote (Project Ozma) was spot-checked against its page and matches.
+- The active question comes from `?q=` or `wonderkeep:question`. Dreams keeps the `wonderkeep:v3` save; others use `wonderkeep:v3:<id>`, so progress is per question. Picking another question on the shelf, or More → Change question, saves and reloads into that hall without the intro.
+- `content/halls.json` gives each hall its stone, floor, sky, cloth, moon and glow colours; the floor carving shows the question.
+- Door words can be phrases (Mona Lisa, still stand, their way): the hall splits the question on the door words, longest first. Two helpers capitalised door words (People, Birds, Their way); fixed by hand, and the checker now catches it.
+- A place without a painting shows a stand-in drawn in code (arch, word and place, title). A place gets its painting once the file is in `assets/glimpse/` and the place has `"frame": true`.
+- Threads between questions (`threadsInto`) are not wired yet: doors stay inside a question.
+- Removed from `docs/plan.md`: the Nov 4 test section, the schedule and timeline, decision D7, and the wave cost estimates. CLAUDE.md lost its course milestones.

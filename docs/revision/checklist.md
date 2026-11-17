@@ -54,4 +54,14 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Accessibility checklist by hand; run on an older laptop
 - [ ] GitHub repository and Pages; private-window check
 
+## Step 6. Every question now (spec: `docs/revision/spec-questions.md`)
+- [x] Engine: active question from `wonderkeep:question` or `?q=`; per-question saves; Change question in the menu
+- [x] Shelf opens all 14 questions; multi-word door words (Mona Lisa, still stand, their way) work in the hall
+- [x] A hall per question: `content/halls.json` palettes and its own floor carving
+- [x] Stand-in pictures for places with no painted frame
+- [x] 13 question files, two places per door word, every claim sourced and quoted
+- [x] `check-content.mjs` rules for question files; smoke test opens every question and one place in each
+- [x] Docs: drop the dated test plan and the waves
+- [ ] Painted frames for the 80 new places (prompts in `docs/revision/frame-prompts.md`; B)
+
 The function-level build spec for steps 0, 2a–2c and 3 is `docs/revision/spec-plumbing.md`.

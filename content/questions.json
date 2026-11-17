@@ -28,7 +28,7 @@
       "id": "forget",
       "text": "Why do we forget?",
       "field": "Memory",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -53,7 +53,7 @@
       "id": "sky",
       "text": "Why is the sky blue?",
       "field": "Physics, color",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -77,7 +77,7 @@
       "id": "alone",
       "text": "Are we alone in the universe?",
       "field": "Space, life",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "we",
@@ -101,7 +101,7 @@
       "id": "dinosaurs",
       "text": "Why did the dinosaurs disappear?",
       "field": "Deep time",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -125,7 +125,7 @@
       "id": "pyramids",
       "text": "How did Egyptians build the pyramids?",
       "field": "History, engineering",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "How",
@@ -149,7 +149,7 @@
       "id": "seven-days",
       "text": "Why are there seven days in a week?",
       "field": "History, astronomy",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -177,7 +177,7 @@
       "id": "writing",
       "text": "Why did people start writing?",
       "field": "History, language",
-      "status": "wave1",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -202,7 +202,7 @@
       "id": "languages",
       "text": "Why do we speak different languages?",
       "field": "Language",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "we",
@@ -227,7 +227,7 @@
       "id": "roman",
       "text": "Why do Roman buildings still stand?",
       "field": "History, materials",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "Roman",
@@ -250,7 +250,7 @@
       "id": "mona-lisa",
       "text": "Why is the Mona Lisa so famous?",
       "field": "Art",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -274,7 +274,7 @@
       "id": "laugh",
       "text": "Why do we laugh?",
       "field": "Mind, animals",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -298,7 +298,7 @@
       "id": "music",
       "text": "Why does music give us chills?",
       "field": "Mind, sound",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "Why",
@@ -322,7 +322,7 @@
       "id": "birds",
       "text": "How do birds find their way?",
       "field": "Animals, senses",
-      "status": "wave2",
+      "status": "built",
       "doors": [
         {
           "word": "How",

@@ -207,25 +207,24 @@ The door rule: a door is a word or phrase of the question that carries meaning, 
 | Question | Field | Doors, and the question each opens | Threads into | When |
 | --- | --- | --- | --- | --- |
 | Why do we dream? | Mind | Why: What could dreaming be for? · we: What happens to us, and who else dreams? · dream: What are dreams like, and what have people made of them? | Forget (sleep sorts memories) | Built |
-| Why do we forget? | Memory | Why: Why would a brain throw memories away? · we: Does everyone forget? · forget: Where does a lost memory go? | Dream; writing (Plato feared writing would weaken memory); seven days (the “magical number seven”) | Wave 1 |
-| Why is the sky blue? | Physics, color | Why: What turns sunlight blue? · sky: What color are other skies? · blue: Why was blue so hard to name and to make? | Pyramids (Egyptian blue pigment); alone (the sky on Mars) | Wave 1 |
-| Are we alone in the universe? | Space, life | we: What counts as life? · alone: Has anyone ever called? · universe: Where could life be hiding? | Dinosaurs (asteroids); languages (how would we talk to aliens?) | Wave 1 |
-| Why did the dinosaurs disappear? | Deep time | Why: What wiped them out? · dinosaurs: What were they really like? · disappear: Did they really disappear? | Birds (birds are dinosaurs); alone | Wave 1 |
-| How did Egyptians build the pyramids? | History, engineering | How: How do you move a two-ton block? · Egyptians: Who did the work? · pyramids: Why build pyramids at all? | Writing (a builder's papyrus diary); sky (Egyptian blue) | Wave 1 |
-| Why are there seven days in a week? | History, astronomy | Why: Who decided on seven? · seven: Why does seven show up everywhere? · days: Where do the day names come from? · week: Has a week always been seven days? | Forget (seven items in memory); languages (day names) | Wave 1 |
-| Why did people start writing? | History, language | Why: What was the first thing anyone wrote? · people: Who invented writing, and how many times? · writing: How did pictures become letters? | Forget; pyramids (hieroglyphs); languages | Wave 1 |
-| Why do we speak different languages? | Language | we: Did everyone once speak one language? · speak: Can animals talk? · languages: How are languages born, and how do they die? | Writing; birds (birdsong); alone | Wave 2 |
-| Why do Roman buildings still stand? | History, materials | Roman: How did the Romans build? · buildings: Which ones are still standing? · still stand: Why haven't they crumbled? | The Roman atrium of the memory palace; pyramids | Wave 2 |
-| Why is the Mona Lisa so famous? | Art | Why: What makes a painting famous? · Mona Lisa: Who was she? · famous: What does fame do to a painting? | Laugh (her smile); sky (Leonardo on why far hills look blue) | Wave 2 |
-| Why do we laugh? | Mind, animals | Why: What is laughter for? · we: Who else laughs? · laugh: What makes something funny? | Music; Mona Lisa | Wave 2 |
-| Why does music give us chills? | Mind, sound | Why: Why would sound move us? · music: What turns sound into music? · chills: What are chills, exactly? | Laugh; birds (birdsong) | Wave 2 |
-| How do birds find their way? | Animals, senses | How: What senses steer them? · birds: Which birds fly farthest? · their way: Who teaches them the route? | Dinosaurs; music | Wave 2 |
+| Why do we forget? | Memory | Why: Why would a brain throw memories away? · we: Does everyone forget? · forget: Where does a lost memory go? | Dream; writing (Plato feared writing would weaken memory); seven days (the “magical number seven”) | Built |
+| Why is the sky blue? | Physics, color | Why: What turns sunlight blue? · sky: What color are other skies? · blue: Why was blue so hard to name and to make? | Pyramids (Egyptian blue pigment); alone (the sky on Mars) | Built |
+| Are we alone in the universe? | Space, life | we: What counts as life? · alone: Has anyone ever called? · universe: Where could life be hiding? | Dinosaurs (asteroids); languages (how would we talk to aliens?) | Built |
+| Why did the dinosaurs disappear? | Deep time | Why: What wiped them out? · dinosaurs: What were they really like? · disappear: Did they really disappear? | Birds (birds are dinosaurs); alone | Built |
+| How did Egyptians build the pyramids? | History, engineering | How: How do you move a two-ton block? · Egyptians: Who did the work? · pyramids: Why build pyramids at all? | Writing (a builder's papyrus diary); sky (Egyptian blue) | Built |
+| Why are there seven days in a week? | History, astronomy | Why: Who decided on seven? · seven: Why does seven show up everywhere? · days: Where do the day names come from? · week: Has a week always been seven days? | Forget (seven items in memory); languages (day names) | Built |
+| Why did people start writing? | History, language | Why: What was the first thing anyone wrote? · people: Who invented writing, and how many times? · writing: How did pictures become letters? | Forget; pyramids (hieroglyphs); languages | Built |
+| Why do we speak different languages? | Language | we: Did everyone once speak one language? · speak: Can animals talk? · languages: How are languages born, and how do they die? | Writing; birds (birdsong); alone | Built |
+| Why do Roman buildings still stand? | History, materials | Roman: How did the Romans build? · buildings: Which ones are still standing? · still stand: Why haven't they crumbled? | The Roman atrium of the memory palace; pyramids | Built |
+| Why is the Mona Lisa so famous? | Art | Why: What makes a painting famous? · Mona Lisa: Who was she? · famous: What does fame do to a painting? | Laugh (her smile); sky (Leonardo on why far hills look blue) | Built |
+| Why do we laugh? | Mind, animals | Why: What is laughter for? · we: Who else laughs? · laugh: What makes something funny? | Music; Mona Lisa | Built |
+| Why does music give us chills? | Mind, sound | Why: Why would sound move us? · music: What turns sound into music? · chills: What are chills, exactly? | Laugh; birds (birdsong) | Built |
+| How do birds find their way? | Animals, senses | How: What senses steer them? · birds: Which birds fly farthest? · their way: Who teaches them the route? | Dinosaurs; music | Built |
 
 The threads are what make the shelf one world instead of 14: a rabbit hole that starts at the pyramids can surface at the color of the sky, or at writing as the first memory outside the head. The thread notes are leads for the fact-check pass, not checked facts yet.
 
-A new question with one world behind each door costs about 0.9 sessions: 3 worlds at 0.2 each, the pace of the last world build, 3 idea cards at about 0.06, and 0.1 for its island and palace wings. Threads into other questions add depth without new worlds. Wave 1 is 7 × 0.9 = 6.3 sessions on my best guess, or 10.3 with the usual 1.64× slip, which fits between Nov 5 and Dec 1 alongside the fixes and backdrops. Wave 2 follows after Dec 4.
+Every question is on the shelf now. Dreams has 15 places; each other question has two places per door word, written and fact-checked on Nov 17 in `content/questions/<id>.json` (spec: `docs/revision/spec-questions.md`). Their painted frames are still to come; prompts are in `docs/revision/frame-prompts.md`.
 
-Putting forget and sky into the Nov 4 test instead adds about 2 sessions (1.8 for the two questions, 0.25 for a question picker). That takes the test build to about 9 sessions on my best guess, which fits at two a day, and 14.8 with slip, which needs three.
 
 ## The palace
 
@@ -326,108 +325,6 @@ One world in the content file:
 }
 ```
 
-## Nov 4 test
-
-A self-guided 20-minute session lets everyone test at once, with a 3-minute recall walk 1–2 days later. With about 8 testers, results are read as patterns, not statistics.
-
-| Minutes | Step | What gets logged |
-| --- | --- | --- |
-| 0.5 | Consent screen and a tester code, no names | Code, start time |
-| 1.25 | The hook | Skipped or not, time to first choice |
-| 8 | Explore with an on-screen timer; keep at least 4 ideas | Worlds visited, words pulled, thread types, depth, map and Back use, keeps |
-| 4 | Tour the Keep, then place, pose and link 4 ideas | Time per step, links made |
-| 2.5 | Recall walk | Typed recall, cue level used, confidence, links redrawn |
-| 2.5 | Four ratings and two typed questions | Answers |
-
-That totals 18.75 minutes. The ratings run from 1 to 5:
-
-1. I felt I was inside the places I visited.
-2. I always knew where I was and how to get back.
-3. The sound distracted me (1) or helped me focus (5).
-4. I wanted to keep exploring.
-
-The typed questions: What made you pick your first word? Where did you feel lost or bored?
-
-Follow-ups:
-
-- Nov 5–6: a message with the same link. The recall walk runs on the same device, or anywhere with the palace code, followed by one question: describe Wonderkeep to a friend in two sentences.
-- Nov 11, optional: a third walk and the same question, the article's week-later check.
-
-The rules below are set now, by my judgment, so the results can't be read to fit them.
-
-| If | Then |
-| --- | --- |
-| Median time to first choice is over 2 minutes, or more than a third skip the hook | Keep the hook lite and shorten it |
-| Median sound rating is 2 or lower, or more than a quarter mute | Ambience only while reading, melody only in travel |
-| Most paths stay under one word, or one thread type makes up over 80% of choices | Make the other words and thread types more visible |
-| Median orientation rating is 2 or lower | Open the map by default |
-| Immediate recall is under half of the ideas kept | Simplify keeping and placing |
-| Descriptions name visuals but no ideas | Strengthen the theme and the ending |
-
-With 8 testers, a paired comparison would detect even a large effect (dz = 0.65, the size from the loci meta-analysis) only 36% of the time; 80% needs 21 people. So there are no significance tests, only counts, medians and the typed answers. Expect about 6 of 8 back for the follow-up, the rate [Kang et al. (2009)](https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf) saw (12 of 16).
-
-Before the test:
-
-- [ ] Ask Karen or a TF whether classmate testing needs anything beyond the in-page consent
-- [ ] Open the link in a private window to check it works without your login
-- [ ] Ask testers to bring earbuds; eight laptops playing sound in one room won't work
-- [ ] Set up the results form (I'll draft its questions)
-- [ ] Collect tester codes and a way to message each tester for the follow-up
-
-## Schedule
-
-The test build needs 7.0 build sessions on my best guess, and 11.5 if it slips the way student projects usually do. A session is one stretch of my building that ends in a tested, published version; both big builds so far needed a second session to finish.
-
-| Package | Delivers | Best guess (sessions) | Tier |
-| --- | --- | --- | --- |
-| Navigation engine | Content file, word doors, linked words, typed threads, Back and Home | 1.0 | Floor |
-| Writing and fact-check | 12 idea cards, about 50 teasers, a source for every claim | 0.75 | Floor |
-| The Keep | Wings, unique spots, lantern route, props, cues, poses, links | 1.0 | Floor |
-| Recall walk | Typed recall, cue ladder, confidence, feedback, link recall | 0.75 | Floor |
-| Test mode | Consent, timers, ratings, results code, palace code | 0.5 | Floor |
-| Follow-up walk | A return visit opens the recall walk | 0.25 | Floor |
-| Checks | Reachability tests, accessibility checklist, low-end laptop run | 0.5 | Floor |
-| Sound | Engine, 12 palettes, ducking, controls, captions | 1.0 | Test build |
-| Hook, lite | Threshold, lantern, covered hall, the journal's first line, the shelf lighting up | 0.25 | Test build |
-| Two new worlds | Overnight therapy, Jouvet's cats | 0.5 | Test build |
-| Map | Map view, breadcrumb, depth meter | 0.5 | Test build |
-| Hook, full | The journal that fills in, and each question's own entrance | 0.5 | After the test |
-| Blind dreamers | A world built from sound | 0.5 | After the test |
-| Ending | Your answer, browsing style, postcard download | 0.5 | After the test |
-| Spaced reviews | Due markers, the week-later walk | 0.25 | After the test |
-
-The floor build is 4.75 sessions, the test build adds 2.25 for 7.0, and the full build adds 1.75 for 8.75. In [Buehler et al. (1994)](https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf), students' best guesses for finishing an honors thesis averaged 33.9 days against 55.5 actual, 1.64 times longer, and only 29.7% finished by their best guess. At that rate the tiers become 7.8, 11.5 and 14.3 sessions.
-
-From Oct 29 to the noon freeze on Nov 3 is 5.5 days: 5.5 sessions at one a day, 11 at two, 16.5 at three. Each session starts when you message me, and “continue” is enough.
-
-Build order follows value, so the cut order is its reverse:
-
-1. Navigation engine and writing, by Oct 30
-2. The Keep, recall walk, test mode and follow-up walk, by Nov 1
-3. Sound, the lite hook, the two new worlds and the map, by Nov 2
-4. Checks, on the morning of Nov 3
-
-Your checkpoints:
-
-- [ ] Oct 30, 2026: click through the word doors and threads, and approve the 12 idea cards (45 minutes)
-- [ ] Nov 1, 2026: build a palace and do a recall walk (45 minutes)
-- [ ] Nov 2, 2026: run the full test flow with sound (45 minutes)
-- [ ] Nov 3, 2026: after the noon freeze, watch one person pilot it (30 minutes); fixes only after that
-
-That is 2 hours 45 minutes before the test, on top of memo draft 1. Anything not working at noon on Nov 3 is switched off for the test, last-built first: the map, then the new worlds, then the hook, then sound. The floor stays, because without it there is nothing to test.
-
-### Sessions needed against sessions available
-
-![Sessions needed against sessions available](img/sessions-chart.png)
-
-At two a day the test build's best guess fits with 4 sessions to spare, and its slip case runs half a session over. That half session is the map, first in the cut order. At one a day, even the floor fits only if nothing slips.
-
-### Timeline to Dec 4
-
-![Timeline](img/timeline.png)
-
-Build sessions run Oct 29 to Nov 3, with your three checkpoints inside them. Everything after the test is fixes, a second round and polish.
-
 ## Risks
 
 The two biggest risks are that the immersion I'm adding fights the learning, and that the build slips. Each risk carries its base rate where one exists.
@@ -472,9 +369,8 @@ Mark each row Approve, Change or Discuss. Once D1–D7 are marked I start buildi
 | D2 | Guide | The Rabbit from your Dear T550 art, as text only for the test | No guide; the Rabbit plus a Fox who keeps the palace |  |
 | D3 | Sound | Procedural, with Tone.js | AI-generated stems; a hybrid later |  |
 | D4 | Palace | The Keep, with three wings that mirror the question | The round hall plus rooms; the current hall with better spots |  |
-| D5 | Words and worlds | The question bank: dream for Nov 4, the 7 wave-1 questions by Dec 2, every door following the door rule | Forget and sky in the Nov 4 test too (+2 sessions); swap questions in or out of the bank |  |
+| D5 | Words and worlds | All 14 questions on the shelf, every door following the door rule | Swap questions in or out of the bank | All 14 (Nov 17) |
 | D6 | Test data | A results code pasted into your form; nothing stored online | The platform database, which makes the link organization-only |  |
-| D7 | Scope for Nov 4 | The test build at about two sessions a day, cut in the order under Schedule, frozen at noon on Nov 3 | The floor build at one session a day; the full build at three |  |
 | D8 | Ask-your-own-question mode | After Dec 4: it needs a Claude sign-in and runs on each viewer's own account | A demo for Dec 2 |  |
 | D9 | One-line description | “An immersive learning tool for the web where you follow your curiosity from idea to idea, stepping into each one, and keep what you want to remember in a memory palace you build and walk through.” | Another wording you prefer |  |
 
