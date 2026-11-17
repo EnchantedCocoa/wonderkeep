@@ -81,7 +81,7 @@ The cut order, if time runs short, is the reverse.
 6. Two new dream worlds (overnight therapy, Jouvet's cats).
 7. Map, breadcrumb, depth meter.
 8. Checks: reachability (no dead-end threads), accessibility checklist, a run on a low-end laptop.
-9. All 14 questions on the shelf (done Nov 17); painted frames for the 80 new places when B makes them.
+9. All 14 questions on the shelf (done Nov 17); painted frames for the 120 new places when B makes them.
 
 ## Testing
 

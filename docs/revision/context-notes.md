@@ -112,3 +112,11 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Picking a place by its word also falls: the camera leans over the hole, drops down the well, then fades into the place. The map, kept doorways and VR go straight there.
 - Walking stops at the lip, so you cannot walk over the hole.
 - The smoke test hovers the hole, checks the tip, clicks it and checks the landing.
+
+## Nov 17: three places per word, no Wikipedia, doors between questions
+- B asked to finish the open items. Three were content and engine: a third place per word, better sources, and links between questions. Frames, the Pages name and the older laptop stay with B.
+- Each of the 13 question files gained one place per door word: 120 places now (seven-days has 12). Each new place has a door coming in, and the checker now requires that.
+- Wikipedia is no longer a source anywhere, dreams included. The checker fails on any wikipedia.org source. Helpers replaced about 185 claims with journals (PMC, PubMed), universities, museums, Britannica, Smarthistory, NASA, the Met Office and others, quotes copied from fetched pages. Claims no page backed were cut and their cards rewritten.
+- Doors between questions: a place may carry `across: { q, to, tease }`. Each question's `threadsInto` has exactly one such place. The card shows it as a dashed "Another question" door. Taking it saves, reloads into that question's hall without the intro (`wonderkeep:skipIntro`), and falls down the hole into the place (`wonderkeep:arrive` in sessionStorage).
+- Helpers picked targets only from places that existed before this round, so no door points at a place being written at the same time.
+- Helpers ran two at a time: fourteen at once waited on the memory gate and most were stopped.

@@ -223,7 +223,7 @@ The door rule: a door is a word or phrase of the question that carries meaning, 
 
 The threads are what make the shelf one world instead of 14: a rabbit hole that starts at the pyramids can surface at the color of the sky, or at writing as the first memory outside the head. The thread notes are leads for the fact-check pass, not checked facts yet.
 
-Every question is on the shelf now. Dreams has 15 places; each other question has two places per door word, written and fact-checked on Nov 17 in `content/questions/<id>.json` (spec: `docs/revision/spec-questions.md`). Their painted frames are still to come; prompts are in `docs/revision/frame-prompts.md`.
+Every question is on the shelf now. Dreams has 15 places; each other question has three places per door word, written and fact-checked on Nov 17, with doors between questions in `content/questions/<id>.json` (spec: `docs/revision/spec-questions.md`). Their painted frames are still to come; prompts are in `docs/revision/frame-prompts.md`.
 
 
 ## The palace

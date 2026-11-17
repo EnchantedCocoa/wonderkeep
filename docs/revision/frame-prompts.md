@@ -1,6 +1,6 @@
 # Frame prompts for the other 13 questions
 
-One painted frame per place, 80 in all. Until a frame is in, the place shows a stand-in drawn in code.
+One painted frame per place, 120 in all. Until a frame is in, the place shows a stand-in drawn in code.
 
 ## How to run it
 
@@ -53,6 +53,24 @@ A hippocampus, still growing. A scene for "Overwritten by new cells": One idea f
 MIT, Cambridge, 2015. A scene for "Memories lit by light": In 2015 MIT researchers studied amnesia caused by a drug that blocks memory storage. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-forget-phaedrus.jpg`: Plato blames writing
+
+```text
+Athens, about 360 BC. A scene for "Plato blames writing": Plato imagined an Egyptian god offering letters to a king, who warned that people would trust written marks and stop using their memories. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-forget-miller.jpg`: The magical number seven
+
+```text
+Harvard University, 1956. A scene for "The magical number seven": George Miller found that short-term memory holds about seven items, and that grouping items into chunks stretches the limit. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-forget-reconsolidate.jpg`: Recalling makes memories fragile
+
+```text
+New York University, 2000. A scene for "Recalling makes memories fragile": Karim Nader's team showed that a recalled fear memory turns fragile again, and a drug given then caused amnesia. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## Why is the sky blue?
 
 ### `glimpse-sky-rayleigh.jpg`: Rayleigh's blue sky
@@ -89,6 +107,24 @@ Ancient Greece, a shore at dawn. A scene for "The wine-dark sea": Ancient Greek 
 
 ```text
 Renaissance Italy, a painter's workshop. A scene for "Worth more than gold": Ultramarine came from lapis lazuli, a stone mined in Afghanistan for over three thousand years. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-sky-sunset.jpg`: Why sunsets turn red
+
+```text
+A western shore at dusk. A scene for "Why sunsets turn red": the low Sun shines through a thick layer of air, and the sky glows orange and red while blue fades overhead. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-sky-moon.jpg`: A black sky at noon
+
+```text
+The Moon, an Apollo landing site. A scene for "A black sky at noon": sunlight blazes on grey dust, yet the sky above is jet black, with a lander and footprints in the foreground. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-sky-egypt.jpg`: Egypt's invented blue
+
+```text
+Ancient Egypt, a painter's workshop. A scene for "Egypt's invented blue": craftsmen have fired a blue pigment and use it to paint a wooden coffin and a wall mural. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ## Are we alone in the universe?
@@ -129,6 +165,24 @@ Jupiter's moon Europa, today. A scene for "The sea under Europa": Jupiter's moon
 Around a distant red dwarf star. A scene for "The Goldilocks zone": Liquid water is essential for life as we know it, so astronomers begin with the habitable zone. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-alone-vents.jpg`: Life in the dark
+
+```text
+Deep seafloor vent, since 1977. A scene for "Life in the dark": In 1977 a deep-sea craft found a hot vent on the ocean floor, crowded with life that lives on chemical energy instead of sunlight. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-alone-record.jpg`: Voyager's golden record
+
+```text
+Voyager spacecraft, launched 1977. A scene for "Voyager's golden record": NASA fixed a gold-plated phonograph record, with pictures, music and greetings in fifty-five languages, to the side of each Voyager spacecraft. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-alone-bennu.jpg`: Rocks from Bennu
+
+```text
+Asteroid Bennu, sampled 2020. A scene for "Rocks from Bennu": NASA's OSIRIS-REx spacecraft reached down to the dark, rubbly asteroid Bennu and scooped up dust that held amino acids. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## Why did the dinosaurs disappear?
 
 ### `glimpse-dinosaurs-impact.jpg`: The asteroid strike
@@ -167,6 +221,24 @@ A city park, today. A scene for "Dinosaurs at the feeder": Not every dinosaur va
 A coastal cliff, today. A scene for "Why birds made it": Why did birds make it through? Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-dinosaurs-crater.jpg`: Drilling the crater
+
+```text
+Chicxulub crater, Gulf of Mexico, today. A scene for "Drilling the crater": scientists on a drilling ship and a lift boat pull long cores of molten rock and charred carbon from under the seabed above the buried impact crater. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-dinosaurs-giants.jpg`: The giant of Patagonia
+
+```text
+Patagonia, Argentina, 101 million years ago. A scene for "The giant of Patagonia": a plant-eating titanosaur, one of the largest land animals ever found, towers over a river plain, with a huge thigh bone in view. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-dinosaurs-mammals.jpg`: A world of small animals
+
+```text
+Earth, just after the impact. A scene for "A world of small animals": after the asteroid, small furry mammals and early birds pick through a burnt, quiet forest where the great dinosaurs are gone. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## How did Egyptians build the pyramids?
 
 ### `glimpse-pyramids-sand.jpg`: Water on the sand
@@ -203,6 +275,24 @@ Saqqara, about 2650 BC. A scene for "The first giant": Before pyramids, Egyptian
 
 ```text
 Giza, Khufu's pyramid, about 2560 BC. A scene for "A tomb for rebirth": A pyramid was more than a grave. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-pyramids-ramp.jpg`: A ramp with rope posts
+
+```text
+Hatnub alabaster quarry, Eastern Desert of Egypt, about 2550 BC. A scene for "A ramp with rope posts": a rock-cut ramp climbs out of a quarry pit, flanked by two flights of stairs with rows of post holes where wooden posts once stood. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-pyramids-bread.jpg`: Bread, beef and beer
+
+```text
+Heit el-Ghurab workers' town, Giza, about 2550 BC. A scene for "Bread, beef and beer": rows of mud-brick bakeries and long barracks glow with oven fire at dusk below the great pyramids. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-pyramids-north.jpg`: Finding true north
+
+```text
+Giza plateau, about 2560 BC. A scene for "Finding true north": a leveled stone platform at night, with a plumb line hanging from a frame and the stars wheeling above the northern horizon. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ## Why are there seven days in a week?
@@ -255,6 +345,30 @@ Rome, before 45 BC. A scene for "The eight-day cycle": Before the Julian calenda
 Paris, 1794. A scene for "Ten days in revolution": In 1793 revolutionary France adopted a calendar with ten-day weeks called décades. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-seven-days-sabbath.jpg`: The Hebrew Sabbath week
+
+```text
+Ancient Israel. A scene for "The Hebrew Sabbath week": a hillside village at dusk where work has stopped, lamps are lit in the doorways and the tools lie put away. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-seven-days-miller.jpg`: The magical number seven
+
+```text
+Harvard University, 1956. A scene for "The magical number seven": a psychologist's laboratory at night, with a row of seven small lamps glowing on a desk beside a stack of papers. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-seven-days-numbers.jpg`: Numbers, not gods
+
+```text
+The early Christian world, AD 100s. A scene for "Numbers, not gods": a small candlelit room where a few people gather at dawn on the first day of the week, with a wall of marks counting the days. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-seven-days-fiveday.jpg`: A five-day week
+
+```text
+Cappadocia, ancient Anatolia. A scene for "A five-day week": a merchant's room in a stone town with clay tablets on a shelf, five small marks pressed into the top one. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## Why did people start writing?
 
 ### `glimpse-writing-beer.jpg`: Counting beer for workers
@@ -291,6 +405,24 @@ Sumer, about 2800 BC. A scene for "Pictures that say sounds": At first a picture
 
 ```text
 Sinai Peninsula, about 1800 BC. A scene for "An ox becomes A": Our letter A began as a picture. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-writing-complaint.jpg`: A complaint in clay
+
+```text
+Ur, Mesopotamia, about 1750 BC. A scene for "A complaint in clay": A man named Nanni pressed an angry letter into a clay tablet for a copper merchant, Ea-naṣir. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-writing-sequoyah.jpg`: One man's alphabet
+
+```text
+Southeastern United States, about 1821. A scene for "One man's alphabet": The Cherokee silversmith Sequoyah made a writing system of 86 syllable signs. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-writing-rosetta.jpg`: Reading Ptolemy's name
+
+```text
+Paris, France, 1822. A scene for "Reading Ptolemy's name": Champollion worked out that hieroglyphs inside ovals spelled sounds, such as the name Ptolemy. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ## Why do we speak different languages?
@@ -331,6 +463,24 @@ Managua, Nicaragua, 1980s. A scene for "A language children invented": In Managu
 Anchorage, Alaska, 2008. A scene for "The last Eyak speaker": In January 2008, Marie Smith Jones died in Anchorage at 89. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-languages-jones.jpg`: A judge in Calcutta
+
+```text
+A lecture room of the Asiatic Society, Calcutta, 1786. A scene for "A judge in Calcutta": a British judge told a gathering of scholars that Sanskrit, Greek and Latin must share a common source. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-languages-bees.jpg`: Bees that dance directions
+
+```text
+Inside a honeybee hive, today. A scene for "Bees that dance directions": a returning bee runs straight while wagging her body on the dark vertical comb as other bees crowd round. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-languages-hebrew.jpg`: Hebrew wakes up again
+
+```text
+A house and street in Jerusalem, 1881. A scene for "Hebrew wakes up again": Eliezer Ben Yehuda began speaking only Hebrew at home with his family. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## Why do Roman buildings still stand?
 
 ### `glimpse-roman-ash.jpg`: Volcanic sand from Pozzuoli
@@ -367,6 +517,24 @@ An MIT laboratory, Cambridge, 2023. A scene for "Cracks that mend themselves": W
 
 ```text
 Caesarea harbour, about 20 BC. A scene for "Concrete that feeds on seawater": Modern concrete can rapidly deteriorate in seawater. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-roman-formwork.jpg`: Wooden boxes in the sea
+
+```text
+Sebastos harbour, Caesarea Maritima, Israel, about 20 BC. A scene for "Wooden boxes in the sea": a large hollow wooden box built on shore is towed out to sea and slowly sunk to hold wet concrete for a breakwater. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-roman-trajan.jpg`: Trajan's Markets
+
+```text
+Trajan's Markets, Rome, about 105 AD. A scene for "Trajan's Markets": a curved, multi-level brick building of arched shop fronts and vaulted halls rises up the hillside beside the forum. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-roman-tomb.jpg`: A tomb that remodels itself
+
+```text
+Via Appia Antica, Rome, about 30 BC. A scene for "A tomb that remodels itself": the round tomb of Caecilia Metella stands on a square base beside the Appian Way, its thick walls built of volcanic rock and mortar. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ## Why is the Mona Lisa so famous?
@@ -407,6 +575,24 @@ Salle des États, Louvre, 2005. A scene for "Behind the glass": Today the Mona L
 Paris, 1919. A scene for "A moustache for Mona": Fame also makes a painting something people play with. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-mona-lisa-skill.jpg`: A very good painting
+
+```text
+Leonardo's studio, Florence, 1503. A scene for "A very good painting": Leonardo began a portrait with soft, smoky shading and a distant landscape fading to blue. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-mona-lisa-disguise.jpg`: Leonardo in disguise?
+
+```text
+The Louvre, Paris, today. A scene for "Leonardo in disguise?": People still argue over whose face the famous portrait shows, even Leonardo's own. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-mona-lisa-voyage.jpg`: A first-class voyage
+
+```text
+Metropolitan Museum, New York, 1963. A scene for "A first-class voyage": The Mona Lisa crossed the ocean and about 40,000 people a day queued to see it. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## Why do we laugh?
 
 ### `glimpse-laugh-bond.jpg`: Laughing eases pain
@@ -443,6 +629,24 @@ Ancient Rome, an orator's lesson. A scene for "Expecting something else": The Ro
 
 ```text
 A Colorado humor lab, 2010. A scene for "Wrong but okay": Why does a tickle make you laugh, but a real attack does not? Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-laugh-catching.jpg`: Laughter is catching
+
+```text
+A London brain lab, 2006. A scene for "Laughter is catching": Volunteers lay in a brain scanner and heard laughter and cheering, and the sound alone woke the part of the brain that prepares the face to smile. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-laugh-babies.jpg`: A baby's first laugh
+
+```text
+A nursery, around week sixteen. A scene for "A baby's first laugh": A baby too young to talk or crawl laughs for the first time, as babies do in every culture. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-laugh-glory.jpg`: Sudden glory
+
+```text
+London, 1651. A scene for "Sudden glory": The philosopher Thomas Hobbes wrote that laughter is a flash of feeling superior to someone else. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ## Why does music give us chills?
@@ -483,6 +687,24 @@ Greifswald, Germany, 2019. A scene for "Chills from ugly sounds": Researchers de
 Boston and Cambridge, 2016. A scene for "Wired for the shiver": Not everyone feels music the same way. Show the place itself, with no faces seen up close. STYLE
 ```
 
+### `glimpse-music-bonding.jpg`: Making music together
+
+```text
+Oxford, England, 2012. A scene for "Making music together": an Oxford team measured pain tolerance in people who had sung, danced or drummed together. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-music-cockatoo.jpg`: Snowball the cockatoo
+
+```text
+San Diego, California, 2009. A scene for "Snowball the cockatoo": a sulphur-crested cockatoo bobbed in time to music as researchers sped the tune up and slowed it down. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-music-opioids.jpg`: A pill that mutes music
+
+```text
+McGill University, Montreal, 2017. A scene for "A pill that mutes music": volunteers listened to music in a lab after taking a drug that blocks the brain's own opioids. Show the place itself, with no faces seen up close. STYLE
+```
+
 ## How do birds find their way?
 
 ### `glimpse-birds-compass.jpg`: A compass in the eye
@@ -519,4 +741,22 @@ Europe, a stork flock in autumn. A scene for "Follow the elders": Some birds are
 
 ```text
 Central Europe, a blackcap's first autumn. A scene for "A route in the genes": Not every bird needs a teacher; some seem born knowing. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-birds-smell.jpg`: Smelling the way home
+
+```text
+The Azores, open Atlantic Ocean. A scene for "Smelling the way home": Cory's shearwaters released far out at sea skim over the waves, and the ones that cannot smell wander instead of heading for their island. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-birds-swift.jpg`: Ten months aloft
+
+```text
+Europe to Central Africa, one year. A scene for "Ten months aloft": Common swifts leave their nesting site in August and stay in the air for about ten months, never touching the ground. Show the place itself, with no faces seen up close. STYLE
+```
+
+### `glimpse-birds-song.jpg`: Songs handed down
+
+```text
+Eastern United States, first spring. A scene for "Songs handed down": A young indigo bunting listens to an older male singing from a treetop and learns to copy his song. Show the place itself, with no faces seen up close. STYLE
 ```

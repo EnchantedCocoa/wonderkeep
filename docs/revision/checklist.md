@@ -59,10 +59,11 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Shelf opens all 14 questions; multi-word door words (Mona Lisa, still stand, their way) work in the hall
 - [x] A hall per question: `content/halls.json` palettes and its own floor carving
 - [x] Stand-in pictures for places with no painted frame
-- [x] 13 question files, two places per door word, every claim sourced and quoted
+- [x] 13 question files, three places per door word (120 places), every claim sourced and quoted, no Wikipedia sources anywhere
+- [x] Doors between questions: each question's `threadsInto` has one place with an `across` door; taking it opens that hall and falls into the place
 - [x] `check-content.mjs` rules for question files; smoke test opens every question and one place in each
 - [x] Docs: drop the dated test plan and the waves
 - [x] The rabbit hole in the hall floor works: hover it, click it, fall to the nearest unseen place; picking a word also falls
-- [ ] Painted frames for the 80 new places (prompts in `docs/revision/frame-prompts.md`; B)
+- [ ] Painted frames for the 120 new places (prompts in `docs/revision/frame-prompts.md`; B)
 
 The function-level build spec for steps 0, 2a–2c and 3 is `docs/revision/spec-plumbing.md`.
