@@ -47,3 +47,8 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - `src/assets.js` `swapIn(g, placeholders, url, {by, turn, lift, grow, stale})` loads GLTFLoader (r128, jsdelivr) on first use, fits the model into the placeholders' box and hides them. A failed load keeps the boxes.
 - REM uses Poly Haven old_bed_frame, painted_wooden_nightstand, desk_lamp_arm_01 (1k glTF, textures 512 px, 3.2 MB total). The lamp is grown 1.7x so it shows over the headboard.
 - `?models=off` keeps the box room for comparison. The sleeper is still primitives; a CC0 human is the next candidate.
+
+## Nov 17: sleeper's face
+- Tried the CC0 supine human (UMRAM Bilkent, from Quaternius). It has no face, so the head under the blanket read as blank. Dropped; patch kept in scratch only.
+- Instead the drawn sleeper's head turns 0.75 rad toward the room (`turnHead` option), so the face shows from the player's spot.
+- Face features sit on the head's ellipsoid (`surf`): curved lash lines for shut eyes, arched brows, a nose ridge and tip, a soft mouth line, light cheeks. Skin emissive cut from 0.6 to 0.25 so the lamp no longer washes the face white.

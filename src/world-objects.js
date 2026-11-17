@@ -39,7 +39,7 @@ export function island(g, x, y, z, r, grass) {
 }
 export function bedWithSleeper(g, x, z, o = {}) {
   const b = wGroup(g, x, 0, z);
-  const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xe8bca2, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.6 }), hair = wMat(o.hair || 0x4a3020);
+  const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xd9a487, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.25 }), hair = wMat(o.hair || 0x4a3020);
   const frame = [put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0), put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0)]; // a model can replace these
   put(b, new THREE.BoxGeometry(2.0, 0.2, 1.0), sheet, 0, 0.52, 0);
   // a soft pillow, dented where the head rests
@@ -55,15 +55,23 @@ export function bedWithSleeper(g, x, z, o = {}) {
   put(b, new THREE.BoxGeometry(1.5, 0.04, 1.06), blanket, 0.22, 0.63, 0); // the blanket's flat edges hang to the sides
   put(b, new THREE.BoxGeometry(0.1, 0.045, 1.07), sheet, -0.5, 0.66, 0); // the sheet turned down over its top
   // the sleeper: lying on the back, face up, the top of the head toward the headboard
-  const head = new THREE.Group(); head.position.set(-0.72, 0.8, 0); b.add(head);
+  const head = new THREE.Group(); head.position.set(-0.72, 0.79, 0.01); head.rotation.x = o.turnHead ?? 0.75; b.add(head); // turned on the pillow toward the room (+z), so the face can be seen
   put(head, new THREE.SphereGeometry(0.12, 24, 16), skin).scale.set(1.05, 0.85, 0.72);
   const hairCap = put(head, new THREE.SphereGeometry(0.127, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hair); hairCap.scale.set(1.05, 0.88, 0.76); hairCap.rotation.z = Math.PI * 0.66; // over the back and top of the head, clear of the brows
-  const dark = wMat(0x6a4636, { roughness: 0.8 }), lip = wMat(0xb87a68, { roughness: 0.7 });
-  put(head, new THREE.ConeGeometry(0.016, 0.034, 10), skin, 0.045, 0.108, 0); // the nose, pointing up
-  [-0.03, 0.03].forEach((zz) => { put(head, new THREE.BoxGeometry(0.03, 0.004, 0.018), dark, -0.04, 0.098, zz).rotation.y = zz * 3; }); // the brows
-  put(head, new THREE.BoxGeometry(0.008, 0.004, 0.035), lip, 0.082, 0.078, 0); // the mouth, shut
+  const dark = wMat(0x3a2418, { roughness: 0.8 }), lip = wMat(0xa8645a, { roughness: 0.6 }), blush = wMat(0xe0a090, { roughness: 0.7, transparent: true, opacity: 0.45 });
+  // the face, drawn on the head's surface: y at (x, z) on the head's ellipsoid, plus a lift
+  const surf = (x, zz, up = 0) => 0.102 * Math.sqrt(Math.max(0, 1 - (x / 0.126) ** 2 - (zz / 0.0864) ** 2)) + up;
+  const line = (pts, r, m) => put(head, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([px, pz, up]) => v3(px, surf(px, pz, up), pz))), 12, r, 5), m);
+  [-1, 1].forEach((s) => {
+    line([[-0.002, s * 0.017, 0.004], [0.004, s * 0.03, 0.005], [-0.002, s * 0.043, 0.003]], 0.003, dark); // closed eyes: a lash line curving toward the cheek
+    line([[-0.03, s * 0.014, 0.003], [-0.037, s * 0.03, 0.004], [-0.031, s * 0.047, 0.002]], 0.0045, dark); // the brows, arched
+    const ch = put(head, new THREE.SphereGeometry(0.018, 12, 8), blush, 0.035, surf(0.035, s * 0.05) - 0.008, s * 0.05); ch.scale.set(1, 0.4, 1); // a little colour in the cheeks
+  });
+  const bridge = put(head, new THREE.SphereGeometry(1, 16, 10), skin, 0.025, surf(0.025, 0) + 0.006, 0); bridge.scale.set(0.028, 0.012, 0.009); // the nose: a ridge down from the brows
+  put(head, new THREE.SphereGeometry(0.012, 14, 10), skin, 0.048, surf(0.048, 0) + 0.008, 0).scale.set(1, 0.9, 1.3); // and its tip
+  line([[0.078, -0.017, 0.001], [0.081, 0, 0.003], [0.078, 0.017, 0.001]], 0.0035, lip); // the mouth, shut, a soft line
   [-1, 1].forEach((s) => { const ear = put(head, new THREE.SphereGeometry(0.024, 12, 8), skin, -0.005, 0.0, s * 0.085); ear.scale.set(1, 1.2, 0.45); });
-  put(b, new THREE.CylinderGeometry(0.045, 0.05, 0.1, 12), skin, -0.6, 0.74, 0).rotation.z = Math.PI / 2; // the neck
+  put(b, new THREE.CylinderGeometry(0.04, 0.045, 0.1, 12), skin, -0.6, 0.71, 0).rotation.z = Math.PI / 2; // the neck, mostly under the sheet
   // one arm resting on the blanket, in a pyjama sleeve, the hand open
   const sleeve = wMat(o.sleeve || 0x8a9cc4, { roughness: 0.8 });
   const arm = (from, to, r, m) => { const d = to.clone().sub(from), c = put(b, new THREE.CylinderGeometry(r, r, d.length(), 12), m, ...from.clone().add(to).multiplyScalar(0.5).toArray()); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); put(b, new THREE.SphereGeometry(r, 12, 8), m, ...to.toArray()); return c; };
