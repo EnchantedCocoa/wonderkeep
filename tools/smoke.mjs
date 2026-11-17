@@ -50,9 +50,16 @@ async function rooms(p) {
   // the clock, by keyboard: 1:00 a.m. is deep or light sleep, 4:30 a.m. is REM, End is 7 a.m. and the reveal
   await p.focus('#remClock'); for (let k = 0; k < 24; k++) await p.keyboard.press('ArrowRight');
   must(/^1:00 a\.m\./.test(await p.textContent('#hintText')) && !/REM/.test(await p.textContent('#hintText')), 'clock at 1 a.m.: ' + await p.textContent('#hintText'));
+  // the clock hand itself: drag a quarter turn clockwise, from 6 round to 9, and three hours pass
+  const arc = await p.evaluate(() => Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (1 + i / 18); return window.__palace.toScreen([0.75 + Math.sin(a) * 0.22, 2.12 + Math.cos(a) * 0.22, -4.37]); }));
+  await p.mouse.move(arc[0].x, arc[0].y); await p.mouse.down();
+  for (const pt of arc.slice(1)) await p.mouse.move(pt.x, pt.y, { steps: 2 });
+  await p.mouse.up();
+  must(/^(3:5\d|4:0\d) a\.m\./.test(await p.textContent('#hintText')), 'dragging the clock hand: ' + await p.textContent('#hintText'));
+  must(await p.evaluate(() => window.__palace.room().stage === 'do'), 'the drag turned into something else');
   await p.$eval('#remClock', (s) => { s.value = 330 + 30; s.dispatchEvent(new Event('input')); });
   must(/^5:00 a\.m\.: REM sleep/.test(await p.textContent('#hintText')), 'clock at 5 a.m.: ' + await p.textContent('#hintText'));
-  await p.keyboard.press('End'); await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 5000 });
+  await p.focus('#remClock'); await p.keyboard.press('End'); await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 5000 });
   r = await R(); must(r.shown === false, 'the night counted as shown');
   must(/Toward morning/.test(await p.textContent('#revealTitle')) && /longer than the one before/.test(await p.textContent('#revealText')), 'the reveal text is wrong');
   await p.click('#btnRead');

@@ -39,7 +39,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
-    doorAt: (i) => screenOf(doorwayWorld(i)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
+    doorAt: (i) => screenOf(doorwayWorld(i)), toScreen: (v) => screenOf(new THREE.Vector3(...v)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
     visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); if (id === 'root') { enterPalace(); return; } state.current = id; state.path = ['root', id]; setBusy(true); enterBurrow().then(() => setBusy(false)); },
     room: () => room, choose, showMe, nextStage, finishRoom,
     hints: toggleHints, enter, goTunnel, back, home, surface, nearestUnseen, openMap, closeMap, mapOpen: () => mapOpen, nodeState,

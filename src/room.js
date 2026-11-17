@@ -76,7 +76,8 @@ export function startDo() {
     addControl: (el) => { if (room === r) $('#hintControls').append(el); }, // an HTML control for keyboard, touch and screen readers
 
     addUpdate: (fn) => W.updates.push(fn),
-    pick: (mesh, h = {}) => { mesh.userData.pick = { kind: 'room', tip: h.tip || '' }; mesh.userData.hover = h.hover; mesh.userData.activate = h.click; worldPick.push(mesh); },
+    // makes a mesh in the room pointable: tip on hover, click, or drag ({ start, move, end } with the pointer's ray); undone when the interaction ends
+    pick: (mesh, h = {}) => { Object.assign(mesh.userData, { pick: { kind: 'room', tip: h.tip || '' }, hover: h.hover, activate: h.click, drag: h.drag }); worldPick.push(mesh); picks.push(mesh); },
   };
   room.interaction = room.mod.interaction(ctx) || null;
 }
@@ -90,7 +91,11 @@ export function onDone() {
   track('interact', { world: room.world, sec: Math.round((performance.now() - room.t0) / 1000), shown: room.shown });
   dispose(); next();
 }
-function dispose() { if (room && room.interaction && room.interaction.dispose) room.interaction.dispose(); if (room) room.interaction = null; $('#hintControls').textContent = ''; }
+let picks = [];
+function dispose() {
+  if (room && room.interaction && room.interaction.dispose) room.interaction.dispose(); if (room) room.interaction = null; $('#hintControls').textContent = '';
+  picks.forEach((m) => { const k = worldPick.indexOf(m); if (k >= 0) worldPick.splice(k, 1); for (const f of ['pick', 'hover', 'activate', 'drag']) delete m.userData[f]; }); picks = [];
+}
 
 // test helper: skip to the end of the room
 export function finishRoom() {

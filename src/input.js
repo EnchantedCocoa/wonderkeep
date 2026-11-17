@@ -44,11 +44,16 @@ function placeTip() {
   tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, px + 16)) + 'px';
   tipEl.style.top = (py + 22 + h > innerHeight - 8 ? py - h - 12 : py + 22) + 'px';
 }
-export function rayHit(list) { const hits = raycaster.intersectObjects(list, false); for (const h of hits) if (h.object.userData.pick) return h.object; return null; }
-function hoverAt(x, y) {
-  if (busy || inVR) return; const r = canvas.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
-  camera.updateMatrixWorld(); raycaster.setFromCamera(ndc, camera); setHover(rayHit(pickables()));
+// the nearest pickable thing under the ray; while a room's interaction runs, its own objects come first, even behind a door's wide hit area
+export function rayHit(list) {
+  const hits = raycaster.intersectObjects(list, false).filter((h) => h.object.userData.pick);
+  const own = hits.find((h) => h.object.userData.pick.kind === 'room');
+  return own ? own.object : hits.length ? hits[0].object : null;
 }
+function rayAt(x, y) { const r = canvas.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1); camera.updateMatrixWorld(); raycaster.setFromCamera(ndc, camera); }
+function hoverAt(x, y) { if (busy || inVR) return; rayAt(x, y); setHover(rayHit(pickables())); }
+// a room object with userData.drag ({ start, move, end }, each given the pointer's ray) is moved by dragging instead of turning the view
+let dragging = null;
 export function activate(m) {
   if (!m || busy) return; const p = m.userData.pick;
   if (hook) return;
@@ -57,10 +62,17 @@ export function activate(m) {
   else if (p.kind === 'room') { if (m.userData.activate) m.userData.activate(); }
   else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
 }
-canvas.addEventListener('pointerdown', (e) => { if (inVR) return; down = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+canvas.addEventListener('pointerdown', (e) => {
+  if (inVR) return;
+  hoverAt(e.clientX, e.clientY);
+  const d = hovered && hovered.userData.drag;
+  if (d && !busy) { dragging = d; if (d.start) d.start(raycaster.ray); canvas.classList.add('dragging'); try { canvas.setPointerCapture(e.pointerId); } catch (_) {} return; }
+  down = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+});
 canvas.addEventListener('pointermove', (e) => {
   if (inVR) return;
   px = e.clientX; py = e.clientY; if (!tipEl.hidden) placeTip();
+  if (dragging) { rayAt(e.clientX, e.clientY); dragging.move(raycaster.ray); return; }
   if (down) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
     if (!down.moved && Math.hypot(dx, dy) > 6) { down.moved = true; canvas.classList.add('dragging'); setTween(null); }
@@ -68,10 +80,11 @@ canvas.addEventListener('pointermove', (e) => {
   } else hoverAt(e.clientX, e.clientY);
 });
 canvas.addEventListener('pointerup', (e) => {
+  if (dragging) { const d = dragging; dragging = null; canvas.classList.remove('dragging'); if (d.end) d.end(); return; }
   if (inVR || !down) return; const wasDrag = down.moved; down = null; canvas.classList.remove('dragging');
   if (!wasDrag) { hoverAt(e.clientX, e.clientY); if ($('#menu').hidden === false) $('#menu').hidden = true; activate(hovered); }
 });
-canvas.addEventListener('pointerleave', () => { if (!down) setHover(null); });
+canvas.addEventListener('pointerleave', () => { if (!down && !dragging) setHover(null); });
 const keys = {};
 window.addEventListener('keydown', (e) => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return;
