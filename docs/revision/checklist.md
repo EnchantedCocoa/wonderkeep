@@ -29,7 +29,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Hole and island removed; question words are doors in the hall; one Back, Home is the hall
 - [ ] Outward-only threads and objects; Surface when a room has none
 - [ ] `src/map.js` on M (mute moves to N); seen, reachable, dark; trail line; screen-reader list
-- [ ] Glimpse tier and `src/rooms/glimpse.js`; prompts for about 12 frames for B
+- [ ] Glimpse tier and `src/rooms/glimpse.js` (frames from B are in `assets/glimpse/`; cards in `content/glimpses.json`)
 - [ ] Fact-check every open and new claim; quote and date beside each; list for B
 - [ ] Tests: reachability, no door to a seen place, always a next step, map states
 
