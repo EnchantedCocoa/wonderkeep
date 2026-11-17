@@ -21,7 +21,10 @@ function standIn(g, id) {
   const glow = g.createRadialGradient(cx, 560, 20, cx, 560, 520); glow.addColorStop(0, 'rgba(255,190,110,.28)'); glow.addColorStop(1, 'rgba(255,190,110,0)'); g.fillStyle = glow; g.fillRect(0, 0, 1920, 1045);
   archPath(g, cx - 300, 170, 600, 760); g.lineWidth = 10; g.strokeStyle = 'rgba(242,217,166,.55)'; g.stroke();
   g.textAlign = 'center'; g.fillStyle = 'rgba(242,217,166,.75)'; g.font = `28px ${FONT_UI}`; g.fillText(`${w.word}  ·  ${w.place}`, cx, 790);
-  g.fillStyle = '#f6ead0'; g.font = `84px ${FONT_DISPLAY}`; wrapLines(g, w.title, 520).forEach((l, k) => g.fillText(l, cx, 520 + k * 96));
+  // a long title shrinks until it fits in three lines, so it stays clear of the place line
+  let size = 84, lines;
+  do { g.font = `${size}px ${FONT_DISPLAY}`; lines = wrapLines(g, w.title, 520); } while (lines.length > 3 && (size -= 8) >= 52);
+  g.fillStyle = '#f6ead0'; lines.forEach((l, k) => g.fillText(l, cx, 520 + k * size * 1.14));
   g.fillStyle = 'rgba(242,217,166,.6)'; g.font = `italic 30px ${FONT_DISPLAY}`; g.fillText('a painting is still to come', cx, 880);
 }
 function frameTexture(id) {
