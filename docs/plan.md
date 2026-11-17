@@ -2,6 +2,10 @@
 
 # Wonderkeep build plan
 
+## Revision of Nov 15
+
+After the Nov 4 test, the plan was revised: every hero room gets one interaction that is its idea (predict, do, see, read), the hole and island give way to word doors in the hall with a map on M, more places come in as painted glimpses, and the trail itself becomes the palace (one kept sentence per place, recalled along the lantern route). The revision plan, its implementation spec and the checklist are in `docs/revision/`. Where this file and the revision disagree, the revision wins. Sections below on the Keep's wings, props, poses and links describe the old design.
+
 Oct 28, 2026 · @B H
 
 Wonderkeep moves to the browser with four upgrades: an opening hook, sound that shifts by world, question words as doors, and a research-based palace. The test on Nov 4, 2026 gets a smaller build, which fits only if we run about two build sessions a day. Nothing gets built until you mark decisions D1–D7 at the end.

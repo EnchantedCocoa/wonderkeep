@@ -79,3 +79,8 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Left, right, left, right is the signal; a wrong move restarts it. Then the floating sum turns to "8 − 6 = ?" and you answer with left-right swings, ended by Enter, the Done button, or 3 s of stillness. The sum then shows your answer.
 - The reveal opens with your answer and the 2021 study's dreamer, who answered eight minus six with two the same way (Konkoly et al. 2021, the card's checked claim).
 - The plan's "lab's trace next to yours" is the lab's notes on your own trace. No real recording is drawn, so nothing in the room is made-up data.
+
+## Nov 17: step 5, docs and text size
+- `CLAUDE.md`, `docs/plan.md` (a "Revision of Nov 15" section) and `docs/done.md` (new revision checklists in place of the old Keep and recall ones) updated.
+- Reading text in panels, the hint line and the status line went from 15.5 px to 18 px, the plan's minimum. The hint line now sizes to its content up to 880 px and sits 100 px up, so it no longer wraps into the status line. Contrast of the room panels measured 6.9:1 or better. Still small: the Kept panel (14 px), buttons (14 px), tooltips.
+- Not doable here: the older-laptop run, GitHub Pages (needs a repo name from B and a push).

@@ -25,19 +25,26 @@ Each feature passes when every check does. `Auto` means `npm test` covers it; `H
 - [x] Auto: Back, Home, breadcrumb and depth meter stay correct along a scripted path
 - [ ] Hand: thread types show an icon and a word
 
-## The Keep
+## Room framework (revision)
 
-- [x] Auto: keep, tour, place, pose and link work end to end, and cues stop at 12 words
-- [x] Auto: a v1 save migrates to v2 as `docs/formats.md` says and leaves the v1 key alone
-- [x] Auto: a palace code round-trips, and a damaged one changes nothing
-- [ ] Hand: each wing and spot is distinct in a screenshot; keeping an idea takes about a minute
+- [x] Auto: a hero room walks predict, do, see, read, leave; the card opens only at read, and sound ducks there
+- [x] Auto: Show me completes the REM and replay rooms; the loci and lucid rooms complete by keyboard alone; each reveal opens with the note from your own run
+- [x] Auto: film is the default look, and each quality tier turns the right passes on and off
+- [ ] Hand: each hero room's interaction takes 30 to 60 seconds and reads clearly in a screenshot
 
-## Recall walk
+## Journey, map and glimpses (revision)
 
-- [x] Auto: nothing is revealed before an answer or a pass; confidence comes before the reveal
-- [x] Auto: the cue ladder runs motif, silhouette, place card, and the level is recorded
-- [x] Auto: lenient scoring can be overruled; missed ideas return in the next walk
-- [x] Auto: with a faked clock, due ideas flicker, and gold needs recall on two later days
+- [x] Auto: question words are doors in the hall; one Back; Home is the hall; threads only lead outward
+- [x] Auto: the map draws seen, reachable and dark places and the trail; M and Esc open and close it
+- [x] Auto: a glimpse opens its card at once; a full run sees 15 places once each
+- [ ] Hand: the five converted glimpse cards are 40 to 60 words (they are still 80 to 140)
+
+## Trail as palace (revision)
+
+- [x] Auto: keep is one sentence of up to 25 words; kept places show as doorways along the lantern route, in order
+- [x] Auto: v2 and v1 saves migrate to v3; `WK3` codes round-trip and a damaged code is refused
+- [x] Auto: the recall walk records per-point results, cue levels and confidence; the results code holds none of the typed text
+- [x] Auto: with a faked clock, due and gold are right
 
 ## Test mode
 

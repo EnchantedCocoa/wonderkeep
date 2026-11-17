@@ -15,8 +15,8 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Rooms split into `src/rooms/<id>.js` (`build`, `interaction`), loaded with `import()`
 - [x] Card opens at `read`; sound ducks at `read`
 - [x] `dream.json`: `tier`, `predict`, `keyPoints`; `check-content.mjs` rules for them
-- [ ] Emoji props and 3D labels out; HTML tooltip in (labels out and tooltip in; the Keep's emoji props go in step 3)
-- [ ] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion (both logged; no room has an interaction yet, step 1 adds the first)
+- [x] Emoji props and 3D labels out; HTML tooltip in (no emoji is drawn anywhere; `props` stay in `dream.json` only so v2 saves can migrate)
+- [x] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion (REM, replay, loci and lucid all do)
 
 ## Step 1. Render pipeline and REM slice (1.5)
 - [x] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md` (GLTFLoader via `src/assets.js` `swapIn`, 3 REM models credited; the hero rooms in step 4 get theirs then)
@@ -50,7 +50,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Lucid dreaming: signal left-right-left-right, answer a sum (arrow keys or two buttons move the big eye; a trace strip in the sky draws it; 8 − 6 answered by left-right swings; smoke test does it by keyboard)
 
 ## Step 5. Checks and release (1)
-- [ ] `plan.md`, `done.md`, `CLAUDE.md` updated
+- [x] `plan.md`, `done.md`, `CLAUDE.md` updated
 - [ ] Accessibility checklist by hand; run on an older laptop
 - [ ] GitHub repository and Pages; private-window check
 

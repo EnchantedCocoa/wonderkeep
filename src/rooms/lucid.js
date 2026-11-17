@@ -87,7 +87,7 @@ export function interaction(ctx) {
   btn('←', 'Look left', () => look('L')); btn('→', 'Look right', () => look('R'));
   const doneBtn = btn('Done', 'That is my answer', () => answer()); doneBtn.hidden = true;
   const progress = () => SIGNAL.map((d, i) => (i < seq.length ? ARROW[d] : '·')).join(' ');
-  const signalHint = () => ctx.setHint(`The lab is listening. Tell them you know you are dreaming: look left, right, left, right with the arrow keys.  ${progress()}`);
+  const signalHint = () => ctx.setHint(`The lab is listening. Signal that you know you are dreaming: left, right, left, right (arrow keys).  ${progress()}`);
   // one eye movement: the eye swings that way, the trace draws it, then the eye drifts back to the middle
   function look(d) {
     if (phase !== 'signal' && phase !== 'answer') return;
