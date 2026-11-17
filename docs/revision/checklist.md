@@ -45,7 +45,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [x] Tests: migration, per-point walk, faked clock, results code without typed text
 
 ## Step 4. Three hero rooms (3)
-- [ ] Memory replay: steer the rat, then watch the replay
+- [x] Memory replay: steer the rat, then watch the replay (arrow keys, a four-button pad, or click a floor square; Show me runs it; the reveal opens with your run's own numbers)
 - [ ] Memory palaces: five objects along a route, then walk and name them
 - [ ] Lucid dreaming: signal left-right-left-right, answer a sum (ships as a glimpse if time runs out)
 

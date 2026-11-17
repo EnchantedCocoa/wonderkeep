@@ -22,7 +22,7 @@ function applies(s) {
 // called by travel.enterBurrow() once the scene is built; mod is the room's module
 export function enterRoom(id, mod) {
   leaveRoom();
-  room = { world: id, stage: 'arrive', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null };
+  room = { world: id, stage: 'arrive', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null, note: '' };
   if (isGlimpse(id)) { setStage('read'); setStage('leave'); return; }
   setStage('arrive');
   const r = room;
@@ -62,7 +62,7 @@ export function choose(i) {
 function renderReveal() {
   const p = predictOf(room.world);
   $('#revealTitle').textContent = `You guessed: ${p.options[room.choice]}`;
-  $('#revealText').textContent = p.reveal;
+  $('#revealText').textContent = room.note ? `${room.note} ${p.reveal}` : p.reveal; // note: what your own run showed, from the interaction
   $('#btnRead').focus({ preventScroll: true });
 }
 
@@ -86,8 +86,9 @@ export function showMe() {
   room.shown = true;
   if (room.interaction && room.interaction.showMe) room.interaction.showMe(); else onDone();
 }
-export function onDone() {
+export function onDone(note) {
   if (!room || room.stage !== 'do') return;
+  if (typeof note === 'string') room.note = note;
   track('interact', { world: room.world, sec: Math.round((performance.now() - room.t0) / 1000), shown: room.shown });
   dispose(); next();
 }

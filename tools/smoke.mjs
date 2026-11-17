@@ -75,6 +75,15 @@ async function rooms(p) {
   await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
   r = await R(); must(r.shown === true && r.correct === false && /Right after you fall asleep/.test(await p.textContent('#revealTitle')), 'Show me: ' + JSON.stringify(r));
   await p.click('#btnRead'); await p.click('#btnContinue');
+  // the replay room: Show me runs the rat to the cheese, the cells replay in sleep, and the reveal opens with your own run
+  await p.evaluate(() => window.__palace.visit('replay'));
+  await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'predict', null, { timeout: 15000 });
+  await p.click('#predictChoices .choice:nth-child(1)');
+  must(await p.isVisible('#hintControls .pad'), 'the replay room has no arrow pad');
+  await p.click('#btnShowMe');
+  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 30000 });
+  must(/^Your run took \d+ seconds\. Asleep, the same cells fired in the same order in [\d.]+ seconds, about \d+ times faster\./.test(await p.textContent('#revealText')), 'replay note: ' + await p.textContent('#revealText'));
+  await p.click('#btnRead'); await p.click('#btnContinue');
   // a glimpse opens its card at once
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
   r = await R(); must(r.world === 'paralysis' && r.stage === 'leave' && await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'glimpse: ' + JSON.stringify(r));
@@ -91,7 +100,7 @@ async function rooms(p) {
   must(tiers[0].look === 'film', 'the default look is ' + tiers[0].look);
   must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
   await p.evaluate(() => window.__palace.setQuality('high', false));
-  console.log('rooms ok: predict, see, read, leave; glimpse; tooltip; quality tiers');
+  console.log('rooms ok: predict, see, read, leave; replay run and sleep; glimpse; tooltip; quality tiers');
 }
 
 // The trail as palace, by real clicks: keep three places in a sentence each, see them as doorways,

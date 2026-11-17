@@ -60,3 +60,10 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Quality tiers in `post.js`: high (DOF, bloom, pixel ratio up to 2), medium (no DOF, up to 1.5), low (no post, 1x, shadows redrawn twice a second). Drops one tier after frames average over 33 ms for 2 s; never climbs back, to avoid flicker. `?quality=` pins a tier. The swiftshader screenshots use `?quality=high`, or they drop to low.
 - Found while doing it: EffectComposer took the renderer's pixel ratio on top of the device pixels `sizePost` already passes, so retina screens rendered post at 4x the pixels. `composer.setPixelRatio(1)` fixes it.
 - `docs/style.md` written: look, light, objects, quality, text in the scene.
+
+## Nov 17: step 4, memory replay room
+- You steer the rat from [8,4] to the cheese at [1,7] by arrow keys, the hint line's four buttons, or a click on a floor square (BFS path). Each new square gets the next of 14 place cells, a row of coloured neurons above the far wall.
+- At the cheese the lights go out (top spot to 2%, hemisphere to 10%; 12% and 20% still looked lit under the film grade), the rat curls up, and the cells fire again in the same order at 90 ms gaps.
+- `ctx.onDone(note)` now takes a sentence; `room.js` puts it in front of the reveal text: "Your run took N seconds. Asleep, the same cells fired in the same order in X seconds, about K times faster."
+- Maze walls lowered from 1.1 to 0.5 and the look point moved so the whole maze shows from the ledge. Smoke test drives Show me and checks the note.
+- The pad stays visible during the sleep replay; its buttons do nothing then.
