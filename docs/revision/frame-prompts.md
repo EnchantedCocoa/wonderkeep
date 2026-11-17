@@ -342,7 +342,7 @@ Pozzuoli, Bay of Naples, 25 BC. A scene for "Volcanic sand from Pozzuoli": Aroun
 ### `glimpse-roman-hotmix.jpg`: Hot mixing with quicklime
 
 ```text
-A building site, Italy, about 100 BC. A scene for "Hot mixing with quicklime": Roman builders may have used quicklime, a very reactive form of lime, instead of only the soft slaked paste. Show the place itself, with no faces seen up close. STYLE
+A Roman building site, Italy. A scene for "Hot mixing with quicklime": Roman builders may have used quicklime, a very reactive form of lime, instead of only the soft slaked paste. Show the place itself, with no faces seen up close. STYLE
 ```
 
 ### `glimpse-roman-pantheon.jpg`: The Pantheon's dome
