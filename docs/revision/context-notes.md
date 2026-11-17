@@ -67,3 +67,9 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - `ctx.onDone(note)` now takes a sentence; `room.js` puts it in front of the reveal text: "Your run took N seconds. Asleep, the same cells fired in the same order in X seconds, about K times faster."
 - Maze walls lowered from 1.1 to 0.5 and the look point moved so the whole maze shows from the ledge. Smoke test drives Show me and checks the note.
 - The pad stays visible during the sleep replay; its buttons do nothing then.
+
+## Nov 17: step 4, memory palace room
+- Five things (apple, key, bell, cup, fish, primitives) come one at a time, in a new order each visit, floating over the pool. You leave each at the glowing stop: the door (right wall), the pool's back rim, the back-left column, the shrine, and a new dining couch that replaced the old chest.
+- Then they vanish, the stops light one by one, and you name what was there (five buttons, or keys 1 to 5). Each answer shows the real thing, with the stop turning green or red. The reveal opens with "You named N of 5 things at their places after one look, by walking the route in your mind."
+- The room keeps the card's checked prediction (26 to 62 of 72 words) and not the plan's "five objects" question, since the card has the number.
+- Stops sit within about 35 degrees of the view axis. Further out, the two front columns hide them. Thin rings vanished on the bright floor at this low angle, so stops are solid amber discs.

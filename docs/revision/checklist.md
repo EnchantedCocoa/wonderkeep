@@ -46,7 +46,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 
 ## Step 4. Three hero rooms (3)
 - [x] Memory replay: steer the rat, then watch the replay (arrow keys, a four-button pad, or click a floor square; Show me runs it; the reveal opens with your run's own numbers)
-- [ ] Memory palaces: five objects along a route, then walk and name them
+- [x] Memory palaces: five objects along a route, then walk and name them (door, pool, column, shrine, couch; Enter or a click places, 1 to 5 or a button names; smoke test does it by keyboard)
 - [ ] Lucid dreaming: signal left-right-left-right, answer a sum (ships as a glimpse if time runs out)
 
 ## Step 5. Checks and release (1)
