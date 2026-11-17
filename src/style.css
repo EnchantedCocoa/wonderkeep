@@ -177,6 +177,29 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 
 .worldcard{position:absolute;left:22px;top:16px;bottom:92px;width:min(410px,34vw);overflow:auto;padding:16px 18px;background:var(--panel-strong);color:var(--text);border:1px solid var(--panel-line);border-radius:16px;box-shadow:var(--shadow)}
 #app:not(.inworld) .worldcard{display:none}
+/* the question hangs in the hall; it is the only card there */
+#app:not(.inworld) #hallQuestion{display:block;top:96px} /* below the title */
+#app.inworld #hallQuestion,#hallQuestion[hidden]{display:none}
+/* the map: the question, a column per door word, the places under each, and your trail */
+.panel.map{width:min(960px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;z-index:7}
+#mapSvg{display:block;width:100%;height:calc(100vh - 230px);max-height:560px;margin:4px 0 8px} /* scales down to fit, so Close stays on screen */
+#mapSvg text{font-family:var(--font-ui);fill:var(--text)}
+#mapSvg .q{font:400 30px var(--font-display)}
+#mapSvg .word{font-weight:700;font-size:20px;fill:var(--accent)}
+#mapSvg .lab{font-size:14px}
+#mapSvg .node{cursor:pointer}
+#mapSvg .node circle{stroke-width:3;pointer-events:all} /* outlined nodes are clickable inside, not just on the line */
+#mapSvg .node:focus{outline:none}
+#mapSvg .node:focus circle,#mapSvg .node:hover circle{stroke:var(--focus)}
+#mapSvg .seen circle{fill:#f2b84b;stroke:#b07a1c}
+#mapSvg .next circle{fill:none;stroke:#f2b84b}
+#mapSvg .unseen circle{fill:none;stroke:rgba(140,130,160,.55)}
+#mapSvg .unseen text{fill:var(--text-soft)}
+#mapSvg .ring{fill:none;stroke:#6d4a7e;stroke-width:3}
+#mapSvg .trail{fill:none;stroke:#6d4a7e;stroke-width:2.5;stroke-dasharray:6 5;opacity:.75}
+#mapSvg .suggest circle{animation:mapPulse 1.2s ease-in-out infinite}
+@keyframes mapPulse{50%{stroke-width:7}}
+@media (prefers-reduced-motion:reduce){#mapSvg .suggest circle{animation:none;stroke-width:6}}
 #app.inworld .title{display:none}
 .worldcard.island{bottom:auto;max-height:calc(100% - 94px)}
 .worldcard .place{margin:0 0 4px;font:italic 17px/1.3 var(--font-display);color:var(--accent)}

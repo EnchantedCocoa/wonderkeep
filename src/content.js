@@ -17,17 +17,16 @@ export const WORLD = Object.fromEntries(dream.worlds.map((w) => [w.id, w]));
 const info = Object.fromEntries(bank.dreamWorlds.worlds.map((w) => [w.id, w]));
 export const live = (id) => id === 'root' || !!WORLD[id];
 
-// The island's four portals open one world each, under that world's word.
-const ISLAND = ['rem', 'replay', 'threat', 'temples'];
+export const worldsUnder = (word) => dream.worlds.filter((w) => w.word === word).map((w) => ({ ...w, tease: info[w.id].teaser }));
+// From the hall (root) every place is a door, under its word, in door-word order.
 export function threadsOf(id) {
-  if (id === 'root') return ISLAND.map((to) => ({ to, type: 'door', word: WORLD[to].word, tease: info[to].teaser }));
+  if (id === 'root') return DOORS.flatMap((d) => worldsUnder(d.word).map((w) => ({ to: w.id, type: 'door', word: d.word, tease: w.tease })));
   return WORLD[id].threads.filter((t) => live(t.to));
 }
 export const threadTo = (from, to) => threadsOf(from).find((t) => t.to === to) || null;
-export const worldsUnder = (word) => dream.worlds.filter((w) => w.word === word).map((w) => ({ ...w, tease: info[w.id].teaser }));
 export const cardShown = (id) => id !== 'root' && (WORLD[id].checked || DRAFTS);
 
-export const NODES = { root: { title: dream.island.title, text: dream.island.text, next: ISLAND, images: fallback.nodes.root.images } };
+export const NODES = { root: { title: dream.island.title, text: dream.island.text, next: threadsOf('root').map((t) => t.to), images: fallback.nodes.root.images } };
 export const PLACES = { root: dream.island.place };
 for (const w of dream.worlds) {
   NODES[w.id] = { title: w.title, text: cardShown(w.id) ? w.card : fallback.nodes[w.id].text, next: threadsOf(w.id).map((t) => t.to), images: w.props.map((p) => p.img) };

@@ -13,7 +13,7 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night around a glowing hole in the floor, with a doorway along its lantern route for each place you kept. Use the buttons to go into the question, keep and recall."></canvas>
+  <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night, with a doorway along its lantern route for each place you kept. The question's words are doors into its places."></canvas>
 
   <div class="hud" id="hud">
     <header class="title">
@@ -27,7 +27,7 @@
     </nav>
 
     <div class="soundbox" id="soundbox" role="group" aria-label="Sound">
-      <button class="btn small quiet off" id="btnSound" aria-pressed="false" aria-keyshortcuts="M">Sound off</button>
+      <button class="btn small quiet off" id="btnSound" aria-pressed="false" aria-keyshortcuts="N">Sound off</button>
       <label class="sr" for="vol">Volume</label><input type="range" id="vol" min="0" max="100" step="5" value="80" disabled>
       <button class="btn small quiet" id="btnCC" aria-pressed="false" title="Captions">CC</button>
     </div>
@@ -42,20 +42,30 @@
     <aside class="worldcard" id="worldcard" aria-labelledby="wcTitle">
       <p class="place" id="wcPlace"></p>
       <h2 id="wcTitle"></h2>
-      <div id="islandBox">
-        <p class="q" id="qText"></p>
-        <p class="opens" id="qOpens" aria-live="polite"></p>
-        <ul class="threads" id="qWorlds" aria-label="Places behind this word"></ul>
-      </div>
       <div id="cardBox">
         <p class="text" id="wcText"></p>
         <p class="draft" id="wcDraft" hidden>The full idea card for this place is still being fact-checked.</p>
         <div class="row"><button class="btn small primary" id="btnContinue" hidden>Continue</button></div>
         <h3 id="wcThreadsTitle">Threads from here</h3>
         <ul class="threads" id="wcThreads"></ul>
+        <p class="find" id="wcBeen"></p>
         <p class="find" id="wcFind"></p>
       </div>
     </aside>
+
+    <aside class="worldcard island" id="hallQuestion" aria-label="The question">
+      <p class="q" id="qText"></p>
+      <p class="opens" id="qOpens" aria-live="polite"></p>
+      <ul class="threads" id="qWorlds" aria-label="Places behind this word"></ul>
+    </aside>
+
+    <section class="panel center map" id="map" hidden role="dialog" aria-labelledby="mapTitle">
+      <h3 id="mapTitle">Map</h3>
+      <svg id="mapSvg" viewBox="0 0 900 560" aria-hidden="true"></svg>
+      <p class="small" id="mapInfo" aria-live="polite"></p>
+      <ul class="sr" id="mapList"></ul>
+      <div class="row"><button class="btn small primary" id="mapClose" aria-keyshortcuts="M Escape">Close map</button></div>
+    </section>
 
     <section class="panel" id="predictPanel" hidden aria-labelledby="predictQ">
       <fieldset>
@@ -104,12 +114,12 @@
     <section class="panel center" id="helpPanel" hidden aria-labelledby="helpTitle">
       <h3 id="helpTitle">How to try it</h3>
       <ol>
-        <li>Go into the question through the glowing hole. Its words are doors: point at one to see where it leads.</li>
+        <li>The question hangs in the hall. Its words are doors: point at one to see the places behind it, and pick one to step in.</li>
         <li>Every idea is a place you stand in. Guess, look, read its card, then follow a thread: deeper, sideways or a leap. Keep what sparks something, in one sentence of your own.</li>
         <li>Back in the Keep, each place you kept stands as a doorway along the lantern route, in the order you kept them.</li>
         <li>Start a recall walk. The doorways go dark; type what each idea was before it lights, then tick the key points you had.</li>
       </ol>
-      <p>Drag to look around. Keys: Tab moves between doors and threads, Enter follows one, Esc goes back, H goes home to the question, I hides the card. In the Keep, W A S D walks and the arrow keys turn.</p>
+      <p>Drag to look around. Keys: Tab moves between doors and threads, Enter follows one, Esc goes back, H goes home to the hall, I hides the card, M opens the map, N turns the sound on or off. Doors only lead to places you haven't seen; when none are left, Surface shows the map. In the Keep, W A S D walks and the arrow keys turn.</p>
       <div class="row"><button class="btn small primary" id="helpClose">Got it</button></div>
     </section>
 
@@ -117,7 +127,7 @@
       <button role="menuitem" id="mHelp">How to try it</button>
       <button role="menuitem" id="mVR" disabled>Enter VR (needs a headset browser)</button>
       <hr>
-      <button role="menuitem" id="mTop">Go to the top of the question</button>
+      <button role="menuitem" id="mMap">Open the map (M)</button>
       <button role="menuitem" id="mReplay">Replay the intro</button>
       <hr>
       <button role="menuitem" id="mCode">Copy my palace code</button>

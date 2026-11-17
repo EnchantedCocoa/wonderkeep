@@ -1,11 +1,13 @@
 // 앱을 시작하고 테스트 훅 window.__palace를 노출하는 진입 모듈
 import { loaderEl } from './env.js';
 import * as content from './content.js';
-import { DEMO, EMPTY, isDue, isGold, migrateV1, migrateV2, state, withPath } from './store.js';
+import { DEMO, EMPTY, isDue, isGold, migrateV1, migrateV2, state } from './store.js';
 import { loadFonts } from './helpers.js';
 import { camera, renderer } from './renderer.js';
 import { W, doorwayWorld, doorways, paintPalace } from './palace-scene.js';
-import { back, busy, climb, dig, enterBurrow, enterPalace, goTunnel, home, mode, setBusy, setView } from './travel.js';
+import { back, busy, climb, enter, enterBurrow, enterPalace, goTunnel, home, mode, nearestUnseen, setBusy, setView, surface } from './travel.js';
+import { closeMap, mapOpen, nodeState, openMap } from './map.js';
+import { doorsFrom, seenFrom } from './card.js';
 import { keep, openKeep, unkeep } from './keep.js';
 import { answer, askCue, confirmTicks, endRecall, nextStop, rate, recall, startRecall, tick } from './recall.js';
 import { closePanels, resetTo, toggleHints } from './ui.js';
@@ -38,9 +40,10 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
     doorAt: (i) => screenOf(doorwayWorld(i)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
-    visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); state.current = id; withPath(state); setBusy(true); enterBurrow().then(() => setBusy(false)); },
+    visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); if (id === 'root') { enterPalace(); return; } state.current = id; state.path = ['root', id]; setBusy(true); enterBurrow().then(() => setBusy(false)); },
     room: () => room, choose, showMe, nextStage, finishRoom,
-    hints: toggleHints, dig, goTunnel, back, home, content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
+    hints: toggleHints, enter, goTunnel, back, home, surface, nearestUnseen, openMap, closeMap, mapOpen: () => mapOpen, nodeState,
+    doorsFrom: (id) => doorsFrom(id).map((t) => t.to), seenFrom: (id) => seenFrom(id).map((t) => t.to), content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, unkeep, climb,
     startRecall, askCue, answer, rate, tick, confirmTicks, nextStop, endRecall, recall: () => recall,
     startTest, results, showPalaceCode, readPalaceCode, encode, decode, migrateV1, migrateV2, readLog, welcomeBack, sound: soundStats, enableSound, post: postStats, setLook, skipHook, startHook, endHook, due: () => state.kept.filter(isDue).map((k) => k.world), gold: () => state.kept.filter(isGold).map((k) => k.world),

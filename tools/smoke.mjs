@@ -20,7 +20,7 @@ const base = `http://localhost:${server.address().port}/`;
 const localThree = path.join(root, 'node_modules/three/build/three.min.js');
 const localTone = path.join(root, 'node_modules/tone/build/Tone.js');
 const content = JSON.parse(fs.readFileSync(path.join(root, 'content/questions.json'), 'utf8'));
-const worlds = ['root', ...content.dreamWorlds.worlds.filter(w => w.status === 'built').map(w => w.id)];
+const worlds = content.dreamWorlds.worlds.filter(w => w.status === 'built').map(w => w.id);
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 })).newPage();
@@ -40,6 +40,7 @@ const settle = async (p, ms = 250) => { await p.waitForTimeout(ms); await p.wait
 async function rooms(p) {
   const must = (ok, m) => { if (!ok) throw new Error('rooms: ' + m); };
   const R = () => p.evaluate(() => window.__palace.room());
+  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500); // nothing seen yet
   await p.evaluate(() => window.__palace.visit('rem'));
   await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'predict', null, { timeout: 15000 });
   must(await p.isHidden('#worldcard') && await p.isDisabled('#btnKeep') && await p.isVisible('#predictPanel'), 'the card or Keep comes before the prediction');
@@ -75,11 +76,6 @@ async function flow(p) {
   const R = () => p.evaluate(() => window.__palace.recall());
   const doors = () => p.evaluate(() => window.__palace.doorways());
   const wait = (ms) => p.waitForTimeout(ms);
-  const clickAt = async (at) => { await p.mouse.move(at.x, at.y); await wait(400); await p.mouse.down(); await p.mouse.up(); };
-  const clickPortal = async (id) => {
-    await p.evaluate(() => window.__palace.card(false)); // the card can cover an object
-    await clickAt(await p.evaluate(w => window.__palace.portalAt(w), id)); await settle(p, 600);
-  };
   const keepWith = async (sentence) => {
     await p.click('#btnKeep'); await wait(300);
     await p.fill('#keepSentence', sentence); await p.dispatchEvent('#keepSentence', 'input'); await p.click('#keepConfirm'); await wait(400);
@@ -87,8 +83,7 @@ async function flow(p) {
   const SECRET = 'quokkaflute';
   await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await wait(800);
   let s = await S(); must(s.v === 3 && !s.kept.length && await p.isDisabled('#btnRecall'), 'reset is not an empty v3 palace');
-  await p.click('#btnDig'); await wait(3500);
-  await clickPortal('rem');
+  await p.click('#qText .door:nth-of-type(2)'); await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p, 600);
   await p.click('#btnKeep'); await wait(300);
   must(await p.isDisabled('#keepConfirm'), 'keeping is allowed without a sentence');
   await p.fill('#keepSentence', Array.from({ length: 30 }, (_, i) => 'w' + i).join(' ')); await p.dispatchEvent('#keepSentence', 'input');
@@ -97,7 +92,7 @@ async function flow(p) {
   s = await S(); must(s.kept[0].world === 'rem' && s.kept[0].sentence.split(' ').length === 25 && /w0 .* w24$/.test(s.kept[0].sentence), 'keep rem: ' + JSON.stringify(s.kept));
   await p.click('#wcThreads .thread[data-to="paralysis"]'); await settle(p); await keepWith(`a stone on my chest ${SECRET}`);
   await p.click('#wcThreads .thread[data-to="nightmare"]'); await settle(p); await keepWith('a horse at the curtain');
-  await p.click('#btnBack'); await wait(3500);
+  await p.keyboard.press('h'); await wait(3500);
   must((await doors()).map((d) => d.world).join() === 'rem,paralysis,nightmare', 'doorways: ' + JSON.stringify(await doors()));
   must((await p.$$('#keptList li')).length === 3 && !(await p.isDisabled('#btnRecall')), 'the Kept list or the recall button is wrong');
   console.log('keep ok: three sentences, three doorways in order');
@@ -197,7 +192,7 @@ async function testMode(p) {
   const SECRET = 'zebracorn';
   await p.evaluate(async (SECRET) => {
     const P = window.__palace, w = async (ms) => { await new Promise((r) => setTimeout(r, ms)); while (!P.idle()) await new Promise((r) => setTimeout(r, 100)); };
-    P.dig(); await w(400); document.querySelector('#qText .door').click(); P.goTunnel('replay', 'door'); await w(400);
+    document.querySelector('#qText .door').click(); P.enter('replay', 'door'); await w(400);
     while (!P.room() || P.room().stage !== 'predict') await new Promise((r) => setTimeout(r, 100));
     P.choose(0); P.finishRoom();
     P.keep(`${SECRET} rat`); P.goTunnel('loci', 'object'); await w(400); P.finishRoom(); P.keep(`${SECRET} column here`);
@@ -243,7 +238,7 @@ async function hookFlow(p) {
   must(n[0] === 14 && n[1] === 13, 'shelf: ' + n);
   await p.click('#shelfList button:not([disabled])'); await settle(p, 600);
   const s = await p.evaluate(() => ({ mode: window.__palace.mode(), cur: window.__palace.state().current, done: window.__palace.state().hookDone }));
-  must(s.mode === 'burrow' && s.cur === 'root' && s.done, 'first choice: ' + JSON.stringify(s));
+  must(s.mode === 'palace' && s.cur === 'root' && s.done && await p.isVisible('#hallQuestion') && await p.isHidden('#shelf'), 'first choice: ' + JSON.stringify(s));
   console.log('hook ok: threshold, cutscene, journal, shelf, first choice');
 }
 
@@ -259,18 +254,19 @@ async function sound(p) {
   s = await st(); must(s.scene === 'rem' && s.ducked && s.melodyMuted && Math.abs(s.ambienceDb - -14) < 0.5, 'card open: ' + JSON.stringify(s));
   await p.keyboard.press('i'); await p.waitForTimeout(1500);
   s = await st(); must(!s.ducked && !s.melodyMuted && Math.abs(s.ambienceDb - -4) < 0.5, 'card closed: ' + JSON.stringify(s));
-  await p.keyboard.press('m'); await p.waitForTimeout(200);
-  must((await p.evaluate(() => window.__palace.state().settings.muted)) && (await p.textContent('#btnSound')) === 'Sound off', 'M does not mute');
-  await p.keyboard.press('m'); await p.keyboard.press('i');
+  await p.keyboard.press('n'); await p.waitForTimeout(200);
+  must((await p.evaluate(() => window.__palace.state().settings.muted)) && (await p.textContent('#btnSound')) === 'Sound off', 'N does not mute');
+  await p.keyboard.press('n'); await p.keyboard.press('i');
   console.log('sound ok:', JSON.stringify(s));
 }
 
-// Navigation: word doors on the island, typed threads on the card, Back (Esc), Home (H) and the breadcrumb.
+// Navigation: word doors in the hall, typed threads on the card, Back (Esc), Home (H) and the breadcrumb.
 async function nav(p) {
   const must = (ok, m) => { if (!ok) throw new Error('nav: ' + m); };
-  const cur = () => p.evaluate(() => ({ id: window.__palace.state().current, path: window.__palace.state().path.join('>'), depth: document.querySelector('#depth').textContent }));
+  const cur = () => p.evaluate(() => ({ id: window.__palace.state().current, path: window.__palace.state().path.join('>'), depth: document.querySelector('#depth').textContent, mode: window.__palace.mode() }));
   const live = await p.evaluate(() => Object.keys(window.__palace.content.WORLD));
-  await p.evaluate(() => window.__palace.visit('root')); await p.waitForTimeout(900);
+  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(900);
+  must(await p.isVisible('#hallQuestion') && !(await p.$('#btnDig')), 'the question does not hang in the hall');
   const doors = await p.$$eval('#qText .door', (b) => b.map((x) => x.textContent));
   must(doors.join() === 'Why,we,dream', `doors are ${doors}`);
   await p.focus('#qText .door:nth-of-type(2)');
@@ -287,19 +283,89 @@ async function nav(p) {
   c = await cur(); must(c.path.split('>').length === 4 && c.depth === 'Depth 3', 'link: ' + JSON.stringify(c));
   await p.keyboard.press('Escape'); await settle(p);
   c = await cur(); must(c.id === 'paralysis' && c.path === 'root>rem>paralysis' && c.depth === 'Depth 2', 'Esc: ' + JSON.stringify(c));
-  await p.click('#trailList button'); await settle(p);
-  c = await cur(); must(c.id === 'root' && c.path === 'root', 'breadcrumb: ' + JSON.stringify(c));
+  await p.click('#trailList button'); await settle(p, 1200);
+  c = await cur(); must(c.id === 'root' && c.path === 'root' && c.mode === 'palace', 'breadcrumb: ' + JSON.stringify(c));
   await p.evaluate(() => window.__palace.visit('lucid')); await p.waitForTimeout(900);
-  await p.keyboard.press('h'); await settle(p);
-  c = await cur(); must(c.id === 'root' && c.depth === 'At the question', 'H: ' + JSON.stringify(c));
+  await p.keyboard.press('h'); await settle(p, 1200);
+  c = await cur(); must(c.id === 'root' && c.depth === 'At the question' && c.mode === 'palace', 'H: ' + JSON.stringify(c));
+  // Back from depth 1 is the hall too
+  await p.evaluate(() => window.__palace.enter('rem', 'door')); await settle(p, 600);
+  await p.click('#btnPrev'); await settle(p, 1200);
+  c = await cur(); must(c.mode === 'palace' && c.id === 'root', 'Back at depth 1: ' + JSON.stringify(c));
+  // every room: threads are typed, lead only to places not seen, and each glows; otherwise Surface
   for (const id of live) {
     await p.evaluate((w) => window.__palace.visit(w), id); await settle(p);
     const t = await p.$$eval('#wcThreads .thread', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
-    must(t.length >= 2 && t.every(([to, ty]) => live.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
-    const glowing = await p.evaluate(() => window.__palace.portals());
-    must(t.every(([to]) => glowing.includes(to)), `${id}: a thread has no glowing object (${glowing})`);
+    const seen = (await p.evaluate(() => window.__palace.state().seen)), glowing = await p.evaluate(() => window.__palace.portals());
+    must(t.length <= 3 && t.every(([to, ty]) => live.includes(to) && !seen.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
+    must(t.length || await p.isVisible('#btnSurface'), `${id}: no door and no Surface`);
+    must(t.every(([to]) => glowing.includes(to)) && !glowing.some((g) => seen.includes(g)), `${id}: glowing ${glowing}, threads ${t}`);
   }
-  console.log('nav ok: doors, threads, links, Back, Home, breadcrumb, depth;', live.length, 'worlds');
+  console.log('nav ok: hall doors, threads, links, Back, Home, breadcrumb, depth;', live.length, 'worlds');
+}
+
+// The journey: outward-only doors, the "You have been to" line, Surface, the map, and a full run that sees every place once.
+async function journey(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('journey: ' + m); };
+  const wait = (ms) => p.waitForTimeout(ms);
+  const P = (fn, arg) => p.evaluate(fn, arg);
+  await P(() => window.__palace.resetTo(window.__palace.EMPTY)); await wait(700);
+  const all = await P(() => Object.keys(window.__palace.content.WORLD));
+  // the hall: each door word lists every place under it, and together they list every place
+  const listed = [];
+  for (const k of [1, 2, 3]) { await p.click(`#qText .door:nth-of-type(${k})`); listed.push(...await p.$$eval('#qWorlds .thread', (b) => b.map((x) => x.dataset.to))); }
+  must([...listed].sort().join() === [...all].sort().join(), 'hall lists ' + listed);
+  // a scripted walk: at each leave, nothing leads to a seen place
+  await p.click('#qText .door:nth-of-type(2)'); await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p, 600);
+  let lines = 0;
+  for (const next of ['replay', 'loci', null]) {
+    const st = await P(() => { const W = window.__palace, s = W.state(); return { cur: s.current, seen: s.seen, buttons: [...document.querySelectorAll('#wcThreads .thread')].map((b) => b.dataset.to), glowing: W.portals(), been: document.querySelector('#wcBeen').textContent, seenFrom: W.seenFrom(s.current).map((id) => W.content.NODES[id].title) }; });
+    must(!st.buttons.some((to) => st.seen.includes(to)) && !st.glowing.some((to) => st.seen.includes(to)), `${st.cur} leads back: ${JSON.stringify(st)}`);
+    must(st.seenFrom.every((t) => st.been.includes(t)) && (!st.seenFrom.length || /^You have been to: /.test(st.been)), `${st.cur} been line: ${st.been}`);
+    if (st.seenFrom.length) lines++;
+    if (next) { await P((n) => window.__palace.goTunnel(n, 'object'), next); await settle(p, 600); }
+  }
+  must(lines > 0, 'the walk never showed a "You have been to" line');
+  // a room whose doors all lead to seen places offers Surface, which opens the map with a place lit
+  await P(() => { const W = window.__palace, s = W.state(); W.content.threadsOf('temples').forEach((t) => { if (!s.seen.includes(t.to)) s.seen.push(t.to); }); });
+  await P(() => window.__palace.visit('temples')); await settle(p, 600);
+  must(await p.isVisible('#btnSurface') && !(await p.$$('#wcThreads .thread')).length && !(await P(() => window.__palace.portals())).length, 'no Surface in a room with no doors left');
+  await p.click('#btnSurface'); await wait(3500);
+  const sug = await p.$eval('#mapSvg .node.suggest', (n) => [n.dataset.id, n.dataset.state]).catch(() => null);
+  must(await P(() => window.__palace.mapOpen()) && await P(() => window.__palace.mode()) === 'palace' && sug && sug[1] !== 'seen', 'Surface: ' + JSON.stringify(sug));
+  // map states in the hall: seen places filled, every other place a door from here
+  let seen = await P(() => window.__palace.state().seen), nodes = await p.$$eval('#mapSvg .node', (ns) => ns.map((n) => [n.dataset.id, n.dataset.state]));
+  must(nodes.length === all.length && nodes.every(([id, s]) => (seen.includes(id) ? s === 'seen' : s === 'next')) && await p.$('#mapSvg .trail') && (await p.$$('#mapList button')).length === all.length, 'hall map: ' + JSON.stringify(nodes));
+  // a seen place travels; then in a room, M opens the map with that room's doors as next and the rest dark
+  await p.click('#mapSvg .node[data-id="rem"] circle >> nth=-1'); await settle(p, 600);
+  let c = await P(() => [window.__palace.mode(), window.__palace.state().path.join('>'), window.__palace.mapOpen()]);
+  must(c[0] === 'burrow' && c[1] === 'root>rem' && !c[2], 'map travel: ' + c);
+  await p.keyboard.press('m'); await wait(300);
+  nodes = await p.$$eval('#mapSvg .node', (ns) => ns.map((n) => [n.dataset.id, n.dataset.state, n.classList.contains('current')]));
+  const fromRem = await P(() => window.__palace.content.threadsOf('rem').map((t) => t.to));
+  seen = await P(() => window.__palace.state().seen);
+  must(await P(() => window.__palace.mapOpen()) && nodes.every(([id, s, cur]) => (seen.includes(id) ? s === 'seen' : fromRem.includes(id) ? s === 'next' : s === 'unseen') && cur === (id === 'rem')), 'room map: ' + JSON.stringify(nodes));
+  const dark = nodes.find(([, s]) => s !== 'seen');
+  if (dark) { await p.click(`#mapSvg .node[data-id="${dark[0]}"] circle >> nth=-1`); await wait(200); must(/^Not yet seen: /.test(await p.textContent('#mapInfo')) && await P(() => window.__palace.mapOpen()), 'a dark node travelled'); }
+  await p.keyboard.press('Escape'); await wait(300);
+  c = await P(() => [window.__palace.mapOpen(), window.__palace.state().current]);
+  must(!c[0] && c[1] === 'rem', 'Esc on the map: ' + c);
+  await p.keyboard.press('m'); await wait(200); await p.keyboard.press('m'); await wait(200);
+  must(!(await P(() => window.__palace.mapOpen())), 'M does not close the map');
+  // a full run from a fresh palace, using only doors and Surface, sees every place exactly once
+  await P(() => window.__palace.resetTo(window.__palace.EMPTY)); await wait(700);
+  for (let step = 0; step < 40; step++) {
+    const st = await P(() => ({ mode: window.__palace.mode(), seen: window.__palace.state().seen.length, next: window.__palace.nearestUnseen() }));
+    if (st.mode === 'palace') {
+      if (!st.next) break;
+      const word = await P((id) => window.__palace.content.WORLD[id].word, st.next);
+      await p.click(`#qText .door:has-text("${word}")`); await p.click(`#qWorlds .thread[data-to="${st.next}"]`); await settle(p, 600);
+    } else if ((await p.$$('#wcThreads .thread')).length) { await p.click('#wcThreads .thread >> nth=0'); await settle(p, 600); }
+    else { await p.click('#btnSurface'); await wait(3500); await p.keyboard.press('Escape'); await wait(300); }
+  }
+  const trail = (await P(() => window.__palace.state().trail)).filter((id) => id !== 'root');
+  must(trail.length === all.length && new Set(trail).size === all.length, 'full run trail: ' + trail);
+  console.log('journey ok: outward doors, been line, Surface, map states and travel, M and Esc; full run saw', trail.length, 'places once each');
 }
 
 let failed = false;
@@ -315,6 +381,7 @@ try {
   await sound(p);
   await rooms(p);
   await nav(p);
+  await journey(p);
   await flow(p);
   await p.unroute('**/npm/tone@15.1.22/build/Tone.js'); await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.abort());
   await testMode(p);

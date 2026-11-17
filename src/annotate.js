@@ -9,7 +9,7 @@ import { renderActions } from './ui.js';
 /* ------------------------------------------------------------------ annotations (for screenshots) */
 export let annotOn = false;
 const ANN = [
-  { n: 1, text: '<b>Go in.</b> The question\u2019s words are doors; each idea is a place.', at: () => project(new THREE.Vector3(0, 0.02, 0.9)), box: [-570, -25] },
+  { n: 1, text: '<b>Go in.</b> The question\u2019s words are doors; each idea is a place.', at: () => domAt('#hallQuestion', 'right'), box: [24, 40] },
   { n: 2, text: '<b>Trail.</b> The path your curiosity took.', at: () => { const d = domAt('#trailList', 'bottom'); d.y += 16; return d; }, box: [-250, 22] },
   { n: 3, text: '<b>Keep.</b> Write what sparked something in one sentence of your own.', at: () => domAt('#kept', 'left'), box: [-262, 44] },
   { n: 4, text: '<b>Doorways.</b> Each place you kept waits along the lantern route, in order.', at: () => project(doorwayWorld(0)), box: [-150, -205] },

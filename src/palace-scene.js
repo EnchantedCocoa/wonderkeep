@@ -4,7 +4,7 @@ import { NODES, QUESTION } from './content.js';
 import { state } from './store.js';
 import { bearingPos, makeCanvas, rad, speckle, wrapLines } from './helpers.js';
 import { scene, texFrom } from './renderer.js';
-import { dotTexture, glowTexture, makeGlow, questionTex } from './textures.js';
+import { dotTexture, glowTexture, questionTex } from './textures.js';
 
 /* ------------------------------------------------------------------ geometry helpers */
 export function archFrameShape(wi, hi, t) {
@@ -87,14 +87,8 @@ export function skyTexture() {
   }
   return texFrom(c);
 }
-export function wellTexture() {
-  const c = makeCanvas(64, 256), g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#4b3550'); gr.addColorStop(0.5, '#1d1328'); gr.addColorStop(1, '#07050c'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
-  return texFrom(c);
-}
-
-// floor, walls, dome
-export const floor = new THREE.Mesh(new THREE.RingGeometry(HOLE_R, R, 160, 2), new THREE.MeshStandardMaterial({ roughness: 0.9 }));
+// floor, walls, dome; the inlay at the centre is where the hole used to be
+export const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshStandardMaterial({ roughness: 0.9 }));
 floor.rotation.x = -Math.PI / 2; palace.add(floor);
 export const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, WALL_H, 128, 1, true), new THREE.MeshStandardMaterial({ side: THREE.BackSide, roughness: 0.95 }));
 wall.position.y = WALL_H / 2; palace.add(wall);
@@ -150,48 +144,6 @@ export function setDoorway(i, o) {
 }
 export const doorwayWorld = (i) => (doorways[i] ? doorways[i].plane.getWorldPosition(new THREE.Vector3()) : bearingPos(DOOR_B[i], DOOR_R, 1.3));
 
-// the rabbit hole
-const holeGroup = new THREE.Group(); palace.add(holeGroup);
-export const rim = new THREE.Mesh(new THREE.TorusGeometry(HOLE_R, 0.075, 16, 140), new THREE.MeshStandardMaterial({ color: 0xd9a441, emissive: 0x9a6514, emissiveIntensity: 0.7, roughness: 0.35, metalness: 0.6 }));
-rim.rotation.x = Math.PI / 2; rim.position.y = 0.03; holeGroup.add(rim);
-export const well = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R, HOLE_R * 0.82, 1.3, 64, 1, true), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }));
-well.position.y = -0.65; holeGroup.add(well);
-export const vortexMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: { value: 0 }, uBoost: { value: 0 } },
-  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-  fragmentShader: [
-    'uniform float uTime; uniform float uBoost; varying vec2 vUv;',
-    'void main(){',
-    '  vec2 p = vUv*2.0-1.0; float r = length(p); float a = atan(p.y, p.x);',
-    '  float s1 = sin(a*5.0 + r*14.0 - uTime*(1.2+uBoost*1.8));',
-    '  float s2 = sin(a*3.0 - r*9.0 + uTime*0.8);',
-    '  float s = clamp(0.5 + 0.38*s1 + 0.14*s2, 0.0, 1.0);',
-    '  vec3 deep = vec3(0.05,0.03,0.11); vec3 violet = vec3(0.52,0.34,0.66); vec3 gold = vec3(1.0,0.79,0.38);',
-    '  vec3 col = mix(deep, violet, s*(1.0-r*0.6));',
-    '  col += gold * pow(max(0.0, 1.0-r*1.5), 2.0) * (0.6+0.5*uBoost);',
-    '  col += gold * smoothstep(0.8,1.0,r) * 0.22 * (0.5+0.5*sin(a*24.0+uTime*2.0));',
-    '  float alpha = 1.0 - smoothstep(0.97,1.0,r);',
-    '  gl_FragColor = vec4(col, alpha);',
-    '}',
-  ].join('\n'),
-  transparent: true, depthWrite: false,
-});
-const vortex = new THREE.Mesh(new THREE.CircleGeometry(HOLE_R * 0.99, 80), vortexMat);
-vortex.rotation.x = -Math.PI / 2; vortex.position.y = -0.12; holeGroup.add(vortex);
-export const holeGlow = makeGlow(0x9b6fd4, 3.4, 0.2); holeGlow.position.y = 0.3; holeGroup.add(holeGlow);
-const holePick = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R + 0.25, HOLE_R + 0.25, 1.2, 24), new THREE.MeshBasicMaterial({ visible: false }));
-holePick.position.y = 0.4; holePick.userData.pick = { kind: 'hole' }; holeGroup.add(holePick); palacePick.push(holePick);
-export let holeHover = false; holePick.userData.hover = (on) => { holeHover = on; };
-// rising motes
-export const PN = 110, pPos = new Float32Array(PN * 3), pSpd = new Float32Array(PN);
-for (let i = 0; i < PN; i++) {
-  const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * HOLE_R * 0.9;
-  pPos[i * 3] = Math.cos(a) * r; pPos[i * 3 + 1] = -0.1 + Math.random() * 2.4; pPos[i * 3 + 2] = Math.sin(a) * r; pSpd[i] = 0.18 + Math.random() * 0.4;
-}
-export const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-const holeMotes = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.06, map: dotTexture, color: 0xf2b84b, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
-holeGroup.add(holeMotes);
-
 // the lantern route: dots on the floor past every doorway, first to last
 const ROUTE_R = 4.3, ROUTE_N = 64;
 const routeDots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.06, 12), new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.7, toneMapped: false }), ROUTE_N);
@@ -224,7 +176,6 @@ export function paintPalace() {
   floor.material.map = floorTexture(); floor.material.needsUpdate = true;
   wall.material.map = plasterTexture(); wall.material.needsUpdate = true;
   dome.material.map = skyTexture(); dome.material.needsUpdate = true;
-  well.material.map = wellTexture(); well.material.needsUpdate = true;
   renderDoorways();
 }
 

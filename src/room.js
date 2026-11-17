@@ -1,6 +1,7 @@
 // Every room walks the same stages: arrive, predict, do, see, read, leave. Owns the prediction and reveal panels.
 import { $, reduceMotion } from './env.js';
 import { WORLD } from './content.js';
+import { markSeen } from './store.js';
 import { W, world, worldPick } from './palace-scene.js';
 import { renderCard, setCardOpen } from './card.js';
 import { refreshUI } from './ui.js';
@@ -39,7 +40,7 @@ export function setStage(s) {
   if (s === 'predict') renderPredict();
   else if (s === 'do') startDo();
   else if (s === 'see') renderReveal();
-  else if (s === 'read') setCardOpen(true); // step 2b marks the place seen here
+  else if (s === 'read') { markSeen(room.world); setCardOpen(true); }
   window.dispatchEvent(new CustomEvent('stage', { detail: { world: room.world, stage: s } }));
   renderCard(); refreshUI();
   if (s === 'read') { const c = $('#btnContinue'); if (!c.hidden) c.focus({ preventScroll: true }); }

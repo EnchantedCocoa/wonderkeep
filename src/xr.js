@@ -30,7 +30,7 @@ renderer.xr.addEventListener('sessionstart', () => {
       c.addEventListener('select', () => { const m = controllerHit(c); if (m) activate(m); }); rig.add(c); controllers.push(c);
     }
   }
-  buildRecallPlaques(); buildVRPanel(); refreshUI(); say('In VR: point and pull the trigger (or pinch) to dig, keep, place and recall.');
+  buildRecallPlaques(); buildVRPanel(); refreshUI(); say('In VR: point and pull the trigger (or pinch) to go in, keep and come back.');
 });
 renderer.xr.addEventListener('sessionend', () => {
   setInVR(false); const p = rig.position.clone(); setYaw(rig.rotation.y); setPitch(0);

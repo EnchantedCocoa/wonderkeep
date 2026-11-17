@@ -1,12 +1,13 @@
 // Portals: objects in a room that lead to another room. The room scenes are in src/rooms/.
 import { threadTo, threadsOf } from './content.js';
+import { isSeen } from './store.js';
 import { dotTexture, makeGlow } from './textures.js';
 import { W, WORLD_EYE, worldPick } from './palace-scene.js';
 import { put, rnd, v3, wBasic, wGroup } from './world-kit.js';
 
 /* ------------------------------------------------------------------ portals: objects in the world that lead deeper */
 export function portal(g, id, obj, o) {
-  const th = threadTo(W.id, id); if (!th) return null; // only threads in the content file glow
+  const th = threadTo(W.id, id); if (!th || isSeen(id)) return null; // only threads in the content file glow, and only toward places not seen yet
   const at = o.at, r = o.r || 0.9;
   const pick = put(g, new THREE.SphereGeometry(r, 10, 8), wBasic(0x000000, { visible: false }), at.x, at.y, at.z);
   const glow = makeGlow(0xffd27a, r * 2.6, 0.2); glow.position.copy(at); g.add(glow);
@@ -21,7 +22,7 @@ export function portal(g, id, obj, o) {
 // threads whose scene has no object of their own get a floating wisp near the eye
 export function wisps(g) {
   const fwd = Math.atan2(W.look.x - WORLD_EYE.x, -(W.look.z - WORLD_EYE.z)), ang = [38, -38, 62, -62, 20];
-  threadsOf(W.id).filter((t) => !W.portals.some((P) => P.id === t.to)).forEach((t, k) => {
+  threadsOf(W.id).filter((t) => !isSeen(t.to) && !W.portals.some((P) => P.id === t.to)).forEach((t, k) => {
     const a = fwd + (ang[k % ang.length] * Math.PI) / 180, at = v3(Math.sin(a) * 2.3, 1.75 + (k % 2) * 0.35, -Math.cos(a) * 2.3);
     const w = wGroup(g, at.x, at.y, at.z);
     put(w, new THREE.IcosahedronGeometry(0.13, 1), wBasic(0xffe6b0, { toneMapped: false }), 0, 0, 0);

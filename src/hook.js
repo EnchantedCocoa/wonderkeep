@@ -3,7 +3,7 @@ import { $, reduceMotion } from './env.js';
 import { BANK, DOORS, Q } from './content.js';
 import { now, save, state } from './store.js';
 import { palaceUpdates, setHallLight } from './palace-scene.js';
-import { PALACE_EYE, PALACE_LOOK, dig, mode, travel } from './travel.js';
+import { PALACE_EYE, PALACE_LOOK, mode, travel } from './travel.js';
 import { playCutscene, stopCutscene, wordmark } from './cutscene.js';
 import { closePanels, refreshUI } from './ui.js';
 import { enableSound, motif, setScene } from './sound.js';
@@ -61,7 +61,8 @@ export function openShelf() {
       b.setAttribute('aria-describedby', 'shelfOpens');
       const show = () => { $('#shelfOpens').textContent = DOORS.map((d) => `${d.word}: ${d.opens}`).join(' · '); };
       b.addEventListener('pointerenter', show); b.addEventListener('focus', show);
-      b.addEventListener('click', () => dig(true)); // dig ends the intro
+      // the question then hangs in the hall with its words lit
+      b.addEventListener('click', () => { endHook(!!(hook && hook.skipped)); setTimeout(() => { const d = $('#qText .door'); if (d) d.focus({ preventScroll: true }); }, 60); });
     } else { b.disabled = true; b.append(el('span', 'veil', ' still under its cloth')); }
     li.append(b); box.append(li);
   });
@@ -78,9 +79,9 @@ export function endHook(skipped) {
   lastSkipped = skipped; if (mode === 'palace') { travel(PALACE_EYE, PALACE_LOOK, 900); setScene('palace'); }
   refreshUI();
 }
-// logs the hook once, at the first step into the question
+// logs the hook once, at the first step into a place
 let lastSkipped = null;
-export function noteDig() {
+export function noteFirstChoice() {
   if (logged || !enteredAt) return; logged = true;
   track('hook_end', { skipped: lastSkipped === null ? true : lastSkipped, firstChoiceSec: Math.round((now() - enteredAt) / 1000) });
 }

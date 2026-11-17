@@ -1,7 +1,7 @@
 // 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
 import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
-import { NODES, PLACES, threadTo } from './content.js';
-import { isKept, save, state } from './store.js';
+import { NODES, PLACES, threadTo, threadsOf } from './content.js';
+import { isKept, isSeen, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
 import { emojiCache } from './textures.js';
@@ -11,8 +11,9 @@ import { portalUpdate, wisps } from './worlds.js';
 import { enterRoom, leaveRoom } from './room.js';
 import { closePanels, refreshUI } from './ui.js';
 import { setHover } from './input.js';
-import { renderCard, setCardOpen } from './card.js';
-import { endHook, hook, noteDig } from './hook.js';
+import { renderCard, renderIsland, setCardOpen } from './card.js';
+import { endHook, hook, noteFirstChoice } from './hook.js';
+import { openMap } from './map.js';
 import { track } from './log.js';
 
 /* ------------------------------------------------------------------ building and clearing worlds */
@@ -108,12 +109,13 @@ export let fadeTarget = 0, fadeSpeed = 3;
 
 /* ================================================================== modes */
 export let mode = 'palace', busy = false;
+// the hall is home: state.current 'root' means you stand in it
 export function enterPalace() {
-  leaveRoom(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld();
+  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld();
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
-  refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' }));
+  renderIsland(); refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' }));
 }
 export async function enterBurrow() {
   const mod = await buildWorld(state.current);
@@ -123,33 +125,53 @@ export async function enterBurrow() {
   setCardOpen(false); refreshWorldInfo(); refreshUI(); showBanner(); window.dispatchEvent(new CustomEvent('scene', { detail: state.current }));
   enterRoom(state.current, mod);
 }
-export function dig(fromTop) {
-  if (mode !== 'palace' || busy) return;
+// from the hall into a place: via a door word (door), a kept doorway or the map (map)
+export function enter(id, via = 'door') {
+  if (mode !== 'palace' || busy || !NODES[id] || id === 'root') return;
   busy = true; closePanels(); setHover(null);
-  if (fromTop) { state.current = 'root'; state.path = ['root']; state.trail.push('root'); save(); }
-  if (hook) endHook(!!hook.skipped); // going in from the intro's shelf ends the intro
-  noteDig();
-  const go = () => fade(true, () => { enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); })); });
-  if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.4, 1.5), new THREE.Vector3(0, -1.5, 0), 650, go);
+  if (hook) endHook(!!hook.skipped); // stepping in from the intro's shelf ends the intro
+  const go = () => fade(true, () => {
+    state.current = id; state.path = ['root', id]; state.trail.push(id); save();
+    const th = threadTo('root', id);
+    track('visit', { world: id, from: 'root', via, threadType: th ? th.type : null, depth: 1 });
+    noteFirstChoice();
+    enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
+  }, 360);
+  go();
 }
 // via: object, link, door, map, back or home. path is the thread from the question down to here.
-// From the hall, a kept doorway enters its place directly (via map).
+// Moves room to room; from the hall it hands over to enter(), and toward the hall it climbs.
 export function goTunnel(id, via = 'object') {
-  const fromHall = mode === 'palace' && via === 'map';
-  if ((mode !== 'burrow' && !fromHall) || busy || !NODES[id] || (id === state.current && !fromHall)) return;
+  if (mode === 'palace') { enter(id, via); return; }
+  if (id === 'root') { climb(); return; }
+  if (mode !== 'burrow' || busy || !NODES[id] || id === state.current) return;
   busy = true; leaveRoom(); closePanels(); setHover(null);
-  const from = fromHall ? 'root' : state.current, th = threadTo(from, id), P = !fromHall && W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
+  const from = state.current, th = threadTo(from, id), P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
   const go = () => fade(true, () => {
     if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else if (via === 'map') state.path = ['root', id]; else state.path.push(id);
     state.current = id; state.trail.push(id); save();
     track('visit', { world: id, from, via, threadType: th ? th.type : null, depth: state.path.length - 1 });
     enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
   }, 360);
-  if (inVR || !target || via === 'back' || via === 'home') go();
+  if (inVR || !target || via === 'back' || via === 'home' || via === 'map') go();
   else tweenTo(camera.position.clone().lerp(target, 0.5), target, 750, go);
 }
 export function back() { if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }
-export function home() { if (mode === 'burrow') goTunnel('root', 'home'); }
+export function home() { climb(); }
+// the nearest place not seen yet: breadth-first along the doors from here, else the first in door-word order, else null
+export function nearestUnseen() {
+  const start = state.current, seenQ = new Set([start]), q = [start];
+  while (q.length) {
+    const id = q.shift();
+    for (const t of threadsOf(id)) { if (seenQ.has(t.to)) continue; if (!isSeen(t.to)) return t.to; seenQ.add(t.to); q.push(t.to); }
+  }
+  const any = threadsOf('root').find((t) => !isSeen(t.to)); return any ? any.to : null;
+}
+// no door left from here: up to the hall, with the map open and the nearest dark place lit
+export function surface() {
+  track('surface', {}); const suggest = nearestUnseen();
+  if (mode === 'burrow') climb(() => openMap({ suggest })); else openMap({ suggest });
+}
 // back up to the hall; after() runs once you stand there
 export function climb(after) {
   if (mode !== 'burrow' || busy) return;

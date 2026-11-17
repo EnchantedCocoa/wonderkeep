@@ -1,11 +1,12 @@
 // 포인터와 키보드 입력, 시선 조작을 처리하는 모듈
 import { $ } from './env.js';
-import { NODES, QUESTION, TYPE } from './content.js';
+import { NODES, TYPE } from './content.js';
 import { state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
-import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
-import { back, busy, climb, dig, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
+import { R, palacePick, worldPick } from './palace-scene.js';
+import { back, busy, climb, goTunnel, home, mode, recallPick, tween, setTween } from './travel.js';
+import { toggleMap } from './map.js';
 import { cardOpen, setCardOpen } from './card.js';
 import { hook } from './hook.js';
 import { openKeep } from './keep.js';
@@ -20,7 +21,6 @@ let hovered = null, down = null, lastMotif = 0;
 export function pickables() { return mode === 'palace' ? palacePick : mode === 'burrow' ? worldPick : mode === 'recall' ? recallPick : []; }
 function hintFor(p) {
   if (!p) return '';
-  if (p.kind === 'hole') return state.current !== 'root' ? `Click to go back down to \u2018${NODES[state.current].title}\u2019.` : `Click to go into \u2018${QUESTION}\u2019.`;
   if (p.kind === 'doorway') { const k = state.kept[p.i]; return k ? `${NODES[k.world].title}: ${k.sentence}` : ''; }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
   if (p.kind === 'room') return p.tip;
@@ -52,8 +52,7 @@ function hoverAt(x, y) {
 export function activate(m) {
   if (!m || busy) return; const p = m.userData.pick;
   if (hook) return;
-  if (p.kind === 'hole') dig(false);
-  else if (p.kind === 'doorway') { const k = state.kept[p.i]; if (k && mode === 'palace') goTunnel(k.world, 'map'); }
+  if (p.kind === 'doorway') { const k = state.kept[p.i]; if (k && mode === 'palace') goTunnel(k.world, 'map'); }
   else if (p.kind === 'portal') goTunnel(p.id);
   else if (p.kind === 'room') { if (m.userData.activate) m.userData.activate(); }
   else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
@@ -80,6 +79,7 @@ window.addEventListener('keydown', (e) => {
     const open = panelOpen(); if (!$('#dialog').hidden && !$('#dialogRow .btn.quiet')) return; // a dialog with one way out stays
     closePanels(); $('#dialog').hidden = true; if (annotOn) setAnnotate(false); if (!open && mode === 'burrow') back(); return;
   }
+  if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (mode !== 'recall') toggleMap(); return; }
   if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'h' || e.key === 'H') { home(); return; }
     if (e.key === 'i' || e.key === 'I') { if (room && (room.stage === 'read' || room.stage === 'leave')) setCardOpen(!cardOpen); return; }
@@ -96,5 +96,5 @@ export function walk(dt) {
   const fw = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), rt = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
   camera.position.addScaledVector(fw, f * dt * 2.4).addScaledVector(rt, s * dt * 2.4);
   const r = Math.hypot(camera.position.x, camera.position.z);
-  if (r > R - 0.9) camera.position.multiplyScalar(((R - 0.9) / r)); else if (r < HOLE_R + 0.45) { const k = (HOLE_R + 0.45) / Math.max(r, 0.01); camera.position.x *= k; camera.position.z *= k; }
+  if (r > R - 0.9) camera.position.multiplyScalar(((R - 0.9) / r));
 }

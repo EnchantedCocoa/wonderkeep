@@ -88,6 +88,9 @@ export function save() { try { localStorage.setItem(KEY, JSON.stringify(state));
 // path: the thread from the question down to the current world, for Back and the breadcrumb
 export function withPath(s) { if (!Array.isArray(s.path) || s.path[s.path.length - 1] !== s.current) s.path = s.current === 'root' ? ['root'] : ['root', s.current]; return s; }
 export let state = withPath(load());
+// a place counts as seen once you reach its read stage
+export const isSeen = (id) => state.seen.includes(id);
+export function markSeen(id) { if (id !== 'root' && WORLD[id] && !isSeen(id)) { state.seen.push(id); save(); } }
 export const isKept = (id) => state.kept.some((k) => k.world === id);
 export const keptOf = (id) => state.kept.find((k) => k.world === id) || null;
 export const isValid = valid;

@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'));
-const bank = read('questions.json').dreamWorlds.worlds;
-const dream = read('dream.json').worlds;
+const questions = read('questions.json'), bank = questions.dreamWorlds.worlds;
+const dreamFile = read('dream.json'), dream = dreamFile.worlds;
+const doorWords = questions.questions.find((q) => q.id === dreamFile.question).doors.map((d) => d.word);
 const info = Object.fromEntries(bank.map((w) => [w.id, w]));
 const errors = [];
 const built = bank.filter((w) => w.status === 'built').map((w) => w.id);
@@ -23,6 +24,8 @@ for (const w of dream) {
   const e = (m) => errors.push(`${w.id}: ${m}`);
   if (!info[w.id]) { e('not in questions.json'); continue; }
   if (w.word !== info[w.id].door) e(`word ${w.word} is not its door ${info[w.id].door}`);
+  // reachability: every place is listed under one of the question's door words in the hall
+  if (!doorWords.includes(w.word)) e(`word ${w.word} is not a door word of the question (${doorWords})`);
   const n = words(w.card);
   if (n < 80 || n > 140) e(`card is ${n} words`);
   if (w.links.length < 2 || w.links.length > 4) e(`${w.links.length} linked words`);

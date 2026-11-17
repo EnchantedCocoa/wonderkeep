@@ -117,7 +117,7 @@ window.addEventListener('scene', (e) => setScene(e.detail));
 window.addEventListener('card', (e) => { cardOpen = e.detail; applyLevels(0.6); });
 window.addEventListener('motif', (e) => { motif(e.detail); caption(`♪ the motif of ${NODES[e.detail] ? NODES[e.detail].title : 'that place'}`); });
 
-/* ------------------------------------------------------------------ controls: mute (M), volume, captions */
+/* ------------------------------------------------------------------ controls: mute (N), volume, captions */
 let capTimer = 0;
 export function caption(text) {
   const c = $('#caption'); if (!c || !text) return;
@@ -138,4 +138,4 @@ $('#btnSound').addEventListener('click', toggleMute);
 $('#vol').addEventListener('input', (e) => { settings().volume = +e.target.value / 100; applyLevels(0.1); });
 $('#vol').addEventListener('change', save);
 $('#btnCC').addEventListener('click', () => { const s = settings(); s.captions = !s.captions; save(); renderControls(); caption(pal.caption); });
-window.addEventListener('keydown', (e) => { if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('input,textarea,select'))) toggleMute(); });
+window.addEventListener('keydown', (e) => { if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('input,textarea,select'))) toggleMute(); });

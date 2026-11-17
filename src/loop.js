@@ -3,7 +3,7 @@ import { reduceMotion } from './env.js';
 import { isDue, state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, renderer, scene, yaw } from './renderer.js';
-import { PN, W, doorways, holeGlow, holeHover, pGeo, pSpd, palace, palaceUpdates, rim, vortexMat, world } from './palace-scene.js';
+import { W, doorways, palace, palaceUpdates, world } from './palace-scene.js';
 import { fadeSpeed, fadeSphere, fadeTarget, mode, stepTween, tween } from './travel.js';
 import { renderTrail } from './ui.js';
 import { annotOn, positionAnnotations } from './annotate.js';
@@ -25,12 +25,7 @@ export function frame(now) {
   walk(dt);
   if (!inVR) camera.rotation.set(pitch, yaw, 0);
   const slow = reduceMotion ? 0.3 : 1;
-  vortexMat.uniforms.uTime.value = t * slow; vortexMat.uniforms.uBoost.value += ((holeHover ? 1 : 0) - vortexMat.uniforms.uBoost.value) * Math.min(1, dt * 6);
-  rim.material.emissiveIntensity = 0.7 + vortexMat.uniforms.uBoost.value * 0.8; holeGlow.material.opacity = 0.42 + vortexMat.uniforms.uBoost.value * 0.25;
   if (palace.visible) {
-    const pa = pGeo.attributes.position;
-    for (let i = 0; i < PN; i++) { let y = pa.array[i * 3 + 1] + pSpd[i] * dt * slow; if (y > 2.4) y = -0.1; pa.array[i * 3 + 1] = y; }
-    pa.needsUpdate = true;
     // a doorway's frame: dim while dark, pulsing when its place is due for a walk (steady with reduced motion), bright on hover
     doorways.forEach((D, i) => {
       const k = state.kept[i], due = mode === 'palace' && k && isDue(k);

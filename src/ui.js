@@ -4,7 +4,8 @@ import { NODES } from './content.js';
 import { DEMO, EMPTY, demo, fresh, isKept, state } from './store.js';
 import { inVR } from './renderer.js';
 import { W } from './palace-scene.js';
-import { back, climb, dig, goTunnel, home, mode } from './travel.js';
+import { back, goTunnel, home, mode } from './travel.js';
+import { closeMap, mapOpen, openMap } from './map.js';
 import { cardOpen, setCardOpen } from './card.js';
 import { keep, openKeep, sentenceCount, unkeep } from './keep.js';
 import { endRecall, recall, renderRecall, startRecall, statusEl } from './recall.js';
@@ -19,10 +20,10 @@ export let baseMsg = '', hoverMsg = '';
 export function say(t) { baseMsg = t; statusEl.textContent = hoverMsg || baseMsg; }
 export function refreshStatus() { statusEl.textContent = hoverMsg || baseMsg; }
 function defaultMsg() {
-  if (mode === 'burrow') return state.current === 'root' ? 'Each glowing word of the question is a door. Point at one to see where it leads.' : 'Drag to look around. The threads on the card and anything glowing here lead on.';
+  if (mode === 'burrow') return 'Drag to look around. The threads on the card and anything glowing here lead on.';
   if (mode === 'recall') return '';
-  if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Go into the question for more, or start a recall walk.';
-  return 'Drag to look around, then go into the question through the glowing hole.';
+  if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Pick a word of the question to go on, or start a recall walk.';
+  return 'Each glowing word of the question is a door. Point at one to see the places behind it.';
 }
 // the breadcrumb: the thread from the question down to here, with a depth meter
 export function renderTrail() {
@@ -56,7 +57,6 @@ export function renderActions() {
   const box = $('#actions'); box.innerHTML = '';
   if (mode === 'palace') {
     if (hook) return;
-    box.append(button('Go into the question', state.kept.length ? '' : 'primary', () => dig(false), 'btnDig'));
     const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r);
   } else if (mode === 'burrow') {
     const stage = room && room.stage, leaving = stage === 'leave', readable = leaving || stage === 'read';
@@ -64,7 +64,6 @@ export function renderActions() {
     const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
     if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
     const c = button(cardOpen ? 'Hide card' : 'Show idea card', 'quiet', () => setCardOpen(!cardOpen), 'btnCard'); c.setAttribute('aria-expanded', String(cardOpen)); c.setAttribute('aria-keyshortcuts', 'I'); c.hidden = !readable; box.append(c);
-    box.append(button('Back to the Keep', 'quiet', climb, 'btnBack'));
     box.append(button(W && W.hint ? 'Hide hints' : 'Show hints', 'quiet', toggleHints, 'btnHint'));
   } else if (mode === 'recall') {
     box.append(button('End walk', 'quiet', endRecall, 'btnEnd'));
@@ -72,9 +71,9 @@ export function renderActions() {
   if (vrSupported && !inVR) box.append(button('Enter VR', '', enterVR, 'btnVR'));
   const more = button('More', 'quiet', toggleMenu, 'btnMore'); more.setAttribute('aria-haspopup', 'true'); more.setAttribute('aria-expanded', String(!$('#menu').hidden)); box.append(more);
 }
-export function closePanels() { ['#keepPanel', '#helpPanel'].forEach((s) => ($(s).hidden = true)); $('#menu').hidden = true; }
-export const panelOpen = () => ['#keepPanel', '#helpPanel', '#menu', '#dialog'].some((q) => !$(q).hidden);
-export function refreshUI() { renderTrail(); renderKept(); renderActions(); renderRecall(); hoverMsg = ''; say(defaultMsg()); }
+export function closePanels() { ['#keepPanel', '#helpPanel'].forEach((s) => ($(s).hidden = true)); $('#menu').hidden = true; closeMap(); }
+export const panelOpen = () => mapOpen || ['#keepPanel', '#helpPanel', '#menu', '#dialog'].some((q) => !$(q).hidden);
+export function refreshUI() { $('#hallQuestion').hidden = mode !== 'palace' || !!hook; renderTrail(); renderKept(); renderActions(); renderRecall(); hoverMsg = ''; say(defaultMsg()); }
 function toggleMenu() { const m = $('#menu'); m.hidden = !m.hidden; const b = $('#btnMore'); if (b) b.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button:not([disabled])').focus({ preventScroll: true }); }
 
 $('#keepConfirm').addEventListener('click', () => keep($('#keepSentence').value));
@@ -83,7 +82,7 @@ $('#keepSentence').addEventListener('input', sentenceCount);
 $('#keepSentence').addEventListener('keydown', (e) => { if (e.key === 'Enter') keep(e.target.value); });
 $('#helpClose').addEventListener('click', closePanels);
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
-$('#mTop').addEventListener('click', () => { closePanels(); if (mode === 'recall') endRecall(); if (mode === 'burrow') home(); else dig(true); });
+$('#mMap').addEventListener('click', () => { closePanels(); openMap(); });
 $('#mReplay').addEventListener('click', () => { closePanels(); if (mode === 'palace') startHook(); else say('The intro plays in the Keep. Go back to the Keep first.'); });
 $('#mCode').addEventListener('click', showPalaceCode);
 $('#mLoad').addEventListener('click', loadPalaceCode);
@@ -93,7 +92,7 @@ $('#mDemo').addEventListener('click', () => resetTo(DEMO));
 $('#mVR').addEventListener('click', () => { closePanels(); enterVR(); });
 export function resetTo(which) {
   closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone;
-  replaceState(s); say(which === DEMO ? 'The demo palace is back: three places kept as doorways.' : 'A fresh palace. Go into the question through the glowing hole.');
+  replaceState(s); say(which === DEMO ? 'The demo palace is back: three places kept as doorways.' : 'A fresh palace. Pick a word of the question to step in.');
 }
 
 // 다른 모듈에서 값을 바꿀 때 쓰는 setter

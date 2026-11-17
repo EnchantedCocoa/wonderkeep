@@ -26,3 +26,10 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
   - The niches, wing lights and two of the four columns went with the wings; two columns frame the ends of the doorway route.
   - "Go into the question" stays in the hall until step 2a removes the hole.
   - Doorways show their number and the place's name on a dark card. In headless screenshots they pick up a diagonal moiré from the film pass; check in real Chrome when step 1 adds room pictures.
+- 2026-11-17. Steps 2a–2c built (two layers, outward-only doors, map). Choices the spec left open:
+  - Surface climbs to the hall and then opens the map with the nearest dark place lit. Dark places can't be clicked on the map, so the hall's door words are how you reach the lit one. That keeps "every place exactly once" possible.
+  - The hall's door lists show every place under a word, seen or not (seen ones carry a "Seen" tag). Only doors inside rooms are outward-only.
+  - Picking the question on the intro's shelf now just ends the intro and leaves you in the hall with the question's words lit. The first choice (logged as `hook_end`) is the first place you enter.
+  - Entering the hall always sets `current` to `root`, so a reload opens in the hall rather than "inside" the last place.
+  - The map is off during the recall walk and the intro, because it would show seen places' names.
+  - The purple light at the hall's centre stayed; the hole's rim, well, vortex and motes went. The floor inlay is now a medallion.
