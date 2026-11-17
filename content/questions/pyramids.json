@@ -12,14 +12,14 @@
       "title": "Water on the sand",
       "place": "A desert track near Giza, 2550 BC",
       "tease": "Did a splash of water make sledges slide?",
-      "card": "Picture a two-ton block on a wooden sledge. In one modern experiment, 12 to 20 men could tow a stone that size. A tomb painting shows a man pouring water on the sand just ahead of a sledge. Physicists found that damp sand, in the right amount, halves the pulling force. The Egyptians probably used this trick.",
+      "card": "Picture a heavy block on a wooden sledge. In a NOVA experiment, 12 men pulled a 1.5-ton block over a slick surface with great ease. A tomb painting shows a man pouring water on the sand just ahead of a sledge. Physicists found that damp sand, in the right amount, halves the pulling force. The Egyptians probably used this trick.",
       "keyPoints": [
         "Damp desert sand halves the force needed to pull a sledge",
         "A tomb painting shows water poured ahead of a sledge"
       ],
       "doors": [
         {
-          "to": "pyramids-boats",
+          "to": "pyramids-ramp",
           "type": "sideways"
         },
         {
@@ -50,10 +50,10 @@
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Lehner and Hopkins towed a two-ton stone on a wooden sledge with 12 to 20 men.",
-          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "text": "In a NOVA experiment, 12 men pulled a 1.5-ton block over a slick surface with great ease.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "they were able to tow a two-ton stone with 12 to 20 men",
+          "quote": "in a NOVA experiment we found that 12 men could pull a 1.5 ton block over a slick surface with great ease",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -64,10 +64,10 @@
       "title": "Limestone by river",
       "place": "The Nile at Tura, 2560 BC",
       "tease": "How did white stone cross the river?",
-      "card": "Not every block crossed sand. The white casing stones came from quarries at Tura and travelled by boat on the Nile. In 2013, archaeologists found the logbook of an inspector named Merer, the oldest papyrus with text yet known. His crew of about forty boatmen shipped perhaps thirty blocks of two to three tonnes per trip.",
+      "card": "Not every block crossed sand. The white casing stones came from quarries at Tura and travelled by boat on the Nile. In 2013, archaeologists at a Red Sea harbour found the logbooks of an inspector named Merer, on the oldest inscribed papyrus ever found. His crew of about forty men made two or three round trips in ten days.",
       "keyPoints": [
         "Casing limestone came by boat from Tura",
-        "Merer's logbook, found in 2013, records the boat crews' work"
+        "Merer's logbooks, found in 2013, record a boat crew's work"
       ],
       "doors": [
         {
@@ -81,41 +81,60 @@
       ],
       "claims": [
         {
-          "text": "The white casing limestone was carried by boat across the Nile from the Tura quarries.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "The limestone casing blocks came from quarries at Tura, 15 km upriver from Giza.",
+          "source": "https://www.nms.ac.uk/discover-catalogue/casing-stone-from-the-great-pyramid-of-giza",
           "checked": true,
-          "quote": "The white limestone used for the casing was transported by boat across the Nile from the Tura quarries",
+          "quote": "The limestone casing blocks came from quarries at Tura 15km upriver from Giza.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Merer's diary documents shipping limestone from Tura to the Great Pyramid.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "A boat crewed by about 40 workers carried limestone blocks from the Tura quarries toward Giza.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "documents the transportation of white limestone blocks from Tura to the Great Pyramid",
+          "quote": "a boat crewed by some 40 workers headed downstream on the Nile toward the Giza Plateau",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The Diary of Merer papyri are the oldest known papyri with text.",
-          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "text": "Archaeologists found papyri at Wadi el-Jarf in 2013.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "They are the oldest known papyri with text",
+          "quote": "In 2013, the researchers’ hopes were realized to a degree far greater than they could have imagined.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "About forty boatmen worked under Merer.",
-          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "text": "Among them were logbooks kept by Inspector Merer.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "About forty boatmen worked under Merer.",
+          "quote": "they had discovered logbooks kept by Inspector Merer",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Trips shipped perhaps 30 blocks of 2 to 3 tonnes each (Tallet's estimate as reported).",
-          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "text": "The first complete papyrus found was the oldest inscribed papyrus ever found.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "shipping perhaps 30 blocks of 2–3 tonnes each",
+          "quote": "This established it as the oldest inscribed papyrus ever found.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Merer led a group of some 40 men.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "These papyri detail the activities of a group of some 40 men, known as a phyle",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Merer's crew would make two or three round trips in 10 days.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "They would make two or three such round trips in the next 10 days.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "writing",
+        "to": "writing-beer",
+        "tease": "Was early writing just bookkeeping?"
+      }
     },
     {
       "id": "pyramids-gangs",
@@ -123,14 +142,14 @@
       "title": "Gangs with names",
       "place": "Giza building site, 2560 BC",
       "tease": "Who signed the blocks?",
-      "card": "Look closely at the stones and you find marks in red or black ink. The builders painted the names of their gangs on blocks, and the names included the king's. One account describes crews split into named gangs, each group with its own leader and a set task. Work was organised, not a crowd hauling at random.",
+      "card": "Look closely at the stones inside the Great Pyramid and you find red paint where no visitor was meant to look. Workers painted gang names after the king's name, such as the Friends of Khufu and the Drunks of Menkaure. Each group had a name and an overseer. Work was organised, not a crowd hauling at random.",
       "keyPoints": [
-        "Builders marked blocks with their gang names, which included the king's name",
-        "One account describes gangs with leaders and set tasks"
+        "Gangs painted their names in red after the king's name",
+        "Each gang had a name and an overseer"
       ],
       "doors": [
         {
-          "to": "pyramids-free",
+          "to": "pyramids-bread",
           "type": "sideways"
         },
         {
@@ -140,24 +159,31 @@
       ],
       "claims": [
         {
-          "text": "Workers marked blocks with gang names that included the pharaoh's name.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "In the chambers above the Great Pyramid, a king's name is followed by red-paint scrawls that give the gang name.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "The workers who were building the pyramid had marked the blocks with the names of their gangs, which included the pharaoh's name",
+          "quote": "you see this cartouche of a King and then some scrawls all in red paint after it. That's the gang name.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The marks were made in red or black ink.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "In the Old Kingdom, gangs were named after kings.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "all done in red or black ink",
+          "quote": "the gangs were named after kings",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "One account describes crews divided into named gangs, each group with its own leader and task.",
-          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "text": "The names include the Friends of Khufu and the Drunks of Menkaura.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "with each group having their own project leader and a specific task",
+          "quote": "the Friends of Khufu gang, the Drunks of Menkaura gang",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Hawass says the workmen were divided into groups, each with a name and an overseer.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+          "checked": true,
+          "quote": "were divided into gangs, groups, four groups, and each group had a name, and each group had an overseer",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -168,10 +194,10 @@
       "title": "Not slaves",
       "place": "Giza workers' camp, about 2550 BC",
       "tease": "Were the builders really slaves?",
-      "card": "A popular story says slaves built the pyramids. Greek writers repeated it, but they lived many years later. Archaeologists now think skilled workers did the job. They camped near the pyramids and worked for a salary or as a form of tax. Their cemeteries, found in 1990, point the same way.",
+      "card": "A popular story says slaves built the pyramids. Mark Lehner, who dug at Giza, says they certainly weren't slaves. Zahi Hawass says the stone technicians were paid by the king. In a workers' cemetery he found 600 skeletons, and some people had been given emergency treatment. Herodotus's 100,000 workers was hearsay from 2,700 years later.",
       "keyPoints": [
-        "Archaeologists now think skilled, camped workers built the Great Pyramid",
-        "Workers' cemeteries found in 1990 support this"
+        "Archaeologists say the Great Pyramid builders were not slaves",
+        "A workers' cemetery held 600 skeletons, some treated after accidents"
       ],
       "doors": [
         {
@@ -185,31 +211,45 @@
       ],
       "claims": [
         {
-          "text": "Greek writers, many years after the event, believed slaves built the pyramids.",
-          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+          "text": "Archaeologist Mark Lehner says the workers were certainly not slaves.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "many years after the event, believed that the pyramids were built by slave labour",
+          "quote": "Certainly they weren't slaves.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Archaeologists now believe skilled workers who camped near the site built the Great Pyramid, paid a salary or working as a form of tax.",
-          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
-          "checked": true,
-          "quote": "built by tens of thousands of skilled workers who camped near the pyramids and worked for a salary or as a form of tax payment",
-          "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "Workers' cemeteries were discovered in 1990.",
-          "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
-          "checked": true,
-          "quote": "pointing to workers' cemeteries discovered in 1990",
-          "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "Egyptologist Zahi Hawass says workmen were paid by the king.",
+          "text": "Hawass says the technicians who cut the stones were paid by the king.",
           "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
           "quote": "They were paid by the king and these are the technicians who cut the stones",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Hawass reports 600 skeletons from the workers' cemetery.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+          "checked": true,
+          "quote": "We found 600 skeletons.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Hawass says the skeletons showed evidence of emergency treatment.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+          "checked": true,
+          "quote": "we found evidence that those people had emergency treatment",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Herodotus visited 2,700 years after the pyramids were built, and his figure of 100,000 workers was hearsay.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+          "checked": true,
+          "quote": "Herodotus visited the pyramids 2,700 years after they were built and his impressive figure was an educated guess, based on hearsay.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Egyptologist Pierre Tallet says some workers in Khufu's time were highly skilled and well rewarded.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "at least some workers in the time of Khufu were highly skilled and well rewarded for their labor",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -220,10 +260,10 @@
       "title": "The first giant",
       "place": "Saqqara, about 2650 BC",
       "tease": "Who built the very first pyramid?",
-      "card": "Before pyramids, Egyptian kings had tombs of mud-brick. Then King Djoser's tomb at Saqqara became the first colossal stone building in Egypt. Most Egyptologists credit his official Imhotep with the design. It grew in stages from a flat-topped tomb into six steps. The idea of a pyramid started here.",
+      "card": "Before Djoser, royal and elite Egyptians were buried in mastabas, low tombs named for the Arabic word for bench. Djoser's tomb at Saqqara was the first pyramid Egypt ever built. It began as a huge mastaba and grew into six stacked steps. Its architect was Imhotep. Underground corridors were decorated with blue tiles.",
       "keyPoints": [
         "Djoser's step pyramid was the first Egyptian pyramid",
-        "Most Egyptologists credit Imhotep with the design"
+        "It grew from one huge mastaba into six stacked steps"
       ],
       "doors": [
         {
@@ -237,45 +277,64 @@
       ],
       "claims": [
         {
-          "text": "Djoser's step pyramid was the first Egyptian pyramid and the earliest colossal stone building in Egypt.",
-          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "text": "Djoser's Step Pyramid was the first pyramid the Egyptians built and their oldest known stone structure.",
+          "source": "https://egymonuments.gov.eg/monuments/the-step-pyramid-complex-of-djoser/",
           "checked": true,
-          "quote": "It was the first Egyptian pyramid to be built. The six-tier, four-sided structure is the earliest colossal stone building in Egypt.",
+          "quote": "the very first pyramid that the ancient Egyptians ever built, but also the oldest known ancient Egyptian stone structure",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Limestone replaced mudbrick as the staple building material.",
-          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "text": "Before Djoser, royal and elite Egyptians were buried in mastabas, a word meaning bench in Arabic.",
+          "source": "https://egymonuments.gov.eg/monuments/the-step-pyramid-complex-of-djoser/",
           "checked": true,
-          "quote": "replacing mudbrick which had been the staple building material prior",
+          "quote": "Before his reign, royal and elite Egyptians were buried in mastabas.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Most Egyptologists credit Imhotep with the design.",
-          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "text": "The Step Pyramid is made of six stacked mastabas.",
+          "source": "https://egymonuments.gov.eg/monuments/the-step-pyramid-complex-of-djoser/",
           "checked": true,
-          "quote": "most Egyptologists credit Djoser's vizier Imhotep with the design and construction of the complex",
+          "quote": "The Step Pyramid is composed of six stacked mastabas, thus creating the stepped effect.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "It began as a mastaba and was altered into a stepped pyramid.",
-          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "text": "The tomb began as a huge mastaba and was enlarged into six steps.",
+          "source": "https://globalegyptianmuseum.org/glossary.aspx?id=362",
           "checked": true,
-          "quote": "In the early stages (M1 to M3) the structure had the form of a mastaba before alterations (P1 to P2) were made to create its step pyramidal form.",
+          "quote": "The tomb was originally conceived as a huge mastaba. It was gradually enlarged to a six-stepped structure",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The architect was Imhotep.",
+          "source": "https://globalegyptianmuseum.org/glossary.aspx?id=362",
+          "checked": true,
+          "quote": "The architect was Imhotep.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Subterranean corridors were partly decorated with blue faience tiles.",
+          "source": "https://globalegyptianmuseum.org/glossary.aspx?id=362",
+          "checked": true,
+          "quote": "Both the pyramid and the Southern tomb have subterranean corridors, partly decorated with blue faience tiles.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "sky",
+        "to": "sky-ultramarine",
+        "tease": "Why was one blue paint so costly?"
+      }
     },
     {
       "id": "pyramids-afterlife",
       "word": "pyramids",
-      "title": "A tomb for rebirth",
+      "title": "A tomb for the afterlife",
       "place": "Giza, Khufu's pyramid, about 2560 BC",
       "tease": "Why spend decades on a tomb?",
-      "card": "A pyramid was more than a grave. Its purpose was to help the king have a good afterlife and be reborn forever. The Great Pyramid held the body of Khufu, kept it safe, and showed his status and his family's. Its ancient name, Akhet-Khufu, meant Horizon of Khufu.",
+      "card": "A pyramid was more than a grave. When Khufu died, his body was carried from the valley temple to the Great Pyramid for burial. Its ancient name, Akhet Khufu, meant Horizon of Khufu. Writings inside later pyramids link the sky with the afterlife. NOVA says the builders believed the work would secure their own afterlife too.",
       "keyPoints": [
-        "Pyramids were meant to help the king reach a successful afterlife",
-        "The Great Pyramid was Khufu's tomb; its ancient name meant Horizon of Khufu"
+        "Khufu's body was carried to the Great Pyramid for burial",
+        "Its ancient name, Akhet Khufu, meant Horizon of Khufu"
       ],
       "doors": [
         {
@@ -289,38 +348,194 @@
       ],
       "claims": [
         {
-          "text": "A pyramid's purpose was to help the king have a successful afterlife and be reborn.",
-          "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "text": "When the pharaoh died, his body was taken to the valley temple and then carried to the pyramid for burial.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "Its purpose was to facilitate a successful afterlife for the king so that he could be eternally reborn.",
+          "quote": "When the pharaoh died, his body would be taken to the valley temple and then carried to the pyramid for burial.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Like other elite tombs, it housed and protected the body.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "The Great Pyramid's ancient name, Akhet Khufu, means Horizon of Khufu.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
           "checked": true,
-          "quote": "It housed the body of the deceased and kept it safe.",
+          "quote": "Khufu’s Great Pyramid, called Akhet Khufu, or the Horizon of Khufu",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "It also showed the status of the deceased and his family.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "Pyramid Texts inside pyramids of Fifth Dynasty kings link the sky with the afterlife.",
+          "source": "https://www.glencairnmuseum.org/newsletter/2021/7/13/ancient-egyptian-creation-myths-from-watery-chaos-to-cosmic-egg",
           "checked": true,
-          "quote": "It demonstrated the status of the deceased and his family.",
+          "quote": "we learn that the Egyptians regarded the sky as a dwelling place of their gods and a location connected to the afterlife",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The Great Pyramid was the tomb of Khufu.",
-          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "text": "NOVA says the builders' work would ensure their own afterlife and help Egypt as a whole.",
+          "source": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
           "checked": true,
-          "quote": "The Great Pyramid of Giza was the tomb of pharaoh Khufu",
+          "quote": "This would ensure their own afterlife and would also benefit the future and prosperity of Egypt as a whole.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-ramp",
+      "word": "How",
+      "title": "A ramp with rope posts",
+      "place": "Hatnub quarry, Eastern Desert, 2550 BC",
+      "tease": "Could ropes haul stone up a steep ramp?",
+      "card": "At Hatnub, an alabaster quarry in Egypt's Eastern Desert, archaeologists found a central ramp with a staircase on each side. The stairs have many post holes. One idea is that a sledge of stone was roped to wooden posts, and the ropes acted as a force multiplier on steep slopes. Marks and inscriptions point to Khufu's time.",
+      "keyPoints": [
+        "A quarry ramp has staircases and post holes on both sides",
+        "Ropes on wooden posts may have helped pull sledges uphill"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-boats",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-north",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Researchers found a possible system for moving stone blocks out of the Hatnub alabaster quarry.",
+          "source": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+          "checked": true,
+          "quote": "discovered a possible system for moving stone blocks out of an alabaster quarry at the site of Hatnub in Egypt’s Eastern Desert",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Its original name was Akhet-Khufu, Horizon of Khufu.",
-          "source": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+          "text": "The system is a central ramp with two staircases that have many postholes.",
+          "source": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
           "checked": true,
-          "quote": "Akhet-Khufu, meaning \"Horizon of Khufu\"",
+          "quote": "This system is composed of a central ramp flanked by two staircases with numerous postholes",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The ropes would have acted as a force multiplier on steep slopes.",
+          "source": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+          "checked": true,
+          "quote": "The ropes would have acted as a “force multiplier,” making it easier to pull the sled up the ramp, even on steep slopes.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Tool marks and two inscriptions naming Khufu suggest it dates to the Fourth Dynasty.",
+          "source": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+          "checked": true,
+          "quote": "Tool marks and the presence of two inscriptions related to Pharaoh Khufu suggest the system dates to the Fourth Dynasty, some 4,500 years ago",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-bread",
+      "word": "Egyptians",
+      "title": "Bread, beef and beer",
+      "place": "Heit el-Ghurab, Giza, about 2550 BC",
+      "tease": "What did the pyramid builders eat?",
+      "card": "Near the barracks where builders of Khafre's and Menkaure's pyramids lived, Mark Lehner's team found dozens of bakeries. Animal bones suggest several thousand workers ate meat every day. Lehner says that was unusual in the ancient Middle East. Merer's boat crew also got breads, cakes, beers, dates and honey.",
+      "keyPoints": [
+        "Dozens of bakeries stood beside the Giza barracks",
+        "Animal bones suggest the workers ate meat every day"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-free",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-boats",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Lehner's team found dozens of bakeries around the barracks, and animal bones suggest the workers ate meat every day.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "evidence of dozens of bakeries that surrounded the barracks complex along with a quantity of animal bones suggesting that several thousand workers living there ate meat every day",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Lehner says daily meat was not usual in the ancient Middle East.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "That is not usually the case in the ancient Middle East.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Workers who built the pyramids of Khafre and Menkaure are believed to have lived in barracks at Heit el-Ghurab.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "workers who built the pyramids of the pharaohs Khafre (r. ca. 2597–2573 B.C.) and Menkaure (r. ca. 2572–2551 B.C.) are believed to have lived in barracks",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Merer's men ate breads, cakes and beers, and also received dates and honey.",
+          "source": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/",
+          "checked": true,
+          "quote": "a diet including poultry, fish, fruit, and a variety of breads, cakes, and beers, the men were also provided with dates and honey",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "pyramids-north",
+      "word": "pyramids",
+      "title": "Finding true north",
+      "place": "Giza plateau, about 2560 BC",
+      "tease": "How did builders find true north?",
+      "card": "The Great Pyramid's sides face north, south, east and west with an error under four minutes of arc, about one-fifteenth of a degree. How the builders did it has long been debated. Researchers have tested four methods, using stars or the shadow of a rod, and found each workable.",
+      "keyPoints": [
+        "The Great Pyramid is aligned to the cardinal points within about one-fifteenth of a degree",
+        "No one is sure which method the builders used"
+      ],
+      "doors": [
+        {
+          "to": "pyramids-first",
+          "type": "sideways"
+        },
+        {
+          "to": "pyramids-ramp",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The builders aligned the Great Pyramid to the cardinal points with an accuracy of better than four minutes of arc.",
+          "source": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf",
+          "checked": true,
+          "quote": "The builders of the Great Pyramid of Khufu aligned the great monument to the cardinal points",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The accuracy is better than four minutes of arc.",
+          "source": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf",
+          "checked": true,
+          "quote": "with an accuracy of better than four minutes of arc",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "How the Egyptians achieved this accuracy has long been debated.",
+          "source": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf",
+          "checked": true,
+          "quote": "How the Egyptians managed to achieve such accuracy has long been debated.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Four candidate methods have been tested and found workable.",
+          "source": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf",
+          "checked": true,
+          "quote": "four of the candidate methods have been tested and found workable",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "One method uses a vertical rod to track the sun's movement on the equinox.",
+          "source": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf",
+          "checked": true,
+          "quote": "It uses a vertical rod to track the movement of the sun on the equinox.",
           "checkedOn": "2026-11-17"
         }
       ]

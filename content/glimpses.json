@@ -45,10 +45,10 @@
       "title": "Random sparks",
       "place": "A storm inside a sleeping brain",
       "tease": "Are dreams noise the brain tries to read?",
-      "card": "In 1977 the Harvard psychiatrists Allan Hobson and Robert McCarley offered a deflating idea: dreams result from the brain's own activation during REM sleep. Signals rising from the brainstem are tied to the images you see, and the dream is what that activity looks like from inside. If so, is a dream a message at all?",
+      "card": "In 1977 Allan Hobson and Robert McCarley offered a deflating idea. They suggested that dreaming sleep is shaped by a brain stem mechanism, and that the forebrain builds the dream by comparing signals from there with stored memories. If so, is a dream a message at all?",
       "keyPoints": [
-        "Hobson and McCarley (1977): dreams result from brain activation during REM sleep",
-        "Brainstem signals are linked to the building of dream imagery"
+        "Hobson and McCarley (1977): dreaming sleep is shaped by a brain stem mechanism",
+        "The forebrain synthesizes the dream from those signals and stored memories"
       ],
       "doors": [
         {
@@ -63,17 +63,24 @@
       "claims": [
         {
           "text": "Hobson and McCarley published the activation-synthesis hypothesis in the American Journal of Psychiatry in December 1977.",
-          "source": "https://en.wikipedia.org/wiki/Activation-synthesis_hypothesis",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/21570/",
           "checked": true,
-          "quote": "first published in the American Journal of Psychiatry in December 1977",
-          "checkedOn": "2026-11-16"
+          "quote": "Am J Psychiatry. 1977 Dec;134(12):1335-48.",
+          "checkedOn": "2026-11-17"
         },
         {
-          "text": "It proposes that dreams result from brain activation during REM sleep, with brainstem (PGO) signals linked to dream imagery.",
-          "source": "https://en.wikipedia.org/wiki/Activation-synthesis_hypothesis",
+          "text": "They proposed that dreaming sleep is physiologically determined and shaped by a brain stem neuronal mechanism.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/21570/",
           "checked": true,
-          "quote": "the hypothesis proposes that dreams result from brain activation during REM sleep",
-          "checkedOn": "2026-11-16"
+          "quote": "dreaming sleep is physiologically determined and shaped by a brain stem neuronal mechanism",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "They suggested the forebrain synthesizes the dream by comparing brain stem signals with information stored in memory.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/21570/",
+          "checked": true,
+          "quote": "the automatically activated forebrain synthesizes the dream by comparing information generated in specific brain stem circuits with information stored in memory",
+          "checkedOn": "2026-11-17"
         }
       ]
     },
@@ -83,9 +90,9 @@
       "title": "Hidden wishes",
       "place": "A study in Vienna, 1899",
       "tease": "Was Freud right that every dream is a wish?",
-      "card": "Sigmund Freud's The Interpretation of Dreams came out in November 1899, dated 1900. He argued that all dreams are wish fulfilments, and that the story you remember hides an underlying meaning. He called interpreting dreams the royal road to the unconscious. The first 600 copies took eight years to sell.",
+      "card": "Sigmund Freud's The Interpretation of Dreams appeared around 1900. He argued that dreams fulfil wishes, and that the story you remember hides an underlying meaning. He called interpreting dreams the royal road to the unconscious. The 600 copies first printed took eight years to sell.",
       "keyPoints": [
-        "Freud (1899): all dreams are forms of wish fulfilment",
+        "Freud (c. 1900): a dream is the fulfilment of a wish",
         "The remembered dream hides an underlying, latent meaning"
       ],
       "doors": [
@@ -100,25 +107,46 @@
       ],
       "claims": [
         {
-          "text": "The Interpretation of Dreams was published on November 4, 1899, dated 1900.",
-          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "text": "Britannica dates The Interpretation of Dreams to 1899.",
+          "source": "https://www.britannica.com/topic/dream-sleep-experience/Psychoanalytic-interpretations",
           "checked": true,
-          "quote": "November 4, 1899 (dated 1900)",
-          "checkedOn": "2026-11-16"
+          "quote": "Among Freud’s earliest writings was The Interpretation of Dreams (1899)",
+          "checkedOn": "2026-11-17"
         },
         {
-          "text": "Freud considered all dreams forms of wish fulfilment, and distinguished the remembered manifest content from the latent meaning.",
-          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "text": "PBS says the book was released in 1900.",
+          "source": "https://www.pbs.org/wgbh/aso/databank/entries/dh00fr.html",
           "checked": true,
-          "quote": "all dreams are forms of 'wish fulfillment'",
-          "checkedOn": "2026-11-16"
+          "quote": "It was published late in the year and released in 1900.",
+          "checkedOn": "2026-11-17"
         },
         {
-          "text": "The first printing of 600 copies took eight years to sell.",
-          "source": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+          "text": "Freud argued that a dream is the fulfilment of a wish.",
+          "source": "https://www.freud.org.uk/schools/resources/the-interpretation-of-dreams/wish-fulfilment/",
           "checked": true,
-          "quote": "took eight years to sell",
-          "checkedOn": "2026-11-16"
+          "quote": "Freud argues that a dream is the fulfilment of a wish.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Freud called the remembered details of a dream its manifest content, and the wishes behind it the latent content.",
+          "source": "https://www.britannica.com/topic/dream-sleep-experience/Psychoanalytic-interpretations",
+          "checked": true,
+          "quote": "The specific dream details were called their manifest content; the presumably repressed wishes being expressed were called the latent content.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Freud called dream interpretation the royal road to a knowledge of the unconscious.",
+          "source": "https://www.freud.org.uk/schools/resources/the-interpretation-of-dreams/",
+          "checked": true,
+          "quote": "The interpretation of dreams is the royal road to a knowledge of the unconscious activities of the mind.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The 600 copies first printed took eight years to sell.",
+          "source": "https://www.pbs.org/wgbh/aso/databank/entries/dh00fr.html",
+          "checked": true,
+          "quote": "it took eight years to sell the 600 copies printed in 1900",
+          "checkedOn": "2026-11-17"
         }
       ]
     },
@@ -166,10 +194,10 @@
       "title": "Babies' sleep",
       "place": "A nursery at night",
       "tease": "Who spends the most time in REM sleep?",
-      "card": "Newborns sleep about 16 to 17 hours a day. Adults spend only 20 to 25 percent of their sleep in REM, but infants spend much more; one estimate for newborns is over 80 percent. If REM is when the most vivid dreams come, what is a newborn's sleeping brain doing with all of it?",
+      "card": "Newborns sleep about 16 to 17 hours a day. In one study of 30 healthy newborns, about 41 percent of that sleep was REM, and one estimate for premature babies is 80 percent. Older people spend less of their sleep in REM. If REM is when vivid dreams come, what is a newborn's sleeping brain doing?",
       "keyPoints": [
-        "Infants spend far more of their sleep in REM than adults do",
-        "Adults: about 20 to 25 percent of sleep is REM"
+        "Newborns spend more of their sleep in REM than older people do",
+        "One study of healthy newborns: about 41 percent of sleep was REM"
       ],
       "doors": [
         {
@@ -190,14 +218,27 @@
           "checkedOn": "2026-11-16"
         },
         {
-          "text": "REM is 20 to 25 percent of adult sleep; infants spend more time in REM, over 80 percent for newborns by one account.",
-          "source": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep",
+          "text": "Newborns spend more time in REM sleep than older people.",
+          "source": "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep",
           "checked": true,
-          "quote": "A newborn baby spends more than 80% of total sleep time in REM.",
-          "checkedOn": "2026-11-16"
+          "quote": "newborns spend more time in REM sleep",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In a study of 30 healthy newborns, REM made up an estimated 40.6 percent of sleep.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/30853051/",
+          "checked": true,
+          "quote": "average proportions of transitional, NREM and REM sleep estimated at 16.1%, 43.3% and 40.6% respectively",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "For premature infants, one account puts REM at 80 percent of sleep.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5656471/",
+          "checked": true,
+          "quote": "Premature infants spend even more time asleep; 80% of it in REM sleep.",
+          "checkedOn": "2026-11-17"
         }
-      ],
-      "note": "The plan's teaser said newborns spend half of sleep in REM (Sleep Foundation). That page could not be opened, and Wikipedia says over 80 percent, so the card avoids a single figure and the teaser was changed. B to decide whether to cite one number."
+      ]
     },
     {
       "id": "blind",

@@ -79,19 +79,40 @@ for (const g of glimpses) {
 for (const id of [...glimpses.map((g) => g.id), ...dream.filter((w) => w.tier === 'glimpse').map((w) => w.id)]) {
   if (!fs.existsSync(path.join(root, 'assets/glimpse', `glimpse-${id}.jpg`))) errors.push(`${id}: no frame at assets/glimpse/glimpse-${id}.jpg`);
 }
-// every other question: content/questions/<id>.json, two places per door word (docs/revision/spec-questions.md)
+// Wikipedia is not a source (docs/revision/spec-questions.md)
+const WIKI = /wikipedia\.org/i;
+for (const w of [...dream, ...glimpses]) for (const c of w.claims) if (WIKI.test(c.source || '')) errors.push(`${w.id}: Wikipedia is not a source: ${c.text.slice(0, 50)}`);
+// every place of every question with its tease, for doors between questions
+const qFile = (id) => { const f = path.join(root, 'content/questions', `${id}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
+const teaseIn = { [dreamFile.question]: Object.fromEntries([...bank.map((w) => [w.id, w.teaser]), ...glimpses.map((g) => [g.id, g.tease])].filter(([id]) => places.has(id))) };
+for (const Qn of questions.questions) if (Qn.id !== dreamFile.question) teaseIn[Qn.id] = Object.fromEntries(((qFile(Qn.id) || {}).places || []).map((p) => [p.id, p.tease]));
+// a door to another question: { q, to, tease }, q one of this question's threadsInto, each of those used by exactly one place
+function checkAcross(Qn, ps, e) {
+  const into = Qn.threadsInto || [];
+  for (const p of ps) {
+    const a = p.across; if (!a) continue;
+    if (!into.includes(a.q)) { e(p.id, `across to ${a.q}, which is not in threadsInto (${into})`); continue; }
+    if (!(a.to in (teaseIn[a.q] || {}))) e(p.id, `across to ${a.q}/${a.to}, which is not a place there`);
+    else if (a.tease !== teaseIn[a.q][a.to]) e(p.id, `across tease must copy ${a.to}'s tease exactly: "${teaseIn[a.q][a.to]}"`);
+  }
+  for (const q of into) { const n = ps.filter((p) => p.across && p.across.q === q).length; if (n !== 1) e('-', `${n} places go across to ${q}, want 1`); }
+}
+checkAcross(questions.questions.find((q) => q.id === dreamFile.question), [...dream, ...glimpses], (id, m) => errors.push(`${dreamFile.question}/${id}: ${m}`));
+// every other question: content/questions/<id>.json, three places per door word
 let qPlaces = 0, qFiles = 0;
 const allIds = new Set(places);
 for (const Qn of questions.questions.filter((q) => q.id !== dreamFile.question)) {
-  const f = path.join(root, 'content/questions', `${Qn.id}.json`);
-  if (!fs.existsSync(f)) { errors.push(`${Qn.id}: no content/questions/${Qn.id}.json`); continue; }
-  const qf = JSON.parse(fs.readFileSync(f, 'utf8')), ps = qf.places || [], qw = Qn.doors.map((d) => d.word), byId = Object.fromEntries(ps.map((p) => [p.id, p]));
+  const qf = qFile(Qn.id);
+  if (!qf) { errors.push(`${Qn.id}: no content/questions/${Qn.id}.json`); continue; }
+  const ps = qf.places || [], qw = Qn.doors.map((d) => d.word), byId = Object.fromEntries(ps.map((p) => [p.id, p]));
   qFiles++; qPlaces += ps.length;
   const e = (id, m) => errors.push(`${Qn.id}/${id}: ${m}`);
   if (qf.id !== Qn.id) e('-', `file id is ${qf.id}`);
   if (!qf.island || !qf.island.text) e('-', 'no island text');
-  for (const w of qw) { const n = ps.filter((p) => p.word === w).length; if (n !== 2) e('-', `${n} places under "${w}", want 2`); }
+  for (const w of qw) { const n = ps.filter((p) => p.word === w).length; if (n !== 3) e('-', `${n} places under "${w}", want 3`); }
+  checkAcross(Qn, ps, e);
   for (const p of ps) {
+    if (!ps.some((o) => o !== p && (o.doors || []).some((d) => d.to === p.id))) e(p.id, 'no door comes in from another place');
     if (allIds.has(p.id)) e(p.id, 'id is not unique'); allIds.add(p.id);
     if (!p.id.startsWith(`${Qn.id}-`) || p.id !== p.id.toLowerCase()) e(p.id, `id must start with "${Qn.id}-" and be lower case`);
     if (!qw.includes(p.word)) e(p.id, `word "${p.word}" is not a door word (${qw})`);
@@ -111,6 +132,7 @@ for (const Qn of questions.questions.filter((q) => q.id !== dreamFile.question))
     for (const c of p.claims || []) {
       if (!c.source || !/^https?:\/\//.test(c.source) || !c.checked || !c.quote || !c.checkedOn) e(p.id, `claim needs source, checked, quote, checkedOn: ${c.text}`);
       else if (words(c.quote) > 30) e(p.id, `quote over 30 words: ${c.quote.slice(0, 40)}…`);
+      if (WIKI.test(c.source || '')) e(p.id, `Wikipedia is not a source: ${c.text.slice(0, 50)}`);
     }
   }
 }

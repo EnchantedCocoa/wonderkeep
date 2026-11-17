@@ -12,10 +12,10 @@
       "title": "The forgetting curve",
       "place": "Berlin, 1880s",
       "tease": "How fast does a new memory fade?",
-      "card": "In the 1880s Hermann Ebbinghaus tested himself on lists of nonsense syllables, then checked how many he still knew after different delays. He plotted the loss and made the first forgetting curve. A typical curve suggests we lose about half of newly learned material within days or weeks unless we review it.",
+      "card": "In the 1880s Hermann Ebbinghaus used only himself as a test subject. He learned rows of 13 nonsense syllables, then relearned them after delays from 20 minutes to 31 days, to see how much effort he saved. In 2015 a researcher repeated the test and got similar results.",
       "keyPoints": [
-        "Ebbinghaus tested himself on nonsense syllables from 1880 to 1885",
-        "Without review, about half of new learning fades in days or weeks"
+        "Ebbinghaus tested only himself, using rows of 13 nonsense syllables",
+        "A 2015 repeat of his test gave similar results"
       ],
       "doors": [
         {
@@ -29,24 +29,38 @@
       ],
       "claims": [
         {
-          "text": "From 1880 to 1885 Ebbinghaus ran a study on himself and published it in 1885.",
-          "source": "https://en.wikipedia.org/wiki/Forgetting_curve",
+          "text": "Ebbinghaus used only himself as a subject.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
           "checked": true,
-          "quote": "From 1880 to 1885, Hermann Ebbinghaus ran a limited, incomplete study on himself and published his hypothesis in 1885",
+          "quote": "In all experiments reported by Ebbinghaus [9], he used only himself as a subject.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "He memorised nonsense syllables and tested himself after different delays.",
-          "source": "https://en.wikipedia.org/wiki/Forgetting_curve",
+          "text": "He introduced nonsense syllables to get more uniform material.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
           "checked": true,
-          "quote": "Ebbinghaus studied the memorisation of nonsense syllables, such as \"WID\" and \"ZOF\"",
+          "quote": "He, therefore, introduced nonsense syllables, which had more uniform characteristics than existing words or other verbal material.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "A typical forgetting curve suggests people halve newly learned knowledge in days or weeks without review.",
-          "source": "https://en.wikipedia.org/wiki/Forgetting_curve",
+          "text": "His basic stimulus was a row of thirteen nonsense syllables.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
           "checked": true,
-          "quote": "humans tend to halve their memory of newly learned knowledge in a matter of days or weeks unless they consciously review the learned material",
+          "quote": "His basic stimulus was a ‘row’ of thirteen nonsense syllables",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A 2015 replication got results similar to his original data.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
+          "checked": true,
+          "quote": "The results are similar to Ebbinghaus' original data.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The replication relearned lists after delays from 20 minutes to 31 days.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
+          "checked": true,
+          "quote": "relearning them after 20 min, 1 hour, 9 hours, 1 day, 2 days, or 31 days",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -64,7 +78,7 @@
       ],
       "doors": [
         {
-          "to": "forget-ebbinghaus",
+          "to": "forget-phaedrus",
           "type": "sideways"
         },
         {
@@ -102,10 +116,10 @@
       "title": "Your earliest memory",
       "place": "A nursery, any year",
       "tease": "Why can't anyone remember being a baby?",
-      "card": "Almost nobody can recall being a baby. Most people cannot remember events from before age three or four, a gap called childhood amnesia. One possible explanation is that two key memory regions, the hippocampus and prefrontal cortex, are still maturing then. Researchers say this cannot be the whole story, so the puzzle stays open.",
+      "card": "Almost nobody can recall being a baby. The earliest memories adults can reach date from around the third year of life, a gap called infantile or childhood amnesia. Young animals forget their infancy too, so language alone cannot explain it. One idea is that the young hippocampus stores memories but cannot find them later.",
       "keyPoints": [
-        "Most people recall nothing from before age three or four",
-        "Immature memory regions are one possible explanation, not the full answer"
+        "Adults' earliest memories date from around age three",
+        "One idea: the young hippocampus stores memories it cannot retrieve later"
       ],
       "doors": [
         {
@@ -119,31 +133,24 @@
       ],
       "claims": [
         {
-          "text": "Most people cannot remember events from before about age three or four.",
-          "source": "https://en.wikipedia.org/wiki/Childhood_amnesia",
+          "text": "The earliest experiences people can recall date from around the third year of life.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969236/",
           "checked": true,
-          "quote": "most people cannot remember events that occurred before the age of 3 or 4",
+          "quote": "the earliest experiences that could be recalled were for events that occurred around the third year of life",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "One possible explanation is that the infant brain is not yet developed enough to make autobiographical memories.",
-          "source": "https://en.wikipedia.org/wiki/Childhood_amnesia",
+          "text": "Theories based on language or sense of self do not fully explain it, because non-human animals also forget early life events.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969236/",
           "checked": true,
-          "quote": "One possible explanation for childhood amnesia is the lack of neurological development of the infant brain",
+          "quote": "they fail to explain why non-human animals also exhibit amnesia for early life events",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The hippocampus and prefrontal cortex mature around age three or four.",
-          "source": "https://en.wikipedia.org/wiki/Childhood_amnesia",
+          "text": "One idea is that the immature hippocampus can form memories but cannot retrieve them later.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969236/",
           "checked": true,
-          "quote": "do not develop into mature structures until around the age of three or four",
-          "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "The neurological explanation does not fully account for childhood amnesia.",
-          "source": "https://en.wikipedia.org/wiki/Childhood_amnesia",
-          "checked": true,
-          "quote": "it does not give a full explanation for childhood amnesia",
+          "quote": "the immature hippocampus can form memories but is unable retrieve them later on",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -154,14 +161,14 @@
       "title": "The woman who forgot nothing",
       "place": "A memory lab, 2006",
       "tease": "What would it be like never to forget?",
-      "card": "Jill Price, called AJ in a 2006 study, recalled huge numbers of days from her life in vivid detail. Fewer than 100 people have been diagnosed with this rare condition. Even so, she could not say what her interviewers wore hours earlier, and she called her memory exhausting. Not even she remembers everything.",
+      "card": "In a 2006 study, a woman known as AJ, later identified as Jill Price, could recall what she was doing on nearly every day of her adult life. She called her memory nonstop, uncontrollable and automatic. Since then more than 100 people with this ability have been found. Even they do forget, just not as fast as other people.",
       "keyPoints": [
-        "Jill Price recalled her past in vivid detail but not everything",
-        "She called her non-stop memory a burden"
+        "AJ called her memory nonstop, uncontrollable and automatic",
+        "People with this ability do forget, just more slowly"
       ],
       "doors": [
         {
-          "to": "forget-earliest",
+          "to": "forget-miller",
           "type": "sideways"
         },
         {
@@ -171,31 +178,38 @@
       ],
       "claims": [
         {
-          "text": "Fewer than 100 people had been diagnosed with hyperthymesia as of 2021.",
-          "source": "https://en.wikipedia.org/wiki/Hyperthymesia",
+          "text": "AJ, later identified as Jill Price, was the first known case, reported in 2006.",
+          "source": "https://faculty.sites.uci.edu/myassa/research/hsam/",
           "checked": true,
-          "quote": "fewer than 100 people in the world having been diagnosed with the condition as of 2021",
+          "quote": "reported the first known case in 2006: a woman known as “AJ,” later identified as Jill Price",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Price could not recall small details such as what her interviewers wore hours earlier.",
-          "source": "https://en.wikipedia.org/wiki/Hyperthymesia",
+          "text": "Given a date, AJ could say what she was doing and what day of the week it was.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/16517514/",
           "checked": true,
-          "quote": "her recollections resembled a movie running in her mind, yet she could not remember incidental details such as what her interviewers were wearing hours earlier",
+          "quote": "If given a date, she can tell you what she was doing and what day of the week it fell on.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Price described her recollection as exhausting.",
-          "source": "https://en.wikipedia.org/wiki/Hyperthymesia",
+          "text": "AJ described her remembering as nonstop, uncontrollable and automatic.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/16517514/",
           "checked": true,
-          "quote": "non-stop, uncontrollable and totally exhausting",
+          "quote": "Her memory is \"nonstop, uncontrollable, and automatic.\"",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Price was anonymised as AJ in the 2006 study by Parker, Cahill and McGaugh.",
-          "source": "https://en.wikipedia.org/wiki/Hyperthymesia",
+          "text": "More than 100 people with this ability have since been identified at UC Irvine.",
+          "source": "https://faculty.sites.uci.edu/myassa/research/hsam/",
           "checked": true,
-          "quote": "Jill Price, anonymised as \"AJ\" in the 2006 study by Parker, Cahill and McGaugh",
+          "quote": "more than 100 individuals with HSAM have been identified by our team at the CNLM",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "People with this ability do forget, though more slowly than matched controls.",
+          "source": "https://faculty.sites.uci.edu/myassa/research/hsam/",
+          "checked": true,
+          "quote": "they do forget, just not at the same rate as matched controls",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -258,7 +272,7 @@
       ],
       "doors": [
         {
-          "to": "forget-newcells",
+          "to": "forget-reconsolidate",
           "type": "sideways"
         },
         {
@@ -293,6 +307,163 @@
           "source": "https://dspace.mit.edu/handle/1721.1/108057",
           "checked": true,
           "quote": "Ryan, T. J. et al. “Engram Cells Retain Memory under Retrograde Amnesia.” Science 348.6238 (2015): 1007–1013.",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "dream",
+        "to": "replay",
+        "tease": "What is the rat doing in its sleep?"
+      }
+    },
+    {
+      "id": "forget-phaedrus",
+      "word": "Why",
+      "title": "Plato blames writing",
+      "place": "Athens, about 360 BC",
+      "tease": "Did writing make us worse at remembering?",
+      "card": "In his dialogue Phaedrus, Plato imagines an Egyptian god, Theuth, offering letters to a king. Theuth says writing will give people better memories. The king disagrees. He says people will trust the written marks instead of using their memories, and forgetfulness will grow. Was he right, or does a notebook free the mind?",
+      "keyPoints": [
+        "Plato imagined a king warning that writing would weaken memory",
+        "Theuth claimed letters would give people better memories"
+      ],
+      "doors": [
+        {
+          "to": "forget-ebbinghaus",
+          "type": "sideways"
+        },
+        {
+          "to": "forget-miller",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Plato wrote the Phaedrus around 360 BC.",
+          "source": "https://ics.uci.edu/~vitus/ics1c/doc/tech.crit.clsc.html",
+          "checked": true,
+          "quote": "written 360 B.C. by Plato",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In the story, Theuth says letters will give the Egyptians better memories.",
+          "source": "https://ics.uci.edu/~vitus/ics1c/doc/tech.crit.clsc.html",
+          "checked": true,
+          "quote": "will make the Egyptians wiser and give them better memories",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "King Thamus replies that writing will create forgetfulness because people will not use their memories.",
+          "source": "https://ics.uci.edu/~vitus/ics1c/doc/tech.crit.clsc.html",
+          "checked": true,
+          "quote": "this discovery of yours will create forgetfulness in the learners' souls, because they will not use their memories",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "writing",
+        "to": "writing-beer",
+        "tease": "Was early writing just bookkeeping?"
+      }
+    },
+    {
+      "id": "forget-miller",
+      "word": "we",
+      "title": "The magical number seven",
+      "place": "Harvard University, 1956",
+      "tease": "Why can't you hold a long number in mind?",
+      "card": "In 1956 the psychologist George Miller noticed that the number seven kept turning up in experiments. Our short-term memory span is about seven items long. Miller said the limit is in chunks, not bits, so grouping items into bigger units lets us hold more. That is why phone numbers come in groups.",
+      "keyPoints": [
+        "Short-term memory holds about seven items",
+        "Grouping items into chunks stretches the limit"
+      ],
+      "doors": [
+        {
+          "to": "forget-price",
+          "type": "sideways"
+        },
+        {
+          "to": "forget-reconsolidate",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Miller said the span of immediate memory is about seven items for many kinds of material.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
+          "checked": true,
+          "quote": "there is a finite span of immediate memory and that for a lot of different kinds of test materials this span is about seven items in length",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He argued that the span is a fixed number of chunks, so bigger chunks let us hold more information.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
+          "checked": true,
+          "quote": "the memory span is a fixed number of chunks, we can increase the number of bits of information that it contains simply by building larger and larger chunks",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The paper was published in Psychological Review in 1956.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
+          "checked": true,
+          "quote": "First published in Psychological Review, 63, 81-97.",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "seven-days",
+        "to": "seven-days-planets",
+        "tease": "Which seven things crossed the sky?"
+      }
+    },
+    {
+      "id": "forget-reconsolidate",
+      "word": "forget",
+      "title": "Recalling makes memories fragile",
+      "place": "New York University, 2000",
+      "tease": "Does remembering put a memory at risk?",
+      "card": "In 2000, Karim Nader and colleagues at New York University tested stored fear memories. A memory that had just been recalled became fragile again. A drug that blocks protein-making, given right then, caused amnesia on later tests. The same drug without recall left the memory intact. The result surprised the traditional theory of memory.",
+      "keyPoints": [
+        "A recalled memory can become fragile again for a while",
+        "A drug given then caused amnesia; without recall it did not"
+      ],
+      "doors": [
+        {
+          "to": "forget-engram",
+          "type": "sideways"
+        },
+        {
+          "to": "forget-phaedrus",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Reactivated fear memories return to a labile state.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10963596/",
+          "checked": true,
+          "quote": "consolidated fear memories, when reactivated during retrieval, return to a labile state",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A drug infusion after reactivation produced amnesia on later tests.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10963596/",
+          "checked": true,
+          "quote": "infusion of anisomycin shortly after memory reactivation produces amnesia on later tests",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The same treatment without reactivation left memory intact.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10963596/",
+          "checked": true,
+          "quote": "The same treatment with anisomycin, in the absence of memory reactivation, left memory intact.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors say the findings were not predicted by traditional consolidation theories.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10963596/",
+          "checked": true,
+          "quote": "These findings are not predicted by traditional theories of memory consolidation.",
           "checkedOn": "2026-11-17"
         }
       ]

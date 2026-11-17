@@ -19,7 +19,7 @@
       ],
       "doors": [
         {
-          "to": "writing-tokens",
+          "to": "writing-complaint",
           "type": "sideways"
         },
         {
@@ -42,7 +42,12 @@
           "quote": "Instead hundreds of different characters represent goods, animals, places or jobs, as well as numbers",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "pyramids",
+        "to": "pyramids-gangs",
+        "tease": "Who signed the blocks?"
+      }
     },
     {
       "id": "writing-tokens",
@@ -50,10 +55,10 @@
       "title": "Clay tokens before tablets",
       "place": "Southern Mesopotamia, before 3000 BC",
       "tease": "Did little clay tokens come before writing?",
-      "card": "Before tablets, people in southern Mesopotamia used small clay tokens to track and trade goods. In 1977 the archaeologist Denise Schmandt-Besserat proposed that these tokens led to cuneiform writing. It is a tidy story, but no one is sure it is true. Many researchers who study writing systems still contest it.",
+      "card": "Before tablets, people in the ancient Near East used small clay tokens to keep track of goods such as livestock and grain. Archaeologist Denise Schmandt-Besserat spent decades arguing that these tokens led to cuneiform writing. It is a tidy story, but no one is sure it is true. Some critics say she read too much into thin evidence.",
       "keyPoints": [
-        "In 1977 Schmandt-Besserat linked clay tokens to the start of cuneiform",
-        "Many writing researchers contest the link"
+        "Schmandt-Besserat argued that clay tokens led to cuneiform",
+        "Some scholars doubt the link"
       ],
       "doors": [
         {
@@ -67,17 +72,24 @@
       ],
       "claims": [
         {
-          "text": "In 1977 Denise Schmandt-Besserat proposed that cuneiform developed from clay tokens used to track and exchange commodities.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Small clay tokens were used to keep track of goods such as livestock and grain in early farming communities of the ancient Near East.",
+          "source": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/",
           "checked": true,
-          "quote": "proposed a theory that linked the development of cuneiform to a system of clay tokens used to track and exchange commodities",
+          "quote": "used small geometrically shaped clay tokens to keep track of goods such as livestock and grain produced in the early farming communities of the ancient Near East.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The token theory is widely contested by researchers of writing systems.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Schmandt-Besserat's research suggested that the tokens led directly to writing and mathematics.",
+          "source": "https://www.latimes.com/archives/la-xpm-1991-03-18-me-354-story.html",
           "checked": true,
-          "quote": "The theory is widely contested among researchers of writing systems",
+          "quote": "The use of those tokens led directly to the development of both writing and mathematics, according to archeologist Denise Schmandt-Besserat of the University of Texas at Austin.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The token theory is not universally accepted; some critics think she over-interpreted the limited data.",
+          "source": "https://www.latimes.com/archives/la-xpm-1991-03-18-me-354-story.html",
+          "checked": true,
+          "quote": "Some critics claim that Schmandt-Besserat has over-interpreted the limited amount of data available.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -88,7 +100,7 @@
       "title": "Questions for the ancestors",
       "place": "Shang China, about 1200 BC",
       "tease": "What did a king ask the dead?",
-      "card": "In Shang China, a king asked a question and a diviner heated a prepared ox bone or tortoise shell until it cracked. The cracks gave the answer, and the question was often carved beside them. The king asked about everything from weather to hunts and battles. These carvings are the oldest known Chinese characters.",
+      "card": "In Shang China, a king asked a question and a diviner heated a prepared ox bone or tortoise shell until it cracked. The cracks gave the answer, and the question was often carved beside them. The king asked about everything from weather to hunts and battles. These carvings are the earliest systematic Chinese writing that survives.",
       "keyPoints": [
         "Shang kings asked ancestors questions on heated bones and shells",
         "The earliest known Chinese characters are carved on such bones"
@@ -112,17 +124,17 @@
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The earliest attested Chinese characters are inscriptions on oracle bones and bronze vessels of the Late Shang period.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "The inscriptions on oracle bones are the earliest systematic Chinese written language that still survives.",
+          "source": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-object/inscribed-tortoise-shell-oracle-bone/",
           "checked": true,
-          "quote": "The earliest attested Chinese characters comprise the body of inscriptions on oracle bones and bronze vessels dating to the Late Shang period",
+          "quote": "The characters belong to the earliest systematic Chinese written language",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Written Chinese is considered an independent development, with no evidence of contact with Near Eastern literate civilizations.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Chinese writing is thought to be a separate invention: it is so different from, and so far from, Middle Eastern systems that its inventors likely had not seen them.",
+          "source": "https://magazine.uchicago.edu/1102/features/the_origins_of_writing.shtml",
           "checked": true,
-          "quote": "written Chinese is considered to be an independent development.",
+          "quote": "so structurally different (in the Chinese case) and geographically distant from the ancient Middle East systems that their inventors likely had not seen them.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -133,14 +145,14 @@
       "title": "Egypt's open question",
       "place": "Abydos, Egypt, about 3300 BC",
       "tease": "Did Egypt invent writing on its own?",
-      "card": "At Abydos in Egypt, symbols were inscribed between 3400 and 3200 BC, close to the time of Mesopotamia's earliest tablets. Did Egyptians learn the idea of writing from Sumer, or invent it themselves? Scholars point to early differences between the two systems. Even so, experts say no one has settled exactly where hieroglyphs came from.",
+      "card": "At Abydos in Egypt, tags, pots and seal impressions with hieroglyphs date to between 3400 and 3200 BC, close to Mesopotamia's earliest tablets. Did Egyptians learn the idea of writing from Sumer, or invent it themselves? Since the 1980s, scholars have found evidence that the two were born independently. Even so, in 1999 one report still called the question open.",
       "keyPoints": [
-        "Early symbols at Abydos date to about 3400–3200 BC",
-        "Experts have not settled where hieroglyphs came from"
+        "Early hieroglyphs at Abydos date to about 3400–3200 BC",
+        "Many scholars now think Egypt invented writing independently"
       ],
       "doors": [
         {
-          "to": "writing-oracle",
+          "to": "writing-sequoyah",
           "type": "sideways"
         },
         {
@@ -150,24 +162,24 @@
       ],
       "claims": [
         {
-          "text": "Symbols inscribed between 3400 and 3200 BC were found at Abydos.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Tags, pots and seal impressions with hieroglyphs found at Abydos were dated to between 3400 and 3200 BC.",
+          "source": "https://archive.archaeology.org/9903/newsbriefs/egypt.html",
           "checked": true,
-          "quote": "symbols inscribed between 3400 and 3200 BC were discovered at Abydos",
+          "quote": "have been dated to between 3400 and 3200 B.C., making them the oldest known examples of Egyptian writing.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Scholars cite early differences in structure and style as a reason the Egyptian and Sumerian systems developed independently.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Since the 1980s, scholars have found evidence that the earliest writing systems, including Egyptian and Mesopotamian, were born independently.",
+          "source": "https://magazine.uchicago.edu/1102/features/the_origins_of_writing.shtml",
           "checked": true,
-          "quote": "in structure and style",
+          "quote": "scholars have found evidence suggesting that the four earliest writing systems were born independently of each other.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "No definitive determination has been made about where hieroglyphs came from.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "A 1999 report said it remained to be resolved whether Egyptian and Sumerian scripts arose independently.",
+          "source": "https://archive.archaeology.org/9903/newsbriefs/egypt.html",
           "checked": true,
-          "quote": "no definitive determination has been made as to the origin of hieroglyphics in ancient Egypt.",
+          "quote": "it will be of great interest to resolve whether the Egyptian and Sumerian scripts came about independently, or if, after all, they had ties?",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -176,16 +188,16 @@
       "id": "writing-sounds",
       "word": "writing",
       "title": "Pictures that say sounds",
-      "place": "Sumer, about 2800 BC",
+      "place": "Uruk, Mesopotamia, about 3000 BC",
       "tease": "How can a picture stand for a sound?",
-      "card": "At first a picture of a thing meant that thing. Around 2800 BC in Sumer, some picture signs began to be used for their sound instead. That let scribes write personal names and abstract ideas that are hard to draw. Over time the number of signs shrank from some 1,500 to some 600, and writing followed speech more closely.",
+      "card": "At first a picture of a thing meant that thing. Around 3000 BC in Uruk, scribes began adding people's names to their lists of goods. Names are hard to draw, so they used small pictures for their sounds, like a rebus puzzle. That tied writing to speech. Mesopotamians later used such signs to spell out a person's name.",
       "keyPoints": [
-        "Around 2800 BC some picture signs began to stand for sounds",
-        "That made names and abstract ideas writable"
+        "Around 3000 BC Uruk scribes began using picture signs for sounds",
+        "That made names writable"
       ],
       "doors": [
         {
-          "to": "writing-ox",
+          "to": "writing-rosetta",
           "type": "sideways"
         },
         {
@@ -195,31 +207,43 @@
       ],
       "claims": [
         {
-          "text": "About 2800 BC some pictographic signs began to be used for their sound value, which allowed writing of abstract ideas and personal names.",
-          "source": "https://en.wikipedia.org/wiki/Cuneiform",
+          "text": "Around 3000 BC personal names began to be entered on economic tablets at Uruk.",
+          "source": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/",
           "checked": true,
-          "quote": "About 2800 BC some pictographic elements started to be used for their phonetic syllabic value",
+          "quote": "Around 3000 BC, as a mere bureaucratic formality, personal names began to be entered on economic tablets.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The sign inventory shrank from some 1,500 to some 600 signs.",
-          "source": "https://en.wikipedia.org/wiki/Cuneiform",
+          "text": "Scribes used small pictures of words that sounded like a name, so signs could stand for sounds.",
+          "source": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/",
           "checked": true,
-          "quote": "The sign inventory was reduced from some 1,500 signs to some 600 signs",
+          "quote": "Phonograms consisted of small pictures, easy to draw, evoking words that sounded like a given name.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Mesopotamians repurposed accounting symbols into phonetic signs spelling out a person's name.",
+          "source": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/",
+          "checked": true,
+          "quote": "the Mesopotamians repurposed the old accounting symbols into phonetic signs “spelling” out a person’s name.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "forget",
+        "to": "forget-ebbinghaus",
+        "tease": "How fast does a new memory fade?"
+      }
     },
     {
       "id": "writing-ox",
       "word": "writing",
       "title": "An ox becomes A",
-      "place": "Sinai Peninsula, about 1800 BC",
+      "place": "Serabit el-Khadim, Sinai, 4,000 years ago",
       "tease": "Is the letter A really an ox?",
-      "card": "Our letter A began as a picture. Workers in the Sinai Peninsula, around 1800 BC, made the first alphabetic writing, borrowing ideas from Egyptian hieroglyphs. Their sign for the sound at the start of the word for ox is believed to come from an ox's head. Turned and tidied over centuries, it became Greek alpha and then our A.",
+      "card": "Our letter A began as a picture. Around 4,000 years ago, in the mines of the Sinai Peninsula, someone scratched the first alphabet, using signs related to Egyptian hieroglyphs. The hieroglyph for an ox, called aleph, helped give shape to the letter A. Phoenician versions of the alphabet were passed on by the Greeks and the Romans.",
       "keyPoints": [
-        "The first alphabet was made by workers in Sinai around 1800 BC",
-        "The letter A is believed to come from an ox head"
+        "The first alphabet was scratched in a Sinai mine about 4,000 years ago",
+        "The ox sign, aleph, helped shape the letter A"
       ],
       "doors": [
         {
@@ -233,24 +257,220 @@
       ],
       "claims": [
         {
-          "text": "The first alphabetic writing was developed by workers in the Sinai Peninsula around 1800 BC.",
-          "source": "https://en.wikipedia.org/wiki/History_of_writing",
+          "text": "Around 4,000 years ago, on an expedition in Sinai, some person or group took a revolutionary step.",
+          "source": "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
           "checked": true,
-          "quote": "The first alphabetic writing was developed by workers in the Sinai Peninsula to write West Semitic languages c. 1800 BC",
+          "quote": "And it was on one of these expeditions, around 4,000 years ago, that some mysterious person or group took a bold step that, in retrospect, was truly revolutionary.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Aleph, the ancestor of A, is believed to derive from an Egyptian hieroglyph of an ox's head.",
-          "source": "https://en.wikipedia.org/wiki/Aleph",
+          "text": "On the wall of a mine in Sinai is the very first attempt at an alphabet.",
+          "source": "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
           "checked": true,
-          "quote": "These letters are believed to have derived from an Egyptian hieroglyph depicting the head of an ox",
+          "quote": "Scratched on the wall of a mine is the very first attempt at something we use every day: the alphabet.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The Phoenician letter gave rise to Greek alpha and hence Latin A.",
-          "source": "https://en.wikipedia.org/wiki/Aleph",
+          "text": "Some of the Sinai signs were clearly related to hieroglyphs but simpler.",
+          "source": "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
           "checked": true,
-          "quote": "The Phoenician variant gave rise to the Greek alpha",
+          "quote": "Some signs were clearly related to hieroglyphs, yet they were simpler than the beautiful pictorial Egyptian script on the temple walls.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The hieroglyph for an ox, aleph, helped give shape to the letter A.",
+          "source": "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
+          "checked": true,
+          "quote": "Thus, the hieroglyph for an ox, aleph, helped give a shape to the letter “a,”",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Phoenician variations of the alphabet survive today in the letters passed on by the Greeks and Romans.",
+          "source": "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
+          "checked": true,
+          "quote": "survive until today in the form of the letters used and passed on by the Greeks and the Romans.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-complaint",
+      "word": "Why",
+      "title": "A complaint in clay",
+      "place": "Ur, Mesopotamia, about 1750 BC",
+      "tease": "Did someone write a bad review in clay?",
+      "card": "A clay tablet from Ur, labelled about 1750 BC, holds an angry letter from a man named Nanni to a copper merchant, Ea-naṣir. It is sometimes called the first Yelp review. Nanni was one of the investors in the merchant's trading trips, so writing was also how people argued over business and money.",
+      "keyPoints": [
+        "A clay letter from Ur complains to a copper merchant",
+        "Writing was used for business disputes too"
+      ],
+      "doors": [
+        {
+          "to": "writing-tokens",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-sequoyah",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A letter written by Nanni to the merchant Ea-naṣir is on display in the British Museum and is sometimes called the first Yelp review.",
+          "source": "https://www.penn.museum/blog/the-man-behind-the-meme/",
+          "checked": true,
+          "quote": "That letter, sometimes called the first Yelp review, was written by a man named Nanni and is on display in the British Museum.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The British Museum labels the letter 'About 1750 BC', though it may be a bit earlier.",
+          "source": "https://www.penn.museum/blog/the-man-behind-the-meme/",
+          "checked": true,
+          "quote": "The famous complaint letter on display in the British Museum is labeled “About 1750 BC,” but it’s probably a bit earlier than that.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Ea-naṣir's business was importing copper from Dilmun (modern Bahrain) and selling it in Mesopotamia.",
+          "source": "https://www.penn.museum/blog/the-man-behind-the-meme/",
+          "checked": true,
+          "quote": "His business was to import copper from Dilmun (modern Bahrain) and sell it in Mesopotamia.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Nanni was among the investors in Ea-naṣir's trading missions.",
+          "source": "https://www.penn.museum/blog/the-man-behind-the-meme/",
+          "checked": true,
+          "quote": "one of the investors is Nanni, the writer of the infamous complaint letter.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-sequoyah",
+      "word": "people",
+      "title": "One man's alphabet",
+      "place": "Southeastern United States, about 1821",
+      "tease": "Can one person invent a writing system?",
+      "card": "Sequoyah was a Cherokee silversmith who could not read or write English. He still built a writing system for Cherokee. His first idea, one symbol for every word, was too hard to learn. He settled on 86 syllable signs, and within six months one in four Cherokee could read and write. Today it helps keep the culture alive.",
+      "keyPoints": [
+        "Sequoyah made a Cherokee writing system with 86 syllable signs",
+        "Within six months one in four Cherokee could read and write"
+      ],
+      "doors": [
+        {
+          "to": "writing-oracle",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-rosetta",
+          "type": "leap"
+        }
+      ],
+      "across": {
+        "q": "languages",
+        "to": "languages-eyak",
+        "tease": "What happens when the last speaker dies?"
+      },
+      "claims": [
+        {
+          "text": "Sequoyah was a Cherokee silversmith who spent years making marks on paper.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "The Cherokee silversmith named Sequoyah had spent years scratching strange marks on paper.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Sequoyah did not read or write English.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "Sequoyah was raised in his mother’s culture and didn’t read or write English.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Sequoyah first tried a symbol for each word, then gave it up as too hard to learn.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "began experimenting with an ideogrammic approach to written Cherokee, in which each word was a symbol, but he abandoned that as cumbersome and too difficult to learn.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He settled on 86 syllables, each shown by a symbol borrowed from Greek, Hebrew and English.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "Eventually, he hit on 86 syllables that expressed specific sounds, each syllable represented by symbols borrowed from Greek, Hebrew and English.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Within six months one in four Cherokee could read and write.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "Within six months, one in four Cherokee, or Tsalagi, could read and write.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Today, with few fluent speakers, the syllabary is a key tool in safeguarding Cherokee culture.",
+          "source": "https://www.smithsonianmag.com/innovation/man-created-written-language-cherokee-did-efficiently-elegantly-peers-thought-magic-180988850/",
+          "checked": true,
+          "quote": "the syllabary is a key tool in safeguarding Tsalagi culture.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "writing-rosetta",
+      "word": "writing",
+      "title": "Reading Ptolemy's name",
+      "place": "Paris, France, 1822",
+      "tease": "How did a king's name crack hieroglyphs?",
+      "card": "For about 1,400 years nobody could read hieroglyphs. Most scholars thought each picture held a mystical idea. Then Thomas Young noticed that a foreign name like Ptolemy, written in an oval, would need sounds. Building on that, Champollion showed in 1822 that hieroglyphs were phonetic. Pictures could spell sounds.",
+      "keyPoints": [
+        "Foreign names in ovals showed that hieroglyphs could spell sounds",
+        "Champollion announced his decipherment in 1822"
+      ],
+      "doors": [
+        {
+          "to": "writing-ox",
+          "type": "sideways"
+        },
+        {
+          "to": "writing-sequoyah",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Hieroglyphs had fallen out of use about 1,400 years before the decipherment.",
+          "source": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+          "checked": true,
+          "quote": "hieroglyphs had fallen out of use some 1,400 years prior",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Before Young's breakthrough, most scholars believed hieroglyphs were entirely ideographic.",
+          "source": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+          "checked": true,
+          "quote": "Before Young made the first breakthrough in the decipherment process, most scholars believed hieroglyphs were entirely ideographic.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Young proposed that hieroglyphs could sometimes be phonetic, since a foreign name like Ptolemy would be hard to write with ideas alone.",
+          "source": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+          "checked": true,
+          "quote": "he proposed that hieroglyphs could, in rare circumstances, be phonetic",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Hieroglyphic script mixes signs for sounds, objects and ideas.",
+          "source": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+          "checked": true,
+          "quote": "Hieroglyphic script, however, is a hybrid system, with its hundreds of characters alternatively representing sounds, objects or ideas.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Champollion's 1822 work showed hieroglyphs were phonetic and the language underneath was Egyptian.",
+          "source": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+          "checked": true,
+          "quote": "Hieroglyphs were phonetic, and the underlying language was Egyptian.",
           "checkedOn": "2026-11-17"
         }
       ]

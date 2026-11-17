@@ -12,10 +12,10 @@
       "title": "Holy days of the moon",
       "place": "Babylon, ancient Mesopotamia",
       "tease": "Did the moon's phases set the count?",
-      "card": "In Babylon, people counted days from each new moon. The 7th, 14th, 21st and 28th of the lunar month were holy days, and some were also called evil days. Officials faced bans on certain activities, and the 28th was at least a rest day. Some scholars think later seven-day weeks may have grown from this habit.",
+      "card": "In Babylon, the 7th, 14th, 21st and 28th days of the lunar month were \"evil days\". On them, fresh bread, roasted meat and fresh clothing were forbidden to the king, perhaps. Yet Babylonians had no true seven-day week. One idea is that the moon's seven-day stretches made seven feel special, but no one is sure.",
       "keyPoints": [
-        "Babylonians marked the 7th, 14th, 21st and 28th of the lunar month as special days",
-        "The seven-day week may have been inspired by Babylonian cycles"
+        "Babylonians marked the 7th, 14th, 21st and 28th days of the month as evil days",
+        "Babylon had no true seven-day week"
       ],
       "doors": [
         {
@@ -29,17 +29,24 @@
       ],
       "claims": [
         {
-          "text": "The Babylonians marked the 7th, 14th, 21st and 28th days of the lunar month as holy days, and the 28th was at least a rest day.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "The Babylonians had no seven-day week, though the 7th, 14th, 21st and 28th days of the month were evil days.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "the Babylonians celebrated the 7th, 14th, 21st and 28th of the approximately 29- or 30-day lunar month as \"holy days\"",
+          "quote": "Yet even the Babylonians did not have a seven-day week, though the seventh, fourteenth, twenty-first, and twenty-eighth days were",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The astrological week and the Jewish week may have been inspired by seven-day cycles in Babylonian practice.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "On the evil days certain fresh foods and clothing were unlawful for a ruler, perhaps the king.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "may have been inspired by seven-day cycles in the Babylonian",
+          "quote": "when fresh bread, fresh roasted meats, fresh clothing, and the like were unlawful for",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The special value of seven may have been heightened by the seven-day periods of the moon.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "A heightening of the value may have come about through the coincidence of the seven-day periods of the moon",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -48,12 +55,12 @@
       "id": "seven-days-constantine",
       "word": "Why",
       "title": "Rest day by law",
-      "place": "Rome, 7 March 321",
+      "place": "Roman Empire, 321",
       "tease": "Did an emperor make Sunday official?",
-      "card": "On 7 March 321, the Roman emperor Constantine declared Sunday an official day of rest. Sunday was sacred to Christians as the day of the resurrection, and to the Roman sun god Sol Invictus. Markets were banned and public offices closed. By then the seven-day cycle was already in use, so he fixed a rest day within it.",
+      "card": "In 321 the Roman emperor Constantine ordered that courts stop sitting and that people in towns stop their ordinary work on \"the venerable day of the sun\", which we call Sunday. Farmers were let off, because planting and vine work sometimes could not wait for another day. A weekday had become a legal day of rest.",
       "keyPoints": [
-        "Constantine made Sunday an official day of rest in 321",
-        "Markets closed and public offices shut on that day"
+        "Constantine ordered a day of rest in towns in 321",
+        "Farmers were allowed to keep working"
       ],
       "doors": [
         {
@@ -67,17 +74,62 @@
       ],
       "claims": [
         {
-          "text": "In 321 Constantine declared Sunday an official day of rest, when markets were banned and public offices closed.",
-          "source": "https://en.wikipedia.org/wiki/Constantine_the_Great_and_Christianity",
+          "text": "In 321 Constantine forbade courts and all secular labor in towns on the day of the sun.",
+          "source": "https://ccel.org/ccel/schaff/hcc3.iii.vi.v.html",
           "checked": true,
-          "quote": "Sunday, which was sacred to Christians as the day of Christ's resurrection and to the Roman Sun God Sol Invictus, was declared an official day of rest.",
+          "quote": "Constantine in 321 forbade the sitting of courts and all secular labor in towns on “the venerable day of the sun,”",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The seven-day planetary week was already in increasing use in Rome after 45 BC.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "He allowed farming and vineyard work in the country because it often could not wait for another day.",
+          "source": "https://ccel.org/ccel/schaff/hcc3.iii.vi.v.html",
           "checked": true,
-          "quote": "the seven-day astrological or planetary week came into increasing use",
+          "quote": "But he distinctly permitted the culture of farms and vineyards in the country, because frequently this could be attended to on no other day so well",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "seven-days-sabbath",
+      "word": "Why",
+      "title": "The Hebrew Sabbath week",
+      "place": "Ancient Israel",
+      "tease": "Did one people keep the first true week?",
+      "card": "One old encyclopedia says that in the ancient world a true week, with each of seven days in a fixed place, was found only among the Hebrews. Their week was built around the Sabbath. Other peoples held festivals lasting seven days, but those were not a weekly beat that kept repeating. So where did the Hebrew week come from?",
+      "keyPoints": [
+        "The Hebrew week was based on the Sabbath",
+        "This old source says other ancient peoples had no true seven-day week"
+      ],
+      "doors": [
+        {
+          "to": "seven-days-babylon",
+          "type": "sideways"
+        },
+        {
+          "to": "seven-days-nundinum",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The Hebrew week was based on the Sabbath.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "The Hebrew week was based upon the Sabbath of Yahweh",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "This encyclopedia says a true week in antiquity was found only among the Hebrews.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "in antiquity was found only among the Hebrews",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Seven-day periods for festivals were found among many peoples, but the Hebrew week does not belong with them.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "the employment of seven-day periods was much wider, owing to the setting of special mystical value upon the number seven",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -86,12 +138,12 @@
       "id": "seven-days-planets",
       "word": "seven",
       "title": "Seven wanderers",
-      "place": "Rome, after 45 BC",
+      "place": "Roman Empire, first century BC",
       "tease": "Which seven things crossed the sky?",
-      "card": "Look up from Rome and you can find seven bright bodies that move against the stars: the Sun, the Moon, and the five planets you can see without a telescope. Romans tied the days of the week to them. Is seven everywhere partly because the ancient sky offered exactly seven wanderers to name?",
+      "card": "Astrologers counted seven \"planets\": the sun, the moon, Mars, Mercury, Jupiter, Venus and Saturn. In their scheme each day in turn was controlled by one of them. The idea came from Babylon and spread into the Roman Empire in the century before Christ. Is seven everywhere partly because the sky offered seven names?",
       "keyPoints": [
-        "The Sun, the Moon and five naked-eye planets make seven",
-        "Romans linked the week's days to these seven"
+        "Astrologers counted seven planets, including the sun and moon",
+        "Each day was ruled in turn by one of them"
       ],
       "doors": [
         {
@@ -105,10 +157,17 @@
       ],
       "claims": [
         {
-          "text": "The Roman planetary week linked the days of the week to the Sun, the Moon and the five planets visible to the naked eye.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "The astrological week rested on the idea that each day was controlled by the seven planets: sun, moon, Mars, Mercury, Jupiter, Venus, Saturn.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "It associated the days of the week with the Sun, the Moon, and the five planets visible to the naked eye.",
+          "quote": "each day in turn was controlled by the \"seven planets,\" the sun, moon, Mars, Mercury, Jupiter, Venus, Saturn.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The idea of planets ruling the days came from Babylonia and spread into the Roman Empire in the century before Christ.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "in reality it came from Babylonia, the motherland of astrology. Rising there in the century before Christ, it spread into the Roman Empire.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -117,12 +176,57 @@
       "id": "seven-days-gudea",
       "word": "seven",
       "title": "A seven-day festival",
-      "place": "Lagash, Sumer, about 2100 BC",
+      "place": "Lagash, Sumer, Gudea's reign",
       "tease": "Where else did seven keep turning up?",
-      "card": "Around 2100 BC, Gudea, priest-king of Lagash in Sumer, built a temple with seven rooms and dedicated it with a seven-day festival. Later, in the Babylonian flood story of Gilgamesh, the storm lasts seven days. Seven turns up in very old stories, but no one is sure why people favoured it.",
+      "card": "In Sumer, the ruler Gudea of Lagash built a great temple, the E-ninnu, for the god Ningirsu. A hymn says that when the god entered his new house, for seven days slave women were treated as equals of their mistresses. Festivals of seven days turn up in many old places, and no one is sure why.",
       "keyPoints": [
-        "Gudea built a seven-room temple and held a seven-day festival",
-        "In the Gilgamesh flood story the storm lasts seven days"
+        "Gudea built the E-ninnu temple",
+        "For seven days slaves were treated as equals to their masters"
+      ],
+      "doors": [
+        {
+          "to": "seven-days-planets",
+          "type": "sideways"
+        },
+        {
+          "to": "seven-days-sabbath",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Gudea built the E-ninnu temple, according to a Sumerian hymn.",
+          "source": "https://etcsl.orinst.ox.ac.uk/section2/tr217.htm",
+          "checked": true,
+          "quote": "Gudea had built the E-ninnu, made its powers perfect.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "When the god entered the temple, for seven days a slave woman was treated as equal to her mistress.",
+          "source": "https://etcsl.orinst.ox.ac.uk/section2/tr217.htm",
+          "checked": true,
+          "quote": "When his master entered the house, for seven days the slave woman was allowed to became equal to her mistress",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Festivals in Babylonia lasting seven days are one example of seven-day periods.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "the continuation of festivities in Babylonia for seven days is an instance",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "seven-days-miller",
+      "word": "seven",
+      "title": "The magical number seven",
+      "place": "Harvard University, 1956",
+      "tease": "Does the number seven haunt our minds too?",
+      "card": "In 1956 the psychologist George Miller wrote that an integer had been persecuting him: for seven years the number seven kept turning up in his data. People could tell only about seven things apart in some tests. Yet he admitted that some matches might be nothing but coincidence. His paper then turned to memory.",
+      "keyPoints": [
+        "Miller found seven turning up in tests of what people can tell apart",
+        "He suspected some of it was coincidence"
       ],
       "doors": [
         {
@@ -136,35 +240,47 @@
       ],
       "claims": [
         {
-          "text": "Gudea of Lagash built a seven-room temple and dedicated it with a seven-day festival.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "Miller wrote in 1956 that for seven years the number seven had followed him around.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
           "checked": true,
-          "quote": "built a seven-room temple, which he dedicated with a seven-day festival",
+          "quote": "My problem is that I have been persecuted by an integer. For seven years this number has followed me around,",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "In the Gilgamesh flood story the storm lasts seven days.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "Miller suspected that one link around seven might be only a coincidence.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
           "checked": true,
-          "quote": "the storm lasts seven days",
+          "quote": "there seems to be a reasonable suspicion that it is nothing more than a coincidence",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "His paper then discusses memory.",
+          "source": "https://psychclassics.yorku.ca/Miller/",
+          "checked": true,
+          "quote": "I have quite a bit to say because this device introduces memory as the handmaiden",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "forget",
+        "to": "forget-ebbinghaus",
+        "tease": "How fast does a new memory fade?"
+      }
     },
     {
       "id": "seven-days-romandays",
       "word": "days",
       "title": "Day of the Sun",
-      "place": "Pompeii, 6 February 60 AD",
+      "place": "Roman world, first century BC onward",
       "tease": "Who scribbled the first named weekday?",
-      "card": "A scribble on a wall in Pompeii gives the oldest known date that also names a weekday: 6 February 60 AD, a day of the Sun. The days had been named for the seven classical planets, which count the Sun and Moon. The wall shows Romans were using planet-named days in everyday life.",
+      "card": "The Romans named the days after the Sun, the Moon and five planets, which were also the names of their gods. These names came into common use in the first century before Christ. The planets were also linked, one after another, with certain hours of the day. Sunday was the day of the Sun.",
       "keyPoints": [
-        "A Pompeii graffito gives the earliest known date with a weekday",
-        "Days were named for the Sun, Moon and five planets"
+        "Days were named for the Sun, Moon and five planets",
+        "Planets were also linked to hours of the day"
       ],
       "doors": [
         {
-          "to": "seven-days-norse",
+          "to": "seven-days-numbers",
           "type": "sideways"
         },
         {
@@ -174,17 +290,24 @@
       ],
       "claims": [
         {
-          "text": "The first identifiable date given with its day of the week is 6 February 60 AD, called day of the Sun in a Pompeiian graffito.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "The Romans named the days after the Sun, the Moon and five planets, which were also the names of their gods.",
+          "source": "https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays",
           "checked": true,
-          "quote": "the first identifiable date cited complete with day of the week is 6 February 60 AD",
+          "quote": "The Romans named the days of the week after the Sun and the Moon and five planets, which were also the names of their gods.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The days were named after the classical planets: Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn.",
-          "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+          "text": "The planet names for days came into common use in the first pre-Christian century.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "The days were named after the classical planets of Hellenistic astrology",
+          "quote": "The names given to the days from the planets, which came into common use in the first pre-Christian century",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The planets were also connected with certain hours of the day in turn.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "The planets were also connected with certain hours of the day in turn.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -193,12 +316,12 @@
       "id": "seven-days-norse",
       "word": "days",
       "title": "Gods in our weekdays",
-      "place": "Anglo-Saxon England, 600s",
+      "place": "Viking Age Scandinavia",
       "tease": "Who are Tuesday and Friday named for?",
-      "card": "Germanic peoples took the Roman planet-gods and swapped in their own. Tuesday is Tiw's day, for a one-handed god of single combat. Wednesday is Woden's day. Thursday is Thunor's day, the thunder god we call Thor. Friday is the day of the goddess Frig. English speakers still say these names.",
+      "card": "The Romans named days for gods. In the north, four of those gods were swapped for local ones: Mars became Tyr (Tuesday), Mercury became Odin (Wednesday), Jupiter became Thor (Thursday) and Venus became Frigg (Friday). Even so, the museum notes that the northern day names were inspired by Latin, imported from the south.",
       "keyPoints": [
-        "Tuesday, Wednesday, Thursday and Friday honour Germanic gods",
-        "Each replaced a Roman god, such as Mars or Jupiter"
+        "Tuesday to Friday honour Tyr, Odin, Thor and Frigg",
+        "The northern names were inspired by the Roman ones"
       ],
       "doors": [
         {
@@ -212,31 +335,74 @@
       ],
       "claims": [
         {
-          "text": "Germanic peoples adapted the Roman system by substituting their own gods, a process called interpretatio germanica.",
-          "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+          "text": "Roman gods were replaced by northern ones: Mars became Tyr, Mercury Odin, Jupiter Thor and Venus Frigg.",
+          "source": "https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays",
           "checked": true,
-          "quote": "substituting the Germanic deities for the Roman ones",
+          "quote": "Mars became Tyr (Tuesday), Mercury became Odin (Wednesday), Jupiter became Thor (Thursday) and Venus became Frigg (Friday).",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Tuesday is Tiw's day; Tiw was a one-handed god of single combat.",
-          "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+          "text": "Thor resembles Jupiter because both deal with lightning and thunder.",
+          "source": "https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays",
           "checked": true,
-          "quote": "Tiw (Norse Týr) was a one-handed god associated with single combat",
+          "quote": "Thor is reminiscent of Jupiter, as they both deal with lightning and thunder.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Thursday means Thunor's day, for the thunder god known as Thor.",
-          "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+          "text": "The Nordic weekday names were inspired by the Latin tradition and imported from the south.",
+          "source": "https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays",
           "checked": true,
-          "quote": "meaning 'Þunor's day'",
+          "quote": "the Nordic names for the weekdays are actually inspired from the Latin tradition - and thus imported from the south",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "languages",
+        "to": "languages-steppe",
+        "tease": "Where did the parent of so many languages live?"
+      }
+    },
+    {
+      "id": "seven-days-numbers",
+      "word": "days",
+      "title": "Numbers, not gods",
+      "place": "Early Christian world, AD 100s",
+      "tease": "Why did early Christians number their days?",
+      "card": "The planet names for days were avoided by early Christians. In general they named the days by numbers instead. Planet-based names did not become common among Christians until after the middle of the third century, and then for two centuries only in the West and in Egypt. In ordinary life, though, even Christians used the planet names.",
+      "keyPoints": [
+        "Early Christians mostly numbered the days",
+        "Planet names spread among Christians after the mid-200s"
+      ],
+      "doors": [
+        {
+          "to": "seven-days-norse",
+          "type": "sideways"
+        },
+        {
+          "to": "seven-days-constantine",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Christians avoided the planet names for days and in general designated days by numbers.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "but in general they designated the days by numbers",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Friday means the day of the Anglo-Saxon goddess Frig.",
-          "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+          "text": "The ordinary planet-based names became common among Christians only after the middle of the third century.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "meaning the day of the Anglo-Saxon goddess Frīg",
+          "quote": "Not till after the middle of the third century did the ordinary designation become common among Christians",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In ordinary life even Christians used the names derived from the planets.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "In ordinary life, however, even Christians employed the common designation derived from the names of the planets.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -245,12 +411,12 @@
       "id": "seven-days-nundinum",
       "word": "week",
       "title": "The eight-day cycle",
-      "place": "Rome, before 45 BC",
+      "place": "Rome, Republican era",
       "tease": "Did Romans count eight days?",
-      "card": "Before the Julian calendar began in 45 BC, Romans traditionally used an eight-day cycle called the nundinum. The name literally means nine days, though the cycle ran eight. It shows that a week of seven days was a choice, not a law of nature.",
+      "card": "Old Roman calendars marked the days with the letters A to H, so their \"weeks\" held eight days. Every eighth day was a market day, the nundinae, when country people came to town. The name means ninth day, because Romans counted both ends. A seven-day week was a choice, not a law of nature.",
       "keyPoints": [
-        "Romans traditionally used an eight-day cycle",
-        "Its name means nine days, though the cycle ran eight"
+        "Roman weeks ran eight days, marked A to H",
+        "The market day's name means ninth day"
       ],
       "doors": [
         {
@@ -258,23 +424,30 @@
           "type": "sideways"
         },
         {
-          "to": "seven-days-gudea",
+          "to": "seven-days-miller",
           "type": "leap"
         }
       ],
       "claims": [
         {
-          "text": "The ancient Romans traditionally used the eight-day nundinum before the Julian calendar took effect in 45 BC.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "Roman calendars divided the year into weeks of eight days marked by the letters A to H.",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Nundinae.html",
           "checked": true,
-          "quote": "The ancient Romans traditionally used the eight-day nundinum.",
+          "quote": "divided into what we may call weeks, each containing eight days which are marked by the letters A, B, C, D, E, F, G, H",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The nundinal cycle is literally a nine-days cycle describing an eight-day week.",
-          "source": "https://en.wikipedia.org/wiki/Week",
+          "text": "The nundinae were market days for country people who came to Rome to sell their produce.",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Nundinae.html",
           "checked": true,
-          "quote": "literally \"nine-days\" cycle, describing an eight-day week",
+          "quote": "the nundinae were originally market-days for the country-folk, on which they came to Rome",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The name nundinae literally means the ninth day, because the Romans counted both market days.",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Nundinae.html",
+          "checked": true,
+          "quote": "The Romans in their peculiar mode of reckoning added these two nundinae to the seven ordinary days",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -285,14 +458,14 @@
       "title": "Ten days in revolution",
       "place": "Paris, 1794",
       "tease": "Could France make the week ten days?",
-      "card": "In 1793 revolutionary France adopted a calendar with ten-day weeks called décades. The tenth day, the décadi, replaced Sunday as the day of rest. Workers disliked it because they got one full day off in ten, not one in seven. Within about 12 years the calendar was gone and Sunday returned.",
+      "card": "France's revolutionary calendar had no week. Each month was cut into three stretches of ten days, and every tenth day, the décadi, was a day of rest. It was the official calendar of France from November 1793 to the end of 1805, so in 1794 Paris lived by it. Then the seven-day week came back.",
       "keyPoints": [
-        "France used ten-day weeks from 1793 to 1805",
-        "Workers disliked getting one rest day in ten"
+        "France used ten-day stretches from 1793 to 1805",
+        "Every tenth day was a day of rest"
       ],
       "doors": [
         {
-          "to": "seven-days-nundinum",
+          "to": "seven-days-fiveday",
           "type": "sideways"
         },
         {
@@ -302,24 +475,55 @@
       ],
       "claims": [
         {
-          "text": "The French Republican calendar had months of three ten-day weeks called décades, and the tenth day replaced Sunday as the day of rest.",
-          "source": "https://en.wikipedia.org/wiki/French_Republican_calendar",
+          "text": "The French Revolutionary calendar had no week; each month had three ten-day decades and every tenth day was a rest day.",
+          "source": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/french-revolutionary-calendar",
           "checked": true,
-          "quote": "each divided into three 10-day weeks called décades. The tenth day, décadi, replaced Sunday as the day of rest",
+          "quote": "There was no week; each month was divided into three decades of ten days each, with every 10th day (décadi) a day of rest.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The ten-day décade was unpopular with laborers, who got one full day of rest out of ten instead of one in seven.",
-          "source": "https://en.wikipedia.org/wiki/French_Republican_calendar",
+          "text": "It was the official calendar of France from 24 November 1793 to 31 December 1805.",
+          "source": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/french-revolutionary-calendar",
           "checked": true,
-          "quote": "they received only one full day of rest out of ten, instead of one in seven",
+          "quote": "French Revolutionary calendar, the official calendar of France, Nov. 24, 1793–Dec. 31, 1805.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "seven-days-fiveday",
+      "word": "week",
+      "title": "A five-day week",
+      "place": "Cappadocia, ancient Anatolia",
+      "tease": "Did anyone count five days instead?",
+      "card": "On clay tablets from Cappadocia, a week of five days appears. Elsewhere the month was cut up differently. The Greeks and Egyptians divided it into three parts, and people in India into two. Ancient peoples sliced up time in many ways, and the seven-day week was only one of them.",
+      "keyPoints": [
+        "Cappadocian tablets show a five-day week",
+        "Greeks and Egyptians split the month into three parts"
+      ],
+      "doors": [
+        {
+          "to": "seven-days-nundinum",
+          "type": "sideways"
+        },
+        {
+          "to": "seven-days-babylon",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A week of five days appears in Cappadocian tablets.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
+          "checked": true,
+          "quote": "In Cappadocian tablets appears a week of five days",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The calendar was used by the French government from late 1793 to 1805.",
-          "source": "https://en.wikipedia.org/wiki/French_Republican_calendar",
+          "text": "Greeks and Egyptians divided the month into three parts, and the Indian calendar into two.",
+          "source": "https://www.ccel.org/ccel/schaff/encyc12/htm/iii.x.lxxvi.htm",
           "checked": true,
-          "quote": "used by the French government for about 12 years from late 1793 to 1805",
+          "quote": "smaller divisions of time based on a division of the month were the Greek and Egyptian, by which the month fell into three parts, and the Indian, into two.",
           "checkedOn": "2026-11-17"
         }
       ]

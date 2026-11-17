@@ -2,7 +2,7 @@
   "_note": "Places for the dinosaurs question, written and fact-checked on 2026-11-17.",
   "id": "dinosaurs",
   "island": {
-    "text": "No one knows for sure. Scientists still argue over several rival explanations for why the great dinosaurs vanished, and even over what counts as vanishing. Here are six places to stand in. Look around, and follow whatever catches your eye.",
+    "text": "No one knows for sure. Scientists still argue over several rival explanations for why the great dinosaurs vanished, and even over what counts as vanishing. Here are nine places to stand in. Look around, and follow whatever catches your eye.",
     "place": "The Keep"
   },
   "places": [
@@ -12,10 +12,10 @@
       "title": "The asteroid strike",
       "place": "Yucatán coast, 66 million years ago",
       "tease": "Could one rock change the whole planet?",
-      "card": "About 66 million years ago, an asteroid roughly ten kilometers wide struck what is now Mexico's Yucatán Peninsula. Many scientists think it set off a long impact winter, when particles in the air blocked sunlight and plants and plankton stopped making food. Rock layers around the world hold extra iridium, an early clue to the strike.",
+      "card": "About 66 million years ago, an asteroid nearly ten kilometers across struck what is now Mexico's Yucatán Peninsula. Soot and dust thrown into the air cut the sunlight reaching the surface, which hurt plant growth and the animals that depended on plants. In 1980, Luis and Walter Alvarez linked an iridium-rich layer of clay to such an asteroid.",
       "keyPoints": [
-        "An asteroid about ten kilometers wide hit Earth 66 million years ago",
-        "Blocked sunlight may have starved plants and plankton"
+        "An asteroid nearly ten kilometers across hit Earth 66 million years ago",
+        "Less sunlight hurt plant growth, and then the animals that ate plants"
       ],
       "doors": [
         {
@@ -23,37 +23,58 @@
           "type": "sideways"
         },
         {
-          "to": "dinosaurs-feathers",
+          "to": "dinosaurs-giants",
           "type": "leap"
         }
       ],
       "claims": [
         {
-          "text": "The Chicxulub crater formed slightly over 66 million years ago when an asteroid about ten kilometers wide struck Earth.",
-          "source": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+          "text": "An asteroid nearly 10 kilometers across hit near the Yucatán Peninsula approximately 66 million years ago.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
           "checked": true,
-          "quote": "formed slightly over 66 million years ago when an asteroid, about ten kilometers (six miles) in diameter, struck Earth",
+          "quote": "Approximately 66 million years ago, an asteroid nearly 10 kilometers (6.2 miles) across hit the Earth near what is now the Yucatan Peninsula",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The Chicxulub crater lies on Mexico's Yucatán Peninsula.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "The impact site, the Chicxulub crater, is centred on the Yucatán Peninsula in Mexico.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "the discovery of the 180 km (112 mi) Chicxulub crater in the Gulf of Mexico's Yucatán Peninsula",
+          "quote": "The impact site, known as the Chicxulub crater, is centred on the Yucatán Peninsula in Mexico.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The impact is generally thought to have devastated the environment through a lingering impact winter that halted photosynthesis.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "The impact sent soot around the world.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "devastating the global environment primarily through a lingering impact winter which halted photosynthesis in plants and plankton",
+          "quote": "It sent soot travelling all around the world.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Rock layers worldwide at the boundary hold far more iridium than normal, a clue found in 1980.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "Dust in the atmosphere may have cut sunlight and reduced photosynthesis.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
           "checked": true,
-          "quote": "contain a concentration of iridium many times greater than normal",
+          "quote": "Dust particles in the atmosphere may also have cut the amount of sunlight penetrating the atmosphere, both reducing photosynthesis",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Reduced light reaching the surface affected plant growth.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "it reduced the amount of light that reached the Earth",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The reduced light had an impact on plant growth.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "So it had an impact on plant growth.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Luis and Walter Alvarez published a theory in 1980 linking an iridium-rich clay layer to an asteroid.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "published a theory that a historic layer of iridium-rich clay was caused by a large asteroid colliding with Earth",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -64,14 +85,14 @@
       "title": "Fire from the Deccan",
       "place": "Deccan Plateau, India, 66 million years ago",
       "tease": "Did volcanoes help end the dinosaurs?",
-      "card": "While the asteroid story is the famous one, some scientists point to enormous volcanic eruptions in what is now India, called the Deccan Traps. Some researchers see them as the real cause, and others as one pressure among several. No one is sure how much each event mattered, or how they combined. Look at both stories and weigh them yourself.",
+      "card": "While the asteroid story is the famous one, huge volcanic eruptions in what is now central India, called the Deccan Traps, were also changing the climate. A museum paleontologist says they spewed gases into the air for two million years, and calls the asteroid the final blow. Many unknowns remain about what exactly caused the deaths.",
       "keyPoints": [
-        "The Deccan Traps are a rival explanation for the extinction",
-        "Experts still disagree about how the causes combined"
+        "The Deccan Traps erupted for about two million years",
+        "Experts still debate how the causes combined"
       ],
       "doors": [
         {
-          "to": "dinosaurs-impact",
+          "to": "dinosaurs-crater",
           "type": "sideways"
         },
         {
@@ -81,31 +102,31 @@
       ],
       "claims": [
         {
-          "text": "The Deccan Traps volcanic eruptions have been cited as an alternate explanation for the mass extinction.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "Substantial volcanic activity in what is now central India was causing problems of its own.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "have been cited as an alternate explanation for the mass extinction",
+          "quote": "In what’s now central India, there was substantial volcanic activity",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Other proposed causes or contributing factors include the Deccan Traps and other volcanic eruptions.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "For two million years the eruptions spewed gases and had a major impact on climate.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "Other proposed causal or contributing factors to the extinction have included the Deccan Traps and other volcanic eruptions",
+          "quote": "For two million years there was a huge amount of volcanic activity going on, spewing gases into the atmosphere",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Some researchers, such as Gerta Keller, argue for the Deccan Traps as the cause.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "The museum's dinosaur researcher calls the asteroid the final blow.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "A leading proponent of the Deccan Traps causation is Gerta Keller.",
+          "quote": "The asteroid was the final, killer blow.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The Deccan Traps are an eroded volcanic formation, shown at Rajgad Fort in India.",
-          "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+          "text": "There is still discussion over what actually killed the dinosaurs.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
           "checked": true,
-          "quote": "Rajgad Fort's Citadel, an eroded hill from the Deccan Traps",
+          "quote": "There is a lot of discussion over the actual kill mechanism and how long that period lasted.",
           "checkedOn": "2026-11-17"
         },
         {
@@ -121,12 +142,12 @@
       "id": "dinosaurs-feathers",
       "word": "dinosaurs",
       "title": "Feathers before flight",
-      "place": "Liaoning, China, 124 million years ago",
+      "place": "Liaoning, China, 125 million years ago",
       "tease": "Did some dinosaurs wear feathers?",
-      "card": "In 1996 a farmer in Liaoning, China, found a small dinosaur called Sinosauropteryx. Its fossil showed filaments covering its body. Most paleontologists read them as simple feathers, and it was the first dinosaur outside the bird family found with evidence of feathers. Pigment traces suggest a banded tail and a raccoon-like mask.",
+      "card": "In 1996 farmers near Sihetun village in Liaoning, China, turned up a small dinosaur called Sinosauropteryx. Delicate, hair-like feathers up to 3 centimeters long covered most of its body. It was the first non-bird dinosaur found with feather-like structures. A 2010 study of its fossil suggests ginger feathers and a striped tail.",
       "keyPoints": [
-        "Sinosauropteryx was the first non-bird dinosaur found with feather evidence",
-        "Fossil pigment hints at a masked face and banded tail"
+        "Sinosauropteryx was the first non-bird dinosaur found with feather-like structures",
+        "Fossil pigment hints at ginger feathers and a striped tail"
       ],
       "doors": [
         {
@@ -140,38 +161,38 @@
       ],
       "claims": [
         {
-          "text": "Sinosauropteryx was the first dinosaur outside birds and their immediate relatives found with evidence of feathers.",
-          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "text": "It was the first non-avian dinosaur found with feather-like structures.",
+          "source": "https://australian.museum/learn/dinosaurs/fact-sheets/sinosauropteryx-prima/",
           "checked": true,
-          "quote": "the first dinosaur taxon outside of Avialae (birds and their immediate relatives) to be found with evidence of feathers",
+          "quote": "It was the first non-avian dinosaur found with feather-like structures",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The first fossil was uncovered in August 1996 by Li Yumin, a farmer and part-time fossil hunter in Liaoning Province.",
-          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "text": "It was discovered by farmers near Sihetun village in Liaoning Province and described in 1996.",
+          "source": "https://australian.museum/learn/dinosaurs/fact-sheets/sinosauropteryx-prima/",
           "checked": true,
-          "quote": "uncovered in August 1996 by Li Yumin",
+          "quote": "discovered by farmers near Sihetun village in Liaoning Province and described in 1996",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The fossils date to roughly 124.6 to 122 million years ago.",
-          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "text": "It lived about 125 million years ago.",
+          "source": "https://australian.museum/learn/dinosaurs/fact-sheets/sinosauropteryx-prima/",
           "checked": true,
-          "quote": "dated to 124.6–122 million years ago",
+          "quote": "a small, meat-eating dinosaur that lived about 125 million years ago",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Some researchers argued the filaments were collagen fibres, but this has not been widely accepted.",
-          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "text": "Its feathers were up to 3 cm long and covered most of its body.",
+          "source": "https://australian.museum/learn/dinosaurs/fact-sheets/sinosauropteryx-prima/",
           "checked": true,
-          "quote": "Some contention has arisen with an alternative interpretation of the filamentous impression as remains of collagen fibres, but this has not been widely accepted.",
+          "quote": "primitive feathers (up to 3 cm long, covering most of its body)",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Research on three specimens indicates a raccoon-like bandit mask and countershading.",
-          "source": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+          "text": "A 2010 Nature paper found it probably had ginger-coloured feathers and a striped tail.",
+          "source": "https://australian.museum/learn/dinosaurs/fact-sheets/sinosauropteryx-prima/",
           "checked": true,
-          "quote": "raccoon-like bandit mask and countershading patterns",
+          "quote": "Sinosauropteryx probably had ginger-coloured feathers and a striped tail",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -179,13 +200,13 @@
     {
       "id": "dinosaurs-nests",
       "word": "dinosaurs",
-      "title": "Mother on the nest",
-      "place": "Gobi Desert, 75 million years ago",
+      "title": "Parent on the nest",
+      "place": "Ukhaa Tolgod, Mongolia, Late Cretaceous",
       "tease": "Did dinosaurs sit on their eggs?",
-      "card": "In Mongolia's Gobi Desert, paleontologists found Citipati, an emu-sized dinosaur, fossilized sitting on a nest of eggs. Its arms were spread around the circle of eggs, the way some birds sit today. This posture hints that it brooded its eggs, and that its arms may have carried feathers.",
+      "card": "In Mongolia, paleontologists found an oviraptorid, a birdlike dinosaur, fossilized over a nest of eggs. Its limbs lay evenly on either side and its arms were spread around the edge of the nest. Among four-legged animals, only birds commonly sit like this to brood, so the dinosaur was probably sitting on its eggs when it died.",
       "keyPoints": [
-        "Citipati fossils were found sitting over nests of eggs",
-        "The brooding pose is seen today only in birds"
+        "An oviraptorid dinosaur was found fossilized over its nest",
+        "Only birds commonly sit this way to brood their eggs"
       ],
       "doors": [
         {
@@ -199,31 +220,31 @@
       ],
       "claims": [
         {
-          "text": "Citipati lived about 75 to 71 million years ago.",
-          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "text": "The skeleton comes from the Late Cretaceous Djadokhta Formation of Ukhaa Tolgod, Mongolia.",
+          "source": "https://archive.org/details/oviraptoridskel3265clar",
           "checked": true,
-          "quote": "approximately 75 to 71 million years ago",
+          "quote": "late Cretaceous Djadokhta Formation of Ukhaa Tolgod, Mongolia",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Citipati adults brooded circular nests of eggs by sitting over them with their arms around the edge.",
-          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "text": "The skeleton sat over the center of the nest with its arms spread around the nest's edge.",
+          "source": "https://archive.org/details/oviraptoridskel3265clar",
           "checked": true,
-          "quote": "where adults brooded them by sitting over the nest and extending their arms around its perimeter",
+          "quote": "The skeleton is positioned over the center of the nest, with its limbs arranged symmetrically on either side and its arms spread out around the nest perimeter.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "This brooding posture is seen today only in birds, linking birds and theropod dinosaurs.",
-          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "text": "Its posture is the one commonly taken only by birds among tetrapods that brood their nest.",
+          "source": "https://archive.org/details/oviraptoridskel3265clar",
           "checked": true,
-          "quote": "This brooding posture is found today only in birds and supports a behavioral link between birds and theropod dinosaurs.",
+          "quote": "Its posture is the same as that commonly taken only by birds among tetrapods that brood their nest",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The largest Citipati individuals were emu-sized.",
-          "source": "https://en.wikipedia.org/wiki/Citipati",
+          "text": "The nest and skeleton were undisturbed, so the adult is preserved in the position in which it died.",
+          "source": "https://archive.org/details/oviraptoridskel3265clar",
           "checked": true,
-          "quote": "with the largest individuals being emu-sized animals",
+          "quote": "The lack of disturbance to the nest and skeleton indicate that the specimen is preserved in the position in which the adult died.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -271,7 +292,12 @@
           "quote": "Today there are at least 11,000 bird species.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "birds",
+        "to": "birds-tern",
+        "tease": "How far can one bird fly?"
+      }
     },
     {
       "id": "dinosaurs-survivors",
@@ -286,7 +312,7 @@
       ],
       "doors": [
         {
-          "to": "dinosaurs-birds",
+          "to": "dinosaurs-mammals",
           "type": "sideways"
         },
         {
@@ -307,6 +333,195 @@
           "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
           "checked": true,
           "quote": "The answer probably lies in a combination of things",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-crater",
+      "word": "Why",
+      "title": "Drilling the crater",
+      "place": "Chicxulub crater, Gulf of Mexico, today",
+      "tease": "Can scientists drill into the impact crater?",
+      "card": "Today the Chicxulub crater lies under hundreds of feet of sediment. Scientists float a lift boat called Myrtle and the drilling ship JOIDES Resolution over it and pull up cores of rock. The cores hold molten rock, granite lifted from deep in the crust, and carbon from the firestorm. Craters like this also give clues about other planets.",
+      "keyPoints": [
+        "Drill cores from the crater hold molten rock and carbon from fires",
+        "Studying craters gives clues about other planets"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-impact",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-survivors",
+          "type": "leap"
+        }
+      ],
+      "across": {
+        "q": "alone",
+        "to": "alone-zone",
+        "tease": "Where around a star could water pool?"
+      },
+      "claims": [
+        {
+          "text": "The crater today is covered by hundreds of feet of sediment.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "The crater today is covered by hundreds of feet of sediment",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Scientists use a drilling ship, JOIDES Resolution, and a lift boat called Myrtle.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "With the JOIDES Resolution (a giant drilling ship), a lift boat called Myrtle",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The vessels drilled into the seabed sediment and through the layers thrown out by the asteroid.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "these vessels drilled into the seabed sediment and through the layers of materials ejected by the asteroid",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The cores held layers of molten rock and granite from deep in the Earth's crust.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "The scientists found layers of molten rock; granite from deep in the Earth's crust",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The cores also held layers of carbon from the firestorm after the impact.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "even layers of carbon from the firestorm",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Crater research gives clues about what happens on other planets.",
+          "source": "https://www.nsf.gov/science-matters/moment-changed-earth",
+          "checked": true,
+          "quote": "provides clues for what happens on other planets",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-giants",
+      "word": "dinosaurs",
+      "title": "The giant of Patagonia",
+      "place": "Patagonia, Argentina, 101 million years ago",
+      "tease": "How big could a dinosaur get?",
+      "card": "In 2010 a ranch worker in Patagonia, Argentina, spotted an enormous bone poking out of the ground. It belonged to Patagotitan, a plant-eating titanosaur and one of the largest land animals ever found. Digs unearthed hundreds of bones from at least six animals. Experts still debate how heavy it was, from about 42,500 to 71,400 kilograms.",
+      "keyPoints": [
+        "Patagotitan is one of the largest land animals ever found",
+        "Estimates of its weight still vary a lot"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-feathers",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-crater",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A ranch worker spotted an enormous dinosaur bone poking out of the ground in 2010 at La Flecha Ranch.",
+          "source": "https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html",
+          "checked": true,
+          "quote": "when a ranch worker spotted an enormous dinosaur bone poking out of the ground",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Digs unearthed hundreds of fossil bones from at least six dinosaurs.",
+          "source": "https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html",
+          "checked": true,
+          "quote": "they unearthed hundreds of fossil bones belonging to at least six dinosaurs",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Patagotitan is one of the largest land animals ever found.",
+          "source": "https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html",
+          "checked": true,
+          "quote": "Patagotitan is one of the largest known dinosaurs, making it also one of the largest land animals ever found.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Weight estimates still differ: the most recent range from 42,500 to 71,400 kilograms.",
+          "source": "https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html",
+          "checked": true,
+          "quote": "there is still some debate over exactly how heavy it was. The most recent estimates range from 42,500 to 71,400 kilogrammes.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It lived in the Early Cretaceous, 101 million years ago.",
+          "source": "https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html",
+          "checked": true,
+          "quote": "Early Cretaceous, 101 million years ago",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs-mammals",
+      "word": "disappear",
+      "title": "A world of small animals",
+      "place": "Earth, just after the impact",
+      "tease": "What lived in the dinosaurs' empty world?",
+      "card": "After the strike, every land animal weighing more than 25 kilograms died out, so the survivors were small. Birds were the first to grow larger, and a couple of lineages became gigantic. Rhino-sized animals only began to reappear around 15 million years after the non-bird dinosaurs disappeared. For a long while, the world held mostly small animals.",
+      "keyPoints": [
+        "All land animals over 25 kilograms died out",
+        "Rhino-sized animals took about 15 million years to return"
+      ],
+      "doors": [
+        {
+          "to": "dinosaurs-survivors",
+          "type": "sideways"
+        },
+        {
+          "to": "dinosaurs-giants",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "All land animals weighing over 25 kilograms died out.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "But all land animals weighing over 25 kilogrammes died out.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The survivors were small, and birds were the first to evolve larger sizes.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "Initially the survivors were small, with birds the first to experience evolution to larger sizes.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A couple of lineages of gigantic birds appeared.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "There were a couple of lineages of gigantic birds",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Rhino-sized animals started to reappear around 15 million years after the non-bird dinosaurs disappeared.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "It was only around 15 million years after the non-bird dinosaurs disappear",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Rhino-sized animals start to reappear at that point.",
+          "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+          "checked": true,
+          "quote": "This is when rhino-sized animals start to reappear.",
           "checkedOn": "2026-11-17"
         }
       ]

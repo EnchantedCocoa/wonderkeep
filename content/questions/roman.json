@@ -10,23 +10,36 @@
       "id": "roman-ash",
       "word": "Roman",
       "title": "Volcanic sand from Pozzuoli",
-      "place": "Pozzuoli, Bay of Naples, 25 BC",
+      "place": "Pozzuoli, Bay of Naples, 1st century BC",
       "tease": "Why did Romans ship sand across an empire?",
-      "card": "Around 25 BC the architect Vitruvius recommended mixing the strongest mortar with pozzolana, a volcanic sand from Pozzuoli, near Naples. Romans valued it so much that it was shipped across their empire for building. For years, researchers assumed this ash was the secret of Roman concrete. A 2023 study suggests another ingredient mattered just as much.",
+      "card": "In the 1st century BC the architect Vitruvius wrote about a volcanic powder from near Pozzuoli, by Naples. He and Pliny thought it made masonry stronger. Romans valued it so much that it was shipped across their empire. For years, researchers assumed this ash was the secret of Roman concrete. A 2023 study suggests another ingredient mattered just as much.",
       "keyPoints": [
-        "Vitruvius recommended volcanic sand from Pozzuoli for strong mortar",
+        "Vitruvius praised volcanic powder from near Pozzuoli for strengthening masonry",
         "Researchers long assumed the ash alone explained the durability"
       ],
       "doors": [
-        { "to": "roman-hotmix", "type": "sideways" },
-        { "to": "roman-sea", "type": "leap" }
+        {
+          "to": "roman-hotmix",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-sea",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
-          "text": "Vitruvius, writing around 25 BC, recommended pozzolana, the volcanic sand from Pozzuoli, for structural mortars.",
-          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "text": "Vitruvius and Pliny considered the volcanic powder from near Pozzuoli a prodigious material for mortar that strengthens masonry.",
+          "source": "https://www.nature.com/articles/s41598-023-30692-y",
           "checked": true,
-          "quote": "he recommended pozzolana (pulvis puteolanus in Latin), the volcanic sand from the beds of Pozzuoli",
+          "quote": "Both authors considered the pulvis puteolana a prodigious powder to be used in the manufacture of mortar-based materials, to strengthen masonry",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Vitruvius, in the 1st century BCE, was the first to mention this powder, sourced around the Bay of Naples.",
+          "source": "https://www.nature.com/articles/s41598-023-30692-y",
+          "checked": true,
+          "quote": "mentioned for the very first time (1st Century BCE) by Vitruvius as a pulvis (powder) that can be sourced between Baiae and the area around Mount Vesuvius",
           "checkedOn": "2026-11-17"
         },
         {
@@ -64,8 +77,14 @@
         "Hot mixing sets concrete faster, so building goes faster"
       ],
       "doors": [
-        { "to": "roman-ash", "type": "sideways" },
-        { "to": "roman-heal", "type": "leap" }
+        {
+          "to": "roman-formwork",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-heal",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -81,13 +100,6 @@
           "checked": true,
           "quote": "this increased temperature significantly reduces curing and setting times since all the reactions are accelerated, allowing for much faster construction",
           "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "Roman concrete was in widespread use from about 150 BC.",
-          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
-          "checked": true,
-          "quote": "Roman concrete was in widespread use from about 150 BC",
-          "checkedOn": "2026-11-17"
         }
       ]
     },
@@ -97,14 +109,20 @@
       "title": "The Pantheon's dome",
       "place": "Rome, 128 AD",
       "tease": "How does a giant concrete dome stay up?",
-      "card": "The Pantheon in Rome was dedicated in 128 AD, and its concrete dome is still the world's largest without metal reinforcing. The builders changed the mix as the walls rose. Heavy travertine went into the foundation, while the upper dome used alternating layers of light tuff and pumice. Lighter stone sits high, and heavier stone sits low.",
+      "card": "Rome's Pantheon was dedicated in 128 AD. Its concrete dome is the largest in the world with no metal reinforcing, and the building is still intact almost 1,900 years later. No steel bars hold the dome together. Engineers and chemists keep studying its concrete to learn how the Romans managed it.",
       "keyPoints": [
         "The Pantheon has the world's largest unreinforced concrete dome",
-        "Light tuff and pumice near the top, heavy travertine in the foundation"
+        "Dedicated in 128 AD and still intact"
       ],
       "doors": [
-        { "to": "roman-aqueduct", "type": "sideways" },
-        { "to": "roman-ash", "type": "leap" }
+        {
+          "to": "roman-aqueduct",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-ash",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -112,20 +130,6 @@
           "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
           "checked": true,
           "quote": "Rome’s famed Pantheon, which has the world’s largest unreinforced concrete dome and was dedicated in 128 C.E., is still intact",
-          "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "The upper dome used layers of light tuff and pumice, giving a lighter concrete.",
-          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
-          "checked": true,
-          "quote": "the aggregate of the upper dome region consists of alternating layers of light tuff and pumice, giving the concrete a density of 1,350 kilograms per cubic metre",
-          "checkedOn": "2026-11-17"
-        },
-        {
-          "text": "The foundation used travertine, a denser aggregate.",
-          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
-          "checked": true,
-          "quote": "The foundation of the structure used travertine as an aggregate, having a much higher density of 2,200 kilograms per cubic metre",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -142,8 +146,14 @@
         "Stones carry assembly marks, and the bridge has been repeatedly restored"
       ],
       "doors": [
-        { "to": "roman-pantheon", "type": "sideways" },
-        { "to": "roman-sea", "type": "leap" }
+        {
+          "to": "roman-trajan",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-sea",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -174,7 +184,12 @@
           "quote": "Since the end of the 17th century and up to the present day, the Pont du Gard has been the subject of numerous restoration campaigns",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "pyramids",
+        "to": "pyramids-gangs",
+        "tease": "Who signed the blocks?"
+      }
     },
     {
       "id": "roman-heal",
@@ -188,8 +203,14 @@
         "A hot-mixed test sample sealed in two weeks; one without quicklime did not"
       ],
       "doors": [
-        { "to": "roman-sea", "type": "sideways" },
-        { "to": "roman-hotmix", "type": "leap" }
+        {
+          "to": "roman-sea",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-hotmix",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -227,8 +248,14 @@
         "Modern concrete can rapidly deteriorate in seawater"
       ],
       "doors": [
-        { "to": "roman-heal", "type": "sideways" },
-        { "to": "roman-pantheon", "type": "leap" }
+        {
+          "to": "roman-tomb",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-pantheon",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -260,10 +287,152 @@
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The harbour at Caesarea (22-15 BC) is an example of large-scale underwater Roman concrete.",
-          "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+          "text": "Herod's builders made the harbour at Caesarea in about a decade, the largest artificial harbour built in open sea up to that point.",
+          "source": "https://web.uvic.ca/~jpoleson/ROMACONS/Caesarea2005.htm",
           "checked": true,
-          "quote": "The harbour of Caesarea is an example (22-15 BC) of the use of underwater Roman concrete technology on a large scale",
+          "quote": "local and Roman builders working for King Herod of Judaea constructed the largest artificial harbour ever built in the open sea up to that point",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-formwork",
+      "word": "Roman",
+      "title": "Wooden boxes in the sea",
+      "place": "Sebastos harbour, Caesarea, 20 BC",
+      "tease": "How do you pour concrete under the sea?",
+      "card": "Pouring concrete into open sea is hard, so Herod's builders at Caesarea used wooden boxes. Some were built from planks pounded into the sea floor, then filled. Others were large hollow boxes made on shore and towed out. Once in place, the box was filled until it sank, and concrete set inside it.",
+      "keyPoints": [
+        "Builders at Caesarea used at least three ways to hold concrete while it set in the sea",
+        "Some boxes were built on shore, towed out, and sunk"
+      ],
+      "doors": [
+        {
+          "to": "roman-ash",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-sea",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Archaeologists found at least three different methods for letting concrete set and cure in the sea at Caesarea.",
+          "source": "https://web.uvic.ca/~jpoleson/ROMACONS/Caesarea2005.htm",
+          "checked": true,
+          "quote": "Previous underwater investigations at Caesarea had revealed at least three different methods employed by ancient builders",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In one method, concrete was placed inside a wooden box to set and cure.",
+          "source": "https://web.uvic.ca/~jpoleson/ROMACONS/Caesarea2005.htm",
+          "checked": true,
+          "quote": "Once the wooden formwork was in place, concrete was placed within the box to set and then cure.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-trajan",
+      "word": "buildings",
+      "title": "Trajan's Markets",
+      "place": "Trajan's Markets, Rome, 100-110 AD",
+      "tease": "Did Vitruvius's promise about Roman walls come true?",
+      "card": "Vitruvius wrote that thick walls of brick or volcanic rock, bound with lime and volcanic fragments, would last through a long passage of time. Trajan's Markets in Rome, built between 100 and 110 AD, are one of the many Roman buildings still standing. Their mortar glue contains a crystal called strätlingite.",
+      "keyPoints": [
+        "Vitruvius said such walls would not fall into ruins over a long time",
+        "Trajan's Markets, built 100 to 110 AD, still stand"
+      ],
+      "doors": [
+        {
+          "to": "roman-pantheon",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-tomb",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Vitruvius said walls of brick or volcanic rock aggregate with lime and volcanic tephra mortar would last.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "over a long passage of time do not fall into ruins",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Trajan's Markets, built between 100 and 110 AD, are among the Roman structures standing today.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "Vitruvius’ words are proven true by the many Roman structures standing today, including Trajan’s Markets (built between 100 and 110 AD, more than a century after the tomb)",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The mortar of the Markets of Trajan includes crystals of strätlingite.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "The glue of the Markets of Trajan mortar consists of a building block called the C-A-S-H binding phase (calcium-aluminum-silicate-hydrate), along with crystals of a mineral called strätlingite.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "roman-tomb",
+      "word": "still stand",
+      "title": "A tomb that remodels itself",
+      "place": "Via Appia Antica, Rome, about 30 BC",
+      "tease": "Can rainwater slowly reshape ancient concrete?",
+      "card": "The tomb of Caecilia Metella, about 21 metres tall, was built around 30 BC on the Appian Way. Its builders used volcanic rock containing leucite crystals. Over centuries, rain and groundwater dissolved them and released potassium. In modern concrete, that would cause cracks. In the tomb, the potassium may have helped the concrete hold together.",
+      "keyPoints": [
+        "Rain and groundwater dissolved leucite crystals in the tomb's concrete over centuries",
+        "Potassium that would harm modern concrete may have helped this tomb"
+      ],
+      "doors": [
+        {
+          "to": "roman-heal",
+          "type": "sideways"
+        },
+        {
+          "to": "roman-trajan",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "The tomb was built about 30 BCE.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "Built about 30 BCE, at the transformation of the Roman Republic to the Roman Empire, led by Emperor Augustus, in 27 BCE",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The tomb is about 21 metres tall.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "in total about 70 feet (21 meters) tall",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Centuries of rain and groundwater dissolved leucite in the tomb's walls and released potassium into the mortar.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "Centuries of rainwater and groundwater percolating through the tomb’s walls dissolved the leucite and released the potassium into the mortar.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In modern concrete, a lot of potassium would form expansive gels that crack and damage the structure.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "In modern concrete, an abundance of potassium would create expansive gels that would cause microcracking and eventual deterioration of the structure.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The dissolving leucite may improve cohesion by reorganizing the boundary between aggregate and mortar.",
+          "source": "https://news.mit.edu/2021/roman-tomb-offers-insights-ancient-concrete-resilience-1008",
+          "checked": true,
+          "quote": "crystals of the mineral leucite, which is rich in potassium, in the volcanic aggregate would dissolve over time to beneficially remodel and reorganize the interface",
           "checkedOn": "2026-11-17"
         }
       ]

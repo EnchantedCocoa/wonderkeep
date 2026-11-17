@@ -238,11 +238,18 @@
           "checkedOn": "2026-11-16"
         },
         {
-          "text": "Episodes may include the sense of an intruding presence in the room and pressure on the chest.",
-          "source": "https://en.wikipedia.org/wiki/Sleep_paralysis",
+          "text": "Episodes may include a sensed presence, fear, and sounds or sights that are not there.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10487786/",
           "checked": true,
-          "quote": "Sleep paralysis may include hallucinations, such as an intruding presence or dark figure in the room.",
-          "checkedOn": "2026-11-16"
+          "quote": "One factor, labeled Intruder, consisting of sensed presence, fear, and auditory and visual hallucinations",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Episodes may include pressure on the chest, breathing difficulties and pain.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10487786/",
+          "checked": true,
+          "quote": "Another factor, Incubus, comprising pressure on the chest, breathing difficulties, and pain",
+          "checkedOn": "2026-11-17"
         },
         {
           "text": "Sleep paralysis happens when REM's muscle shutdown carries over into wakefulness.",
@@ -254,7 +261,7 @@
       ],
       "checked": true,
       "sources": [
-        "https://en.wikipedia.org/wiki/Sleep_paralysis",
+        "https://pubmed.ncbi.nlm.nih.gov/10487786/",
         "https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT",
         "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens"
       ]
@@ -267,7 +274,7 @@
       "tier": "glimpse",
       "scene": "nightmare",
       "summary": "Fuseli's 1781 painting of a demon on a sleeper's chest made the old idea of the nightmare famous.",
-      "card": "Henry Fuseli painted The Nightmare in 1781 and showed it at the Royal Academy in London the next year, where it shocked and fascinated critics. A woman lies asleep, flung back across the bed. An ape-like incubus crouches on her chest and stares straight at you, while a horse with blank eyes pushes through the curtains. The word nightmare has nothing to do with horses; it comes from the mara, a spirit said to press down on and smother sleepers. Viewers have argued over what it means ever since. In its old sense the word meant just that: a weight on the chest, together with sleep paralysis. It was soon copied, engraved and mocked across Europe.",
+      "card": "Henry Fuseli painted The Nightmare in 1781. It was first shown at the Royal Academy in London in 1782, where it shocked, titillated and frightened visitors. A woman lies stretched across a bed, her arms, neck and head hanging off the end. An apelike figure crouches on her chest, while a horse with glowing eyes peers out of the shadows. The word nightmare has nothing to do with horses. A mare, or mara, was an evil spirit that tortured sleepers, and Samuel Johnson's 1755 dictionary called it a pressure like weight upon the breast. In January 1783 Thomas Burke engraved the painting, and caricaturists copied it from the start. Researchers often cite sleep paralysis as a source of such stories of night attacks, but no one is sure what Fuseli intended.",
       "links": [
         {
           "term": "mara",
@@ -332,36 +339,81 @@
       ],
       "claims": [
         {
-          "text": "Painted 1781, shown at the Royal Academy in 1782 to shocked fascination.",
-          "source": "https://en.wikipedia.org/wiki/The_Nightmare",
-          "checked": true
-        },
-        {
-          "text": "An ape-like incubus crouches on the sleeper's chest and a blank-eyed horse emerges from the curtains.",
-          "source": "https://en.wikipedia.org/wiki/The_Nightmare",
-          "checked": true
-        },
-        {
-          "text": "Nightmare derives from mara, a spirit that tormented or suffocated sleepers.",
-          "source": "https://en.wikipedia.org/wiki/The_Nightmare",
-          "checked": true
-        },
-        {
-          "text": "The early meaning of the word nightmare included a weight on the chest together with sleep paralysis.",
-          "source": "https://en.wikipedia.org/wiki/The_Nightmare",
+          "text": "Fuseli's The Nightmare was created in 1781.",
+          "source": "https://www.britannica.com/topic/The-Nightmare",
           "checked": true,
-          "quote": "The early meaning of nightmare included the sleeper's experience of weight on the chest combined with sleep paralysis",
-          "checkedOn": "2026-11-16"
+          "quote": "oil painting that was created in 1781",
+          "checkedOn": "2026-11-17"
         },
         {
-          "text": "Copied, engraved and parodied, including Burke's 1783 engraving and Rowlandson's 1784 etching.",
-          "source": "https://en.wikipedia.org/wiki/The_Nightmare",
-          "checked": true
+          "text": "It was first displayed at the Royal Academy in London in 1782, where it shocked, titillated and frightened visitors and critics.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "The painting was first displayed at the annual Royal Academy exhibition in London in 1782, where it shocked, titillated, and frightened exhibition visitors and critics.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A woman lies across a bed with her arms, neck and head hanging off the end of the mattress.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "a woman bathed in white light stretches across a bed, her arms, neck, and head hanging off the end of the mattress",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "An apelike figure crouches on her chest while a horse with glowing eyes emerges from the shadows.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "An apelike figure crouches on her chest while a horse with glowing eyes and flared nostrils emerges from the shadowy background.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The word nightmare does not refer to horses: a mare was an evil spirit that tortured sleepers.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "in the now obsolete definition of the term, a mare is an evil spirit that tortures humans while they sleep",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Samuel Johnson's 1755 dictionary described the mara as a morbid oppression in the night, like a weight on the breast.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "A morbid oppression in the night resembling the pressure of weight upon the breast.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Thomas Burke engraved the painting in January 1783.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "In January 1783, The Nightmare was engraved by Thomas Burke and distributed by the publisher John Raphael Smith.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Caricaturists adopted its composition from the start.",
+          "source": "https://smarthistory.org/henry-fuseli-the-nightmare/",
+          "checked": true,
+          "quote": "From the start, caricaturists also adopted Fuseli’s composition",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The artist's precise intentions remain unclear.",
+          "source": "https://www.britannica.com/topic/The-Nightmare",
+          "checked": true,
+          "quote": "the precise intentions of the artist remain elusive",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Researchers often cite experiences during sleep paralysis as a source of accounts of supernatural night attacks.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/10487786/",
+          "checked": true,
+          "quote": "accompanying sleep paralysis (SP) are often cited as sources of accounts of supernatural nocturnal assaults and paranormal experiences",
+          "checkedOn": "2026-11-17"
         }
       ],
       "checked": true,
       "sources": [
-        "https://en.wikipedia.org/wiki/The_Nightmare"
+        "https://www.britannica.com/topic/The-Nightmare",
+        "https://smarthistory.org/henry-fuseli-the-nightmare/",
+        "https://pubmed.ncbi.nlm.nih.gov/10487786/"
       ]
     },
     {
@@ -372,7 +424,7 @@
       "tier": "glimpse",
       "scene": "surreal",
       "summary": "Surrealists treated dreams as raw material for art, as in Dalí's melting clocks of 1931.",
-      "card": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made. Salvador Dalí read Freud in the 1920s and began treating his own strange images as material to mine. In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore. The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York. Do the clocks mean that time stops mattering in sleep? Dalí's picture lets you decide for yourself.",
+      "card": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made. In the late 1920s Salvador Dalí read Freud, and Freud's writings on subconscious imagery helped shape his mature style. In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore. The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York. Do the clocks mock the stiffness of clock time? Dalí said in public that he did not know what his work meant, so you may decide for yourself.",
       "links": [
         {
           "term": "dream",
@@ -448,11 +500,11 @@
           "checked": true
         },
         {
-          "text": "Dalí read Freud in the 1920s, and it had a profound influence on his work.",
-          "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+          "text": "In the late 1920s Dalí discovered Freud's writings on subconscious imagery, one of two events that shaped his mature style.",
+          "source": "https://www.britannica.com/biography/Salvador-Dali",
           "checked": true,
-          "quote": "At this time, Dalí also read Freud and Lautréamont who were to have a profound influence on his work.",
-          "checkedOn": "2026-11-16"
+          "quote": "that two events brought about the development of his mature artistic style: his discovery of Sigmund Freud’s writings on the erotic significance of subconscious imagery",
+          "checkedOn": "2026-11-17"
         },
         {
           "text": "The Persistence of Memory dates from 1931 and measures about 24 x 33 cm.",
@@ -460,18 +512,32 @@
           "checked": true
         },
         {
-          "text": "The painting has been at the Museum of Modern Art in New York since 1934; one reading is that the clocks show time passing as it does in sleep.",
-          "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+          "text": "First shown in New York in 1932, the painting was donated to the Museum of Modern Art two years later and has been a centerpiece of its collection since.",
+          "source": "https://www.britannica.com/topic/The-Persistence-of-Memory",
           "checked": true,
-          "quote": "the clocks may symbolize the passing of time as one experiences in sleep",
-          "checkedOn": "2026-11-16"
+          "quote": "The buyer donated the painting to the Museum of Modern Art two years later, and it has been a centerpiece of the museum’s collection ever since.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Its melting-clock imagery mocks the rigidity of chronometric time.",
+          "source": "https://www.britannica.com/topic/The-Persistence-of-Memory",
+          "checked": true,
+          "quote": "His melting-clock imagery mocks the rigidity of chronometric time.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Dalí said in a public lecture that he did not know the meaning of his own work.",
+          "source": "https://www.britannica.com/topic/The-Persistence-of-Memory",
+          "checked": true,
+          "quote": "in public a lecture he declared that he did not know the meaning of his own work",
+          "checkedOn": "2026-11-17"
         }
       ],
       "checked": true,
       "sources": [
         "https://blog.artsper.com/en/lifestyle/the-persistence-of-memory-understanding-dalis-masterpiece",
-        "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
-        "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+        "https://www.britannica.com/biography/Salvador-Dali",
+        "https://www.britannica.com/topic/The-Persistence-of-Memory",
         "https://www.normanrea.com/blog/the-omnipotence-of-the-dream-the-surrealist-manifesto-of-1924"
       ]
     },
@@ -598,7 +664,12 @@
         "https://doi.org/10.1038/nn.2384",
         "https://doi.org/10.1126/science.8036517",
         "https://doi.org/10.1523/JNEUROSCI.19-21-09497.1999"
-      ]
+      ],
+      "across": {
+        "q": "forget",
+        "to": "forget-engram",
+        "tease": "Can a lost memory be switched back on?"
+      }
     },
     {
       "id": "loci",
@@ -1018,18 +1089,24 @@
           "checked": true
         },
         {
-          "text": "The inscribed stones date to the late fourth or early third century BCE; in the most common tale the pilgrim dreams of being healed by Asclepius.",
-          "source": "https://en.wikipedia.org/wiki/Sanctuary_of_Asclepius,_Epidaurus",
+          "text": "The Epidaurus iamata stones were inscribed at the end of the fourth century BCE.",
+          "source": "https://archimede.unistra.fr/revue-archimede/archimede-5-2018/archimede-5-2018-actualites-pelerines-a-epidaure",
           "checked": true,
-          "quote": "dating to the late fourth or early third century BCE",
-          "checkedOn": "2026-11-16",
-          "quote2": "In the most common situation the sick pilgrim goes to the Abaton and dreams to be healed by Asclepios. (Axon 2017, the source of claims 1 to 3)"
+          "quote": "inscribed in the end of the fourth century BCE",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In the most common tale the sick pilgrim goes to the abaton and dreams of being healed by Asclepius.",
+          "source": "https://edizionicafoscari.unive.it/en/edizioni/riviste/axon/2017/2/guarigioni-di-asclepio-a-epidauro/",
+          "checked": true,
+          "quote": "In the most common situation the sick pilgrim goes to the Abaton and dreams to be healed by Asclepios",
+          "checkedOn": "2026-11-17"
         }
       ],
       "checked": true,
       "sources": [
+        "https://archimede.unistra.fr/revue-archimede/archimede-5-2018/archimede-5-2018-actualites-pelerines-a-epidaure",
         "https://edizionicafoscari.unive.it/en/edizioni/riviste/axon/2017/2/guarigioni-di-asclepio-a-epidauro/",
-        "https://en.wikipedia.org/wiki/Sanctuary_of_Asclepius,_Epidaurus",
         "https://www.historyskills.com/classroom/ancient-history/asclepius/"
       ]
     }

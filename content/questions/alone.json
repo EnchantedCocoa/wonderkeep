@@ -50,14 +50,14 @@
       "title": "The edge of life",
       "place": "Inside a human cell, today",
       "tease": "Is a virus alive?",
-      "card": "A virus carries genes, but it cannot copy itself on its own. Outside a host cell it cannot naturally reproduce. So is it alive? Scientists disagree. Some call viruses a form of life, and others call them organic structures that interact with living organisms. If we cannot settle this on Earth, how would we judge a stranger from space?",
+      "card": "A virus carries genes, but it cannot copy itself on its own. Viruses are obligate intracellular parasites, which means they need a living cell to reproduce. So is a virus alive? Scientists have argued over this for years. Whether you say yes may depend on how you define life. How would we judge a stranger from space?",
       "keyPoints": [
-        "Viruses cannot naturally reproduce outside a host cell",
-        "Scientists differ on whether viruses are a form of life"
+        "Viruses are obligate intracellular parasites",
+        "The answer depends on how you define life"
       ],
       "doors": [
         {
-          "to": "alone-nasa-life",
+          "to": "alone-vents",
           "type": "sideways"
         },
         {
@@ -67,17 +67,24 @@
       ],
       "claims": [
         {
-          "text": "Viruses cannot naturally reproduce outside a host cell.",
-          "source": "https://en.wikipedia.org/wiki/Virus",
+          "text": "Viruses are obligate intracellular parasites that need a host cell.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149757/",
           "checked": true,
-          "quote": "They therefore cannot naturally reproduce outside a host cell",
+          "quote": "Viruses are obligate intracellular parasites",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Scientists disagree on whether viruses count as life.",
-          "source": "https://en.wikipedia.org/wiki/Virus",
+          "text": "Whether viruses are alive has been debated for many years, and the answer depends on how life is defined.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5406846/",
           "checked": true,
-          "quote": "Scientific opinions differ on whether viruses are a form of life or organic structures that interact with living organisms.",
+          "quote": "has caused considerable debate over many years",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The answer depends on the definition of life, which is somewhat arbitrary.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5406846/",
+          "checked": true,
+          "quote": "the answer depends entirely on the definition of life or the state of",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -88,10 +95,10 @@
       "title": "Project Ozma",
       "place": "Green Bank, West Virginia, 1960",
       "tease": "Who did Frank Drake try to call?",
-      "card": "In 1960 the astronomer Frank Drake aimed an 85-foot radio dish at two nearby Sun-like stars, Tau Ceti and Epsilon Eridani. He listened on and off for about 150 hours over four months, hoping for a message. He found nothing recognisable. One false alarm turned out to be a high-flying aircraft.",
+      "card": "In 1960 the astronomer Frank Drake pointed an 85-foot radio dish at two nearby Sun-like stars, Tau Ceti and Epsilon Eridani. From April to July he listened for six hours a day, hoping for a message. He heard only static. One early false alarm was probably a passing aircraft.",
       "keyPoints": [
         "Drake listened to Tau Ceti and Epsilon Eridani in 1960",
-        "He heard no recognisable signals"
+        "He heard only static"
       ],
       "doors": [
         {
@@ -105,31 +112,52 @@
       ],
       "claims": [
         {
-          "text": "Drake used an 85-foot radio telescope to examine Tau Ceti and Epsilon Eridani, two nearby Sun-like stars.",
-          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "text": "Drake turned the 85-foot Tatel telescope toward Tau Ceti on April 8, 1960.",
+          "source": "https://www.gb.nrao.edu/fgdocs/tatel/ozma.htm",
           "checked": true,
-          "quote": "Drake used a radio telescope with a diameter of 85 feet (26 m) to examine the stars Tau Ceti and Epsilon Eridani",
+          "quote": "turned the 85-foot Howard Tatel telescope of the observatory toward the star Tau Ceti",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The project began in 1960 at the National Radio Astronomy Observatory in Green Bank, West Virginia.",
-          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "text": "Ozma was Drake's first modern attempt to detect interstellar radio transmissions, at Green Bank, West Virginia.",
+          "source": "https://www.seti.org/project-ozma",
           "checked": true,
-          "quote": "started in 1960 by Cornell University astronomer Frank Drake, at the National Radio Astronomy Observatory, Green Bank at Green Bank, West Virginia",
+          "quote": "Frank D. Drake, then at the National Radio Astronomy Observatory (NRAO) in Green Bank, West Virginia",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "About 150 hours of observation over four months found no recognisable signals.",
-          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "text": "The two target stars were Tau Ceti and Epsilon Eridani.",
+          "source": "https://www.seti.org/project-ozma",
           "checked": true,
-          "quote": "Some 150 hours of intermittent observation during a four-month period detected no recognizable signals.",
+          "quote": "Tau Ceti in the Constellation Cetus (the Whale) and Epsilon Eridani in the Constellation Eridanus (the River)",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "A false signal on April 8, 1960 came from a high-flying aircraft.",
-          "source": "https://en.wikipedia.org/wiki/Project_Ozma",
+          "text": "Both stars are about as bright as the Sun.",
+          "source": "https://www.seti.org/project-ozma",
           "checked": true,
-          "quote": "it was determined to have originated from a high-flying aircraft",
+          "quote": "Both stars are about the same brightness as the Sun",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The receiver was tuned for six hours a day from April to July 1960.",
+          "source": "https://www.seti.org/project-ozma",
+          "checked": true,
+          "quote": "From April to July 1960, for six hours a day, the receiver on the 85-foot antenna was tuned",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Apart from an early false alarm, probably aircraft radar, the team heard only static.",
+          "source": "https://www.seti.org/project-ozma",
+          "checked": true,
+          "quote": "With the exception of an early false alarm probably caused by aircraft radar, the only sound that came from the loudspeaker was static",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Drake's team watched a false signal grow and fade as if from a passing airplane.",
+          "source": "https://www.gb.nrao.edu/fgdocs/tatel/ozma.htm",
+          "checked": true,
+          "quote": "we saw them grow and fade as though they were being transmitted from a high-flying passing airplane",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -140,14 +168,14 @@
       "title": "The Wow! signal",
       "place": "Delaware, Ohio, 1977",
       "tease": "What did Big Ear hear for 72 seconds?",
-      "card": "On 15 August 1977, Ohio State's Big Ear radio telescope caught a strong, narrow radio signal. Days later astronomer Jerry Ehman spotted it in the printout and wrote \"Wow!\" beside it. It lasted 72 seconds. It has never been heard again, and no one has confirmed what made it.",
+      "card": "On 15 August 1977, Ohio State's Big Ear radio telescope caught a strong, narrow radio signal. A few days later astronomer Jerry Ehman spotted it on a printout and wrote \"Wow!\" beside it. It lasted 72 seconds. It has never been heard again, and no one has confirmed what made it.",
       "keyPoints": [
         "Big Ear detected a strong radio signal on 15 August 1977",
         "It has never recurred and no explanation is confirmed"
       ],
       "doors": [
         {
-          "to": "alone-ozma",
+          "to": "alone-record",
           "type": "sideways"
         },
         {
@@ -157,31 +185,38 @@
       ],
       "claims": [
         {
-          "text": "Ohio State's Big Ear telescope detected the signal on August 15, 1977.",
-          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "text": "Ohio State's Big Ear telescope detected a narrowband signal on August 15, 1977.",
+          "source": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-15-1977-the-wow-signal-arrives/",
           "checked": true,
-          "quote": "detected on August 15, 1977, by Ohio State University's Big Ear radio telescope",
+          "quote": "On Aug. 15, 1977, a narrowband radio signal was detected by the Big Ear Radio Telescope at Ohio State.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Ehman wrote \"Wow!\" beside the reading, which gave the signal its name.",
-          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "text": "Ehman's note in the margin of a printout gave the signal its name.",
+          "source": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-15-1977-the-wow-signal-arrives/",
           "checked": true,
-          "quote": "wrote the comment \"Wow!\" beside it, leading to the event's widely used name",
+          "quote": "note in the margins of a data printout gave the Wow! Signal its name",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The signal lasted the full 72-second observing window.",
-          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "text": "The signal was powerful and lasted 72 seconds.",
+          "source": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-15-1977-the-wow-signal-arrives/",
           "checked": true,
-          "quote": "The entire signal sequence lasted for the full 72-second window",
+          "quote": "The signal was powerful, lasted for 72 seconds",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The signal has never recurred and no explanation has been confirmed.",
-          "source": "https://en.wikipedia.org/wiki/Wow!_signal",
+          "text": "The signal has never been observed again.",
+          "source": "https://www.history.com/this-day-in-history/august-15/wow-signal-detected",
           "checked": true,
-          "quote": "the signal has never recurred, and no explanation, terrestrial or otherwise, has been confirmed",
+          "quote": "signal has never been observed again",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "No definitive explanation has been established.",
+          "source": "https://www.history.com/this-day-in-history/august-15/wow-signal-detected",
+          "checked": true,
+          "quote": "No definitive explanation has been established.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -192,9 +227,9 @@
       "title": "The sea under Europa",
       "place": "Jupiter's moon Europa, today",
       "tease": "Could an ocean hide beneath the ice?",
-      "card": "Jupiter's moon Europa has a young, smooth, icy surface. One idea is that it sits on top of a water ocean. A leading model says heat from tidal flexing keeps that water liquid. Sea salt from below may even coat some surface features. Europa could conceivably harbor life, though no one knows.",
+      "card": "Jupiter's moon Europa is covered in ice. Scientists think an ocean of liquid water hides beneath it, and one idea is that Jupiter's tug flexes the moon and heats the water. Dark material on the surface may be sea salt from below. Whether anything lives down there is the hardest question.",
       "keyPoints": [
-        "Europa's surface may cover a subsurface ocean",
+        "Europa's icy surface likely covers an ocean",
         "Tidal flexing may keep the water liquid"
       ],
       "doors": [
@@ -209,24 +244,31 @@
       ],
       "claims": [
         {
-          "text": "Europa's smooth, young surface is explained by an ocean beneath it that could conceivably harbor life.",
-          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "text": "Decades of evidence suggest a liquid-water ocean beneath Europa's ice.",
+          "source": "https://science.nasa.gov/blogs/europa-clipper/2024/10/14/nasas-europa-clipper-mission-investigating-an-ocean-world-2/",
           "checked": true,
-          "quote": "The apparent youth and smoothness of the surface is due to a water ocean beneath the surface, which could conceivably harbor extraterrestrial life.",
+          "quote": "decades of evidence strongly suggests that an ocean of liquid water is hidden beneath",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The predominant model says tidal flexing heat keeps the ocean liquid.",
-          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "text": "Tidal flexing is likely creating enough heat to keep the ocean liquid.",
+          "source": "https://science.nasa.gov/blogs/europa-clipper/2024/10/14/nasas-europa-clipper-mission-investigating-an-ocean-world-2/",
           "checked": true,
-          "quote": "The predominant model suggests that heat from tidal flexing causes the ocean to remain liquid",
+          "quote": "the tidal flexing is likely creating enough heat inside Europa to maintain the liquid ocean beneath the surface",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Sea salt from the subsurface ocean may coat some features on Europa.",
-          "source": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "text": "Dark material on Europa is likely sea salt from a subsurface ocean.",
+          "source": "https://www.nasa.gov/press-release/nasa-research-reveals-europas-mystery-dark-material-could-be-sea-salt",
           "checked": true,
-          "quote": "Sea salt from a subsurface ocean may be coating some geological features on Europa",
+          "quote": "is likely sea salt from a subsurface ocean, discolored by exposure to radiation",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Whether Europa has life is the most important and hardest question.",
+          "source": "https://www.nasa.gov/press-release/nasa-research-reveals-europas-mystery-dark-material-could-be-sea-salt",
+          "checked": true,
+          "quote": "the most important and most difficult to answer being is there life?",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -244,7 +286,7 @@
       ],
       "doors": [
         {
-          "to": "alone-europa",
+          "to": "alone-bennu",
           "type": "sideways"
         },
         {
@@ -279,6 +321,158 @@
           "source": "https://science.nasa.gov/exoplanets/habitable-zone/",
           "checked": true,
           "quote": "Life on other planets might be like nothing on Earth",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-vents",
+      "word": "we",
+      "title": "Life in the dark",
+      "place": "Deep seafloor vent, since 1977",
+      "tease": "Can life live without any sunlight?",
+      "card": "In 1977 divers in a deep-sea craft first saw a vent on the ocean floor. Around it was a thriving community with no sunlight at all. Bacteria there make food from chemical energy instead. If life can run on chemistry in the dark, what else might count as living?",
+      "keyPoints": [
+        "Vent communities were first seen in 1977",
+        "Bacteria there make food from chemicals, not sunlight"
+      ],
+      "doors": [
+        {
+          "to": "alone-nasa-life",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-europa",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "People first observed a deep-ocean vent in 1977 and found a thriving community living without sunlight.",
+          "source": "https://oceanexplorer.noaa.gov/ocean-fact/photochemo",
+          "checked": true,
+          "quote": "when humans first observed a vent on the deep-ocean floor in 1977 and found a thriving community where there was no sunlight",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Where there is no sunlight, organisms rely on chemosynthesis, which runs on chemical energy.",
+          "source": "https://oceanexplorer.noaa.gov/ocean-fact/photochemo",
+          "checked": true,
+          "quote": "organisms instead rely on primary production through a process called chemosynthesis, which runs on chemical energy",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Most life on Earth depends on a food chain built on the Sun.",
+          "source": "https://oceanexplorer.noaa.gov/ocean-fact/photochemo",
+          "checked": true,
+          "quote": "The majority of life on Earth is based on a food chain which revolves around the Sun",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "alone-record",
+      "word": "alone",
+      "title": "Voyager's golden record",
+      "place": "Voyager spacecraft, launched 1977",
+      "tease": "What would you say to a stranger?",
+      "card": "In 1977 NASA bolted a phonograph record to each Voyager spacecraft, just in case someone is out there. A committee led by Carl Sagan chose pictures, sounds, music and spoken greetings in fifty-five languages. The record will only be played if a spacefaring civilization finds it.",
+      "keyPoints": [
+        "The record holds greetings in fifty-five languages",
+        "It will be played only if someone finds it"
+      ],
+      "doors": [
+        {
+          "to": "alone-ozma",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-bennu",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "NASA approved a phonograph record on each of two spacecraft, on the chance that someone is out there.",
+          "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+          "checked": true,
+          "quote": "On the chance that someone is out there, NASA has approved the placement of a phonograph record on each of two planetary spacecraft",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A committee chaired by Carl Sagan chose the contents.",
+          "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+          "checked": true,
+          "quote": "selected for NASA by a committee chaired by Carl Sagan of Cornell University",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The record includes spoken greetings in fifty-five languages.",
+          "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+          "checked": true,
+          "quote": "spoken greetings from Earth-people in fifty-five languages",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The record will be played only if advanced spacefaring civilizations find it.",
+          "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+          "checked": true,
+          "quote": "The spacecraft will be encountered and the record played only if there are advanced spacefaring civilizations in interstellar space.",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "languages",
+        "to": "languages-first",
+        "tease": "Did all the world's languages start as one?"
+      }
+    },
+    {
+      "id": "alone-bennu",
+      "word": "universe",
+      "title": "Rocks from Bennu",
+      "place": "Asteroid Bennu, sampled 2020",
+      "tease": "Did space rocks carry life's ingredients here?",
+      "card": "NASA's OSIRIS-REx spacecraft scooped dust from the asteroid Bennu in 2020 and brought it home in September 2023. Inside were 14 of the 20 amino acids that make up the proteins of life. Does that mean life began in space? No one knows, but scientists are asking.",
+      "keyPoints": [
+        "Bennu's samples held 14 of life's 20 amino acids",
+        "Scientists ask if life's ingredients came from space"
+      ],
+      "doors": [
+        {
+          "to": "alone-europa",
+          "type": "sideways"
+        },
+        {
+          "to": "alone-ozma",
+          "type": "leap"
+        }
+      ],
+      "across": {
+        "q": "dinosaurs",
+        "to": "dinosaurs-impact",
+        "tease": "Could one rock change the whole planet?"
+      },
+      "claims": [
+        {
+          "text": "OSIRIS-REx returned samples from Bennu to Earth in September 2023.",
+          "source": "https://science.nasa.gov/image-article/apod-2025-february-12-asteroid-bennu-holds-the-building-blocks-of-life/",
+          "checked": true,
+          "quote": "In September 2023, the robotic spaceship returned these samples to Earth",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The samples held 14 of the 20 amino acids used as life's building blocks.",
+          "source": "https://science.nasa.gov/image-article/apod-2025-february-12-asteroid-bennu-holds-the-building-blocks-of-life/",
+          "checked": true,
+          "quote": "the samples contained 14 out of the 20 known amino acid",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The finding revives the question of whether life could have originated in space.",
+          "source": "https://science.nasa.gov/image-article/apod-2025-february-12-asteroid-bennu-holds-the-building-blocks-of-life/",
+          "checked": true,
+          "quote": "The presence of the amino acids re-introduces a big question: Could life have originated in space?",
           "checkedOn": "2026-11-17"
         }
       ]

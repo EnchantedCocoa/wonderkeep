@@ -1,5 +1,5 @@
 {
-  "_note": "Places for the Mona Lisa question, written and fact-checked on 2026-11-17. Single source for all claims: the English Wikipedia article on the Mona Lisa, opened in full. The 'Everyone knowing the image' key point is an interpretation, not a claim.",
+  "_note": "Places for the Mona Lisa question, written and fact-checked on 2026-11-17. Sources: Britannica (Mona Lisa, 'Why Is the Mona Lisa So Famous?', aerial perspective; opened through Wayback Machine snapshots because britannica.com blocks automated fetches), the Louvre's Salle des États page, and Heidelberg University's press note (German). The last line of the moustache card ('we expect the real lady') is an interpretation, not a claim.",
   "id": "mona-lisa",
   "island": {
     "text": "No one can point to one single reason. Historians describe several things that happened to this small painting and no one is sure which mattered most. People who study it still argue about the order. Look around, and follow whatever catches your eye.",
@@ -9,17 +9,17 @@
     {
       "id": "mona-lisa-critics",
       "word": "Why",
-      "title": "Critics find a masterwork",
-      "place": "Paris, 1860s",
+      "title": "Writers invent a mystery",
+      "place": "Paris, the 1800s",
       "tease": "Does a painting need admirers before it needs a crowd?",
-      "card": "For a long time the Mona Lisa was not widely known outside the art world. Then, in the 1860s, a group of French thinkers began praising it as a masterwork of Renaissance painting. Fame can start small, with a few people who care about a picture and say so, long before a crowd arrives.",
+      "card": "Her smile was not thought mysterious until the 1800s. Then Romantic writers turned a plain Florentine housewife into a mysterious seductress. The French writer Théophile Gautier called her a strange being, and the English author Walter Pater called her a vampire. Fame can start with a few people who care about a picture, long before a crowd arrives.",
       "keyPoints": [
-        "Outside the art world, the painting was little known for a long time",
-        "In the 1860s some French thinkers began to hail it as a masterwork"
+        "Her smile was not seen as mysterious until the 19th century",
+        "Writers like Gautier and Pater turned her into a mystery"
       ],
       "doors": [
         {
-          "to": "mona-lisa-theft",
+          "to": "mona-lisa-skill",
           "type": "sideways"
         },
         {
@@ -29,17 +29,31 @@
       ],
       "claims": [
         {
-          "text": "Before the 1860s the Mona Lisa was not widely known outside the art world.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "The sitter's gaze and smile were not regarded as mysterious until the 19th century.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
           "checked": true,
-          "quote": "Although the Mona Lisa was not widely known outside the art world",
+          "quote": "the sitter’s steady gaze and restrained smile were not regarded as mysterious until the 19th century",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "In the 1860s part of the French intelligentsia began to hail it as a Renaissance masterwork.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "In the Romantic era the Florentine housewife was transformed into a mysterious seductress.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
           "checked": true,
-          "quote": "in the 1860s, a portion of the French intelligentsia began to hail it as a masterwork of Renaissance painting",
+          "quote": "the simple Florentine housewife who may have been portrayed was transformed into a mysterious seductress",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Théophile Gautier described her as a strange being.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "The French writer Théophile Gautier described her as a “strange being",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Walter Pater called her a vampire.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "The English author Walter Pater went so far as to call her a vampire",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -50,10 +64,10 @@
       "title": "The empty wall",
       "place": "The Louvre, Paris, 1911",
       "tease": "Can a crime turn a painting into a star?",
-      "card": "In 1911 the painting was still not popular among ordinary people. Then, on 21 August, it was stolen from the Louvre by a museum worker named Vincenzo Peruggia. The thief was caught, and when it returned to the Louvre in 1914, the publicity was unlike anything an art theft had produced before.",
+      "card": "On 21 August 1911 the Mona Lisa vanished from the Louvre. People flocked to stare at the empty space where it had hung, and the artist Pablo Picasso was even arrested as a suspect. Two years later the thief, Vincenzo Peruggia, a glazier who had worked at the Louvre, tried to sell it. It came back more famous than ever.",
       "keyPoints": [
-        "In 1911 the painting was not yet popular with the public",
-        "Its theft and recovery brought unprecedented publicity"
+        "The 1911 theft caused a worldwide media frenzy",
+        "Crowds came to see the empty wall"
       ],
       "doors": [
         {
@@ -67,24 +81,130 @@
       ],
       "claims": [
         {
-          "text": "In 1911 the painting was not yet popular among the general public.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "The Mona Lisa disappeared from the Louvre on 21 August 1911.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
           "checked": true,
-          "quote": "In 1911, the painting was still not popular among the lay public.",
+          "quote": "On 21 August 1911, panic broke out at the Louvre…the Mona Lisa had disappeared!",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "It was stolen from the Louvre on 21 August 1911 by Vincenzo Peruggia, a Louvre employee.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "People flocked to the Louvre to see the empty space, and Picasso was arrested as a suspect.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
           "checked": true,
-          "quote": "The real culprit was Louvre employee Vincenzo Peruggia",
+          "quote": "People flocked to the Louvre to gape at the empty space where the painting had once hung",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The theft and recovery in 1914 generated unprecedented publicity for an art theft.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Pablo Picasso was arrested as a suspect.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
           "checked": true,
-          "quote": "The theft and subsequent recovery in 1914 generated unprecedented publicity for an art theft",
+          "quote": "Pablo Picasso was even arrested as a suspect!",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The thief, Vincenzo Peruggia, a glazier who had worked at the Louvre, tried to sell it to an art dealer.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
+          "checked": true,
+          "quote": "Vincenzo Peruggia, a glazier who had worked at the Louvre, tried to sell the world’s most famous painting to an Italian art dealer",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It was found two years later.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "Two years later the painting was found in Italy",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The painting was recovered and became even more famous.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
+          "checked": true,
+          "quote": "So the Mona Lisa was recovered – and her fame was all the greater.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The theft and the media frenzy brought it worldwide attention.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "the theft of the painting in 1911 and the ensuing media frenzy brought it worldwide attention",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-skill",
+      "word": "Why",
+      "title": "A very good painting",
+      "place": "Leonardo's studio, Florence, 1503",
+      "tease": "Could the painting itself be the reason?",
+      "card": "Part of the answer is simply skill. Leonardo turned his sitter three-quarters toward us, breaking from the usual side-on pose, and shaped her face with fine shading called sfumato. Behind her lies a distant landscape. Leonardo also first named aerial perspective: far-off mountains look bluish because air scatters blue light the most.",
+      "keyPoints": [
+        "Her three-quarter pose broke from the usual profile and became the rule for portraits",
+        "Air scatters blue light most, so distant mountains look bluish"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-theft",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-glass",
+          "type": "leap"
+        }
+      ],
+      "across": {
+        "q": "sky",
+        "to": "sky-rayleigh",
+        "tease": "What did the air do to the sunlight?"
+      },
+      "claims": [
+        {
+          "text": "Leonardo began painting the Mona Lisa about 1503, while living in Florence.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "It was painted sometime between 1503 and 1519, when Leonardo was living in Florence",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The Mona Lisa is a very good painting.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "There is no doubt that the Mona Lisa is a very good painting.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The three-quarter view broke from the standard profile pose and became the convention for portraits.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "broke from the standard profile pose used in Italian art and quickly became the convention for all portraits",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The face shows Leonardo's handling of sfumato, or fine shading.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "The subject’s softly sculptural face shows Leonardo’s skillful handling of sfumato (use of fine shading)",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The woman is shown against a distant landscape.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "The painting presents a woman in half-body portrait, which has as a backdrop a distant landscape.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Leonardo first used the term aerial perspective.",
+          "source": "https://www.britannica.com/art/aerial-perspective",
+          "checked": true,
+          "quote": "Leonardo da Vinci first used the term aerial perspective in his Treatise on Painting",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Blue light is scattered most, so distant mountains look bluish.",
+          "source": "https://www.britannica.com/art/aerial-perspective",
+          "checked": true,
+          "quote": "Because light of short wavelength—blue light—is scattered most, the colours of all distant dark objects tend toward blue; for example, distant mountains have a bluish cast.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -95,10 +215,10 @@
       "title": "A note in a margin",
       "place": "Florence, October 1503",
       "tease": "How do we know who she was?",
-      "card": "A scholar at Heidelberg University found a note in the margin of an old book. Written in October 1503 by Agostino Vespucci, a contemporary of Leonardo, it says Leonardo was then painting a portrait of Lisa del Giocondo. It is a rare record from the time the painting was made.",
+      "card": "While cataloguing old books at Heidelberg University Library, Armin Schlechter found a handwritten note in a copy of Cicero printed in 1477. In October 1503 a Florentine official, Agostino Vespucci, had compared Leonardo with Apelles, the greatest painter of ancient times, and noted that he was painting a portrait of Lisa del Giocondo.",
       "keyPoints": [
         "A 1503 margin note says Leonardo was painting Lisa del Giocondo",
-        "It was found at Heidelberg University"
+        "It turned up in a book at Heidelberg University Library"
       ],
       "doors": [
         {
@@ -112,17 +232,31 @@
       ],
       "claims": [
         {
-          "text": "A marginal note dated October 1503 by Agostino Vespucci was found in a book at Heidelberg University.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Armin Schlechter found the note while cataloguing an early printed book at Heidelberg University Library.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
           "checked": true,
-          "quote": "Dated October 1503, the note was written by Leonardo's contemporary Agostino Vespucci.",
+          "quote": "Die von Dr. Armin Schlechter bei der Katalogisierung eines Heidel-berger Frühdrucks (Signatur D 7620 qt. INC) entdeckte Quelle",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The note states that Leonardo was then working on a painting of Lisa del Giocondo.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "The note is in a Cicero edition printed in 1477, written by the Florentine official Agostino Vespucci.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
           "checked": true,
-          "quote": "states that Leonardo was at that time working on a painting of Lisa del Giocondo",
+          "quote": "In einer 1477 gedruckten Cicero-Ausgabe nämlich findet sich ein Vermerk des florentinischen Kanzleibeamten Agostino Vespucci",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Vespucci compared Leonardo with Apelles, the greatest ancient painter, and noted he was working on a portrait of Lisa del Giocondo.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
+          "checked": true,
+          "quote": "der Leonardo mit Apelles, dem größten antiken Maler, vergleicht und festhält, dass jener gerade an einem Porträt der Lisa del Giocondo arbeite",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The note dates from October 1503.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
+          "checked": true,
+          "quote": "Vespuccis Marginalie vom Oktober 1503",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -133,14 +267,14 @@
       "title": "Vasari's late account",
       "place": "Florence, 1550",
       "tease": "Can we be completely sure of the sitter?",
-      "card": "The best-known story of who sat for Leonardo comes from Giorgio Vasari, who wrote that Leonardo painted Mona Lisa, the wife of Francesco del Giocondo. But Vasari published it in 1550, long after Leonardo died. Some scholars have proposed other women, so the likeness is still called uncertain.",
+      "card": "For centuries only one source named the sitter. In 1550 Giorgio Vasari, who wrote the lives of artists, said she was Lisa del Giocondo. But he wrote about 50 years after the painting was made, and he was known for his love of anecdotes. Leonardo's own drawings and notebooks never mention the Mona Lisa at all.",
       "keyPoints": [
-        "Vasari wrote in 1550 that the sitter was Francesco del Giocondo's wife",
-        "Some scholars have proposed other sitters, so the likeness is uncertain"
+        "Vasari first named Lisa del Giocondo in 1550, about 50 years later",
+        "Leonardo's notebooks never mention the painting"
       ],
       "doors": [
         {
-          "to": "mona-lisa-sitter",
+          "to": "mona-lisa-disguise",
           "type": "sideways"
         },
         {
@@ -150,31 +284,90 @@
       ],
       "claims": [
         {
-          "text": "Vasari wrote that Leonardo painted the portrait of Mona Lisa, wife of Francesco del Giocondo.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Vasari first suggested in 1550 that the sitter was Lisa del Giocondo.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
           "checked": true,
-          "quote": "Leonardo undertook to paint, for Francesco del Giocondo, the portrait of Mona Lisa, his wife.",
+          "quote": "That identity was first suggested in 1550 by artist biographer Giorgio Vasari.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Vasari's account was published in 1550, 31 years after Leonardo's death.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Vasari's Lives, first published in 1550, was the only source to name the portrait.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
           "checked": true,
-          "quote": "published in 1550, 31 years after the artist's death",
+          "quote": "der in seinen 1550 erstmals erschienenen Künstlerviten als bisher einzige Quelle dem Porträt einen Namen gibt",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "The sitter's likeness is uncertain, and other people have been proposed as the subject.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Vasari was known for his fondness for anecdotes, which raised doubts.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
           "checked": true,
-          "quote": "although her likeness is uncertain",
+          "quote": "zumal Vasari für seinen Hang zum Anekdotischen bekannt ist",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Several other people have been proposed as the subject.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Vasari linked her to the merchant's wife only about 50 years after the painting was made.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
           "checked": true,
-          "quote": "Several other people have been proposed as the subject of the painting",
+          "quote": "erst rund 50 Jahre nach Entstehen des Gemäldes",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Leonardo never mentions the Mona Lisa in his drawings and notebooks.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
+          "checked": true,
+          "quote": "Leonardo selbst wiederum erwähnt die Mona Lisa in seinen Zeichnungen und Notizbüchern mit keinem Wort.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-disguise",
+      "word": "Mona Lisa",
+      "title": "Leonardo in disguise?",
+      "place": "The Louvre, Paris, today",
+      "tease": "Could the sitter be Leonardo himself?",
+      "card": "Over the years people have named other sitters, such as Isabella d'Este of Mantua. Sigmund Freud thought the smile came from a memory of Leonardo's mother, Caterina. Others see Leonardo's own features in her face and suspect a disguised self-portrait. Recent searches for Lisa del Giocondo's remains, to test her DNA, settled nothing.",
+      "keyPoints": [
+        "Other ideas include Isabella d’Este, Leonardo’s mother and Leonardo himself",
+        "DNA searches for Lisa have been inconclusive"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-sitter",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-skill",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Other sitters have been proposed, including Isabella d'Este, Marchioness of Mantua.",
+          "source": "https://www.uni-heidelberg.de/presse/unispiegel/us08-1/id.html",
+          "checked": true,
+          "quote": "Isabella d’Este, Markgräfin von Mantua",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Freud thought the smile came from a memory of Leonardo's mother, Caterina.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "the Mona Lisa’s mysterious smile emerged from a—perhaps unconscious—memory of Caterina’s smile",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Another idea is a self-portrait, given the resemblance between the sitter's and Leonardo's features.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "A third suggestion was that the painting was, in fact, Leonardo’s self-portrait, given the resemblance between the sitter’s and the artist’s facial features.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "21st-century attempts to find Lisa del Giocondo's remains and test her DNA were inconclusive.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "checked": true,
+          "quote": "Numerous attempts in the 21st century to settle the debate by seeking Lisa del Giocondo’s remains to test her DNA and recreate an image of her face were inconclusive.",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -185,14 +378,14 @@
       "title": "Behind the glass",
       "place": "Salle des États, Louvre, 2005",
       "tease": "What does it cost a painting to be adored?",
-      "card": "Today the Mona Lisa hangs in a climate-controlled case behind bulletproof glass. About ten million people come to see it each year, and a group gets only about thirty seconds in front of it. The glass was added after a man cut the painting with a razor blade, and a rock was thrown in 1956.",
+      "card": "Since 2005 the Mona Lisa has sat alone in a glass case in the Louvre's largest room. The glass became bulletproof after several attacks in 1956, and since then it has shrugged off a thrown mug and even soup. The case also controls temperature and humidity, because her wooden panel has warped and cracked.",
       "keyPoints": [
         "Fame put the painting behind bulletproof glass",
-        "Visitors get about 30 seconds each, among about 10 million a year"
+        "The case also protects a warped, cracked wooden panel"
       ],
       "doors": [
         {
-          "to": "mona-lisa-moustache",
+          "to": "mona-lisa-voyage",
           "type": "sideways"
         },
         {
@@ -202,38 +395,52 @@
       ],
       "claims": [
         {
-          "text": "The painting is displayed in a climate-controlled enclosure behind bulletproof glass.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Since 2005 it has been shown alone in a protective glass case in the centre of the room.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
           "checked": true,
-          "quote": "displayed in a purpose-built, climate-controlled enclosure behind bulletproof glass",
+          "quote": "Since 2005, the Mona Lisa has been exhibited in a protective glass case, in solitary splendour in the centre of the room.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "About 10.2 million people view it at the Louvre each year (as of 2019).",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "It hangs in the Salle des États, the largest room in the palace.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
           "checked": true,
-          "quote": "about 10.2 million people view the painting at the Louvre each year",
+          "quote": "the Louvre chose to show Leonardo’s masterpiece in the Salle des États, the largest room in the palace",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "After the 2019 queuing system, a group has about 30 seconds to see it.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "The glass was replaced with a bulletproof case after several attacks in 1956.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
           "checked": true,
-          "quote": "a group has about 30 seconds to see the painting",
+          "quote": "The glass protecting the Mona Lisa was replaced with a bulletproof case after several attacks in 1956",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Glass was added after a man in love with the painting cut it with a razor blade and tried to steal it.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "The painting escaped harm from a thrown ceramic mug in 2009 and soup thrown by protestors.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
           "checked": true,
-          "quote": "a man who claimed to be in love with the painting had cut it with a razor blade and tried to steal it",
+          "quote": "in 2009 when a museumgoer threw a ceramic mug at it, and in the 2020s when climate protestors threw what appeared to be cake",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "In 1956 a rock was thrown at the painting at the Louvre.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "Climate protestors also threw soup at it.",
+          "source": "https://www.britannica.com/topic/Mona-Lisa-painting",
           "checked": true,
-          "quote": "threw a rock at the Mona Lisa while it was on display at the Louvre",
+          "quote": "cake in one instance and soup in another",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The poplar panel has warped and cracked, so the case controls temperature and humidity.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
+          "checked": true,
+          "quote": "the Mona Lisa has to be kept in a temperature and humidity-controlled glass case",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The panel of poplar wood has warped, causing a crack.",
+          "source": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
+          "checked": true,
+          "quote": "a panel of poplar wood which has warped over the years, causing a crack to appear",
           "checkedOn": "2026-11-17"
         }
       ]
@@ -244,10 +451,10 @@
       "title": "A moustache for Mona",
       "place": "Paris, 1919",
       "tease": "Does fame make a painting fair game for jokes?",
-      "card": "Fame also makes a painting something people play with. In 1919 the artist Marcel Duchamp took a cheap copy of the Mona Lisa and added a moustache and goatee. He called it L.H.O.O.Q. Only a picture everyone recognised could make that joke work.",
+      "card": "In 1919 the artist Marcel Duchamp drew a moustache and beard on a postcard of the Mona Lisa and added the letters L.H.O.O.Q. It caused a small scandal. Other artists, including Andy Warhol, copied the gag, until her face was one of the best known in the world. The joke works because we expect the real lady.",
       "keyPoints": [
-        "Duchamp added a moustache on a copy of the painting in 1919",
-        "Everyone knowing the image is what makes the joke work"
+        "Duchamp drew a moustache on a postcard of the painting in 1919",
+        "Endless copies and jokes made her face known worldwide"
       ],
       "doors": [
         {
@@ -259,12 +466,90 @@
           "type": "leap"
         }
       ],
+      "across": {
+        "q": "laugh",
+        "to": "laugh-expect",
+        "tease": "Is a joke a surprise that lands softly?"
+      },
       "claims": [
         {
-          "text": "In 1919 Marcel Duchamp made L.H.O.O.Q., a parody using a cheap reproduction with a moustache and goatee.",
-          "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "text": "In 1919 Marcel Duchamp defaced a postcard reproduction of the Mona Lisa.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
           "checked": true,
-          "quote": "created L.H.O.O.Q., a Mona Lisa parody made by adorning a cheap reproduction with a moustache and goatee",
+          "quote": "Marcel Duchamp’s playful defacement of a postcard reproduction in 1919",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He drew a beard and moustache and added the letters L.H.O.O.Q.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "he drew a beard and mustache on the lady’s face and added the acronym L.H.O.O.Q.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "It caused a small scandal.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "That act of irreverence caused a small scandal",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Other artists, notably Andy Warhol, followed.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "For decades after, other artists, notably Andy Warhol, followed suit.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Endless reproductions made her face one of the best known in the world.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "so that the sitter’s face became one of the most well known in the world",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "mona-lisa-voyage",
+      "word": "famous",
+      "title": "A first-class voyage",
+      "place": "Metropolitan Museum, New York, 1963",
+      "tease": "Why would a painting need a first-class cabin?",
+      "card": "In 1963 the Mona Lisa crossed the ocean to the United States in a first-class cabin on an ocean liner. During its six-week stay at the National Gallery of Art in Washington and the Metropolitan Museum in New York, about 40,000 people a day came to see it. That trip helped make it a celebrity.",
+      "keyPoints": [
+        "In 1963 it sailed to the United States in a first-class cabin",
+        "About 40,000 people a day came to see it"
+      ],
+      "doors": [
+        {
+          "to": "mona-lisa-moustache",
+          "type": "sideways"
+        },
+        {
+          "to": "mona-lisa-theft",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "In 1963 the painting travelled to the United States in a first-class cabin on an ocean liner.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "The Mona Lisa traveled to the United States in no less than a first-class cabin on an ocean liner",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "About 40,000 people a day saw it at the Met and the National Gallery of Art during its six-week stay.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "drew about 40,000 people a day to the Metropolitan Museum in New York City and the National Gallery of Art in Washington, D.C., during the portrait’s six-week stay",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The 1963 tour helped raise it to celebrity status.",
+          "source": "https://www.britannica.com/story/why-is-the-mona-lisa-so-famous",
+          "checked": true,
+          "quote": "A tour of the painting to the United States in 1963 and to Japan in 1974 elevated it to celebrity status.",
           "checkedOn": "2026-11-17"
         }
       ]

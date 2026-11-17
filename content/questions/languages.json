@@ -19,7 +19,7 @@
       ],
       "doors": [
         {
-          "to": "languages-first",
+          "to": "languages-jones",
           "type": "sideways"
         },
         {
@@ -166,16 +166,16 @@
       "id": "languages-washoe",
       "word": "speak",
       "title": "Washoe learns to sign",
-      "place": "Reno, Nevada, 1967",
+      "place": "Reno, Nevada, 1966",
       "tease": "Could a chimpanzee learn a human language?",
-      "card": "In 1967, the Gardners began teaching a young chimpanzee named Washoe American Sign Language. By her death, her vocabulary stood at 245 signs. Her adopted son Loulis picked up signs from Washoe and other chimpanzees. Some scientists argued that her sign combinations were not true sentences, so the debate is still open.",
+      "card": "In 1966, the Gardners began teaching a young chimpanzee named Washoe American Sign Language at the University of Nevada. By her death, her vocabulary stood at 245 signs. Her adopted son Loulis picked up signs from Washoe and other chimpanzees. Other scientists argued that teachers had unknowingly led the chimps' signing, so the debate is still open.",
       "keyPoints": [
-        "Washoe was taught American Sign Language from 1967",
+        "Washoe was taught American Sign Language from 1966",
         "Loulis learned signs from chimpanzees, not from humans"
       ],
       "doors": [
         {
-          "to": "languages-vervets",
+          "to": "languages-bees",
           "type": "sideways"
         },
         {
@@ -185,10 +185,10 @@
       ],
       "claims": [
         {
-          "text": "In 1967 the Gardners started a project to teach Washoe ASL at the University of Nevada, Reno.",
-          "source": "https://en.wikipedia.org/wiki/Washoe_(chimpanzee)",
+          "text": "In 1966 the Gardners began teaching chimpanzees American Sign Language at the University of Nevada.",
+          "source": "https://www.unr.edu/nevada-today/news/2007/well-known-research-chimpanzee-washoe-succumbs-to-influenza",
           "checked": true,
-          "quote": "In 1967, R. Allen Gardner and Beatrix Gardner established a project to teach Washoe ASL at the University of Nevada, Reno.",
+          "quote": "In 1966, University researchers Allen and Beatrix Gardner began a revolutionary experiment to raise chimpanzees as human children and teach them to communicate using American Sign Language.",
           "checkedOn": "2026-11-17"
         },
         {
@@ -206,13 +206,25 @@
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Herbert Terrace argued her seeming sign combinations were separate signs, not single composite meanings.",
-          "source": "https://en.wikipedia.org/wiki/Washoe_(chimpanzee)",
+          "text": "Herbert Terrace argued that teachers had unknowingly led the signing of Washoe and other apes.",
+          "source": "https://www.nybooks.com/articles/2011/11/24/can-chimps-converse-exchange/",
           "checked": true,
-          "quote": "Herbert S. Terrace contended that seeming sign combinations did not stand for a single item but rather represented three individual signs.",
+          "quote": "Their teachers had also “led” their charges in their signing, unwittingly I’m sure.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Peter Singer replied that Terrace's 1979 article took an unduly negative view of apes' spontaneous communication.",
+          "source": "https://www.nybooks.com/articles/2011/11/24/can-chimps-converse-exchange/",
+          "checked": true,
+          "quote": "It is now clear beyond any reasonable doubt that Terrace’s 1979 Science article presented an unduly negative view of the abilities of apes to communicate spontaneously.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "alone",
+        "to": "alone-ozma",
+        "tease": "Who did Frank Drake try to call?"
+      }
     },
     {
       "id": "languages-nicaragua",
@@ -265,14 +277,14 @@
       "title": "The last Eyak speaker",
       "place": "Anchorage, Alaska, 2008",
       "tease": "What happens when the last speaker dies?",
-      "card": "In January 2008, Marie Smith Jones died in Anchorage at 89. She was the last fluent speaker of Eyak, an Alaskan language. She had helped researchers create a dictionary and a grammar, so the language is recorded. Since then a student in France taught himself Eyak from archived materials, though it still has no native speakers.",
+      "card": "In January 2008, Marie Smith Jones died in Anchorage at 89. She was the last fluent speaker of Eyak, an Alaskan language. She had helped researchers create a dictionary and a grammar, so the language is recorded. Since then, a man in France who taught himself Eyak is considered fluent, though it has no native speakers.",
       "keyPoints": [
         "Eyak lost its last native speaker in 2008",
-        "Recordings and a dictionary let a new learner reach fluency"
+        "A learner who taught himself in France is now considered fluent"
       ],
       "doors": [
         {
-          "to": "languages-nicaragua",
+          "to": "languages-hebrew",
           "type": "sideways"
         },
         {
@@ -296,17 +308,204 @@
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Guillaume Leduey taught himself Eyak from Alaska Native Language Center materials and is regarded as fluent.",
-          "source": "https://en.wikipedia.org/wiki/Eyak_language",
+          "text": "Guillaume Leduey began teaching himself Eyak as a teenager in France and is considered a fluent speaker.",
+          "source": "https://www.culturalsurvival.org/news/bringing-eyak-back-new-generation-daxunhyuu-learn-their-mother-tongue",
           "checked": true,
-          "quote": "he had taught himself Eyak, utilizing print and audio instructional materials he obtained from the Alaska Native Language Center.",
+          "quote": "Guillaume Leduey, a young man who began teaching himself the language as a teenager in France, is also considered a fluent speaker, translator, and instructor of Eyak.",
           "checkedOn": "2026-11-17"
         },
         {
-          "text": "Eyak is still classed as dormant because it has no native speakers.",
-          "source": "https://en.wikipedia.org/wiki/Eyak_language",
+          "text": "Eyak is classed as dormant because no one has it as a native tongue.",
+          "source": "https://www.culturalsurvival.org/news/bringing-eyak-back-new-generation-daxunhyuu-learn-their-mother-tongue",
           "checked": true,
-          "quote": "Eyak remains classified as \"dormant\" as there are no native speakers.",
+          "quote": "Today, Eyak is technically classified as a “dormant” language.",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "across": {
+        "q": "writing",
+        "to": "writing-sounds",
+        "tease": "How can a picture stand for a sound?"
+      }
+    },
+    {
+      "id": "languages-jones",
+      "word": "we",
+      "title": "A judge in Calcutta",
+      "place": "Calcutta, 1786",
+      "tease": "Why do Sanskrit and Latin sound alike?",
+      "card": "In 1786, a British judge in Calcutta named William Jones told a society of scholars that Sanskrit, Greek and Latin were too alike to be an accident. He suggested they had sprung from a common source that perhaps no longer exists. He had learned Sanskrit so he could understand Hindu law.",
+      "keyPoints": [
+        "Jones saw Sanskrit, Greek and Latin as too alike for chance",
+        "He thought they came from a source that may no longer exist"
+      ],
+      "doors": [
+        {
+          "to": "languages-steppe",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-bees",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Jones, a British judge in India, defined the Indo-European problem in 1786.",
+          "source": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/archaeology-and-language",
+          "checked": true,
+          "quote": "Sir William Jones, a British judge in India, first defined the Indo-European language problem in one famous sentence in 1786.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He gave the lecture to the Asiatic Society of Bengal three years after arriving in Calcutta.",
+          "source": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/archaeology-and-language",
+          "checked": true,
+          "quote": "Three years after his arrival in Calcutta, Jones presented a lecture to the Asiatic Society of Bengal",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Jones learned Sanskrit to understand Hindu law.",
+          "source": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/archaeology-and-language",
+          "checked": true,
+          "quote": "To understand Hindu law, Jones had to learn Sanskrit.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He said Sanskrit, Greek and Latin were too alike to be an accident.",
+          "source": "https://lrc.la.utexas.edu/books/reader/1-wm-jones",
+          "checked": true,
+          "quote": "yet bearing to both of them a stronger affinity, both in the roots of verbs and in the forms of grammar, than could possibly have been produced by accident",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He thought the three came from a common source that perhaps no longer exists.",
+          "source": "https://lrc.la.utexas.edu/books/reader/1-wm-jones",
+          "checked": true,
+          "quote": "so strong indeed, that no philologer could examine them all three, without believing them to have sprung from some common source, which, perhaps, no longer exists",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-bees",
+      "word": "speak",
+      "title": "Bees that dance directions",
+      "place": "Inside a honeybee hive, today",
+      "tease": "Can an insect give directions by dancing?",
+      "card": "Karl von Frisch showed that honeybees pass on directions by dancing. A bee that finds food far from the hive runs a straight line while wagging her body. The angle of the run points to the food relative to the sun, and the wagging tells how far. Bees seem born knowing it.",
+      "keyPoints": [
+        "A waggle dance tells hive mates which way and how far",
+        "The dance seems to be inborn, not learned"
+      ],
+      "doors": [
+        {
+          "to": "languages-vervets",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-jones",
+          "type": "leap"
+        }
+      ],
+      "across": {
+        "q": "birds",
+        "to": "birds-genes",
+        "tease": "Can a route be inherited?"
+      },
+      "claims": [
+        {
+          "text": "Karl von Frisch is known mainly for his research on the language of bees.",
+          "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+          "checked": true,
+          "quote": "Karl von Frisch is known mainly for his research on the “language” of bees.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A bee whose food is more than about 50 m away performs a waggle dance.",
+          "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+          "checked": true,
+          "quote": "If the source of honey is situated at a distance more than about 50 m from the hive, the returning bee performs a “waggle dance” instead.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The direction of the waggle run tells the direction of the food relative to the sun.",
+          "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+          "checked": true,
+          "quote": "The direction of the straight distance informs the hive bees about the direction of the honey source relative to the position of the sun",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "More intense wagging means the food is closer.",
+          "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+          "checked": true,
+          "quote": "The intensity of wagging etc informs about the distance according to the principle: the more intense, the closer.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The dance is evidently inborn rather than learned.",
+          "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+          "checked": true,
+          "quote": "This complicated mode of communication is evidently genetically programmed and not learnt.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "languages-hebrew",
+      "word": "languages",
+      "title": "Hebrew wakes up again",
+      "place": "Jerusalem, 1881",
+      "tease": "Can a language come back from the dead?",
+      "card": "Eliezer Ben Yehuda moved to Jerusalem in 1881 and spoke Hebrew at home with his family. Hebrew lacked many everyday words, so he sometimes had to point at things. He taught in Hebrew at a school from 1882. Few families joined him at first, and he had to persuade people to use words that had never existed.",
+      "keyPoints": [
+        "Ben Yehuda raised his family speaking Hebrew from 1881",
+        "Many new words had to be invented"
+      ],
+      "doors": [
+        {
+          "to": "languages-eyak",
+          "type": "sideways"
+        },
+        {
+          "to": "languages-jones",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "After moving to Jerusalem in 1881, Ben Yehuda spoke Hebrew at home with his family.",
+          "source": "https://jewishstudies.washington.edu/israel-hebrew/reviving-hebrew-persian-ancient-languages-eliezer-ben-yehuda-manekji-limji-hataria/",
+          "checked": true,
+          "quote": "After moving to Jerusalem in 1881, Ben Yehuda spoke Hebrew at home with his family.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Hebrew lacked many basic words, so he often pointed at things.",
+          "source": "https://jewishstudies.washington.edu/israel-hebrew/reviving-hebrew-persian-ancient-languages-eliezer-ben-yehuda-manekji-limji-hataria/",
+          "checked": true,
+          "quote": "He ran into difficulties, because Hebrew lacked many basic words, and he would often have to resort to pointing at things to communicate.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "At first only four other families in Jerusalem spoke Hebrew at home.",
+          "source": "https://jewishstudies.washington.edu/israel-hebrew/reviving-hebrew-persian-ancient-languages-eliezer-ben-yehuda-manekji-limji-hataria/",
+          "checked": true,
+          "quote": "At this stage, only four other families in Jerusalem had adopted Hebrew as their spoken language.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In 1882 he became the first Hebrew teacher at a Jerusalem school.",
+          "source": "https://jewishstudies.washington.edu/israel-hebrew/reviving-hebrew-persian-ancient-languages-eliezer-ben-yehuda-manekji-limji-hataria/",
+          "checked": true,
+          "quote": "In 1882, with support of Nissim Bechar, the principal of the Torah school of the Alliance Israelite Universelle in Jerusalem, Ben Yehuda became the school’s first Hebrew teacher",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "He had to convince Jews to use words that had never existed.",
+          "source": "https://jewishstudies.washington.edu/israel-hebrew/reviving-hebrew-persian-ancient-languages-eliezer-ben-yehuda-manekji-limji-hataria/",
+          "checked": true,
+          "quote": "had to convince Jews to use words that had never existed before.",
           "checkedOn": "2026-11-17"
         }
       ]

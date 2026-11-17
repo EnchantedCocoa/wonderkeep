@@ -57,7 +57,7 @@
       ],
       "doors": [
         {
-          "to": "music-dopamine",
+          "to": "music-bonding",
           "type": "sideways"
         },
         {
@@ -95,7 +95,7 @@
       ],
       "doors": [
         {
-          "to": "music-everywhere",
+          "to": "music-cockatoo",
           "type": "sideways"
         },
         {
@@ -171,7 +171,7 @@
       ],
       "doors": [
         {
-          "to": "music-wiring",
+          "to": "music-opioids",
           "type": "sideways"
         },
         {
@@ -230,6 +230,137 @@
           "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26966157%20AND%20SRC:MED&resultType=core&format=json",
           "checked": true,
           "quote": "emotional and social processing areas in the insula and medial prefrontal cortex explains individual differences in reward sensitivity to music",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-bonding",
+      "word": "Why",
+      "title": "Making music together",
+      "place": "Oxford, England, 2012",
+      "tease": "Does making music together dull pain?",
+      "card": "Why would sound move us? One idea is that music helps groups stick together. In 2012 an Oxford team measured pain tolerance, a sign of endorphin release, after people sang, danced or drummed. Tolerance rose after active music-making. Merely listening did not do it. The team says the endorphin high comes from performing music, not from the sound itself.",
+      "keyPoints": [
+        "Singing, dancing and drumming raised pain tolerance",
+        "Just listening did not"
+      ],
+      "across": {
+        "q": "laugh",
+        "to": "laugh-bond",
+        "tease": "Can a good laugh make pain easier to bear?"
+      },
+      "doors": [
+        {
+          "to": "music-dopamine",
+          "type": "sideways"
+        },
+        {
+          "to": "music-opioids",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Singing, dancing and drumming raised post-activity pain tolerance, which the authors use as a sign of endorphin release.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23089077%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "We show that singing, dancing and drumming all trigger endorphin release (indexed by an increase in post-activity pain tolerance)",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors conclude that active performance, not the music itself, produces the endorphin high.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23089077%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "it is the active performance of music that generates the endorphin high, not the music itself",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-cockatoo",
+      "word": "music",
+      "title": "Snowball the cockatoo",
+      "place": "San Diego, California, 2009",
+      "tease": "Can a bird keep the beat?",
+      "card": "Is keeping a beat only human? In 2009 researchers tested a sulphur-crested cockatoo that bobbed to music. They sped the tune up and slowed it down, and the bird adjusted its movements to stay in time. The team says this suggests keeping a beat is not uniquely human, and may build on the brain circuits for learning sounds.",
+      "keyPoints": [
+        "A cockatoo adjusted its moves to match the beat",
+        "Beat-keeping may build on circuits for learning sounds"
+      ],
+      "across": {
+        "q": "birds",
+        "to": "birds-storks",
+        "tease": "Do young birds learn the route?"
+      },
+      "doors": [
+        {
+          "to": "music-everywhere",
+          "type": "sideways"
+        },
+        {
+          "to": "music-opioids",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "When the tempo of the music was changed, the cockatoo adjusted its rhythmic movements to stay synchronized.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:19409790%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "the animal spontaneously adjusts the tempo of its rhythmic movements to stay synchronized with the beat.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors say synchronizing to a beat is not uniquely human.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:19409790%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "These findings indicate that synchronization to a musical beat is not uniquely human",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "A hypothesis holds that beat entrainment relies on the circuitry for complex vocal learning.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:19409790%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "entrainment to a musical beat relies on the neural circuitry for complex vocal learning",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "music-opioids",
+      "word": "chills",
+      "title": "A pill that mutes music",
+      "place": "McGill University, Montreal, 2017",
+      "tease": "What if you block the brain's own opioids?",
+      "card": "In 2017 McGill researchers gave volunteers naltrexone, a drug that blocks the brain's own opioid chemicals, on one day and a dummy pill on another. Neither the volunteers nor the team knew which was which. With the drug on board, emotional reactions to music were weaker. The team says music uses the same reward pathways as food.",
+      "keyPoints": [
+        "Blocking opioids weakened emotional responses to music",
+        "Music seems to use the same reward pathways as food"
+      ],
+      "doors": [
+        {
+          "to": "music-wiring",
+          "type": "sideways"
+        },
+        {
+          "to": "music-bonding",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Volunteers received naltrexone or a placebo on two days in a double-blind crossover study, and both positive and negative emotions in music were attenuated.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28176798%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "we administered NTX or placebo on two different days in a double-blind crossover study",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The authors conclude music uses the same reward pathways as food, drug and sexual pleasure.",
+          "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28176798%20AND%20SRC:MED&resultType=core&format=json",
+          "checked": true,
+          "quote": "music uses the same reward pathways as food, drug and sexual pleasure",
           "checkedOn": "2026-11-17"
         }
       ]

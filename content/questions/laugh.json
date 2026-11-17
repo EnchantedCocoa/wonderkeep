@@ -18,8 +18,14 @@
         "Hard laughing may release endorphins, which ease pain and help bonding"
       ],
       "doors": [
-        { "to": "laugh-social", "type": "sideways" },
-        { "to": "laugh-apes", "type": "leap" }
+        {
+          "to": "laugh-social",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-apes",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -42,7 +48,7 @@
       "id": "laugh-social",
       "word": "Why",
       "title": "Laughing together",
-      "place": "A caf\u00e9 table, any day",
+      "place": "A café table, any day",
       "tease": "Do we mostly laugh because something is funny?",
       "card": "Think of the last time you laughed. Was it at a joke? Probably not. A 2014 science review reports that we are about 30 times more likely to laugh when someone else is with us, and that most laughter in conversation follows ordinary remarks, not jokes. Laughter may be more about staying close than being amused.",
       "keyPoints": [
@@ -50,8 +56,14 @@
         "Most conversational laughter follows ordinary comments, not jokes"
       ],
       "doors": [
-        { "to": "laugh-bond", "type": "sideways" },
-        { "to": "laugh-expect", "type": "leap" }
+        {
+          "to": "laugh-catching",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-expect",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -75,7 +87,12 @@
           "quote": "laughter is a social emotion, occurring most often in interactions, where it is associated with bonding, agreement, affection and emotional regulation",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "music",
+        "to": "music-everywhere",
+        "tease": "Is music found in every human culture?"
+      }
     },
     {
       "id": "laugh-apes",
@@ -89,8 +106,14 @@
         "They suggest laughter's roots go back at least 10 to 16 million years"
       ],
       "doors": [
-        { "to": "laugh-rats", "type": "sideways" },
-        { "to": "laugh-bond", "type": "leap" }
+        {
+          "to": "laugh-rats",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-bond",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -104,7 +127,7 @@
           "text": "They suggest laughter's roots go back at least 10 to 16 million years.",
           "source": "https://www.sciencenews.org/article/tickling-apes-reveals-laughters-origins",
           "checked": true,
-          "quote": "Laughter\u2019s roots go back at least 10 to 16 million years, Davila Ross and her colleagues suggest online June 4 in Current Biology.",
+          "quote": "Laughter’s roots go back at least 10 to 16 million years, Davila Ross and her colleagues suggest online June 4 in Current Biology.",
           "checkedOn": "2026-11-17"
         },
         {
@@ -128,8 +151,14 @@
         "Panksepp and Burgdorf suggested the chirps may be a form of laughter"
       ],
       "doors": [
-        { "to": "laugh-apes", "type": "sideways" },
-        { "to": "laugh-benign", "type": "leap" }
+        {
+          "to": "laugh-babies",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-benign",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -167,8 +196,14 @@
         "Incongruity theory is now the leading theory of humor in philosophy and psychology"
       ],
       "doors": [
-        { "to": "laugh-benign", "type": "sideways" },
-        { "to": "laugh-social", "type": "leap" }
+        {
+          "to": "laugh-glory",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-social",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -185,7 +220,12 @@
           "quote": "It is now the dominant theory of humor in philosophy and psychology.",
           "checkedOn": "2026-11-17"
         }
-      ]
+      ],
+      "across": {
+        "q": "mona-lisa",
+        "to": "mona-lisa-moustache",
+        "tease": "Does fame make a painting fair game for jokes?"
+      }
     },
     {
       "id": "laugh-benign",
@@ -199,8 +239,14 @@
         "Tickling is a threatening attack that is harmless, so it can make us laugh"
       ],
       "doors": [
-        { "to": "laugh-expect", "type": "sideways" },
-        { "to": "laugh-rats", "type": "leap" }
+        {
+          "to": "laugh-expect",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-rats",
+          "type": "leap"
+        }
       ],
       "claims": [
         {
@@ -222,6 +268,141 @@
           "source": "https://leeds-faculty.colorado.edu/mcgrawp/PDF/Benign_Violation_Theory.html",
           "checked": true,
           "quote": "play fighting and tickling cease to elicit laughter either when the attack stops (strictly benign) or becomes too aggressive (malign violation)",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-catching",
+      "word": "Why",
+      "title": "Laughter is catching",
+      "place": "A London brain lab, 2006",
+      "tease": "Why does hearing laughter make you smile?",
+      "card": "Hear someone giggle and your own mouth may curl up. In 2006 a team led from University College London played laughs, cheers, screams and retching to volunteers inside a brain scanner. The mere sound of giggling tickled a brain area that prepares the face to smile. That may be one way laughter spreads between friends.",
+      "keyPoints": [
+        "The sound of laughter wakes a brain area that prepares the face to smile",
+        "Pleasant sounds had about twice the effect of unpleasant ones"
+      ],
+      "doors": [
+        {
+          "to": "laugh-bond",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-babies",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Researchers found the mere sound of giggles activates the same brain area that is active when smiling.",
+          "source": "https://www.nature.com/news/2006/061211/full/news061211-7.html",
+          "checked": true,
+          "quote": "the mere sound of giggles tickles the same area of the listener's brain that is activated when smiling.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Volunteers heard pleasant and unpleasant sounds such as laughter, cheering, screaming and retching while their brains were scanned with MRI.",
+          "source": "https://www.nature.com/news/2006/061211/full/news061211-7.html",
+          "checked": true,
+          "quote": "played pleasant sounds, such as laughter or cheering, and unpleasant sounds, such as screaming or retching, to volunteers.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "Co-author Sophie Scott works at University College London.",
+          "source": "https://www.nature.com/news/2006/061211/full/news061211-7.html",
+          "checked": true,
+          "quote": "says study co-author Sophie Scott, a neuroscientist at University College London in the United Kingdom.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The response was on average twice as big for pleasant sounds as for unpleasant ones.",
+          "source": "https://www.nature.com/news/2006/061211/full/news061211-7.html",
+          "checked": true,
+          "quote": "The neural response in the premotor cortex was, on average, twice as big for pleasant sounds than for unpleasant sounds",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-babies",
+      "word": "we",
+      "title": "A baby's first laugh",
+      "place": "A nursery, around week sixteen",
+      "tease": "When does a baby first laugh?",
+      "card": "Long before a baby can talk or crawl, it laughs. One article describes this as a built-in response that appears in the first four months of life, whether a child is raised in Canada, Korea, Peru or Pakistan. The first laugh usually comes at about 14 to 18 weeks old.",
+      "keyPoints": [
+        "Babies first laugh at about 14 to 18 weeks old",
+        "This happens in every culture and language"
+      ],
+      "doors": [
+        {
+          "to": "laugh-apes",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-glory",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "A baby's laugh comes online in the first four months of life, regardless of culture or native language.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201262/",
+          "checked": true,
+          "quote": "It is a hardwired response that comes online early—in the first four months of life—regardless of culture or native language.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The first laugh arrives at about 14 to 18 weeks, whether the child is raised in Canada, Korea, Peru or Pakistan.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201262/",
+          "checked": true,
+          "quote": "Whether a child is raised in Canada or Korea, Peru or Pakistan, her first laugh will delight her parents at about 14 to 18 weeks of age.",
+          "checkedOn": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "laugh-glory",
+      "word": "laugh",
+      "title": "Sudden glory",
+      "place": "London, 1651",
+      "tease": "Do we laugh when we feel above someone?",
+      "card": "The philosopher Thomas Hobbes, in his 1651 book Leviathan, called laughter a sudden glory. He thought people are natural competitors, so a quick sign that we are winning, such as someone else's blunder, can make us laugh. This is called the superiority theory. Critics later argued that feeling superior is not needed for laughter.",
+      "keyPoints": [
+        "Hobbes: laughter is a flash of feeling superior to someone",
+        "Later critics said superiority is neither needed nor enough for laughter"
+      ],
+      "doors": [
+        {
+          "to": "laugh-benign",
+          "type": "sideways"
+        },
+        {
+          "to": "laugh-catching",
+          "type": "leap"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Hobbes's Leviathan (1651) says laughter comes from sudden glory.",
+          "source": "https://plato.stanford.edu/entries/humor/",
+          "checked": true,
+          "quote": "Sudden glory, is the passion which makes those grimaces called laughter",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "The superiority theory says laughter expresses feelings of superiority over other people or a former self.",
+          "source": "https://plato.stanford.edu/entries/humor/",
+          "checked": true,
+          "quote": "Simply put, our laughter expresses feelings of superiority over other people or over a former state of ourselves.",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "text": "In the 18th century Francis Hutcheson argued that feeling superior is neither necessary nor sufficient for laughter.",
+          "source": "https://plato.stanford.edu/entries/humor/",
+          "checked": true,
+          "quote": "Feelings of superiority, Hutcheson argued, are neither necessary nor sufficient for laughter.",
           "checkedOn": "2026-11-17"
         }
       ]
