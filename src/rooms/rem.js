@@ -1,8 +1,13 @@
+// The REM sleep lab, and its interaction: move the clock through the night and watch the stages change
 import { W } from '../palace-scene.js';
+import { makeCanvas } from '../helpers.js';
+import { texFrom } from '../renderer.js';
 import { put, room, v3, wBasic, wGroup, wMat } from '../world-kit.js';
-import { clockFaceTex, hypnogramTex, monitorScreen, panelTex, tilesTex } from '../world-textures.js';
+import { NIGHT, clockFaceTex, hypnogramTex, monitorScreen, panelTex, tilesTex } from '../world-textures.js';
 import { bedWithSleeper } from '../world-objects.js';
 import { portal } from '../worlds.js';
+
+let R = null; // what the interaction moves: the monitor, the clock, the night bar
 
 export function build(g) {
   // a small lab at night: one amber desk lamp by the sleeper, moonlight through a window, everything else in indigo
@@ -21,7 +26,11 @@ export function build(g) {
   put(mon, new THREE.BoxGeometry(1.1, 0.72, 0.06), wMat(0x1d2126), 0, 1.42, 0);
   const scr = monitorScreen(); put(mon, new THREE.PlaneGeometry(1.0, 0.63), wBasic(0xffffff, { map: scr.tex, toneMapped: false }), 0, 1.42, 0.032);
   let acc = 0; W.updates.push((t, dt) => { acc += dt; if (acc > 0.09) { acc = 0; scr.draw(t); } });
-  put(g, new THREE.CircleGeometry(0.3, 40), wBasic(0xb8b8c8, { map: clockFaceTex(4, 10), transparent: true }), 0.75, 2.12, -4.38);
+  const clock = put(g, new THREE.CircleGeometry(0.3, 40), wBasic(0xb8b8c8, { map: clockFaceTex(4, 10), transparent: true }), 0.75, 2.12, -4.38);
+  // under the clock, a bar of the night that fills in as you pass through it (hidden until the interaction starts)
+  const barCanvas = makeCanvas(512, 40), bar = put(g, new THREE.PlaneGeometry(1.3, 0.1), wBasic(0xffffff, { map: texFrom(barCanvas), toneMapped: false, transparent: true }), 0.75, 1.72, -4.37);
+  bar.visible = false;
+  R = { scr, clock, bar, barCanvas };
   const hp = wGroup(g, -0.75, 1.95, -4.37);
   put(hp, new THREE.BoxGeometry(1.32, 0.84, 0.03), wMat(0x22262c), 0, 0, -0.01);
   put(hp, new THREE.PlaneGeometry(1.26, 0.79), wBasic(0x9a9ab0, { map: hypnogramTex() }), 0, 0, 0.01);
@@ -57,4 +66,44 @@ export function build(g) {
   portal(g, 'lucid', mon, { at: v3(1.95, 1.42, -2.5), r: 0.6 });
   portal(g, 'replay', cage, { at: v3(-2.2, 1.3, -4.15), r: 0.5 });
   return { look: v3(0.15, 1.15, -3), fog: [0x10122a, 8, 26], bg: 0x0a0b18 };
+}
+
+/* ------------------------------------------------------------------ the interaction: 11 p.m. to 7 a.m. */
+const END = 480, STEP = 5;
+const NAME = { W: 'awake', N1: 'light sleep', N2: 'light sleep', N3: 'deep sleep', REM: 'REM sleep' };
+const stageAt = (m) => { let s = NIGHT[0][1]; for (const [at, st] of NIGHT) if (at <= m) s = st; return s; };
+const timeOf = (m) => { const t = 23 * 60 + m, h = Math.floor(t / 60) % 24, mm = t % 60; return { h, mm, h12: h % 12 || 12, ap: h < 12 ? 'a.m.' : 'p.m.' }; };
+const timeText = (m) => { const { h12, mm, ap } = timeOf(m); return `${h12}:${String(mm).padStart(2, '0')} ${ap}`; };
+// the night bar: the part you have passed, with the REM periods in it lit
+function drawBar(m) {
+  const c = R.barCanvas, g = c.getContext('2d'), x = (min) => 4 + (min / END) * (c.width - 8);
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = 'rgba(20,22,44,.85)'; g.fillRect(0, 8, c.width, 24);
+  g.fillStyle = 'rgba(160,170,200,.55)'; g.fillRect(4, 12, x(m) - 4, 16);
+  NIGHT.forEach(([at, st], i) => { if (st !== 'REM' || at > m) return; const to = Math.min(NIGHT[i + 1][0], m); g.fillStyle = '#ffb347'; g.fillRect(x(at), 10, x(to) - x(at), 20); });
+  R.bar.material.map.needsUpdate = true;
+}
+export function interaction(ctx) {
+  let m = 0, done = false, timer = 0;
+  const slider = document.createElement('input');
+  Object.assign(slider, { type: 'range', min: 0, max: END, step: STEP, value: 0, id: 'remClock' });
+  slider.setAttribute('aria-label', 'Time of night');
+  const set = (v) => {
+    m = Math.max(0, Math.min(END, Math.round(v / STEP) * STEP)); slider.value = m;
+    const st = stageAt(m), { h12, mm, h } = timeOf(m);
+    R.scr.stage = st; R.scr.clock = `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    const old = R.clock.material.map; R.clock.material.map = clockFaceTex(h12 % 12, mm); old.dispose();
+    drawBar(m);
+    slider.setAttribute('aria-valuetext', `${timeText(m)}, ${NAME[st]}`);
+    ctx.setHint(m < END ? `${timeText(m)}: ${NAME[st]}. Move the clock on to 7 a.m.` : `7:00 a.m.: morning.`);
+    if (m >= END && !done) { done = true; setTimeout(ctx.onDone, ctx.reduceMotion ? 100 : 900); }
+  };
+  slider.addEventListener('input', () => set(+slider.value));
+  R.bar.visible = true; ctx.addControl(slider); set(0);
+  setTimeout(() => slider.focus({ preventScroll: true }), 60);
+  return {
+    // plays the night for you: smoothly, or in four jumps with reduced motion
+    showMe() { clearInterval(timer); timer = setInterval(() => { set(m + (ctx.reduceMotion ? 120 : 10)); if (m >= END) clearInterval(timer); }, ctx.reduceMotion ? 700 : 120); },
+    dispose() { clearInterval(timer); slider.remove(); },
+  };
 }

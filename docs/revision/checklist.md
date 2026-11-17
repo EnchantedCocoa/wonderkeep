@@ -23,7 +23,7 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] `src/post.js`: bloom, vignette, grain, depth of field, ink-edge pass; off in XR
 - [ ] Quality tiers that drop by themselves above 33 ms a frame
 - [ ] REM lab in two looks (realistic, painted with ink edges); B picks; `docs/style.md`
-- [ ] REM interaction: drag the clock through the night; smoke test drives it
+- [x] REM interaction: move the clock through the night; smoke test drives it (a slider in the hint line moves the wall clock, the monitor and a night bar; dragging the 3D hand itself and the sleeper's darting eyes are still to do)
 
 ## Step 2. Journey, map, glimpses (2)
 - [x] Hole and island removed; question words are doors in the hall; one Back, Home is the hall

@@ -140,6 +140,7 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 #predictChoices .choice{flex:none;align-items:flex-start;padding:11px 14px;font-size:16px;text-align:left}
 .hintline{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);margin:0;display:flex;gap:10px;align-items:center;padding:9px 12px 9px 16px;border-radius:14px;background:var(--panel);color:var(--text);border:1px solid var(--panel-line);font-size:15.5px;box-shadow:var(--shadow)}
 .hintline[hidden]{display:none}
+.hintline input[type=range]{width:min(320px,40vw);accent-color:#f2b84b}
 .tip{position:fixed;z-index:6;pointer-events:none;max-width:280px;padding:6px 10px;border-radius:8px;background:rgba(10,10,24,.86);color:#fff6e4;font-size:14.5px;line-height:1.35}
 .tip[hidden]{display:none}
 .panel textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;border:1.5px solid var(--panel-line);background:transparent;color:var(--text);margin:0 0 10px;word-break:break-all;resize:vertical}

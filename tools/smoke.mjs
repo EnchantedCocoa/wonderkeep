@@ -46,7 +46,14 @@ async function rooms(p) {
   must(await p.isHidden('#worldcard') && await p.isDisabled('#btnKeep') && await p.isVisible('#predictPanel'), 'the card or Keep comes before the prediction');
   must((await p.$$('#predictChoices .choice')).length === 3, 'rem does not offer three choices');
   await p.click('#predictChoices .choice:nth-child(3)');
-  let r = await R(); must(r.stage === 'see' && r.correct === true, 'after the guess: ' + JSON.stringify(r));
+  let r = await R(); must(r.stage === 'do' && r.correct === true && await p.isVisible('#remClock') && await p.isVisible('#btnShowMe'), 'after the guess: ' + JSON.stringify(r));
+  // the clock, by keyboard: 1:00 a.m. is deep or light sleep, 4:30 a.m. is REM, End is 7 a.m. and the reveal
+  await p.focus('#remClock'); for (let k = 0; k < 24; k++) await p.keyboard.press('ArrowRight');
+  must(/^1:00 a\.m\./.test(await p.textContent('#hintText')) && !/REM/.test(await p.textContent('#hintText')), 'clock at 1 a.m.: ' + await p.textContent('#hintText'));
+  await p.$eval('#remClock', (s) => { s.value = 330 + 30; s.dispatchEvent(new Event('input')); });
+  must(/^5:00 a\.m\.: REM sleep/.test(await p.textContent('#hintText')), 'clock at 5 a.m.: ' + await p.textContent('#hintText'));
+  await p.keyboard.press('End'); await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 5000 });
+  r = await R(); must(r.shown === false, 'the night counted as shown');
   must(/Toward morning/.test(await p.textContent('#revealTitle')) && /longer than the one before/.test(await p.textContent('#revealText')), 'the reveal text is wrong');
   await p.click('#btnRead');
   r = await R(); must(r.stage === 'read' && await p.isVisible('#worldcard') && await p.isHidden('#wcThreads') && await p.isVisible('#btnContinue') && await p.isDisabled('#btnKeep'), 'read: ' + r.stage);
@@ -54,6 +61,13 @@ async function rooms(p) {
   must((await p.evaluate(() => window.__palace.sound())).ducked, 'the sound does not duck at read');
   await p.click('#btnContinue');
   r = await R(); must(r.stage === 'leave' && await p.isVisible('#wcThreads') && !(await p.isDisabled('#btnKeep')), 'leave: ' + r.stage);
+  // Show me plays the night through and leads to the reveal
+  await p.evaluate(() => window.__palace.visit('rem'));
+  await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'predict', null, { timeout: 15000 });
+  await p.click('#predictChoices .choice:nth-child(1)'); await p.click('#btnShowMe');
+  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
+  r = await R(); must(r.shown === true && r.correct === false && /Right after you fall asleep/.test(await p.textContent('#revealTitle')), 'Show me: ' + JSON.stringify(r));
+  await p.click('#btnRead'); await p.click('#btnContinue');
   // a glimpse opens its card at once
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
   r = await R(); must(r.world === 'paralysis' && r.stage === 'leave' && await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'glimpse: ' + JSON.stringify(r));

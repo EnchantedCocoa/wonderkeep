@@ -73,6 +73,8 @@ export function startDo() {
   const ctx = {
     g: world, onDone, reduceMotion,
     setHint: (t) => { if (room === r) $('#hintText').textContent = t; },
+    addControl: (el) => { if (room === r) $('#hintControls').append(el); }, // an HTML control for keyboard, touch and screen readers
+
     addUpdate: (fn) => W.updates.push(fn),
     pick: (mesh, h = {}) => { mesh.userData.pick = { kind: 'room', tip: h.tip || '' }; mesh.userData.hover = h.hover; mesh.userData.activate = h.click; worldPick.push(mesh); },
   };
@@ -88,7 +90,7 @@ export function onDone() {
   track('interact', { world: room.world, sec: Math.round((performance.now() - room.t0) / 1000), shown: room.shown });
   dispose(); next();
 }
-function dispose() { if (room && room.interaction && room.interaction.dispose) room.interaction.dispose(); if (room) room.interaction = null; }
+function dispose() { if (room && room.interaction && room.interaction.dispose) room.interaction.dispose(); if (room) room.interaction = null; $('#hintControls').textContent = ''; }
 
 // test helper: skip to the end of the room
 export function finishRoom() {

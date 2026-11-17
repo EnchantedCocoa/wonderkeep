@@ -115,6 +115,8 @@ export function redFigureTex() {
     for (let x = 0; x < w; x += 24) { const y = h * 0.8; c.beginPath(); c.moveTo(x, y + 14); c.lineTo(x, y); c.lineTo(x + 16, y); c.lineTo(x + 16, y + 9); c.lineTo(x + 7, y + 9); c.stroke(); }
   });
 }
+// one night from 11 p.m.: [minutes after 11 p.m., stage that starts then]. REM first comes about 90 minutes in and each period runs longer (NICHD, checked in dream.json)
+export const NIGHT = [[0, 'W'], [10, 'N1'], [18, 'N2'], [35, 'N3'], [75, 'N2'], [85, 'REM'], [95, 'N2'], [120, 'N3'], [155, 'N2'], [175, 'REM'], [195, 'N2'], [215, 'N3'], [235, 'N2'], [262, 'REM'], [290, 'N2'], [330, 'N1'], [335, 'N2'], [350, 'REM'], [388, 'N2'], [420, 'W'], [424, 'N2'], [432, 'REM'], [475, 'W'], [480, 'W']];
 export function hypnogramTex() {
   return canvasTex(800, 500, (c, w, h) => {
     c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, w, h);
@@ -123,7 +125,7 @@ export function hypnogramTex() {
     const rows = { W: 140, REM: 195, N1: 250, N2: 305, N3: 360 }, X = (m) => 110 + (m * 650) / 480;
     c.font = `700 18px ${FONT_UI}`; c.fillStyle = '#4f4b6c'; Object.entries(rows).forEach(([k, y]) => c.fillText(k, 40, y + 6));
     c.strokeStyle = 'rgba(0,0,0,.08)'; c.lineWidth = 1; Object.values(rows).forEach((y) => { c.beginPath(); c.moveTo(105, y); c.lineTo(765, y); c.stroke(); });
-    const seq = [[0, 'W'], [10, 'N1'], [18, 'N2'], [35, 'N3'], [75, 'N2'], [85, 'REM'], [95, 'N2'], [120, 'N3'], [155, 'N2'], [175, 'REM'], [195, 'N2'], [215, 'N3'], [235, 'N2'], [262, 'REM'], [290, 'N2'], [330, 'N1'], [335, 'N2'], [350, 'REM'], [388, 'N2'], [420, 'W'], [424, 'N2'], [432, 'REM'], [475, 'W'], [480, 'W']];
+    const seq = NIGHT;
     c.strokeStyle = '#24264a'; c.lineWidth = 3; c.beginPath();
     seq.forEach(([m, s], i) => { const y = rows[s]; if (i === 0) c.moveTo(X(m), y); else { c.lineTo(X(m), rows[seq[i - 1][1]]); c.lineTo(X(m), y); } }); c.stroke();
     c.fillStyle = '#c0392b'; seq.forEach(([m, s], i) => { if (s === 'REM' && seq[i + 1]) c.fillRect(X(m), rows.REM - 7, X(seq[i + 1][0]) - X(m), 14); });
@@ -134,26 +136,30 @@ export function hypnogramTex() {
 export function monitorScreen() {
   const c = makeCanvas(512, 320), g2 = c.getContext('2d'), tex = texFrom(c);
   const cols = ['#9fe8ff', '#ffd27a', '#ffd27a', '#b8a6ff'];
+  // the traces by stage: eye size, chin muscle, and how slow and tall the brain waves are
+  const LOOK = { W: { eye: 8, chin: 6, slow: 0 }, N1: { eye: 3, chin: 3, slow: 0.2 }, N2: { eye: 1, chin: 2.5, slow: 0.45 }, N3: { eye: 0.5, chin: 2, slow: 1 }, REM: { eye: 18, chin: 1.2, slow: 0 } };
+  const out = { tex, stage: 'REM', clock: '04:10' }; // the REM room's clock sets stage and clock
   const draw = (t) => {
+    const L = LOOK[out.stage] || LOOK.REM;
     g2.fillStyle = '#061018'; g2.fillRect(0, 0, 512, 320);
     g2.strokeStyle = 'rgba(111,214,255,.08)'; g2.lineWidth = 1; for (let x = 80; x < 512; x += 40) { g2.beginPath(); g2.moveTo(x, 40); g2.lineTo(x, 300); g2.stroke(); }
-    g2.font = `700 18px ${FONT_UI}`; g2.fillStyle = '#6fd6ff'; g2.fillText('STAGE: REM', 16, 26);
-    g2.font = `16px ${FONT_UI}`; g2.fillStyle = '#9fb3c4'; g2.fillText('04:10', 450, 26);
+    g2.font = `700 18px ${FONT_UI}`; g2.fillStyle = '#6fd6ff'; g2.fillText(`STAGE: ${out.stage === 'W' ? 'AWAKE' : out.stage}`, 16, 26);
+    g2.font = `16px ${FONT_UI}`; g2.fillStyle = '#9fb3c4'; g2.fillText(out.clock, 450, 26);
     [['EEG', 82], ['EYE L', 142], ['EYE R', 202], ['CHIN', 266]].forEach(([lab, y], k) => {
       g2.fillStyle = '#7f93a6'; g2.font = `14px ${FONT_UI}`; g2.fillText(lab, 12, y + 5);
       g2.strokeStyle = cols[k]; g2.lineWidth = 2; g2.beginPath();
       for (let x = 80; x < 504; x += 2) {
         const tt = t * 1.4 + x / 120; let v;
-        if (k === 0) v = Math.sin(tt * 37) * 6 + Math.sin(tt * 23 + 1) * 5 + Math.sin(tt * 11) * 3;
-        else if (k < 3) { const s = Math.tanh(Math.sin(tt * 2.1) * 6 + Math.sin(tt * 0.7) * 3) * 18; v = (k === 1 ? s : -s) + Math.sin(tt * 40) * 1.5; }
-        else v = Math.sin(tt * 60) * 1.2;
+        if (k === 0) v = (Math.sin(tt * 37) * 6 + Math.sin(tt * 23 + 1) * 5 + Math.sin(tt * 11) * 3) * (1 - L.slow * 0.7) + Math.sin(tt * 4) * 16 * L.slow;
+        else if (k < 3) { const s = Math.tanh(Math.sin(tt * 2.1) * 6 + Math.sin(tt * 0.7) * 3) * L.eye; v = (k === 1 ? s : -s) + Math.sin(tt * 40) * 1.5; }
+        else v = Math.sin(tt * 60) * L.chin;
         if (x === 80) g2.moveTo(x, y + v); else g2.lineTo(x, y + v);
       }
       g2.stroke();
     });
     tex.needsUpdate = true;
   };
-  draw(0); return { tex, draw };
+  out.draw = draw; draw(0); return out;
 }
 export function nightWindowTex() {
   return canvasTex(256, 320, (c, w, h) => {
