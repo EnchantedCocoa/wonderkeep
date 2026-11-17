@@ -12,6 +12,31 @@
       "word": "we",
       "title": "REM sleep",
       "place": "A sleep lab, 4:10 a.m.",
+      "tier": "hero",
+      "predict": {
+        "question": "When in the night do your most vivid dreams come?",
+        "options": [
+          "Right after you fall asleep",
+          "In the middle of the night",
+          "Toward morning"
+        ],
+        "answer": 2,
+        "reveal": "Toward morning. Each REM period runs longer than the one before."
+      },
+      "keyPoints": [
+        {
+          "text": "REM is the sleep stage with rapid eye movements and the most vivid dreams",
+          "claim": 2
+        },
+        {
+          "text": "It first comes about 90 minutes in and grows longer toward morning",
+          "claim": 1
+        },
+        {
+          "text": "Your arms and legs go limp, so your body lies still while you dream",
+          "claim": 3
+        }
+      ],
       "scene": "rem",
       "summary": "Your eyes dart, your brain is busy and your limbs go slack in the stage of sleep with the most vivid dreams.",
       "card": "In 1953, Eugene Aserinsky and Nathaniel Kleitman reported something odd about sleeping people: every so often, their eyes moved rapidly under closed lids. We now call that stage REM, for rapid eye movement. You first reach it about 90 minutes after falling asleep, and you return several times a night, with each visit growing longer toward morning. During REM your brain is busy, and your most vivid dreams tend to come then, although dreams can happen in other stages too. Meanwhile, signals to your spinal cord leave your arms and legs limp, so your body lies still while the dream runs. Whatever a dream is for, this is where to look for it first.",
@@ -122,6 +147,7 @@
       "word": "we",
       "title": "Sleep paralysis",
       "place": "A bedroom, 3:07 a.m.",
+      "tier": "glimpse",
       "scene": "paralysis",
       "summary": "Waking while REM's muscle shutdown is still on leaves you aware but briefly unable to move.",
       "card": "During REM, your brain keeps your arms and legs from moving, which stops you from acting out your dreams. Normally that shutdown ends before you wake. Sometimes the timing slips, and you are awake with a body that will not answer. That is sleep paralysis. A review pooling 35 studies and more than 36,000 people found that about 7.6 percent of the general population has had it at least once, and the rate among students was far higher, around 28 percent. Episodes usually pass within seconds or minutes. Some people also feel a presence in the room, or a weight on the chest. It can be terrifying, but knowing its name helps, and people have been drawing that weight for centuries.",
@@ -238,6 +264,7 @@
       "word": "dream",
       "title": "The Nightmare",
       "place": "The Royal Academy, 1782",
+      "tier": "glimpse",
       "scene": "nightmare",
       "summary": "Fuseli's 1781 painting of a demon on a sleeper's chest made the old idea of the nightmare famous.",
       "card": "Henry Fuseli painted The Nightmare in 1781 and showed it at the Royal Academy in London the next year, where it shocked and fascinated critics. A woman lies asleep, flung back across the bed. An ape-like incubus crouches on her chest and stares straight at you, while a horse with blank eyes pushes through the curtains. The word nightmare has nothing to do with horses; it comes from the mara, a spirit said to press down on and smother sleepers. Viewers have argued over what it means ever since. In its old sense the word meant just that: a weight on the chest, together with sleep paralysis. It was soon copied, engraved and mocked across Europe.",
@@ -342,6 +369,7 @@
       "word": "dream",
       "title": "Surrealism",
       "place": "A Catalan shore",
+      "tier": "glimpse",
       "scene": "surreal",
       "summary": "Surrealists treated dreams as raw material for art, as in Dalí's melting clocks of 1931.",
       "card": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made. Salvador Dalí read Freud in the 1920s and began treating his own strange images as material to mine. In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore. The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York. Do the clocks mean that time stops mattering in sleep? Dalí's picture lets you decide for yourself.",
@@ -452,6 +480,31 @@
       "word": "Why",
       "title": "Memory replay",
       "place": "A rat maze seen from a ledge",
+      "tier": "hero",
+      "predict": {
+        "question": "After a rat learns a maze, what does its brain do while it sleeps?",
+        "options": [
+          "Rests quietly",
+          "Replays the route",
+          "Dreams of something new"
+        ],
+        "answer": 1,
+        "reveal": "It replays the route. Place cells that fired together in the maze fire together again in sleep, faster than the run itself."
+      },
+      "keyPoints": [
+        {
+          "text": "Place cells that fired together in the maze fire together again in sleep",
+          "claim": 0
+        },
+        {
+          "text": "The replay runs faster than the real run",
+          "claim": 1
+        },
+        {
+          "text": "Blocking the replay made rats worse at a spatial memory task",
+          "claim": 2
+        }
+      ],
       "scene": "replay",
       "summary": "Cells that fired together while a rat explored fire together again in its sleep, which may help store the memory.",
       "card": "A rat exploring a maze uses place cells, neurons in the hippocampus that fire in particular spots. In 1994, Matthew Wilson and Bruce McNaughton recorded them and found that cells that fired together while the rat explored were more likely to fire together in its sleep afterward. Later work caught whole sequences repeating at a faster timescale, as if the day were on fast-forward. Does it matter? When researchers blocked the brain ripples that carry these bursts, rats did worse on a spatial memory task. One catch: this replay was recorded in slow-wave sleep, not REM, and a rat cannot tell us what it dreamed. So replay shows sleep working on memory. Whether it explains dreams is still an open question.",
@@ -552,6 +605,27 @@
       "word": "Why",
       "title": "Memory palaces",
       "place": "A Roman atrium",
+      "tier": "hero",
+      "predict": {
+        "question": "Novices practised the method of loci for 40 days. How many of 72 words could they then recall?",
+        "options": [
+          "About 26, no change",
+          "About 40",
+          "About 62"
+        ],
+        "answer": 2,
+        "reveal": "About 62, up from about 26. Four months later they were still more than 22 words above where they started."
+      },
+      "keyPoints": [
+        {
+          "text": "The method comes from a Roman story about Simonides, which is probably legend",
+          "claim": 0
+        },
+        {
+          "text": "Forty days of practice raised recall from about 26 to 62 of 72 words",
+          "claim": 1
+        }
+      ],
       "scene": "loci",
       "summary": "Placing things to remember along a familiar route uses your sense of place, and training can more than double recall.",
       "card": "An old story says the poet Simonides stepped out of a banquet just before the roof fell in, then named the crushed guests by remembering where each had sat. It is probably legend, but Cicero and other Roman writers used it to teach the method of loci: picture a building, then leave what you want to remember at spots along a route, borrowing your sense of place. Does it work? In one 2017 study, novices trained for 30 minutes a day over 40 days. They went from recalling about 26 of 72 words to 62, and four months later were still more than 22 words above where they began. You are walking through a palace of your own as you play this.",
@@ -640,6 +714,7 @@
       "word": "Why",
       "title": "Threat rehearsal",
       "place": "A forest at night",
+      "tier": "glimpse",
       "scene": "threat",
       "summary": "One theory says dreams are safe practice for danger, but many common dreams don't fit it.",
       "card": "Why would so many dreams be unpleasant? In 2000, the Finnish researcher Antti Revonsuo proposed an answer: dreams evolved as a simulator. By rehearsing danger in safety, our ancestors may have got better at surviving the real thing. Being chased is indeed among the most commonly reported dream themes. The theory has critics, though. Many other common dreams are about pleasant things like flying, or modern worries like schoolwork, and snakes and earthquakes rarely appear at all. A study comparing people in a high-crime and a low-crime area found fewer threat dreams where danger was greater, the opposite of the prediction. So as you walk this forest, ask yourself: is this practice, or only fear?",
@@ -736,6 +811,31 @@
       "word": "dream",
       "title": "Lucid dreaming",
       "place": "Above the clouds",
+      "tier": "hero",
+      "predict": {
+        "question": "Can a sleeping person send a message to the waking world?",
+        "options": [
+          "No",
+          "Only by talking in their sleep",
+          "Yes, with their eyes"
+        ],
+        "answer": 2,
+        "reveal": "Yes, with their eyes. In 2021, lucid dreamers in REM sleep answered simple questions with eye signals, though most answers were wrong or missing."
+      },
+      "keyPoints": [
+        {
+          "text": "In a lucid dream you know you are dreaming; about half of people have had one",
+          "claim": 0
+        },
+        {
+          "text": "Lucid dreamers in REM sleep have answered questions with eye movements",
+          "claim": 1
+        },
+        {
+          "text": "Only about one answer in five was correct",
+          "claim": 2
+        }
+      ],
       "scene": "lucid",
       "summary": "Some dreamers know they're dreaming, and a few have answered questions from inside a dream.",
       "card": "A lucid dream is one where you realize you are dreaming, sometimes while it is still going on around you. A review of 50 years of research estimated that about 55 percent of people have had at least one, and about 23 percent have them monthly. Because the eyes keep moving during REM, sleepers can use them to signal. In a study published in 2021, teams in the US, France, Germany and the Netherlands asked lucid dreamers simple questions while they slept. One man, asked for eight minus six, answered two with his eyes. Only some people managed it, and many answers were wrong or missing. Still, it was a real conversation with someone inside a dream.",
@@ -830,6 +930,7 @@
       "word": "dream",
       "title": "Dream temples",
       "place": "Epidaurus",
+      "tier": "glimpse",
       "scene": "temples",
       "summary": "Ancient Greeks slept in Asclepius's sanctuaries hoping a god would heal them in a dream.",
       "card": "In ancient Greece, people who were sick travelled to sanctuaries of Asclepius, the god of healing, to sleep on purpose. The practice is called incubation. At Epidaurus, visitors were purified, then spent the night in a sleeping hall called the abaton, hoping the god would come to them in a dream. Stone slabs from around 300 BCE list dozens of cures: in most, the pilgrim sleeps in the hall and dreams of being healed by the god. Sometimes a snake or a dog does the healing instead. These stories were set up where pilgrims could read them, probably to build trust as much as to give thanks. Here, a dream was not a puzzle to explain but a visit to wait for.",

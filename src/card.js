@@ -5,8 +5,9 @@ import { isKept, state } from './store.js';
 import { W } from './palace-scene.js';
 import { track } from './log.js';
 import { goTunnel } from './travel.js';
+import { room } from './room.js';
 
-export let cardOpen = true;
+export let cardOpen = false;
 const seen = (id) => state.trail.includes(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -69,6 +70,10 @@ export function renderCard() {
   const ul = $('#wcThreads'); ul.textContent = '';
   threadsOf(id).forEach((t) => { const li = el('li'); li.append(threadButton(t)); ul.append(li); });
   $('#wcFind').textContent = isKept(id) ? 'You kept this idea.' : 'Glowing things in this place lead on too.';
+  // the way on shows only once the room is done; Continue gets you there from the card
+  const stage = room && room.stage, leaving = stage === 'leave';
+  ['#wcThreadsTitle', '#wcThreads', '#wcFind'].forEach((q) => ($(q).hidden = !leaving));
+  $('#btnContinue').hidden = stage !== 'read';
 }
 export function setCardOpen(on) {
   cardOpen = on; $('#worldcard').hidden = !on;

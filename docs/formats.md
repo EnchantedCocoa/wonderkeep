@@ -64,6 +64,8 @@ Kept on the device in `wonderkeep:v2:log`, only in test mode, as an array capped
 | `word_pull` | `word` |
 | `visit` | `world`, `from`, `via` (`object`, `link`, `door`, `map`, `back`, `home`), `threadType`, `depth` |
 | `map_open`, `mute` | None |
+| `predict` | `world`, `choice` (option index), `correct` |
+| `interact` | `world`, `sec`, `shown` (whether Show me was used) |
 | `keep` | `world`, `prop`, `cueWords` |
 | `tour_end` | `sec`, `skipped` |
 | `place`, `pose`, `link` | `world`, `sec`, plus `verb` for `link` |

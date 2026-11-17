@@ -12,8 +12,9 @@ import { askConsent, closeDialog, loadPalaceCode, replaceState, showPalaceCode }
 import { annotOn, setAnnotate } from './annotate.js';
 import { enterVR } from './xr.js';
 import { hook, startHook } from './hook.js';
+import { room } from './room.js';
 
-export function toggleHints() { if (!W) return; W.hint = !W.hint; renderActions(); say(W.hint ? 'Hints on: every path from here is labeled.' : defaultMsg()); }
+export function toggleHints() { if (!W) return; W.hint = !W.hint; renderActions(); say(W.hint ? 'Hints on: every path from here glows.' : defaultMsg()); }
 export let baseMsg = '', hoverMsg = '';
 export function say(t) { baseMsg = t; statusEl.textContent = hoverMsg || baseMsg; }
 export function refreshStatus() { statusEl.textContent = hoverMsg || baseMsg; }
@@ -63,10 +64,11 @@ export function renderActions() {
     box.append(button('Go into the question', state.satchel.length ? '' : 'primary', () => dig(false), 'btnDig'));
     const r = button('Start recall walk', state.satchel.length || !state.placed.length ? '' : 'primary', startRecall, 'btnRecall'); r.disabled = !state.placed.length || !!placing; box.append(r);
   } else if (mode === 'burrow') {
-    if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Already kept' : 'Keep this', 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current); box.append(k); }
+    const stage = room && room.stage, leaving = stage === 'leave', readable = leaving || stage === 'read';
+    if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Already kept' : 'Keep this', 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current) || !leaving; box.append(k); }
     const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
     if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
-    const c = button(cardOpen ? 'Hide card' : 'Show idea card', 'quiet', () => setCardOpen(!cardOpen), 'btnCard'); c.setAttribute('aria-expanded', String(cardOpen)); c.setAttribute('aria-keyshortcuts', 'I'); box.append(c);
+    const c = button(cardOpen ? 'Hide card' : 'Show idea card', 'quiet', () => setCardOpen(!cardOpen), 'btnCard'); c.setAttribute('aria-expanded', String(cardOpen)); c.setAttribute('aria-keyshortcuts', 'I'); c.hidden = !readable; box.append(c);
     box.append(button('Back to the Keep', 'quiet', climb, 'btnBack'));
     box.append(button(W && W.hint ? 'Hide hints' : 'Show hints', 'quiet', toggleHints, 'btnHint'));
   } else if (mode === 'recall') {

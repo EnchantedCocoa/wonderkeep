@@ -1,0 +1,107 @@
+// Every room walks the same stages: arrive, predict, do, see, read, leave. Owns the prediction and reveal panels.
+import { $, reduceMotion } from './env.js';
+import { WORLD } from './content.js';
+import { W, world, worldPick } from './palace-scene.js';
+import { renderCard, setCardOpen } from './card.js';
+import { refreshUI } from './ui.js';
+import { track } from './log.js';
+
+export const STAGES = ['arrive', 'predict', 'do', 'see', 'read', 'leave'];
+export let room = null; // { world, stage, mod, choice, correct, t0, shown, interaction }
+let timer = 0;
+
+const predictOf = (id) => (WORLD[id] && WORLD[id].predict) || null;
+const isGlimpse = (id) => id === 'root' || !WORLD[id] || WORLD[id].tier === 'glimpse';
+function applies(s) {
+  if (s === 'predict' || s === 'see') return !!predictOf(room.world);
+  if (s === 'do') return !!(room.mod && room.mod.interaction);
+  return true;
+}
+
+// called by travel.enterBurrow() once the scene is built; mod is the room's module
+export function enterRoom(id, mod) {
+  leaveRoom();
+  room = { world: id, stage: 'arrive', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null };
+  if (isGlimpse(id)) { setStage('read'); setStage('leave'); return; }
+  setStage('arrive');
+  const r = room;
+  timer = setTimeout(() => { if (room === r) next(); }, reduceMotion ? 100 : 1600);
+}
+export function next() {
+  if (!room) return;
+  let i = STAGES.indexOf(room.stage) + 1;
+  while (i < STAGES.length && !applies(STAGES[i])) i++;
+  if (i < STAGES.length) setStage(STAGES[i]);
+}
+export function setStage(s) {
+  room.stage = s;
+  $('#predictPanel').hidden = s !== 'predict'; $('#revealPanel').hidden = s !== 'see'; $('#hintLine').hidden = s !== 'do';
+  if (s === 'predict') renderPredict();
+  else if (s === 'do') startDo();
+  else if (s === 'see') renderReveal();
+  else if (s === 'read') setCardOpen(true); // step 2b marks the place seen here
+  window.dispatchEvent(new CustomEvent('stage', { detail: { world: room.world, stage: s } }));
+  renderCard(); refreshUI();
+  if (s === 'read') { const c = $('#btnContinue'); if (!c.hidden) c.focus({ preventScroll: true }); }
+}
+
+function renderPredict() {
+  const p = predictOf(room.world), box = $('#predictChoices'); box.textContent = '';
+  $('#predictQ').textContent = p.question;
+  p.options.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.textContent = o; b.addEventListener('click', () => choose(i)); box.append(b); });
+  box.firstChild.focus({ preventScroll: true });
+}
+export function choose(i) {
+  if (!room || room.stage !== 'predict') return;
+  const p = predictOf(room.world);
+  room.choice = i; room.correct = i === p.answer;
+  track('predict', { world: room.world, choice: i, correct: room.correct });
+  next();
+}
+function renderReveal() {
+  const p = predictOf(room.world);
+  $('#revealTitle').textContent = `You guessed: ${p.options[room.choice]}`;
+  $('#revealText').textContent = p.reveal;
+  $('#btnRead').focus({ preventScroll: true });
+}
+
+// the interaction: the room module gets a small toolkit and returns { dispose(), showMe() }
+export function startDo() {
+  const r = room;
+  room.t0 = performance.now(); $('#hintText').textContent = '';
+  const ctx = {
+    g: world, onDone, reduceMotion,
+    setHint: (t) => { if (room === r) $('#hintText').textContent = t; },
+    addUpdate: (fn) => W.updates.push(fn),
+    pick: (mesh, h = {}) => { mesh.userData.pick = { kind: 'room', tip: h.tip || '' }; mesh.userData.hover = h.hover; mesh.userData.activate = h.click; worldPick.push(mesh); },
+  };
+  room.interaction = room.mod.interaction(ctx) || null;
+}
+export function showMe() {
+  if (!room || room.stage !== 'do') return;
+  room.shown = true;
+  if (room.interaction && room.interaction.showMe) room.interaction.showMe(); else onDone();
+}
+export function onDone() {
+  if (!room || room.stage !== 'do') return;
+  track('interact', { world: room.world, sec: Math.round((performance.now() - room.t0) / 1000), shown: room.shown });
+  dispose(); next();
+}
+function dispose() { if (room && room.interaction && room.interaction.dispose) room.interaction.dispose(); if (room) room.interaction = null; }
+
+// test helper: skip to the end of the room
+export function finishRoom() {
+  if (!room) return;
+  clearTimeout(timer); dispose();
+  if (STAGES.indexOf(room.stage) < STAGES.indexOf('read')) setStage('read');
+  if (room.stage !== 'leave') setStage('leave');
+}
+// called before any move out of a room
+export function leaveRoom() {
+  clearTimeout(timer); dispose(); room = null;
+  ['#predictPanel', '#revealPanel', '#hintLine'].forEach((q) => ($(q).hidden = true));
+}
+
+$('#btnRead').addEventListener('click', () => { if (room && room.stage === 'see') next(); });
+$('#btnContinue').addEventListener('click', () => { if (room && room.stage === 'read') next(); });
+$('#btnShowMe').addEventListener('click', showMe);

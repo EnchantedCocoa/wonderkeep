@@ -5,7 +5,7 @@ import { DEMO, EMPTY, isDue, isGold, migrate, state, withPath } from './store.js
 import { loadFonts } from './helpers.js';
 import { camera, renderer } from './renderer.js';
 import { W, paintPalace, spotItemWorld } from './palace-scene.js';
-import { back, busy, climb, dig, enterBurrow, enterPalace, goTunnel, home, mode, setView } from './travel.js';
+import { back, busy, climb, dig, enterBurrow, enterPalace, goTunnel, home, mode, setBusy, setView } from './travel.js';
 import { endTour, inspect, keep, makeLink, openKeep, place, setPose, startTour } from './keep.js';
 import { answer, askCue, drawLink, endRecall, linksDone, nextStop, overrule, rate, recall, startRecall } from './recall.js';
 import { closePanels, resetTo, toggleHints } from './ui.js';
@@ -19,6 +19,7 @@ import { frame, resize } from './loop.js';
 import { initPost, postStats, setLook } from './post.js';
 import { enableSound, renderControls, soundStats } from './sound.js';
 import { endHook, liftFirst, skipHook, startHook, threshold } from './hook.js';
+import { choose, finishRoom, next as nextStage, room, showMe } from './room.js';
 
 const { NODES } = content;
 const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; };
@@ -37,7 +38,8 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
     spotAt: (i) => screenOf(spotItemWorld(i)),
-    visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); state.current = id; withPath(state); enterBurrow(); },
+    visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); state.current = id; withPath(state); setBusy(true); enterBurrow().then(() => setBusy(false)); },
+    room: () => room, choose, showMe, nextStage, finishRoom,
     hints: toggleHints, dig, goTunnel, back, home, content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, climb, place, setPose, makeLink, inspect, startTour, endTour,
     startRecall, askCue, answer, rate, overrule, nextStop, drawLink, linksDone, endRecall, recall: () => recall,

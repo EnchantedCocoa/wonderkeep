@@ -12,6 +12,7 @@ import { openKeep, place } from './keep.js';
 import { endRecall } from './recall.js';
 import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
 import { annotOn, setAnnotate } from './annotate.js';
+import { room } from './room.js';
 
 /* ------------------------------------------------------------------ input */
 export const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -27,6 +28,7 @@ function hintFor(p) {
     return here === want ? `Click to place \u2018${NODES[holdingId].title}\u2019 at ${name}.` : `This is the ${here} wing. \u2018${NODES[holdingId].title}\u2019 goes in the ${want} wing.`;
   }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
+  if (p.kind === 'room') return p.tip;
   if (p.kind === 'plaque') return { keep: 'Keep this idea in your satchel.', back: 'Climb back up to the palace.' }[p.action] || '';
   return '';
 }
@@ -34,7 +36,16 @@ export function setHover(m) {
   if (m === hovered) return; if (hovered && hovered.userData.hover) hovered.userData.hover(false);
   hovered = m; if (m && m.userData.hover) m.userData.hover(true);
   const pk = m && m.userData.pick, near = pk && pk.kind === 'spot' && mode === 'palace' && placedAt(pk.i); if (near) window.dispatchEvent(new CustomEvent('spot-near', { detail: near.world }));
-  canvas.classList.toggle('pointer', !!m); setHoverMsg(m && mode !== 'recall' ? hintFor(m.userData.pick) : ''); refreshStatus();
+  const msg = m && mode !== 'recall' ? hintFor(m.userData.pick) : '';
+  canvas.classList.toggle('pointer', !!m); setHoverMsg(msg); refreshStatus(); // the status line keeps it for screen readers
+  tipEl.textContent = msg; tipEl.hidden = !msg; if (msg) placeTip();
+}
+// the hover tooltip follows the pointer and stays on screen
+const tipEl = $('#tip'); let px = 0, py = 0;
+function placeTip() {
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, px + 16)) + 'px';
+  tipEl.style.top = (py + 22 + h > innerHeight - 8 ? py - h - 12 : py + 22) + 'px';
 }
 export function rayHit(list) { const hits = raycaster.intersectObjects(list, false); for (const h of hits) if (h.object.userData.pick) return h.object; return null; }
 function hoverAt(x, y) {
@@ -47,11 +58,13 @@ export function activate(m) {
   if (p.kind === 'hole') dig(false);
   else if (p.kind === 'spot') { if (mode === 'palace') place(p.i); }
   else if (p.kind === 'portal') goTunnel(p.id);
+  else if (p.kind === 'room') { if (m.userData.activate) m.userData.activate(); }
   else if (p.kind === 'plaque') ({ keep: openKeep, back: climb, end: endRecall }[p.action] || (() => {}))();
 }
 canvas.addEventListener('pointerdown', (e) => { if (inVR) return; down = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
 canvas.addEventListener('pointermove', (e) => {
   if (inVR) return;
+  px = e.clientX; py = e.clientY; if (!tipEl.hidden) placeTip();
   if (down) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
     if (!down.moved && Math.hypot(dx, dy) > 6) { down.moved = true; canvas.classList.add('dragging'); setTween(null); }
@@ -72,7 +85,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'h' || e.key === 'H') { home(); return; }
-    if (e.key === 'i' || e.key === 'I') { setCardOpen(!cardOpen); return; }
+    if (e.key === 'i' || e.key === 'I') { if (room && (room.stage === 'read' || room.stage === 'leave')) setCardOpen(!cardOpen); return; }
   }
   keys[e.key.toLowerCase()] = true;
 });

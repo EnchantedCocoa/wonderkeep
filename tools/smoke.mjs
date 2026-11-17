@@ -31,8 +31,39 @@ await p.route('**/npm/three@0.128.0/examples/js/**', r => r.fulfill({ path: path
 await p.route('**/fonts.googleapis.com/**', r => r.abort());
 await p.route('**/fonts.gstatic.com/**', r => r.abort());
 const errors = [];
-// waits until a move between worlds has finished
-const settle = async (p, ms = 250) => { await p.waitForTimeout(ms); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.waitForTimeout(150); };
+// waits until a move between worlds has finished, then skips the room to its leave stage (threads and Keep)
+const settle = async (p, ms = 250) => { await p.waitForTimeout(ms); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.evaluate(() => window.__palace.finishRoom()); await p.waitForTimeout(150); };
+
+// Room stages: a hero room asks first, reveals, opens the card at read, and shows the way on only at leave.
+async function rooms(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('rooms: ' + m); };
+  const R = () => p.evaluate(() => window.__palace.room());
+  await p.evaluate(() => window.__palace.visit('rem'));
+  await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'predict', null, { timeout: 15000 });
+  must(await p.isHidden('#worldcard') && await p.isDisabled('#btnKeep') && await p.isVisible('#predictPanel'), 'the card or Keep comes before the prediction');
+  must((await p.$$('#predictChoices .choice')).length === 3, 'rem does not offer three choices');
+  await p.click('#predictChoices .choice:nth-child(3)');
+  let r = await R(); must(r.stage === 'see' && r.correct === true, 'after the guess: ' + JSON.stringify(r));
+  must(/Toward morning/.test(await p.textContent('#revealTitle')) && /longer than the one before/.test(await p.textContent('#revealText')), 'the reveal text is wrong');
+  await p.click('#btnRead');
+  r = await R(); must(r.stage === 'read' && await p.isVisible('#worldcard') && await p.isHidden('#wcThreads') && await p.isVisible('#btnContinue') && await p.isDisabled('#btnKeep'), 'read: ' + r.stage);
+  await p.waitForFunction(() => window.__palace.sound().ducked, null, { timeout: 5000 }).catch(() => {});
+  must((await p.evaluate(() => window.__palace.sound())).ducked, 'the sound does not duck at read');
+  await p.click('#btnContinue');
+  r = await R(); must(r.stage === 'leave' && await p.isVisible('#wcThreads') && !(await p.isDisabled('#btnKeep')), 'leave: ' + r.stage);
+  // a glimpse opens its card at once
+  await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
+  r = await R(); must(r.world === 'paralysis' && r.stage === 'leave' && await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'glimpse: ' + JSON.stringify(r));
+  // hover text is an HTML tooltip at the pointer, not a label in the scene
+  await p.evaluate(() => window.__palace.card(false)); await p.waitForTimeout(300);
+  const at = await p.evaluate(() => window.__palace.portalAt('nightmare'));
+  await p.mouse.move(at.x, at.y); await p.waitForTimeout(400);
+  must(await p.isVisible('#tip') && /Leap|Sideways|Deeper/.test(await p.textContent('#tip')), 'no tooltip over a portal');
+  await p.mouse.move(5, 360); await p.waitForTimeout(200);
+  must(await p.isHidden('#tip'), 'the tooltip stays after the pointer leaves');
+  await p.evaluate(() => window.__palace.card(true));
+  console.log('rooms ok: predict, see, read, leave; glimpse; tooltip');
+}
 p.on('pageerror', e => errors.push(e.message));
 p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_FAILED/.test(m.text())) errors.push(m.text()); });
 
@@ -152,6 +183,8 @@ async function testMode(p) {
   await p.evaluate(async (SECRET) => {
     const P = window.__palace, w = async (ms) => { await new Promise((r) => setTimeout(r, ms)); while (!P.idle()) await new Promise((r) => setTimeout(r, 100)); };
     P.dig(); await w(400); document.querySelector('#qText .door').click(); P.goTunnel('replay', 'door'); await w(400);
+    while (!P.room() || P.room().stage !== 'predict') await new Promise((r) => setTimeout(r, 100));
+    P.choose(0); P.finishRoom();
     P.keep(1, `${SECRET} rat`); P.goTunnel('loci', 'object'); await w(400); P.keep(0, `${SECRET} column`);
     P.goTunnel('temples', 'object'); await w(400); P.back(); await w(400);
   }, SECRET);
@@ -170,6 +203,8 @@ async function testMode(p) {
   must(r.hook.skipped === true && r.hook.firstChoiceSec >= 6, 'hook: ' + JSON.stringify(r.hook));
   must(r.code === 'T99' && r.session === 1 && r.explore.worlds === 3 && r.explore.keeps === 2 && r.explore.backs === 1 && r.explore.words.includes('Why') && r.explore.threads.sideways === 1 && r.explore.threads.leap === 1 && r.keep.placeSec.length === 2 && r.keep.links === 1 && r.recall.items === 2 && r.recall.confidence.join() === 'think,think' && r.ratings.join() === '4,3,2,5', 'results: ' + JSON.stringify(r));
   must(!code.includes(SECRET) && !JSON.stringify(r).includes(SECRET) && !log.includes(SECRET), 'typed text leaked into the code or log');
+  const preds = (await p.evaluate(() => window.__palace.readLog())).filter((e) => e.e === 'predict');
+  must(preds.length === 1 && preds[0].world === 'replay' && preds[0].choice === 0 && preds[0].correct === false, 'predict log: ' + JSON.stringify(preds));
   console.log('test mode ok:', JSON.stringify(r));
 }
 
@@ -237,7 +272,7 @@ async function nav(p) {
   await p.keyboard.press('h'); await settle(p);
   c = await cur(); must(c.id === 'root' && c.depth === 'At the question', 'H: ' + JSON.stringify(c));
   for (const id of live) {
-    await p.evaluate((w) => window.__palace.visit(w), id); await p.waitForTimeout(500);
+    await p.evaluate((w) => window.__palace.visit(w), id); await settle(p);
     const t = await p.$$eval('#wcThreads .thread', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
     must(t.length >= 2 && t.every(([to, ty]) => live.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
     const glowing = await p.evaluate(() => window.__palace.portals());
@@ -257,6 +292,7 @@ try {
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, id + '.png'), timeout: 90000 });
   }
   await sound(p);
+  await rooms(p);
   await nav(p);
   await flow(p);
   await p.unroute('**/npm/tone@15.1.22/build/Tone.js'); await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.abort());

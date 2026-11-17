@@ -11,12 +11,12 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Restyle the hall so the cut into 3D matches the paintings; remove unused 3D intro props
 
 ## Step 0. Room framework (0.5)
-- [ ] `src/room.js`: stages arrive, predict, do, see, read, leave; `stage` window event
-- [ ] Rooms split into `src/rooms/<id>.js` (`build`, `interaction`), loaded with `import()`
-- [ ] Card opens at `read`; sound ducks at `read`
-- [ ] `dream.json`: `tier`, `predict`, `keyPoints`; `check-content.mjs` rules for them
-- [ ] Emoji props and 3D labels out; HTML tooltip in
-- [ ] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion
+- [x] `src/room.js`: stages arrive, predict, do, see, read, leave; `stage` window event
+- [x] Rooms split into `src/rooms/<id>.js` (`build`, `interaction`), loaded with `import()`
+- [x] Card opens at `read`; sound ducks at `read`
+- [x] `dream.json`: `tier`, `predict`, `keyPoints`; `check-content.mjs` rules for them
+- [ ] Emoji props and 3D labels out; HTML tooltip in (labels out and tooltip in; the Keep's emoji props go in step 3)
+- [ ] Log `predict` and `interact`; every interaction has keyboard, Show me, reduced motion (both logged; no room has an interaction yet, step 1 adds the first)
 
 ## Step 1. Render pipeline and REM slice (1.5)
 - [ ] Shadows, key and fill lights, GLTFLoader, CC0 textures, `assets/CREDITS.md`

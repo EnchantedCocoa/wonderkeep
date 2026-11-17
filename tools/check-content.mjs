@@ -41,6 +41,18 @@ for (const w of dream) {
   if (!w.claims.length) e('no claims');
   for (const c of w.claims) { if (!c.source) e(`no source: ${c.text}`); if (!c.checked) unchecked++; }
   if (w.checked !== w.claims.every((c) => c.checked)) e('checked flag disagrees with its claims');
+  // room tiers: a hero room has a prediction and 2-3 key points, each backed by a checked claim
+  if (w.tier !== 'hero' && w.tier !== 'glimpse') e(`tier is ${w.tier}`);
+  if (w.tier === 'hero') {
+    const p = w.predict;
+    if (!p || !p.question || !Array.isArray(p.options) || p.options.length < 2 || p.options.length > 4) e('hero needs predict with 2-4 options');
+    else {
+      if (!Number.isInteger(p.answer) || p.answer < 0 || p.answer >= p.options.length) e(`predict answer ${p.answer} is out of range`);
+      if (!p.reveal || words(p.reveal) > 30) e('predict reveal is missing or over 30 words');
+    }
+    if (!Array.isArray(w.keyPoints) || w.keyPoints.length < 2 || w.keyPoints.length > 3) e('hero needs 2-3 keyPoints');
+  }
+  for (const k of w.keyPoints || []) if (!(w.claims[k.claim] && w.claims[k.claim].checked)) e(`key point "${k.text}" has no checked claim`);
 }
 console.log(`content: ${dream.length} worlds, ${dream.flatMap((w) => w.claims).length} claims, ${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
