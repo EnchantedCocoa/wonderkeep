@@ -2,6 +2,8 @@
 import { lathe } from './palace-scene.js';
 import { flat, put, v3, wBasic, wGroup, wMat } from './world-kit.js';
 import { redFigureTex } from './world-textures.js';
+import { makeCanvas } from './helpers.js';
+import { texFrom } from './renderer.js';
 
 /* ------------------------------------------------------------------ reusable objects */
 export function greekTemple(s) {
@@ -39,7 +41,7 @@ export function island(g, x, y, z, r, grass) {
 }
 export function bedWithSleeper(g, x, z, o = {}) {
   const b = wGroup(g, x, 0, z);
-  const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xd9a487, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.25 }), hair = wMat(o.hair || 0x4a3020);
+  const wood = wMat(o.frame || 0x5b4636), sheet = wMat(o.sheet || 0xe8e4dc), blanket = wMat(o.blanket || 0x5a6f9c), skin = wMat(0xd9a487, { roughness: 0.6, emissive: 0x3a2018, emissiveIntensity: 0.25 });
   const frame = [put(b, new THREE.BoxGeometry(2.1, 0.42, 1.1), wood, 0, 0.21, 0), put(b, new THREE.BoxGeometry(0.08, 1.0, 1.1), wood, -1.06, 0.5, 0)]; // a model can replace these
   put(b, new THREE.BoxGeometry(2.0, 0.2, 1.0), sheet, 0, 0.52, 0);
   // a soft pillow, dented where the head rests
@@ -56,20 +58,11 @@ export function bedWithSleeper(g, x, z, o = {}) {
   put(b, new THREE.BoxGeometry(0.1, 0.045, 1.07), sheet, -0.5, 0.66, 0); // the sheet turned down over its top
   // the sleeper: lying on the back, face up, the top of the head toward the headboard
   const head = new THREE.Group(); head.position.set(-0.72, 0.79, 0.01); head.rotation.x = o.turnHead ?? 0.75; b.add(head); // turned on the pillow toward the room (+z), so the face can be seen
-  put(head, new THREE.SphereGeometry(0.12, 24, 16), skin).scale.set(1.05, 0.85, 0.72);
-  const hairCap = put(head, new THREE.SphereGeometry(0.127, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hair); hairCap.scale.set(1.05, 0.88, 0.76); hairCap.rotation.z = Math.PI * 0.66; // over the back and top of the head, clear of the brows
-  const dark = wMat(0x3a2418, { roughness: 0.8 }), lip = wMat(0xa8645a, { roughness: 0.6 }), blush = wMat(0xe0a090, { roughness: 0.7, transparent: true, opacity: 0.45 });
-  // the face, drawn on the head's surface: y at (x, z) on the head's ellipsoid, plus a lift
-  const surf = (x, zz, up = 0) => 0.102 * Math.sqrt(Math.max(0, 1 - (x / 0.126) ** 2 - (zz / 0.0864) ** 2)) + up;
-  const line = (pts, r, m) => put(head, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([px, pz, up]) => v3(px, surf(px, pz, up), pz))), 12, r, 5), m);
-  [-1, 1].forEach((s) => {
-    line([[-0.002, s * 0.017, 0.004], [0.004, s * 0.03, 0.005], [-0.002, s * 0.043, 0.003]], 0.003, dark); // closed eyes: a lash line curving toward the cheek
-    line([[-0.03, s * 0.014, 0.003], [-0.037, s * 0.03, 0.004], [-0.031, s * 0.047, 0.002]], 0.0045, dark); // the brows, arched
-    const ch = put(head, new THREE.SphereGeometry(0.018, 12, 8), blush, 0.035, surf(0.035, s * 0.05) - 0.008, s * 0.05); ch.scale.set(1, 0.4, 1); // a little colour in the cheeks
-  });
-  const bridge = put(head, new THREE.SphereGeometry(1, 16, 10), skin, 0.025, surf(0.025, 0) + 0.006, 0); bridge.scale.set(0.028, 0.012, 0.009); // the nose: a ridge down from the brows
-  put(head, new THREE.SphereGeometry(0.012, 14, 10), skin, 0.048, surf(0.048, 0) + 0.008, 0).scale.set(1, 0.9, 1.3); // and its tip
-  line([[0.078, -0.017, 0.001], [0.081, 0, 0.003], [0.078, 0.017, 0.001]], 0.0035, lip); // the mouth, shut, a soft line
+  // one smooth head with the face, hair and electrodes painted on: no small parts, so the paint look's ink has nothing to speckle.
+  // The sphere is turned so the texture's middle faces up (+y) and its top runs to the crown (-x).
+  const face = faceTex('#' + new THREE.Color(o.hair || 0x4a3020).getHexString(), o.electrodes);
+  const hg = new THREE.SphereGeometry(0.12, 48, 32); hg.rotateX(-Math.PI / 2); hg.rotateY(Math.PI / 2);
+  put(head, hg, wMat(0xffffff, { map: face.tex, roughness: 0.65, emissive: 0xffffff, emissiveMap: face.tex, emissiveIntensity: 0.3 })).scale.set(1.05, 0.85, 0.72);
   [-1, 1].forEach((s) => { const ear = put(head, new THREE.SphereGeometry(0.024, 12, 8), skin, -0.005, 0.0, s * 0.085); ear.scale.set(1, 1.2, 0.45); });
   put(b, new THREE.CylinderGeometry(0.04, 0.045, 0.1, 12), skin, -0.6, 0.71, 0).rotation.z = Math.PI / 2; // the neck, mostly under the sheet
   // one arm resting on the blanket, in a pyjama sleeve, the hand open
@@ -80,7 +73,40 @@ export function bedWithSleeper(g, x, z, o = {}) {
   const hand = put(b, new THREE.SphereGeometry(0.04, 12, 8), skin, 0.1, 0.73, 0.13); hand.scale.set(1.3, 0.55, 0.9);
   // breathing: the chest rises and falls; amt is how much, speed how fast
   const breathe = (t, amt = 0.05, speed = 1.4) => { chest.scale.y = 1 + amt * Math.sin(t * speed); };
-  return { group: b, body: chest, head, breathe, frame };
+  return { group: b, body: chest, head, breathe, frame, look: face.look };
+}
+// the sleeper's head as one painted texture (512 x 256, wrapped round the head): face in the middle, crown at the top.
+// look(v): the eyes under the shut lids, -1 to 1 side to side; it repaints only when v changes.
+function faceTex(hair, electrodes) {
+  const c = makeCanvas(512, 256), g = c.getContext('2d'), tex = texFrom(c);
+  const blob = (x, y, rx, ry, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, 1); gr.addColorStop(0, col); gr.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); g.save(); g.translate(x, y); g.scale(rx, ry); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill(); g.restore(); };
+  const stroke = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); g.stroke(); };
+  let shown = null;
+  const draw = (v) => {
+    g.fillStyle = '#d9a487'; g.fillRect(0, 0, 512, 256);
+    blob(128, 150, 70, 60, 'rgba(236,186,150,0.7)'); // light on the face
+    [-1, 1].forEach((s) => blob(128 + s * 44, 165, 22, 15, 'rgba(214,120,100,0.35)')); // cheeks
+    // hair: over the crown, and down the back of the head where it lies on the pillow
+    g.fillStyle = hair; g.beginPath(); g.moveTo(0, 0); g.lineTo(512, 0); g.lineTo(512, 120);
+    g.bezierCurveTo(500, 190, 300, 200, 262, 118); g.lineTo(220, 96); g.bezierCurveTo(190, 70, 66, 70, 36, 96); g.lineTo(0, 120); g.closePath(); g.fill();
+    blob(128, 70, 80, 16, 'rgba(0,0,0,0.18)'); // the hairline's soft shadow
+    if (electrodes) for (let i = 0; i < 7; i++) { const x = 40 + i * 30, y = 44 + (i % 2) * 16; g.fillStyle = '#2b2f36'; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.arc(x - 1.5, y - 1.5, 1.6, 0, Math.PI * 2); g.fill(); }
+    [-1, 1].forEach((s) => {
+      const ex = 128 + s * 32;
+      stroke([[ex - 17 * s, 104], [ex, 92], [ex + 17 * s, 101]], 8, hair); // brows
+      blob(ex + v * 4, 122, 15, 9, 'rgba(150,90,70,0.28)'); // the lid's shade, over the eye beneath
+      blob(ex + v * 4 - 2, 118, 6, 4, 'rgba(255,230,210,0.45)'); // the eye's bump catching the light
+      stroke([[ex - 15, 123], [ex, 132], [ex + 15, 123]], 4.5, '#2a1810'); // the shut eye: a lash line
+    });
+    blob(128, 148, 9, 16, 'rgba(255,225,200,0.5)'); // the nose: lit ridge, shade below, nostrils
+    blob(128, 160, 14, 5, 'rgba(140,80,60,0.35)');
+    [-1, 1].forEach((s) => blob(128 + s * 6, 159, 3, 2, 'rgba(90,50,40,0.6)'));
+    stroke([[112, 180], [128, 184], [144, 180]], 5, '#8a4a42'); // the mouth, shut
+    blob(128, 187, 10, 3, 'rgba(255,220,200,0.35)'); // the lower lip's light
+    tex.needsUpdate = true; shown = v;
+  };
+  draw(0);
+  return { tex, look: (v) => { v = Math.round(v * 10) / 10; if (v !== shown) draw(v); } };
 }
 export function amphora(s, tex) {
   const a = new THREE.Group();

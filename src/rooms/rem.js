@@ -14,19 +14,14 @@ let R = null; // what the interaction moves: the monitor, the clock, the night b
 export function build(g) {
   // a small lab at night: one amber desk lamp by the sleeper, moonlight through a window, everything else in indigo
   room(g, { w: 5.6, z0: -4.4, z1: 1.9, h: 2.8, floor: wMat(0x4a5080, { map: tilesTex('#8d9aa8', '#6b7682', 8, [4, 4]), roughness: 0.5 }), wall: wMat(0x2e3462, { map: panelTex(), roughness: 0.9 }), ceil: wMat(0x171932) }); // indigo night, as in the intro paintings
-  const bed = bedWithSleeper(g, 0.35, -2.9, { blanket: 0x5a6fa0, frame: 0x6a6f80 }); bed.group.scale.setScalar(1.18);
+  // EEG electrodes are painted on the scalp, above the hairline
+  const bed = bedWithSleeper(g, 0.35, -2.9, { blanket: 0x5a6fa0, frame: 0x6a6f80, electrodes: true }); bed.group.scale.setScalar(1.18);
   // the eyes under closed lids: in REM they jump side to side, in other stages they rest
-  const lidM = wMat(0xd6a68c, { roughness: 0.65 }), eyes = new THREE.Group(); bed.head.add(eyes);
-  [-0.03, 0.03].forEach((z) => { const e = put(eyes, new THREE.SphereGeometry(0.017, 12, 8), lidM, 0, 0, z); e.scale.set(0.8, 0.55, 1.15); });
-  eyes.position.set(-0.012, 0.094, 0);
   let look = 0, want = 0, next = 0;
   W.updates.push((t) => {
-    if (R.scr.stage === 'REM') { if (t > next) { want = [-1, 1, -1, 0, 1][Math.floor(t * 7) % 5] * 0.008; next = t + 0.18 + (Math.floor(t * 13) % 4) * 0.08; } } else want = 0;
-    look += (want - look) * 0.5; eyes.position.z = look;
+    if (R.scr.stage === 'REM') { if (t > next) { want = [-1, 1, -1, 0, 1][Math.floor(t * 7) % 5]; next = t + 0.18 + (Math.floor(t * 13) % 4) * 0.08; } } else want = 0;
+    look += (want - look) * 0.5; bed.look(look);
   });
-  const capM = wMat(0x2b2f36);
-  // EEG electrodes on the scalp, above the hairline
-  for (let i = 0; i < 7; i++) { const d = new THREE.Vector3(-0.72, 0.62 + (i % 2) * 0.12, (i - 3) * 0.24).normalize(); put(bed.head, new THREE.SphereGeometry(0.014, 8, 6), capM, d.x * 0.13, d.y * 0.11, d.z * 0.095); }
   W.updates.push((t) => bed.breathe(t, 0.06, 1.6));
   // the wires from the cap run to the recorder on the wall
   put(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([v3(-0.62, 1.06, -2.9), v3(-0.9, 1.5, -3.5), v3(-1.5, 1.45, -4.1), v3(-1.75, 1.3, -4.33)]), 30, 0.012, 5), wMat(0x3a4a6a));
