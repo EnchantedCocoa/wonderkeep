@@ -54,7 +54,7 @@ async function rooms(p) {
   await p.waitForTimeout(400);
   let spots = await p.evaluate(() => window.__palace.spots());
   must(await p.isHidden('#worldcard') && await p.isVisible('#page') && !(await p.isDisabled('#btnKeep')) && await p.isHidden('#predictPanel'), 'arriving is not free: card, page, Keep or a panel');
-  must(['eyes', 'limp', 'clock', 'door:paralysis', 'door:lucid', 'door:replay'].every((id) => spots.some((x) => x.id === id && x.shown)), 'spots on arrival: ' + JSON.stringify(spots));
+  must(['eyes', 'limp', 'clock'].every((id) => spots.some((x) => x.id === id && x.shown)) && !(await p.evaluate(() => window.__palace.portals())).length, 'spots on arrival (things to find only, no glowing doors): ' + JSON.stringify(spots));
   must(await lines() === 0 && /3 things to find/.test(await p.textContent('#pageLeft')), 'the journal is not empty on arrival');
   // a discovery by click, another by keyboard
   await p.click('.hot[data-spot="eyes"]'); await p.waitForTimeout(200);
@@ -64,7 +64,7 @@ async function rooms(p) {
   // the clock starts the try: predict, then the night
   await p.click('.hot[data-spot="clock"]');
   await p.waitForFunction(() => window.__palace.room().stage === 'predict', null, { timeout: 5000 });
-  must(await p.isHidden('.hot[data-spot="door:paralysis"]') && await p.isDisabled('#btnKeep') && await p.isVisible('#predictPanel'), 'the spots or Keep stay up while you try');
+  must(await p.isHidden('.hot[data-spot="eyes"]') && await p.isHidden('.hot[data-spot="clock"]') && await p.isDisabled('#btnKeep') && await p.isDisabled('#btnFork') && await p.isVisible('#predictPanel'), 'the spots or Keep stay up while you try');
   must((await p.$$('#predictChoices .choice')).length === 3, 'rem does not offer three choices');
   await p.click('#predictChoices .choice:nth-child(3)');
   let r = await R(); must(r.stage === 'do' && r.correct === true && await p.isVisible('#remClock') && await p.isVisible('#btnShowMe'), 'after the guess: ' + JSON.stringify(r));
@@ -86,7 +86,13 @@ async function rooms(p) {
   await p.click('#btnRead');
   r = await R(); must(r.stage === 'explore' && r.tried && await lines() === 3 && await p.evaluate(() => window.__palace.foundAll()), 'after the try: ' + JSON.stringify(r));
   must(await p.$eval('#btnKeep', (b) => b.classList.contains('glow') && !b.disabled) && /page is full/.test(await p.textContent('#pageLeft')), 'a full page does not invite a keep');
-  must(await p.isVisible('.hot[data-spot="door:paralysis"]'), 'the doors do not come back after the try');
+  // the lines' own words are the doors on: hovering one shows its question
+  const words = await p.$$eval('#pageLines .word', (b) => b.map((x) => x.dataset.to));
+  must(['lucid', 'cats', 'paralysis', 'babies'].every((to) => words.includes(to)), 'door words in the journal: ' + words);
+  await p.hover('#pageLines .word[data-to="paralysis"]'); await p.waitForTimeout(300);
+  const wt = await p.$eval('#pageLines .word[data-to="paralysis"] .wtip', (t) => [getComputedStyle(t).opacity, t.textContent]);
+  must(wt[0] === '1' && /Deeper: What if you woke up/.test(wt[1]), 'a word does not show its question: ' + JSON.stringify(wt));
+  await p.mouse.move(640, 700);
   // the full card is still there, behind a button
   await p.click('#btnFullCard'); must(await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'the full card does not open with its threads');
   await p.waitForFunction(() => window.__palace.sound().ducked, null, { timeout: 5000 }).catch(() => {});
@@ -125,24 +131,50 @@ async function rooms(p) {
   await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
   must(/answered with 2 left-right swings, which is right/.test(await p.textContent('#revealText')), 'lucid note: ' + await p.textContent('#revealText'));
   await p.click('#btnRead');
-  // a glimpse room shows its idea in a line on the page, the whole card behind a button, and its doors as spots
+  // a place without things to find yet shows its card on the page, with its words as doors
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.waitForTimeout(300);
   r = await R(); spots = await p.evaluate(() => window.__palace.spots());
-  must(r.world === 'paralysis' && r.stage === 'explore' && await p.isVisible('#page') && (await p.textContent('#pageLine')).length > 30 && await p.isVisible('#btnFullCard') && spots.some((x) => x.kind === 'door' && x.shown), 'glimpse: ' + JSON.stringify([await p.textContent('#pageLine'), spots]));
-  // a door's question shows on hover over its spot, which sits on the object
-  const at = await p.evaluate(() => window.__palace.portalAt('nightmare'));
-  await p.mouse.move(at.x, at.y); await p.waitForTimeout(400);
-  const tip = await p.$eval('.hot[data-spot="door:nightmare"] .hot-tip', (t) => [getComputedStyle(t).opacity, t.textContent]);
-  must(tip[0] === '1' && /\?/.test(tip[1]), 'no question over a door: ' + JSON.stringify(tip));
-  await p.mouse.move(5, 360); await p.waitForTimeout(400);
-  must(await p.$eval('.hot[data-spot="door:nightmare"] .hot-tip', (t) => getComputedStyle(t).opacity) === '0', 'the door tip stays after the pointer leaves');
+  must(r.world === 'paralysis' && r.stage === 'explore' && await p.isVisible('#page') && (await p.textContent('#pageLine')).length > 200 && (await p.$$('#pageLine .word')).length >= 2 && await p.isHidden('#btnFullCard') && !spots.length, 'glimpse: ' + JSON.stringify([await p.textContent('#pageLine'), spots]));
   await p.evaluate(() => window.__palace.card(true));
   // film is the default look; each quality tier turns the right passes on and off
   const tiers = await p.evaluate(() => ['high', 'medium', 'low'].map((t) => { window.__palace.setQuality(t); return window.__palace.post(); }));
   must(tiers[0].look === 'film', 'the default look is ' + tiers[0].look);
   must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
   await p.evaluate(() => window.__palace.setQuality('high', false));
-  console.log('rooms ok: free arrival, discoveries by click and keyboard, the try as a detour, full page, card behind a button; replay, loci and lucid by keyboard; glimpse; tooltip; quality tiers');
+  console.log('rooms ok: free arrival, discoveries by click and keyboard, the try as a detour, door words with their questions, card behind a button; replay, loci and lucid by keyboard; glimpse; quality tiers');
+}
+
+// The fork between places: every tunnel from here with its question; a tunnel by click or keyboard, Back to the place,
+// the burrow growing with each dive, and a passed-up branch on it that still leads somewhere.
+async function forkFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('fork: ' + m); };
+  const F = () => p.evaluate(() => window.__palace.fork());
+  const arrive = () => p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'explore', null, { timeout: 15000 });
+  const forked = () => p.waitForFunction(() => window.__palace.idle() && window.__palace.fork(), null, { timeout: 15000 });
+  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500);
+  await p.evaluate(() => window.__palace.enter('rem', 'door')); await arrive();
+  await p.click('#btnFork'); await forked();
+  let f = await F(); const th = await p.evaluate(() => window.__palace.content.threadsOf('rem').map((t) => t.to));
+  must(f.from === 'rem' && f.branches.length === th.length && th.every((to) => f.branches.includes(to)), 'branches: ' + JSON.stringify(f));
+  must((await p.$$('.hot-branch')).length === th.length && /Deeper/i.test(await p.textContent('.hot[data-spot="branch:paralysis"]')), 'tunnel labels');
+  must(await p.isVisible('#burrow') && await p.isHidden('#page') && (await p.$$('#burrowSvg .bn.stub.ahead')).length === th.length, 'the burrow in the fork');
+  must(/Back to REM sleep/.test(await p.textContent('#btnPrev')), 'no way back to the place');
+  // Escape goes back into the place; D digs on again; a tunnel by keyboard
+  await p.keyboard.press('Escape'); await arrive();
+  must(!(await F()) && (await p.evaluate(() => window.__palace.state().current)) === 'rem', 'Escape in the fork');
+  await p.keyboard.press('d'); await forked();
+  await p.focus('.hot[data-spot="branch:cats"]'); await p.keyboard.press('Enter'); await arrive();
+  let s = await p.evaluate(() => window.__palace.state());
+  must(s.current === 'cats' && s.path.join('>') === 'root>rem>cats' && s.dug.cats === 'rem' && s.dug.rem === 'root', 'into cats: ' + JSON.stringify([s.path, s.dug]));
+  // the next fork: the burrow shows rem above cats, and rem's other branches still lit
+  await p.click('#btnFork'); await forked();
+  const stubs = await p.$$eval('#burrowSvg .bn.stub', (g) => g.map((x) => x.getAttribute('aria-label')));
+  must(stubs.some((l) => /^Passed up: /.test(l)) && stubs.some((l) => /^A tunnel from here/.test(l)) && (await p.$$('#burrowSvg .bn.seen')).length === 1, 'burrow after a dive: ' + JSON.stringify(stubs));
+  // a passed-up branch travels, with the path through the place it hangs from
+  await p.click('#burrowSvg .bn.stub:not(.ahead) >> nth=0'); await arrive();
+  s = await p.evaluate(() => window.__palace.state());
+  must(s.path.length === 3 && s.path[1] === 'rem' && s.dug[s.current] === 'rem', 'a passed-up branch: ' + JSON.stringify([s.path, s.dug]));
+  console.log('fork ok: tunnels with questions, Escape and D, keyboard, burrow with passed-up branches that travel');
 }
 
 // The trail as palace, by real clicks: keep three places in a sentence each, see them as doorways,
@@ -160,7 +192,7 @@ async function flow(p) {
   await p.click('#btnKeep'); await wait(300); // one tap, no form
   s = await S(); must(s.kept[0].world === 'rem' && s.kept[0].sentence === '' && await p.isHidden('#keepPanel') && /No line of your own yet/.test(await p.textContent('#keptList')), 'one-tap keep: ' + JSON.stringify(s.kept));
   // the way on is a door in the room; paralysis gets a line through the API (where the hall will write it later), nightmare by one tap
-  await p.click('.hot[data-spot="door:paralysis"]'); await settle(p, 600);
+  await p.click('#wcThreads .thread[data-to="paralysis"]'); await settle(p, 600);
   await p.evaluate((SECRET) => window.__palace.keep(`a stone on my chest ${SECRET}`), SECRET); await wait(300);
   await p.evaluate(() => window.__palace.goTunnel('nightmare', 'object')); await settle(p, 600); await p.click('#btnKeep'); await wait(300);
   await p.keyboard.press('h'); await wait(3500);
@@ -439,7 +471,7 @@ async function nav(p) {
     const seen = (await p.evaluate(() => window.__palace.state().seen)), glowing = await p.evaluate(() => window.__palace.portals());
     must(t.length <= 3 && t.every(([to, ty]) => live.includes(to) && !seen.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
     must(t.length || await p.isVisible('#btnSurface'), `${id}: no door and no Surface`);
-    must(t.every(([to]) => glowing.includes(to)) && !glowing.some((g) => seen.includes(g)), `${id}: glowing ${glowing}, threads ${t}`);
+    must(!glowing.length, `${id}: objects still glow as doors: ${glowing}`);
   }
   console.log('nav ok: hall doors, threads, links, Back, Home, breadcrumb, depth;', live.length, 'worlds');
 }
@@ -520,6 +552,7 @@ try {
   }
   await sound(p);
   await rooms(p);
+  await forkFlow(p);
   await nav(p);
   await journey(p);
   await flow(p);

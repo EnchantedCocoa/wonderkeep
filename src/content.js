@@ -27,7 +27,7 @@ const teaseOf = (id) => (G[id] ? G[id].tease : info[id] ? info[id].teaser : '');
 // a glimpse takes the same shape as a place in dream.json: one painted frame, a short card, one or two doors, no prediction
 const asWorld = (g) => ({
   id: g.id, word: g.word, title: g.title, place: g.place, tier: 'glimpse', frame: !!g.frame, card: g.card, summary: g.keyPoints[0],
-  keyPoints: g.keyPoints.map((text) => ({ text })), links: [], props: [], keyTerms: [],
+  keyPoints: g.keyPoints.map((text) => ({ text })), links: g.doors.filter((d) => d.term).map((d) => ({ term: d.term, to: d.to, type: d.type })), props: [], keyTerms: [],
   threads: g.doors.map((d) => ({ to: d.to, type: d.type, tease: teaseOf(d.to) })),
   claims: g.claims, checked: g.claims.every((c) => c.checked), across: g.across || null,
 });

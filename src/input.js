@@ -5,7 +5,7 @@ import { state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
 import { HOLE_R, R, palacePick, worldPick } from './palace-scene.js';
-import { back, busy, climb, goTunnel, home, jumpIn, mode, nearestUnseen, recallPick, tween, setTween } from './travel.js';
+import { back, busy, climb, goTunnel, home, jumpIn, mode, nearestUnseen, openFork, recallPick, tween, setTween } from './travel.js';
 import { toggleMap } from './map.js';
 import { cardOpen, setCardOpen } from './card.js';
 import { hook } from './hook.js';
@@ -98,6 +98,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'h' || e.key === 'H') { home(); return; }
     if (e.key === 'i' || e.key === 'I') { setCardOpen(!cardOpen); return; }
     if (e.key === 'k' || e.key === 'K') { openKeep(); return; }
+    if (e.key === 'd' || e.key === 'D') { openFork(); return; }
   }
   keys[e.key.toLowerCase()] = true;
 });

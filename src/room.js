@@ -7,7 +7,7 @@ import { W, world, worldPick } from './palace-scene.js';
 import { renderCard, setCardOpen } from './card.js';
 import { refreshUI } from './ui.js';
 import { track } from './log.js';
-import { addDoorSpots, discover, positionSpots, renderPage } from './discover.js';
+import { discover, positionSpots, renderPage } from './discover.js';
 
 export const STAGES = ['explore', 'predict', 'do', 'see'];
 export let room = null; // { world, stage, mod, choice, correct, t0, shown, interaction, note, tried }
@@ -18,7 +18,7 @@ const predictOf = (id) => (WORLD[id] && WORLD[id].predict) || null;
 export function enterRoom(id, mod) {
   leaveRoom();
   room = { world: id, stage: 'explore', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null, note: '', tried: false };
-  markSeen(id); addDoorSpots(); setStage('explore');
+  markSeen(id); setStage('explore');
 }
 // starts the room's interaction, asking its prediction first when it has one
 export function startTry() {

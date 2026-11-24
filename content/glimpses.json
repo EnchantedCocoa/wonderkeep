@@ -15,7 +15,8 @@
       "doors": [
         {
           "to": "replay",
-          "type": "sideways"
+          "type": "sideways",
+          "term": "reprocesses"
         },
         {
           "to": "blind",
@@ -53,11 +54,13 @@
       "doors": [
         {
           "to": "wishes",
-          "type": "sideways"
+          "type": "sideways",
+          "term": "a message at all"
         },
         {
           "to": "rem",
-          "type": "leap"
+          "type": "leap",
+          "term": "dreaming sleep"
         }
       ],
       "claims": [
@@ -98,11 +101,13 @@
       "doors": [
         {
           "to": "sparks",
-          "type": "sideways"
+          "type": "sideways",
+          "term": "underlying meaning"
         },
         {
           "to": "surreal",
-          "type": "leap"
+          "type": "leap",
+          "term": "the unconscious"
         }
       ],
       "claims": [
@@ -164,11 +169,13 @@
       "doors": [
         {
           "to": "paralysis",
-          "type": "deeper"
+          "type": "deeper",
+          "term": "stayed still"
         },
         {
           "to": "threat",
-          "type": "leap"
+          "type": "leap",
+          "term": "pounced and clawed"
         }
       ],
       "claims": [
@@ -202,11 +209,13 @@
       "doors": [
         {
           "to": "rem",
-          "type": "sideways"
+          "type": "sideways",
+          "term": "sleep was REM"
         },
         {
           "to": "sparks",
-          "type": "leap"
+          "type": "leap",
+          "term": "a newborn's sleeping brain"
         }
       ],
       "claims": [
@@ -254,11 +263,13 @@
       "doors": [
         {
           "to": "babies",
-          "type": "sideways"
+          "type": "sideways",
+          "term": "blind from birth"
         },
         {
           "to": "lucid",
-          "type": "leap"
+          "type": "leap",
+          "term": "visual impressions"
         }
       ],
       "claims": [

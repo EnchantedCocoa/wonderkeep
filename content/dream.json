@@ -149,7 +149,13 @@
             2
           ],
           "tip": "Watch the sleeper's eyes",
-          "line": "Every so often the sleeper's eyes dart under closed lids. That is rapid eye movement, REM, and the most vivid dreams tend to come then."
+          "line": "Every so often the sleeper's eyes dart under closed lids. That is rapid eye movement, REM, and the most vivid dreams tend to come then.",
+          "doors": [
+            {
+              "term": "vivid dreams",
+              "to": "lucid"
+            }
+          ]
         },
         {
           "id": "limp",
@@ -157,7 +163,17 @@
             3
           ],
           "tip": "Why is the body so still?",
-          "line": "In REM, signals to the spinal cord leave the arms and legs limp, so the body lies still while the dream runs."
+          "line": "In REM, signals to the spinal cord leave the arms and legs limp, so the body lies still while the dream runs.",
+          "doors": [
+            {
+              "term": "limp",
+              "to": "cats"
+            },
+            {
+              "term": "still",
+              "to": "paralysis"
+            }
+          ]
         },
         {
           "id": "clock",
@@ -165,7 +181,13 @@
             1
           ],
           "tip": "Run the clock through the night",
-          "line": "REM first comes about 90 minutes after you fall asleep and returns several times a night, each visit longer toward morning."
+          "line": "REM first comes about 90 minutes after you fall asleep and returns several times a night, each visit longer toward morning.",
+          "doors": [
+            {
+              "term": "several times a night",
+              "to": "babies"
+            }
+          ]
         }
       ]
     },

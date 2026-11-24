@@ -350,3 +350,45 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 @media (prefers-reduced-motion:reduce){.hot-mark{animation:none}.page .lines li.new{animation:none;clip-path:none}}
 #worldcard{z-index:5}
 .worldcard .cardclose{float:right;margin:-4px -6px 0 8px}
+
+/* ------------------------------------------------------------------ door words in the journal, the fork's tunnel labels, the burrow */
+.page .word{position:relative;display:inline;padding:0 1px;border:0;background:none;font:inherit;color:#6a3f86;text-decoration:underline;text-decoration-color:rgba(106,63,134,.55);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.page .word:hover,.page .word:focus-visible{background:rgba(242,184,75,.3);outline:none;border-radius:3px}
+.page .word.been{color:#7a6a52;text-decoration-style:dashed}
+.page .word .wtip{position:absolute;left:0;top:calc(100% + 6px);z-index:6;width:max-content;max-width:280px;padding:7px 10px;border-radius:10px;background:rgba(18,19,42,.94);color:#f4ecd8;font:normal 14.5px/1.35 var(--font-ui);text-align:left;opacity:0;pointer-events:none;transition:opacity .15s}
+.page .word:hover .wtip,.page .word:focus-visible .wtip{opacity:1}
+.page{overflow:visible}
+.page .lines,.page .line{overflow-wrap:anywhere}
+.btn.dig{background:#3a2a1c;color:#f6dca4;border-color:rgba(242,184,75,.5)}
+.btn.dig:hover:not(:disabled){background:#4a3624}
+
+.hot-branch{margin:-14px 0 0 -14px;width:28px;height:28px}
+.hot-branch .hot-mark{display:none}
+.hot-branch .hot-tip{opacity:1;bottom:0;max-width:200px;padding:9px 12px;font-size:15.5px;background:rgba(20,12,6,.86);border:1px solid rgba(242,217,166,.35);pointer-events:auto;cursor:pointer}
+.hot-branch:hover .hot-tip,.hot-branch:focus-visible .hot-tip{background:rgba(58,38,20,.95);border-color:#f2b84b}
+.hot-branch:focus-visible .hot-tip{outline:3px solid #f2b84b;outline-offset:2px}
+.hot-below .hot-tip{bottom:auto;top:0}
+.hot-chip{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#f2b84b}
+
+.burrow{position:absolute;left:22px;bottom:92px;width:min(300px,27vw);max-height:46vh;overflow:auto;padding:12px 14px 10px;background:rgba(26,17,10,.86);color:#f1e3c8;border:1px solid rgba(242,217,166,.22);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:3}
+.burrow h2{margin:0 0 4px;font:400 22px/1.1 var(--font-display);color:#f6dca4}
+.burrow svg{display:block;width:100%;height:auto;overflow:visible}
+.burrow .root{fill:none;stroke:#8a6440;stroke-width:3;stroke-linecap:round}
+.burrow .root.path{stroke:#f2b84b;stroke-width:4}
+.burrow .root.stub{stroke-dasharray:4 5;stroke-width:2;stroke:#a88a64}
+.burrow .bn circle{fill:#c9a878;stroke:#2a1c10;stroke-width:2}
+.burrow .bn.here circle{fill:#f2b84b;stroke:#fff6e4;stroke-width:3}
+.burrow .bn.q circle{fill:#b993d6}
+.burrow .bn.stub circle{stroke:none}
+.burrow .bn.stub .halo{opacity:.3}
+.burrow .bn.stub.ahead .halo{opacity:.55}
+.burrow .bn text{fill:#f1e3c8;font:13.5px var(--font-ui);paint-order:stroke;stroke:#1a110a;stroke-width:4px;stroke-linejoin:round}
+.burrow .bn.q text{font:italic 14px var(--font-display);fill:#f6dca4}
+.burrow .bn[role=button]{cursor:pointer}
+.burrow .bn[role=button]:hover circle,.burrow .bn[role=button]:focus-visible circle{stroke:#fff6e4;stroke-width:3}
+.burrow .bn:focus{outline:none}
+.burrow .small{margin:6px 0 0;font-size:13.5px;color:#d8c4a0;min-height:2.6em}
+#app:not(.inworld) .burrow{display:none}
+#app.infork .page,#app.infork .satchel{display:none}
+@media (max-width:760px){.burrow{left:12px;right:12px;top:auto;bottom:118px;width:auto;max-height:30vh}}
+@media (prefers-reduced-motion:reduce){.page .word .wtip{transition:none}}

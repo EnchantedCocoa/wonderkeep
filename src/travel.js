@@ -7,9 +7,9 @@ import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } fro
 import { emojiCache } from './textures.js';
 import { HOLE_DOWN, SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
 import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
-import { portalUpdate, wisps } from './worlds.js';
 import { enterRoom, leaveRoom } from './room.js';
 import { resetSpots } from './discover.js';
+import { renderBurrow } from './burrow.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, renderIsland, setCardOpen } from './card.js';
@@ -38,10 +38,8 @@ async function buildWorld(id) {
   const out = mod.build(world, id) || {};
   setRNG(Math.random);
   if (out.look) W.look = out.look;
-  wisps(world);
   scene.background.set(out.bg != null ? out.bg : 0x101020);
   const f = out.fog || [0x101020, 30, 90]; scene.fog.color.set(f[0]); scene.fog.near = f[1]; scene.fog.far = f[2];
-  W.updates.push(portalUpdate);
   buildVRPanel();
   return mod;
 }
@@ -113,7 +111,7 @@ export let fadeTarget = 0, fadeSpeed = 3;
 export let mode = 'palace', busy = false;
 // the hall is home: state.current 'root' means you stand in it
 export function enterPalace() {
-  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld(); resetSpots('root');
+  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld(); resetSpots('root'); $('#app').classList.remove('infork'); renderBurrow();
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
@@ -121,6 +119,7 @@ export function enterPalace() {
 }
 export async function enterBurrow() {
   const mod = await buildWorld(state.current);
+  $('#app').classList.remove('infork'); renderBurrow();
   mode = 'burrow'; palace.visible = false; world.visible = true;
   $('#app').classList.add('inworld');
   if (inVR) { rig.position.set(0, 0, 0); rig.rotation.set(0, anglesFor(WORLD_EYE, W.look).yaw, 0); } else setView(WORLD_EYE, W.look);
@@ -133,6 +132,7 @@ export function enter(id, via = 'door') {
   busy = true; closePanels(); setHover(null);
   if (hook) endHook(!!hook.skipped); // stepping in from the intro's shelf ends the intro
   const go = () => fade(true, () => {
+    if (!isSeen(id)) dugFrom(id, 'root');
     state.current = id; state.path = ['root', id]; state.trail.push(id); save();
     const th = threadTo('root', id);
     track('visit', { world: id, from: 'root', via, threadType: th ? th.type : null, depth: 1 });
@@ -152,22 +152,54 @@ export function jumpIn() {
 }
 // via: object, link, door, map, back or home. path is the thread from the question down to here.
 // Moves room to room; from the hall it hands over to enter(), and toward the hall it climbs.
-export function goTunnel(id, via = 'object') {
+// the place each place was first reached from, for the burrow map
+function dugFrom(id, from) { if (!state.dug) state.dug = {}; if (!state.dug[id]) state.dug[id] = from; }
+// via: object, link (a word), fork (a tunnel), burrow (a branch on the burrow map, with its path), door, map, back or home
+export function goTunnel(id, via = 'object', path) {
   if (mode === 'palace') { enter(id, via); return; }
   if (id === 'root') { climb(); return; }
   if (mode !== 'burrow' || busy || !NODES[id] || id === state.current) return;
   busy = true; leaveRoom(); closePanels(); setHover(null);
   const from = state.current, th = threadTo(from, id), P = W && W.portals.find((o) => o.id === id), target = P ? P.pick.position.clone() : null;
   const go = () => fade(true, () => {
-    if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else if (via === 'map') state.path = ['root', id]; else state.path.push(id);
+    if (!isSeen(id) && via !== 'back' && via !== 'home') dugFrom(id, via === 'burrow' ? path[path.length - 2] : from);
+    if (via === 'back') state.path.pop(); else if (via === 'home') state.path = ['root']; else if (via === 'map') state.path = ['root', id]; else if (via === 'burrow') state.path = path.slice(); else state.path.push(id);
     state.current = id; state.trail.push(id); save();
     track('visit', { world: id, from, via, threadType: th ? th.type : null, depth: state.path.length - 1 });
     enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
   }, 360);
-  if (inVR || !target || via === 'back' || via === 'home' || via === 'map') go();
+  if (inVR || !target || via === 'back' || via === 'home' || via === 'map' || via === 'burrow') go();
+  else if (W.fork) tweenTo(target.clone(), P.deep, 850, go); // into the tunnel
   else tweenTo(camera.position.clone().lerp(target, 0.5), target, 750, go);
 }
-export function back() { if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }
+export function back() { if (mode === 'burrow' && W && W.fork) { leaveFork(); return; } if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }
+
+/* ------------------------------------------------------------------ the fork: between places, every tunnel from here, each with its question */
+export async function openFork() {
+  if (mode !== 'burrow' || busy || !W || W.fork || state.current === 'root') return;
+  busy = true; leaveRoom(); closePanels(); setHover(null); setCardOpen(false);
+  const from = state.current, mod = await import('./fork.js');
+  track('fork', { from, branches: mod.branchesFrom(from).map((t) => t.to) });
+  const go = () => fade(true, () => {
+    clearWorld();
+    setW({ id: 'fork', fork: true, from, updates: [], portals: [], hint: false, look: v3(0, 1.4, -4.6) });
+    setRNG(seeded('fork:' + from)); resetSpots('fork');
+    const out = mod.build(world, from);
+    setRNG(Math.random); W.look = out.look;
+    scene.background.set(out.bg); scene.fog.color.set(out.fog[0]); scene.fog.near = out.fog[1]; scene.fog.far = out.fog[2];
+    $('#app').classList.add('infork');
+    if (inVR) { rig.position.set(mod.EYE.x, 0, mod.EYE.z); rig.rotation.set(0, 0, 0); } else setView(mod.EYE, W.look);
+    refreshUI(); renderBurrow(); window.dispatchEvent(new CustomEvent('scene', { detail: 'fork' }));
+    fade(false, () => { busy = false; });
+  }, 420);
+  // the floor gives way: you sink a little before the dark
+  if (inVR) go(); else tweenTo(camera.position.clone().setY(camera.position.y - 1.1), W.look.clone().setY(-1), 650, go);
+}
+// back out of the fork into the place you came from
+function leaveFork() {
+  if (busy) return; busy = true; setHover(null);
+  fade(true, () => enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); })), 360);
+}
 export function home() { climb(); }
 // the nearest place not seen yet: breadth-first along the doors from here, else the first in door-word order, else null
 export function nearestUnseen() {

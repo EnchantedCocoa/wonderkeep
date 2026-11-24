@@ -7,6 +7,7 @@ import { put, rnd, v3, wBasic, wGroup } from './world-kit.js';
 
 /* ------------------------------------------------------------------ portals: objects in the world that lead deeper */
 export function portal(g, id, obj, o) {
+  return null; // places no longer lead on by glowing objects: the journal's words and the fork between places do
   const th = threadTo(W.id, id); if (!th || isSeen(id)) return null; // only threads in the content file glow, and only toward places not seen yet
   const at = o.at, r = o.r || 0.9;
   const pick = put(g, new THREE.SphereGeometry(r, 10, 8), wBasic(0x000000, { visible: false }), at.x, at.y, at.z);

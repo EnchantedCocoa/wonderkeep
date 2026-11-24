@@ -4,7 +4,7 @@ import { NODES } from './content.js';
 import { DEMO, EMPTY, demo, fresh, isKept, state } from './store.js';
 import { inVR } from './renderer.js';
 import { W } from './palace-scene.js';
-import { back, goTunnel, home, mode } from './travel.js';
+import { back, goTunnel, home, mode, openFork } from './travel.js';
 import { closeMap, mapOpen, openMap } from './map.js';
 import { keep, openKeep, sentenceCount, unkeep } from './keep.js';
 import { endRecall, recall, renderRecall, startRecall, statusEl } from './recall.js';
@@ -20,8 +20,9 @@ export let baseMsg = '', hoverMsg = '';
 export function say(t) { baseMsg = t; statusEl.textContent = hoverMsg || baseMsg; }
 export function refreshStatus() { statusEl.textContent = hoverMsg || baseMsg; }
 function defaultMsg() {
+  if (mode === 'burrow' && W && W.fork) return `Pick a tunnel: each follows a different question from ${NODES[state.current].title}. Back returns you there.`;
   if (mode === 'burrow' && room && room.stage !== 'explore') return 'Trying it out. When it is done, the room is yours again.';
-  if (mode === 'burrow') return 'Drag to look around. Tap the glowing marks: some hold the idea, the doors lead on.';
+  if (mode === 'burrow') return 'Drag to look around and tap the glowing marks. Underlined words lead on, or dig on to see every tunnel from here.';
   if (mode === 'recall') return '';
   if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Pick a word of the question to go on, or start a recall walk.';
   return 'Each glowing word of the question is a door. Point at one to see the places behind it.';
@@ -60,9 +61,15 @@ export function renderActions() {
     if (hook) return;
     const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r);
   } else if (mode === 'burrow') {
-    if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Kept' : 'Keep this place', foundAll() && !isKept(state.current) ? 'primary glow' : 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current) || !room || room.stage !== 'explore'; k.setAttribute('aria-keyshortcuts', 'K'); box.append(k); }
-    const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
-    if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
+    if (W && W.fork) {
+      const b = button(`Back to ${NODES[state.current].title}`, '', back, 'btnPrev'); b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
+      const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h);
+    } else {
+      if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Kept' : 'Keep this place', foundAll() && !isKept(state.current) ? 'primary glow' : 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current) || !room || room.stage !== 'explore'; k.setAttribute('aria-keyshortcuts', 'K'); box.append(k); }
+      const d = button('Dig on ↓', 'dig', openFork, 'btnFork'); d.disabled = !room || room.stage !== 'explore'; d.setAttribute('aria-keyshortcuts', 'D'); box.append(d);
+      const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
+      if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
+    }
   } else if (mode === 'recall') {
     box.append(button('End walk', 'quiet', endRecall, 'btnEnd'));
   }
