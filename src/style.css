@@ -529,3 +529,19 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 .story.trying .s-bubble{z-index:10}
 @media (min-width:1100px){.s-try{left:auto;right:max(136px,calc(env(safe-area-inset-right,0px) + 136px));transform:none;width:min(600px,calc(100vw - 640px))}}
 @media (max-width:1099px){.story.trying .s-bubble{opacity:0}}
+.s-try .t-note{margin:0 0 8px;font:16px/1.45 var(--font-ui);color:#4a3a2a}
+.t-maze .t-board{display:block;width:100%;max-width:400px;margin:0 auto 6px;outline:none}
+.t-maze .t-board:focus-visible{outline:2px dashed #8a5f2a;outline-offset:4px}
+.t-maze .wall{fill:#7a5a3a}.t-maze .sq{fill:#efe2c4;cursor:pointer}.t-maze .rat ellipse{fill:#f6f2ea;stroke:#5a4632;stroke-width:2}.t-maze .rat .eye{fill:#a33}.t-maze .rat .tail{fill:none;stroke:#d99;stroke-width:2}
+.t-maze .cheese{font-size:24px}.t-maze .fire{fill:rgba(255,196,110,.45)}.t-maze .replay{fill:rgba(255,170,60,.85);animation:sFade .15s}
+.t-maze.asleep .t-board{filter:brightness(.55) saturate(.7)}.t-maze.asleep .replay{filter:brightness(1.8)}
+.t-maze .t-row{justify-content:flex-start}.t-maze .t-show,.t-signal .t-show{padding:6px 12px;border:1px solid rgba(90,60,40,.4);border-radius:999px;background:none;color:#4a3424;font:14px var(--font-ui);cursor:pointer}
+.t-route .t-plan{display:block;width:100%;margin-bottom:6px}
+.t-route .floor{fill:#e9dcc0;stroke:#a88a64;stroke-width:2}.t-route .pool{fill:#9fb6c8;opacity:.6}.t-route .path{fill:none;stroke:#8a5f2a;stroke-width:2;stroke-dasharray:6 6}
+.t-route .stop circle{fill:#f6eedb;stroke:#8a5f2a;stroke-width:2;cursor:pointer}.t-route .stop text{font:13px var(--font-ui);fill:#4a3424}.t-route .stop .thing{font-size:20px}
+.t-route .stop.here circle{stroke:#d9862a;stroke-width:4;fill:#fff3d6}.t-route .stop.ok circle{fill:#d8ecc8}.t-route .stop.miss circle{fill:#f2d0c8}
+.t-route .t-choices{display:flex;flex-wrap:wrap;gap:8px}
+.t-signal{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.t-signal .t-eyes{width:200px}.t-signal .lid{fill:#f3e3cf;stroke:#5a4632;stroke-width:2}.t-signal .iris{fill:#3a2a40;transition:transform .2s}
+.t-signal .t-trace{width:100%;height:auto;border-radius:4px}.t-signal .t-choices{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){.t-signal{grid-template-columns:1fr}.t-signal .t-eyes{justify-self:center}}

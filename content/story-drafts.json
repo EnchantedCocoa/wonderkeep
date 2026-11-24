@@ -1,10 +1,9 @@
 {
-  "_note": "Scenes written ahead of the paintings for the four built rooms. Not read by the game. When a painting arrives, add positions (at, light, react boxes) and move the entry into story.json. Lines are checked against the cards like story.json.",
+  "_note": "Scenes written ahead of the paintings for the four built rooms. Not read by the game. When a painting arrives, add positions (at, light, react boxes) and move the entry into story.json. Lines are checked against the cards like story.json. A find with \"try\" opens that activity (src/tries/<name>.js) before its line is written.",
   "places": {
     "rem": {
       "img": "assets/glimpse/glimpse-rem.jpg",
       "light": null,
-      "try_find": "clock",
       "alt": "A small sleep lab at ten past four in the morning: a sleeper wired to a chart recorder, a wall clock, a desk lamp and moonlight.",
       "arrive": [
         "Ten past four in the morning.",
@@ -26,7 +25,8 @@
           "object": "the wall clock",
           "tip": "Run the clock through the night",
           "line": "You first reach it about 90 minutes after falling asleep, and you return several times a night, with each visit growing longer toward morning.",
-          "say": "Ninety minutes in, then again and again, longer each time."
+          "say": "Ninety minutes in, then again and again, longer each time.",
+          "try": "clock"
         },
         {
           "id": "trace",
@@ -65,7 +65,6 @@
     "replay": {
       "img": "assets/glimpse/glimpse-replay.jpg",
       "light": null,
-      "try_find": "maze",
       "alt": "A rat maze of low wooden walls under one lamp, a white rat asleep in a corner with a thin wire to a recording rig, an oscilloscope glowing beside it.",
       "arrive": [
         "Careful, it's asleep.",
@@ -77,7 +76,8 @@
           "object": "the maze walls",
           "tip": "How does a rat know where it is?",
           "line": "A rat exploring a maze uses place cells, neurons in the hippocampus that fire in particular spots.",
-          "say": "Cells for places. A map inside the head."
+          "say": "Cells for places. A map inside the head.",
+          "try": "maze"
         },
         {
           "id": "wire",
@@ -130,7 +130,6 @@
     "loci": {
       "img": "assets/glimpse/glimpse-loci.jpg",
       "light": null,
-      "try_find": "route",
       "alt": "A Roman atrium at dusk: a shallow pool open to the sky, columns, a shrine in a niche, a sandal on a bench, a lamp on the pool rim and a scroll in the shrine.",
       "arrive": [
         "A Roman house at dusk.",
@@ -149,7 +148,8 @@
           "object": "the sandal on the bench",
           "tip": "Why leave a sandal here?",
           "line": "It is probably legend, but Cicero and other Roman writers used it to teach the method of loci: picture a building, then leave what you want to remember at spots along a route, borrowing your sense of place.",
-          "say": "Leave a thing at each spot, then walk past them again later."
+          "say": "Leave a thing at each spot, then walk past them again later.",
+          "try": "route"
         },
         {
           "id": "scroll",
@@ -181,7 +181,6 @@
     "lucid": {
       "img": "assets/glimpse/glimpse-lucid.jpg",
       "light": null,
-      "try_find": "signal",
       "alt": "A bedroom whose far wall dissolves into moonlit clouds, a door standing alone on a cloud, a sleeper in bed and a laptop showing a line of eye movements.",
       "arrive": [
         "Wait. Is the wall... gone?",
@@ -207,7 +206,8 @@
           "object": "the sleeper's eyes",
           "tip": "Can a sleeper talk?",
           "line": "Because the eyes keep moving during REM, sleepers can use them to signal.",
-          "say": "The eyes still move, so the eyes can talk."
+          "say": "The eyes still move, so the eyes can talk.",
+          "try": "signal"
         },
         {
           "id": "laptop",

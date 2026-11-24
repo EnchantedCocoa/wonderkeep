@@ -203,14 +203,14 @@ async function openTry(f, from) {
 }
 function startDo() {
   tryQ.textContent = trying.mod.intro; tryBody.textContent = ''; trying.t0 = performance.now();
-  trying.dispose = trying.mod.mount(tryBody, { reduceMotion, done: ({ shown }) => seeIt(shown) });
+  trying.dispose = trying.mod.mount(tryBody, { reduceMotion, done: ({ shown, note }) => seeIt(shown, note) });
 }
-function seeIt(shown) {
+function seeIt(shown, note) {
   if (!trying) return;
   track('interact', { world: trying.world, sec: Math.round((performance.now() - trying.t0) / 1000), shown: !!shown });
   const { p, correct } = trying;
-  tryQ.textContent = correct === true ? 'You guessed it.' : correct === false ? 'Not quite.' : 'There it is.';
-  tryBody.textContent = ''; if (p) tryBody.append(el('p', 't-reveal', esc(p.reveal)));
+  tryQ.textContent = correct === true ? 'Your guess was right.' : correct === false ? 'Your guess was off.' : 'There it is.';
+  tryBody.textContent = ''; if (note) tryBody.append(el('p', 't-note', esc(note))); if (p) tryBody.append(el('p', 't-reveal', esc(p.reveal)));
   const b = el('button', 'mv dig', 'Write it in the journal'); b.type = 'button';
   b.addEventListener('click', () => { const { f, from } = trying; closeTry(); find(f.id, from); });
   tryBody.append(b); b.focus({ preventScroll: true });
