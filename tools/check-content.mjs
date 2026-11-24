@@ -138,6 +138,30 @@ for (const Qn of questions.questions.filter((q) => q.id !== dreamFile.question))
     }
   }
 }
+// painted places: every line a run of words from the place's checked card, every door a thread whose word is in a line, the painting on disk
+const story = read('story.json').places, cards = Object.fromEntries([...dream.map((w) => [w.id, w]), ...glimpses.map((g) => [g.id, { ...g, threads: g.doors }])]);
+const squash = (t) => t.replace(/\s+/g, ' ').trim();
+for (const [id, sp] of Object.entries(story)) {
+  const w = cards[id], e = (m) => errors.push(`story ${id}: ${m}`);
+  if (!w) { e('no such place'); continue; }
+  if (!w.claims.every((c) => c.checked)) e('the card is not fully checked');
+  if (!fs.existsSync(path.join(root, sp.img))) e(`no painting at ${sp.img}`);
+  if (sp.overlay && !fs.existsSync(path.join(root, sp.overlay.src))) e(`no overlay at ${sp.overlay.src}`);
+  if (!sp.alt || !Array.isArray(sp.arrive) || !sp.full) e('needs alt, arrive and full');
+  if (!Array.isArray(sp.finds) || sp.finds.length < 2 || sp.finds.length > 5) e('needs 2 to 5 finds');
+  const ids = new Set();
+  for (const f of sp.finds || []) {
+    if (ids.has(f.id)) e(`two finds called ${f.id}`); ids.add(f.id);
+    if (!f.tip || !f.line || !Array.isArray(f.at) || f.at.some((v) => v < 0 || v > 1)) e(`find ${f.id} needs tip, line and at inside the painting`);
+    else if (!squash(w.card).includes(squash(f.line))) e(`find ${f.id}: line is not in the card: ${f.line.slice(0, 60)}`);
+    if (f.react && !['glow', 'wiggle', 'ink'].includes(f.react.kind)) e(`find ${f.id}: unknown reaction ${f.react.kind}`);
+  }
+  for (const d of sp.doors || []) {
+    if (!(w.threads || []).some((t) => t.to === d.to)) e(`door ${d.term} leads to ${d.to}, which is not a thread from here`);
+    if (!(sp.finds || []).some((f) => (f.line || '').includes(d.term))) e(`door word "${d.term}" is in no line`);
+  }
+}
 console.log(`questions: ${qFiles} files, ${qPlaces} places`);
+console.log(`story: ${Object.keys(story).length} painted places`);
 console.log(`content: ${dream.length} worlds and ${glimpses.length} glimpses,`, `${dream.flatMap((w) => w.claims).length + glimpses.flatMap((g) => g.claims).length} claims,`, `${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

@@ -34,6 +34,8 @@ const errors = [];
 p.on('pageerror', e => errors.push(e.message));
 p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_FAILED/.test(m.text())) errors.push(m.text()); });
 // waits until a move between worlds has finished, ends any try, and opens the full card (its links, threads and Surface are tested through it)
+// clicks a card button even when a painted place hides the card (its threads, links and Surface still work)
+const tap = (p, sel) => p.$eval(sel, (b) => b.click());
 const settle = async (p, ms = 250) => { await p.waitForTimeout(ms); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.evaluate(() => { window.__palace.finishRoom(); if (window.__palace.mode() === 'burrow') window.__palace.card(true); }); await p.waitForTimeout(150); };
 
 // The place screen: you arrive free to look; things to find write lines into the journal, the doors are open from the start,
@@ -89,7 +91,7 @@ async function rooms(p) {
   // the lines' own words are the doors on: hovering one shows its question
   const words = await p.$$eval('#pageLines .word', (b) => b.map((x) => x.dataset.to));
   must(['lucid', 'cats', 'paralysis', 'babies'].every((to) => words.includes(to)), 'door words in the journal: ' + words);
-  await p.hover('#pageLines .word[data-to="paralysis"]'); await p.waitForTimeout(300);
+  await p.hover('#pageLines .word[data-to="paralysis"]'); await p.waitForFunction(() => getComputedStyle(document.querySelector('#pageLines .word[data-to="paralysis"] .wtip')).opacity === '1', null, { timeout: 3000 }).catch(() => {});
   const wt = await p.$eval('#pageLines .word[data-to="paralysis"] .wtip', (t) => [getComputedStyle(t).opacity, t.textContent]);
   must(wt[0] === '1' && /Deeper: What if you woke up/.test(wt[1]), 'a word does not show its question: ' + JSON.stringify(wt));
   await p.mouse.move(640, 700);
@@ -131,10 +133,10 @@ async function rooms(p) {
   await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
   must(/answered with 2 left-right swings, which is right/.test(await p.textContent('#revealText')), 'lucid note: ' + await p.textContent('#revealText'));
   await p.click('#btnRead');
-  // a place without things to find yet shows its card on the page, with its words as doors
+  // a place with a painting opens as a storybook scene: no page, no card, no buttons; glints, the Rabbit and the journal
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.waitForTimeout(300);
-  r = await R(); spots = await p.evaluate(() => window.__palace.spots());
-  must(r.world === 'paralysis' && r.stage === 'explore' && await p.isVisible('#page') && (await p.textContent('#pageLine')).length > 200 && (await p.$$('#pageLine .word')).length >= 2 && await p.isHidden('#btnFullCard') && !spots.length, 'glimpse: ' + JSON.stringify([await p.textContent('#pageLine'), spots]));
+  r = await R();
+  must(r.world === 'paralysis' && await p.isVisible('#story') && await p.isHidden('#page') && await p.isHidden('#actions') && (await p.$$('#story .glint')).length === 4 && await p.isVisible('#sBook'), 'paralysis is not a storybook scene');
   await p.evaluate(() => window.__palace.card(true));
   // film is the default look; each quality tier turns the right passes on and off
   const tiers = await p.evaluate(() => ['high', 'medium', 'low'].map((t) => { window.__palace.setQuality(t); return window.__palace.post(); }));
@@ -142,6 +144,41 @@ async function rooms(p) {
   must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
   await p.evaluate(() => window.__palace.setQuality('high', false));
   console.log('rooms ok: free arrival, discoveries by click and keyboard, the try as a detour, door words with their questions, card behind a button; replay, loci and lucid by keyboard; glimpse; quality tiers');
+}
+
+// A painted place: glints by keyboard write lines into the journal, door words appear once their line is found,
+// the journal keeps the page, lists every way on and opens the fork; Escape and J open and close it.
+async function storyFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('story: ' + m); };
+  const arrive = (id) => p.waitForFunction((id) => window.__palace.idle() && window.__palace.room() && window.__palace.room().world === id, id, { timeout: 15000 });
+  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500);
+  await p.evaluate(() => window.__palace.enter('cats', 'door')); await arrive('cats'); await p.waitForTimeout(300);
+  must(await p.isVisible('#story') && (await p.$$('#story .glint')).length === 3 && /0 of 3/.test(await p.textContent('#sCount')), 'arriving at cats');
+  must(await p.$eval('#story .door[data-to="paralysis"]', (d) => getComputedStyle(d).visibility) === 'hidden', 'a door word shows before its line is found');
+  await p.focus('#story .glint[data-find="cat"]'); await p.keyboard.press('Enter');
+  await p.waitForFunction(() => /1 of 3/.test(document.querySelector('#sCount').textContent), null, { timeout: 8000 });
+  must(await p.$eval('#story .door[data-to="paralysis"]', (d) => d.classList.contains('on')) && /stayed still/.test(await p.textContent('#sLive')), 'the cat line or its door words');
+  for (const id of ['trace', 'dials']) { await p.focus(`#story .glint[data-find="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(150); }
+  await p.waitForFunction(() => /3 of 3/.test(document.querySelector('#sCount').textContent), null, { timeout: 12000 });
+  await p.keyboard.press('j'); await p.waitForTimeout(200);
+  must(await p.isVisible('#sSpread') && (await p.$$('#jLines li:not(.gap)')).length === 3 && (await p.$$('#jLines .w')).length === 2 && /dorsal pons damaged/.test(await p.textContent('#jIdea')) && /iflscience/.test(await p.textContent('#jSrc')), 'the journal when the page is full');
+  must((await p.$$('#jWays button')).length === 2, 'every way on');
+  await p.click('#jKeep'); await p.waitForTimeout(200);
+  must((await p.evaluate(() => window.__palace.state().kept.map((k) => k.world))).join() === 'cats' && await p.isDisabled('#jKeep'), 'the seal does not keep the page');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(150); must(await p.isHidden('#sSpread'), 'Escape does not close the journal');
+  // dig on from a painted place, and back into it
+  await p.keyboard.press('d'); await p.waitForFunction(() => window.__palace.idle() && window.__palace.fork(), null, { timeout: 15000 });
+  must(await p.isHidden('#story') && await p.isVisible('#burrow'), 'the fork from a painted place');
+  await p.keyboard.press('Escape'); await arrive('cats'); await p.waitForTimeout(200);
+  must(await p.isVisible('#story'), 'Back from the fork does not return to the painting');
+  // a way on from the journal
+  await p.keyboard.press('j'); await p.click('#jWays button[data-to="paralysis"]'); await arrive('paralysis');
+  const s = await p.evaluate(() => window.__palace.state());
+  must(s.path.join('>') === 'root>cats>paralysis' && (await p.$$('#story .glint')).length === 4 && /0 of 4/.test(await p.textContent('#sCount')), 'following a way: ' + s.path.join('>'));
+  // the hall has no painting up
+  await p.keyboard.press('h'); await p.waitForFunction(() => window.__palace.idle() && window.__palace.mode() === 'palace', null, { timeout: 15000 });
+  must(await p.isHidden('#story'), 'the painting stays up in the hall');
+  console.log('story ok: glints by keyboard, lines and door words, journal, seal, ways on, fork and back');
 }
 
 // The fork between places: every tunnel from here with its question; a tunnel by click or keyboard, Back to the place,
@@ -166,8 +203,8 @@ async function forkFlow(p) {
   await p.focus('.hot[data-spot="branch:cats"]'); await p.keyboard.press('Enter'); await arrive();
   let s = await p.evaluate(() => window.__palace.state());
   must(s.current === 'cats' && s.path.join('>') === 'root>rem>cats' && s.dug.cats === 'rem' && s.dug.rem === 'root', 'into cats: ' + JSON.stringify([s.path, s.dug]));
-  // the next fork: the burrow shows rem above cats, and rem's other branches still lit
-  await p.click('#btnFork'); await forked();
+  // the next fork (cats is a painted place, so D digs on): the burrow shows rem above cats, and rem's other branches still lit
+  await p.keyboard.press('d'); await forked();
   const stubs = await p.$$eval('#burrowSvg .bn.stub', (g) => g.map((x) => x.getAttribute('aria-label')));
   must(stubs.some((l) => /^Passed up: /.test(l)) && stubs.some((l) => /^A tunnel from here/.test(l)) && (await p.$$('#burrowSvg .bn.seen')).length === 1, 'burrow after a dive: ' + JSON.stringify(stubs));
   // a passed-up branch travels, with the path through the place it hangs from
@@ -194,7 +231,7 @@ async function flow(p) {
   // the way on is a door in the room; paralysis gets a line through the API (where the hall will write it later), nightmare by one tap
   await p.click('#wcThreads .thread[data-to="paralysis"]'); await settle(p, 600);
   await p.evaluate((SECRET) => window.__palace.keep(`a stone on my chest ${SECRET}`), SECRET); await wait(300);
-  await p.evaluate(() => window.__palace.goTunnel('nightmare', 'object')); await settle(p, 600); await p.click('#btnKeep'); await wait(300);
+  await p.evaluate(() => window.__palace.goTunnel('nightmare', 'object')); await settle(p, 600); await p.keyboard.press('k'); await wait(300);
   await p.keyboard.press('h'); await wait(3500);
   must((await doors()).map((d) => d.world).join() === 'rem,paralysis,nightmare', 'doorways: ' + JSON.stringify(await doors()));
   must((await p.$$('#keptList li')).length === 3 && !(await p.isDisabled('#btnRecall')), 'the Kept list or the recall button is wrong');
@@ -451,11 +488,11 @@ async function nav(p) {
   await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p);
   let c = await cur(); must(c.id === 'rem' && c.path === 'root>rem' && c.depth === 'Depth 1', JSON.stringify(c));
   await p.click('#wcText .link:has-text("still")'); await settle(p);
-  await p.click('#wcThreads .thread[data-to="nightmare"]'); await settle(p);
+  await tap(p, '#wcThreads .thread[data-to="nightmare"]'); await settle(p);
   c = await cur(); must(c.path.split('>').length === 4 && c.depth === 'Depth 3', 'link: ' + JSON.stringify(c));
   await p.keyboard.press('Escape'); await settle(p);
   c = await cur(); must(c.id === 'paralysis' && c.path === 'root>rem>paralysis' && c.depth === 'Depth 2', 'Esc: ' + JSON.stringify(c));
-  await p.click('#trailList button'); await settle(p, 1200);
+  await tap(p, '#trailList button'); await settle(p, 1200); // the breadcrumb is hidden in a painted place, but still works
   c = await cur(); must(c.id === 'root' && c.path === 'root' && c.mode === 'palace', 'breadcrumb: ' + JSON.stringify(c));
   await p.evaluate(() => window.__palace.visit('lucid')); await p.waitForTimeout(900);
   await p.keyboard.press('h'); await settle(p, 1200);
@@ -470,7 +507,7 @@ async function nav(p) {
     const t = await p.$$eval('#wcThreads .thread:not(.across)', (b) => b.map((x) => [x.dataset.to, x.querySelector('.ty').textContent]));
     const seen = (await p.evaluate(() => window.__palace.state().seen)), glowing = await p.evaluate(() => window.__palace.portals());
     must(t.length <= 3 && t.every(([to, ty]) => live.includes(to) && !seen.includes(to) && /^\S+ (Deeper|Sideways|Leap)$/.test(ty)), `${id} threads ${JSON.stringify(t)}`);
-    must(t.length || await p.isVisible('#btnSurface'), `${id}: no door and no Surface`);
+    must(t.length || await p.$('#btnSurface'), `${id}: no door and no Surface`);
     must(!glowing.length, `${id}: objects still glow as doors: ${glowing}`);
   }
   console.log('nav ok: hall doors, threads, links, Back, Home, breadcrumb, depth;', live.length, 'worlds');
@@ -501,8 +538,8 @@ async function journey(p) {
   // a room whose doors all lead to seen places offers Surface, which opens the map with a place lit
   await P(() => { const W = window.__palace, s = W.state(); W.content.threadsOf('temples').forEach((t) => { if (!s.seen.includes(t.to)) s.seen.push(t.to); }); });
   await P(() => window.__palace.visit('temples')); await settle(p, 600);
-  must(await p.isVisible('#btnSurface') && !(await p.$$('#wcThreads .thread')).length && !(await P(() => window.__palace.portals())).length, 'no Surface in a room with no doors left');
-  await p.click('#btnSurface'); await wait(3500);
+  must(await p.$('#btnSurface') && !(await p.$$('#wcThreads .thread')).length && !(await P(() => window.__palace.portals())).length, 'no Surface in a room with no doors left');
+  await tap(p, '#btnSurface'); await wait(3500);
   const sug = await p.$eval('#mapSvg .node.suggest', (n) => [n.dataset.id, n.dataset.state]).catch(() => null);
   must(await P(() => window.__palace.mapOpen()) && await P(() => window.__palace.mode()) === 'palace' && sug && sug[1] !== 'seen', 'Surface: ' + JSON.stringify(sug));
   // map states in the hall: seen places filled, every other place a door from here
@@ -532,8 +569,8 @@ async function journey(p) {
       if (!st.next) break;
       const word = await P((id) => window.__palace.content.WORLD[id].word, st.next);
       await p.click(`#qText .door:has-text("${word}")`); await p.click(`#qWorlds .thread[data-to="${st.next}"]`); await settle(p, 600);
-    } else if ((await p.$$('#wcThreads .thread')).length) { await p.click('#wcThreads .thread >> nth=0'); await settle(p, 600); }
-    else { await p.click('#btnSurface'); await wait(3500); await p.keyboard.press('Escape'); await wait(300); }
+    } else if ((await p.$$('#wcThreads .thread')).length) { await tap(p, '#wcThreads .thread'); await settle(p, 600); }
+    else { await tap(p, '#btnSurface'); await wait(3500); await p.keyboard.press('Escape'); await wait(300); }
   }
   const trail = (await P(() => window.__palace.state().trail)).filter((id) => id !== 'root');
   must(trail.length === all.length && new Set(trail).size === all.length, 'full run trail: ' + trail);
@@ -552,6 +589,7 @@ try {
   }
   await sound(p);
   await rooms(p);
+  await storyFlow(p);
   await forkFlow(p);
   await nav(p);
   await journey(p);

@@ -17,8 +17,8 @@ A place stops being a 3D room under web-app panels. It becomes one of B's painti
 
 - The hall, the intro, the recall walk and test mode are unchanged.
 - The fork stays 3D until B paints the burrow junction (prompt below); it gets the warmer storybook palette in the meantime.
-- The four built rooms (REM, replay, loci, lucid) keep their 3D scene, with the new journal and Rabbit, until B paints them. Their "try" interactions stay 3D for now.
-- The other 13 questions use the stand-in frame drawn in code until their paintings exist; they get the journal and Rabbit with the card's sentences as finds placed on the stand-in.
+- The four built rooms (REM, replay, loci, lucid) keep their 3D scene and its page until B paints them. Their "try" interactions stay 3D for now.
+- The other 13 questions keep the current screen until their paintings exist.
 
 ## Content: `content/story.json`
 
@@ -52,10 +52,10 @@ One entry per place that has a painting. Positions are fractions of the 1920 × 
 
 ## Checklist
 
-- [ ] story.js engine
-- [ ] Rabbit and journal; old panels hidden in places
-- [ ] story.json for the 11 painted places; checker rule
-- [ ] Smoke test for a storybook place
+- [x] story.js engine
+- [x] Rabbit and journal; old panels hidden in places
+- [x] story.json for the 11 painted places; checker rule
+- [x] Smoke test for a storybook place
 - [ ] B: paintings for REM, replay, loci, lucid, the burrow junction
 - [ ] Story entries for those five once painted
 

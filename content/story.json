@@ -1,0 +1,979 @@
+{
+  "_note": "Painted places for the dream question, read by src/story.js. Positions are fractions of the 1920 x 1045 painting. Every line must come word for word from the place's checked card (tools/check-content.mjs checks it). The Rabbit's lines only react and wonder; they state no facts the card does not.",
+  "places": {
+    "cats": {
+      "img": "assets/glimpse/glimpse-cats.jpg",
+      "light": [
+        0.54,
+        0.27
+      ],
+      "alt": "A dim 1960s lab: a cat asleep in a padded box, wired to a recording machine whose paper trace curls out under a desk lamp.",
+      "arrive": [
+        "Shh. Don't wake it.",
+        "Take the lantern and look around. Something in this lab doesn't add up."
+      ],
+      "finds": [
+        {
+          "id": "dials",
+          "at": [
+            0.73,
+            0.37
+          ],
+          "tip": "Whose experiment is this?",
+          "line": "In the 1960s the French neuroscientist Michel Jouvet damaged a small region of the brainstem in cats, the dorsal pons.",
+          "say": "One small spot in the brainstem, damaged on purpose. Now watch what that does.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.69,
+                0.235
+              ],
+              [
+                0.723,
+                0.25
+              ],
+              [
+                0.754,
+                0.255
+              ],
+              [
+                0.59,
+                0.42
+              ]
+            ]
+          }
+        },
+        {
+          "id": "trace",
+          "at": [
+            0.65,
+            0.61
+          ],
+          "tip": "Read the paper trace",
+          "line": "Their brains still entered REM sleep,",
+          "say": "REM, says the paper. The dreaming stage. So its body should be lying limp. Should be.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.605,
+              0.52,
+              0.085,
+              0.13
+            ],
+            "skew": -14,
+            "d": "M5 95 L12 88 L16 91 L21 80 L25 84 L30 69 L34 75 L37 60 L41 66 L46 48 L50 56 L55 39 L59 46 L64 29 L67 35 L72 20 L76 27 L81 11 L85 17 L91 5",
+            "label": "REM"
+          }
+        },
+        {
+          "id": "cat",
+          "at": [
+            0.275,
+            0.58
+          ],
+          "tip": "Watch the cat",
+          "line": "but their bodies no longer stayed still. Fast asleep, some stretched out their paws and rocked their heads; the most active pounced and clawed at the floor.",
+          "say": "Limp? It's pawing at nothing. Asleep, and hunting!",
+          "react": {
+            "kind": "wiggle",
+            "box": [
+              0.208,
+              0.478,
+              0.188,
+              0.191
+            ]
+          }
+        }
+      ],
+      "doors": [
+        {
+          "to": "paralysis",
+          "term": "stayed still",
+          "at": [
+            0.12,
+            0.23
+          ]
+        },
+        {
+          "to": "threat",
+          "term": "pounced and clawed",
+          "at": [
+            0.3,
+            0.19
+          ]
+        }
+      ],
+      "full": "That's the page full. Something in the brainstem keeps you still while you dream. Keep it, or follow a word that glows."
+    },
+    "paralysis": {
+      "img": "assets/glimpse/glimpse-paralysis.jpg",
+      "light": [
+        0.9,
+        0.25
+      ],
+      "alt": "A dark bedroom seen from the bed at night: a clock on the nightstand, a door ajar onto blackness, moonlight through the window.",
+      "arrive": [
+        "3:07 in the morning, and you are awake.",
+        "Can you move? Try. Then look around the room."
+      ],
+      "finds": [
+        {
+          "id": "body",
+          "at": [
+            0.5,
+            0.8
+          ],
+          "tip": "Try to move",
+          "line": "During REM, your brain keeps your arms and legs from moving, which stops you from acting out your dreams.",
+          "say": "So that's why we don't thrash about in our dreams."
+        },
+        {
+          "id": "clock",
+          "at": [
+            0.17,
+            0.57
+          ],
+          "tip": "What time is it?",
+          "line": "Normally that shutdown ends before you wake. Sometimes the timing slips, and you are awake with a body that will not answer. That is sleep paralysis.",
+          "say": "Awake, and the body won't answer. Horrible.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.17,
+                0.56
+              ]
+            ]
+          }
+        },
+        {
+          "id": "window",
+          "at": [
+            0.92,
+            0.32
+          ],
+          "tip": "Is this rare?",
+          "line": "A review pooling 35 studies and more than 36,000 people found that about 7.6 percent of the general population has had it at least once, and the rate among students was far higher, around 28 percent.",
+          "say": "More than one in four students. That's a lot of students.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.93,
+                0.25
+              ]
+            ]
+          }
+        },
+        {
+          "id": "door",
+          "at": [
+            0.5,
+            0.4
+          ],
+          "tip": "Is someone there?",
+          "line": "Episodes usually pass within seconds or minutes. Some people also feel a presence in the room, or a weight on the chest.",
+          "say": "A presence. Don't look at the door. Don't."
+        }
+      ],
+      "doors": [
+        {
+          "to": "cats",
+          "term": "acting out your dreams",
+          "at": [
+            0.62,
+            0.66
+          ]
+        },
+        {
+          "to": "nightmare",
+          "term": "a weight on the chest",
+          "at": [
+            0.66,
+            0.16
+          ]
+        }
+      ],
+      "full": "It has a name, at least. The page is full: keep it, or follow a word that glows."
+    },
+    "nightmare": {
+      "img": "assets/glimpse/glimpse-nightmare.jpg",
+      "light": [
+        0.595,
+        0.62
+      ],
+      "overlay": {
+        "src": "assets/glimpse/nightmare-painting.jpg",
+        "box": [
+          0.43854166666666666,
+          0.31004784688995213,
+          0.125,
+          0.36363636363636365
+        ]
+      },
+      "alt": "A gallery at night: gold-framed paintings on dark walls behind a rope, one candle, and in the middle frame a sleeper with a creature on her chest.",
+      "arrive": [
+        "Mind the rope.",
+        "This one has been frightening people for a long time. Look closer."
+      ],
+      "finds": [
+        {
+          "id": "candle",
+          "at": [
+            0.6,
+            0.66
+          ],
+          "tip": "When was this shown?",
+          "line": "Henry Fuseli painted The Nightmare in 1781. It was first shown at the Royal Academy in London in 1782, where it shocked, titillated and frightened visitors.",
+          "say": "Shocked, titillated and frightened. All at once. Not bad for one canvas.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.597,
+                0.6
+              ]
+            ]
+          }
+        },
+        {
+          "id": "painting",
+          "at": [
+            0.47,
+            0.38
+          ],
+          "tip": "Look closer at the painting",
+          "line": "A woman lies stretched across a bed, her arms, neck and head hanging off the end. An apelike figure crouches on her chest, while a horse with glowing eyes peers out of the shadows.",
+          "say": "Ugh. I don't like the horse with the eyes."
+        },
+        {
+          "id": "word",
+          "at": [
+            0.12,
+            0.32
+          ],
+          "tip": "Why \"night-mare\"?",
+          "line": "The word nightmare has nothing to do with horses. A mare, or mara, was an evil spirit that tortured sleepers, and Samuel Johnson's 1755 dictionary called it a pressure like weight upon the breast.",
+          "say": "No horse at all, then. A spirit that sits on you.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.05,
+              0.62,
+              0.14,
+              0.05
+            ],
+            "d": "M2 80 C30 70 60 90 98 75",
+            "label": "mara"
+          }
+        },
+        {
+          "id": "stories",
+          "at": [
+            0.86,
+            0.38
+          ],
+          "tip": "Where do such stories come from?",
+          "line": "Researchers often cite sleep paralysis as a source of such stories of night attacks, but no one is sure what Fuseli intended.",
+          "say": "No one's sure? Then we get to wonder too."
+        }
+      ],
+      "doors": [
+        {
+          "to": "temples",
+          "term": "mara",
+          "at": [
+            0.08,
+            0.74
+          ]
+        },
+        {
+          "to": "paralysis",
+          "term": "sleep paralysis",
+          "at": [
+            0.72,
+            0.74
+          ]
+        }
+      ],
+      "full": "A painting that made an old fear famous. The page is full: keep it, or follow a word that glows."
+    },
+    "surreal": {
+      "img": "assets/glimpse/glimpse-surreal.jpg",
+      "light": [
+        0.2,
+        0.42
+      ],
+      "alt": "A bare shore at dusk: a flat sea, a golden cliff, a dead tree with one long branch, and an empty wooden table on the sand.",
+      "arrive": [
+        "Sand, sea, a table, a dead tree.",
+        "Something's missing here. Something soft. Look around."
+      ],
+      "finds": [
+        {
+          "id": "sea",
+          "at": [
+            0.25,
+            0.52
+          ],
+          "tip": "What were they looking for?",
+          "line": "In 1924, the poet André Breton launched Surrealism with a manifesto that championed the dream and the unconscious over reason. Painters soon went looking for pictures that logic could not have made.",
+          "say": "Pictures logic couldn't make. I like them already.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.2,
+                0.5
+              ],
+              [
+                0.33,
+                0.52
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cliff",
+          "at": [
+            0.9,
+            0.3
+          ],
+          "tip": "Whose shore is this?",
+          "line": "In the late 1920s Salvador Dalí read Freud, and Freud's writings on subconscious imagery helped shape his mature style.",
+          "say": "So a book about dreams went into the paint."
+        },
+        {
+          "id": "branch",
+          "at": [
+            0.68,
+            0.4
+          ],
+          "tip": "Look at the branch",
+          "line": "In 1931 he painted The Persistence of Memory, in which soft clocks drape over a branch and a sleeping shape on a bare shore.",
+          "say": "Clocks melting like cheese. Don't ask me what it means.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.6,
+              0.38,
+              0.07,
+              0.13
+            ],
+            "d": "M10 10 C40 0 70 4 90 14 C92 40 80 60 70 95 C62 70 50 60 40 66 C30 50 18 40 10 10 Z M50 20 L50 34 L60 40",
+            "label": ""
+          }
+        },
+        {
+          "id": "table",
+          "at": [
+            0.67,
+            0.72
+          ],
+          "tip": "How big is the painting?",
+          "line": "The canvas is tiny, about the size of a sheet of paper, and it now hangs at the Museum of Modern Art in New York.",
+          "say": "That small? I'd pictured it huge.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.62,
+              0.66,
+              0.08,
+              0.06
+            ],
+            "d": "M5 20 L80 5 L95 75 L20 95 Z"
+          }
+        }
+      ],
+      "doors": [
+        {
+          "to": "wishes",
+          "term": "read Freud",
+          "at": [
+            0.78,
+            0.62
+          ]
+        },
+        {
+          "to": "replay",
+          "term": "Memory",
+          "at": [
+            0.44,
+            0.3
+          ]
+        }
+      ],
+      "full": "Do the clocks mean anything? The page is full; you decide. Keep it, or follow a word that glows."
+    },
+    "threat": {
+      "img": "assets/glimpse/glimpse-threat.jpg",
+      "light": [
+        0.375,
+        0.64
+      ],
+      "alt": "A misty forest path at night: a lantern on a mossy stump, tall dark trees, and two eyes glinting in the dark ahead.",
+      "arrive": [
+        "Stay close to the light.",
+        "And don't look at those eyes for too long."
+      ],
+      "finds": [
+        {
+          "id": "eyes",
+          "at": [
+            0.505,
+            0.55
+          ],
+          "tip": "What is in the dark?",
+          "line": "Being chased is indeed among the most commonly reported dream themes.",
+          "say": "Chased. Of course it's chased.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.497,
+                0.545
+              ],
+              [
+                0.513,
+                0.545
+              ]
+            ]
+          }
+        },
+        {
+          "id": "lantern",
+          "at": [
+            0.38,
+            0.66
+          ],
+          "tip": "Why so many bad dreams?",
+          "line": "In 2000, the Finnish researcher Antti Revonsuo proposed an answer: dreams evolved as a simulator. By rehearsing danger in safety, our ancestors may have got better at surviving the real thing.",
+          "say": "Practice, then. Rehearsing danger where it can't hurt you.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.375,
+                0.62
+              ]
+            ]
+          }
+        },
+        {
+          "id": "path",
+          "at": [
+            0.56,
+            0.86
+          ],
+          "tip": "Does every dream fit?",
+          "line": "The theory has critics, though. Many other common dreams are about pleasant things like flying, or modern worries like schoolwork, and snakes and earthquakes rarely appear at all.",
+          "say": "Flying? Schoolwork? Not much danger in those."
+        },
+        {
+          "id": "study",
+          "at": [
+            0.82,
+            0.5
+          ],
+          "tip": "Was it ever tested?",
+          "line": "A study comparing people in a high-crime and a low-crime area found fewer threat dreams where danger was greater, the opposite of the prediction.",
+          "say": "The opposite of the prediction! That's awkward for the theory."
+        }
+      ],
+      "doors": [
+        {
+          "to": "lucid",
+          "term": "flying",
+          "at": [
+            0.62,
+            0.2
+          ]
+        }
+      ],
+      "full": "Practice, or only fear? The page is full; you decide. Keep it, or follow a word that glows."
+    },
+    "temples": {
+      "img": "assets/glimpse/glimpse-temples.jpg",
+      "light": [
+        0.35,
+        0.62
+      ],
+      "alt": "A colonnade at night: a fire burning in a bronze brazier, a stone bench with a folded blanket, and a temple beyond under the stars.",
+      "arrive": [
+        "Quiet. People come here to sleep.",
+        "Look around the hall."
+      ],
+      "finds": [
+        {
+          "id": "brazier",
+          "at": [
+            0.35,
+            0.66
+          ],
+          "tip": "Why come here sick?",
+          "line": "In ancient Greece, people who were sick travelled to sanctuaries of Asclepius, the god of healing, to sleep on purpose. The practice is called incubation.",
+          "say": "Sick, so you come to sleep in a god's house.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.35,
+                0.62
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bench",
+          "at": [
+            0.17,
+            0.72
+          ],
+          "tip": "Who sleeps here?",
+          "line": "At Epidaurus, visitors were purified, then spent the night in a sleeping hall called the abaton, hoping the god would come to them in a dream.",
+          "say": "A bed and a hope."
+        },
+        {
+          "id": "wall",
+          "at": [
+            0.2,
+            0.36
+          ],
+          "tip": "What is carved here?",
+          "line": "Stone slabs from around 300 BCE list dozens of cures: in most, the pilgrim sleeps in the hall and dreams of being healed by the god. Sometimes a snake or a dog does the healing instead.",
+          "say": "A snake doing the healing. I'd keep one eye open.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.12,
+              0.3,
+              0.14,
+              0.12
+            ],
+            "d": "M5 15 L95 15 M5 35 L80 35 M5 55 L90 55 M5 75 L70 75"
+          }
+        },
+        {
+          "id": "temple",
+          "at": [
+            0.9,
+            0.46
+          ],
+          "tip": "Who were the stories for?",
+          "line": "These stories were set up where pilgrims could read them, probably to build trust as much as to give thanks.",
+          "say": "Clever. Read the cures while you wait for yours."
+        }
+      ],
+      "doors": [
+        {
+          "to": "threat",
+          "term": "a snake",
+          "at": [
+            0.6,
+            0.8
+          ]
+        }
+      ],
+      "full": "Here a dream was a visit to wait for. The page is full: keep it, or follow a word that glows."
+    },
+    "overnight": {
+      "img": "assets/glimpse/glimpse-overnight.jpg",
+      "light": [
+        0.77,
+        0.33
+      ],
+      "alt": "A bedroom at dawn: rumpled sheets and pillows, a note on the nightstand, warm light through a curtained window.",
+      "arrive": [
+        "Dawn. Look at that bed.",
+        "Somebody had a night. Look around."
+      ],
+      "finds": [
+        {
+          "id": "bed",
+          "at": [
+            0.32,
+            0.55
+          ],
+          "tip": "Why such a tangled bed?",
+          "line": "You go to bed stung by something that happened.",
+          "say": "Stung. We've all gone to bed like that."
+        },
+        {
+          "id": "window",
+          "at": [
+            0.77,
+            0.36
+          ],
+          "tip": "What did the night do?",
+          "line": "One proposal, from the sleep researchers Matthew Walker and Els van der Helm in 2009, is that sleep reprocesses the day's emotional experiences overnight, so that your brain reacts in a more measured way the next morning.",
+          "say": "So the night works it over, and the sting is softer by morning. Maybe.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.77,
+                0.3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "at": [
+            0.55,
+            0.53
+          ],
+          "tip": "Who does the work?",
+          "line": "They suggest REM sleep does much of this work.",
+          "say": "REM again. It keeps turning up, doesn't it?"
+        }
+      ],
+      "doors": [
+        {
+          "to": "replay",
+          "term": "reprocesses",
+          "at": [
+            0.62,
+            0.15
+          ]
+        }
+      ],
+      "full": "The page is full. Keep it, or follow a word that glows."
+    },
+    "sparks": {
+      "img": "assets/glimpse/glimpse-sparks.jpg",
+      "light": [
+        0.56,
+        0.85
+      ],
+      "alt": "Inside a dark dome, golden sparks branch upward like lightning into clouds where a stair, a bird and a door float under the moon.",
+      "arrive": [
+        "Sparks everywhere.",
+        "Are we inside someone's head? Look around."
+      ],
+      "finds": [
+        {
+          "id": "who",
+          "at": [
+            0.24,
+            0.5
+          ],
+          "tip": "Whose idea is this?",
+          "line": "In 1977 Allan Hobson and Robert McCarley offered a deflating idea.",
+          "say": "A deflating idea. I'm already a bit deflated."
+        },
+        {
+          "id": "stem",
+          "at": [
+            0.56,
+            0.86
+          ],
+          "tip": "Where does it start?",
+          "line": "They suggested that dreaming sleep is shaped by a brain stem mechanism,",
+          "say": "So it starts down there, in the stem.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.56,
+                0.83
+              ],
+              [
+                0.5,
+                0.6
+              ],
+              [
+                0.62,
+                0.55
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pictures",
+          "at": [
+            0.58,
+            0.22
+          ],
+          "tip": "Where do the pictures come from?",
+          "line": "and that the forebrain builds the dream by comparing signals from there with stored memories.",
+          "say": "Old memories, stitched onto the sparks. Huh."
+        },
+        {
+          "id": "moon",
+          "at": [
+            0.65,
+            0.08
+          ],
+          "tip": "So what is a dream?",
+          "line": "If so, is a dream a message at all?",
+          "say": "Good question. Is it?"
+        }
+      ],
+      "doors": [
+        {
+          "to": "rem",
+          "term": "dreaming sleep",
+          "at": [
+            0.14,
+            0.24
+          ]
+        },
+        {
+          "to": "wishes",
+          "term": "a message at all",
+          "at": [
+            0.78,
+            0.36
+          ]
+        }
+      ],
+      "full": "The page is full. Keep it, or follow a word that glows."
+    },
+    "wishes": {
+      "img": "assets/glimpse/glimpse-wishes.jpg",
+      "light": [
+        0.71,
+        0.62
+      ],
+      "alt": "A cluttered study at night: a couch under a rug, shelves of books, and a desk with an oil lamp, papers and small statues.",
+      "arrive": [
+        "Vienna. Mind the papers on the floor.",
+        "Look around the study."
+      ],
+      "finds": [
+        {
+          "id": "desk",
+          "at": [
+            0.66,
+            0.73
+          ],
+          "tip": "What's he writing?",
+          "line": "Sigmund Freud's The Interpretation of Dreams appeared around 1900.",
+          "say": "A whole book about dreams!",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.71,
+                0.6
+              ]
+            ]
+          }
+        },
+        {
+          "id": "couch",
+          "at": [
+            0.24,
+            0.6
+          ],
+          "tip": "What happens on the couch?",
+          "line": "He argued that dreams fulfil wishes, and that the story you remember hides an underlying meaning.",
+          "say": "A hidden meaning in every dream? That's a bold claim."
+        },
+        {
+          "id": "statues",
+          "at": [
+            0.56,
+            0.78
+          ],
+          "tip": "Look at the little statues",
+          "line": "He called interpreting dreams the royal road to the unconscious.",
+          "say": "The royal road! He liked a grand phrase."
+        },
+        {
+          "id": "shelves",
+          "at": [
+            0.5,
+            0.3
+          ],
+          "tip": "Did anyone read it?",
+          "line": "The 600 copies first printed took eight years to sell.",
+          "say": "Eight years for 600 copies. A slow start."
+        }
+      ],
+      "doors": [
+        {
+          "to": "sparks",
+          "term": "underlying meaning",
+          "at": [
+            0.1,
+            0.36
+          ]
+        },
+        {
+          "to": "surreal",
+          "term": "the unconscious",
+          "at": [
+            0.82,
+            0.12
+          ]
+        }
+      ],
+      "full": "The page is full. Keep it, or follow a word that glows."
+    },
+    "babies": {
+      "img": "assets/glimpse/glimpse-babies.jpg",
+      "light": [
+        0.27,
+        0.66
+      ],
+      "alt": "A nursery at night: a baby asleep in a wooden crib under a mobile of moons and stars, a small lamp on the floor and a rocking chair.",
+      "arrive": [
+        "Tiptoe. Someone very small is asleep.",
+        "Look around the nursery."
+      ],
+      "finds": [
+        {
+          "id": "crib",
+          "at": [
+            0.5,
+            0.46
+          ],
+          "tip": "Asleep again?",
+          "line": "Newborns sleep about 16 to 17 hours a day.",
+          "say": "Sixteen hours! Lucky thing."
+        },
+        {
+          "id": "mobile",
+          "at": [
+            0.43,
+            0.12
+          ],
+          "tip": "How much of it is REM?",
+          "line": "In one study of 30 healthy newborns, about 41 percent of that sleep was REM, and one estimate for premature babies is 80 percent.",
+          "say": "That's a lot of REM.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.4,
+                0.13
+              ],
+              [
+                0.46,
+                0.15
+              ]
+            ]
+          }
+        },
+        {
+          "id": "chair",
+          "at": [
+            0.1,
+            0.72
+          ],
+          "tip": "And the grown-ups?",
+          "line": "Older people spend less of their sleep in REM.",
+          "say": "So we lose some of it as we grow."
+        },
+        {
+          "id": "lamp",
+          "at": [
+            0.27,
+            0.68
+          ],
+          "tip": "So what is it doing?",
+          "line": "If REM is when vivid dreams come, what is a newborn's sleeping brain doing?",
+          "say": "Good question. What is it doing in there?"
+        }
+      ],
+      "doors": [
+        {
+          "to": "rem",
+          "term": "sleep was REM",
+          "at": [
+            0.6,
+            0.12
+          ]
+        },
+        {
+          "to": "sparks",
+          "term": "a newborn's sleeping brain",
+          "at": [
+            0.6,
+            0.8
+          ]
+        }
+      ],
+      "full": "The page is full. Keep it, or follow a word that glows."
+    },
+    "blind": {
+      "img": "assets/glimpse/glimpse-blind.jpg",
+      "light": [
+        0.4,
+        0.5
+      ],
+      "alt": "A dark space drawn only in glowing outlines and ripples: a doorway, a staircase, a teacup, and rings spreading across the floor.",
+      "arrive": [
+        "Everything here is outlines.",
+        "Like sound, drawn. Look around."
+      ],
+      "finds": [
+        {
+          "id": "doorway",
+          "at": [
+            0.33,
+            0.38
+          ],
+          "tip": "Whose dreams are these?",
+          "line": "A 2014 study collected four weeks of dream reports from 11 people blind from birth, 14 who lost their sight later, and 25 sighted people.",
+          "say": "Fifty dreamers, four weeks of reports."
+        },
+        {
+          "id": "stairs",
+          "at": [
+            0.55,
+            0.45
+          ],
+          "tip": "Why only outlines?",
+          "line": "The blind dreamers reported fewer visual impressions.",
+          "say": "Fewer pictures, then."
+        },
+        {
+          "id": "cup",
+          "at": [
+            0.12,
+            0.56
+          ],
+          "tip": "What fills these dreams?",
+          "line": "Those blind from birth reported more sound, touch, taste and smell in their dreams, and also more nightmares.",
+          "say": "Sound, touch, taste, smell. A dream you mostly hear and feel.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.12,
+                0.52
+              ],
+              [
+                0.2,
+                0.75
+              ]
+            ]
+          }
+        }
+      ],
+      "doors": [
+        {
+          "to": "babies",
+          "term": "blind from birth",
+          "at": [
+            0.62,
+            0.24
+          ]
+        },
+        {
+          "to": "lucid",
+          "term": "visual impressions",
+          "at": [
+            0.78,
+            0.6
+          ]
+        }
+      ],
+      "full": "The page is full. Keep it, or follow a word that glows."
+    }
+  }
+}

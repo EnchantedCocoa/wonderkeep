@@ -4,7 +4,7 @@ const load = async (f) => {
   if (!res.ok) throw new Error(`content/${f}: HTTP ${res.status}`);
   return res.json();
 };
-const [dream, glimpses, bank, fallback, sound, halls] = await Promise.all([load('dream.json'), load('glimpses.json'), load('questions.json'), load('nodes.json'), load('sound.json'), load('halls.json')]);
+const [dream, glimpses, bank, fallback, sound, halls, story] = await Promise.all([load('dream.json'), load('glimpses.json'), load('questions.json'), load('nodes.json'), load('sound.json'), load('halls.json'), load('story.json')]);
 
 // ?drafts shows cards whose claims are not checked yet, for review only
 export const DRAFTS = new URLSearchParams(location.search).has('drafts');
@@ -35,6 +35,8 @@ export const WORLD = IS_DREAM
   ? Object.fromEntries([...dream.worlds.map((w) => [w.id, w]), ...glimpses.glimpses.map((g) => [g.id, asWorld(g)])])
   : Object.fromEntries(own.places.map((g) => [g.id, asWorld(g)]));
 export const live = (id) => id === 'root' || !!WORLD[id];
+// the painted places (the storybook screen), for the dream question only for now
+export const STORY = IS_DREAM ? Object.fromEntries(Object.entries(story.places).filter(([id]) => WORLD[id])) : {};
 
 // the places under a door word: the question bank's order for dreams, the file's order for the others
 const order = IS_DREAM ? bank.dreamWorlds.worlds.map((w) => [w.id, w.door]) : own.places.map((p) => [p.id, p.word]);
