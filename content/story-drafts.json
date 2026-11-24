@@ -1,0 +1,243 @@
+{
+  "_note": "Scenes written ahead of the paintings for the four built rooms. Not read by the game. When a painting arrives, add positions (at, light, react boxes) and move the entry into story.json. Lines are checked against the cards like story.json.",
+  "places": {
+    "rem": {
+      "img": "assets/glimpse/glimpse-rem.jpg",
+      "light": null,
+      "try_find": "clock",
+      "alt": "A small sleep lab at ten past four in the morning: a sleeper wired to a chart recorder, a wall clock, a desk lamp and moonlight.",
+      "arrive": [
+        "Ten past four in the morning.",
+        "Shh. Somebody's dreaming in here, I think. Look around."
+      ],
+      "finds": [
+        {
+          "id": "eyes",
+          "object": "the sleeper's closed eyes",
+          "tip": "Watch the sleeper's eyes",
+          "line": "In 1953, Eugene Aserinsky and Nathaniel Kleitman reported something odd about sleeping people: every so often, their eyes moved rapidly under closed lids. We now call that stage REM, for rapid eye movement.",
+          "say": "There! Under the lids. Did you see that?",
+          "react": {
+            "kind": "wiggle"
+          }
+        },
+        {
+          "id": "clock",
+          "object": "the wall clock",
+          "tip": "Run the clock through the night",
+          "line": "You first reach it about 90 minutes after falling asleep, and you return several times a night, with each visit growing longer toward morning.",
+          "say": "Ninety minutes in, then again and again, longer each time."
+        },
+        {
+          "id": "trace",
+          "object": "the chart recorder paper",
+          "tip": "Read the trace",
+          "line": "During REM your brain is busy, and your most vivid dreams tend to come then, although dreams can happen in other stages too.",
+          "say": "A busy brain, and vivid dreams. Not only in REM, mind you.",
+          "react": {
+            "kind": "ink"
+          }
+        },
+        {
+          "id": "body",
+          "object": "the blanket over the sleeper",
+          "tip": "Why so still?",
+          "line": "Meanwhile, signals to your spinal cord leave your arms and legs limp, so your body lies still while the dream runs.",
+          "say": "Limp as a rag. So the dream can't make you move."
+        }
+      ],
+      "doors": [
+        {
+          "to": "lucid",
+          "term": "vivid dreams"
+        },
+        {
+          "to": "replay",
+          "term": "other stages"
+        },
+        {
+          "to": "paralysis",
+          "term": "still"
+        }
+      ],
+      "full": "This is where to look for dreams first. Keep it, or follow a word that glows."
+    },
+    "replay": {
+      "img": "assets/glimpse/glimpse-replay.jpg",
+      "light": null,
+      "try_find": "maze",
+      "alt": "A rat maze of low wooden walls under one lamp, a white rat asleep in a corner with a thin wire to a recording rig, an oscilloscope glowing beside it.",
+      "arrive": [
+        "Careful, it's asleep.",
+        "That rat ran this maze all afternoon. Look around."
+      ],
+      "finds": [
+        {
+          "id": "maze",
+          "object": "the maze walls",
+          "tip": "How does a rat know where it is?",
+          "line": "A rat exploring a maze uses place cells, neurons in the hippocampus that fire in particular spots.",
+          "say": "Cells for places. A map inside the head."
+        },
+        {
+          "id": "wire",
+          "object": "the wire from the rat to the rig",
+          "tip": "What is the wire listening to?",
+          "line": "In 1994, Matthew Wilson and Bruce McNaughton recorded them and found that cells that fired together while the rat explored were more likely to fire together in its sleep afterward.",
+          "say": "The same cells, together again, in its sleep."
+        },
+        {
+          "id": "scope",
+          "object": "the oscilloscope spikes",
+          "tip": "Read the spikes",
+          "line": "Later work caught whole sequences repeating at a faster timescale, as if the day were on fast-forward.",
+          "say": "The whole afternoon, on fast-forward!",
+          "react": {
+            "kind": "ink"
+          }
+        },
+        {
+          "id": "cheese",
+          "object": "the cheese at the maze end",
+          "tip": "Does it matter?",
+          "line": "Does it matter? When researchers blocked the brain ripples that carry these bursts, rats did worse on a spatial memory task.",
+          "say": "Block the replay, and the rats get worse at the maze. So it matters."
+        },
+        {
+          "id": "rat",
+          "object": "the sleeping rat",
+          "tip": "Is it dreaming?",
+          "line": "One catch: this replay was recorded in slow-wave sleep, not REM, and a rat cannot tell us what it dreamed.",
+          "say": "And it can't tell us. Typical rat."
+        }
+      ],
+      "doors": [
+        {
+          "to": "loci",
+          "term": "hippocampus"
+        },
+        {
+          "to": "rem",
+          "term": "slow-wave sleep"
+        },
+        {
+          "to": "threat",
+          "term": "what it dreamed"
+        }
+      ],
+      "full": "Sleep working on memory. Dreams? Still an open question. Keep it, or follow a word that glows."
+    },
+    "loci": {
+      "img": "assets/glimpse/glimpse-loci.jpg",
+      "light": null,
+      "try_find": "route",
+      "alt": "A Roman atrium at dusk: a shallow pool open to the sky, columns, a shrine in a niche, a sandal on a bench, a lamp on the pool rim and a scroll in the shrine.",
+      "arrive": [
+        "A Roman house at dusk.",
+        "Someone left things all over this room. On purpose, I think."
+      ],
+      "finds": [
+        {
+          "id": "bench",
+          "object": "the bench by the doorway",
+          "tip": "Who sat here?",
+          "line": "An old story says the poet Simonides stepped out of a banquet just before the roof fell in, then named the crushed guests by remembering where each had sat.",
+          "say": "He remembered them by their seats. Grim, but clever."
+        },
+        {
+          "id": "sandal",
+          "object": "the sandal on the bench",
+          "tip": "Why leave a sandal here?",
+          "line": "It is probably legend, but Cicero and other Roman writers used it to teach the method of loci: picture a building, then leave what you want to remember at spots along a route, borrowing your sense of place.",
+          "say": "Leave a thing at each spot, then walk past them again later."
+        },
+        {
+          "id": "scroll",
+          "object": "the scroll in the shrine",
+          "tip": "Does it work?",
+          "line": "Does it work? In one 2017 study, novices trained for 30 minutes a day over 40 days. They went from recalling about 26 of 72 words to 62, and four months later were still more than 22 words above where they began.",
+          "say": "From 26 words to 62. I want to try that."
+        },
+        {
+          "id": "lamp",
+          "object": "the lamp on the pool rim",
+          "tip": "Whose palace is this?",
+          "line": "You are walking through a palace of your own as you play this.",
+          "say": "That's us! Every page you keep goes into the Keep."
+        }
+      ],
+      "doors": [
+        {
+          "to": "replay",
+          "term": "sense of place"
+        },
+        {
+          "to": "temples",
+          "term": "Roman writers"
+        }
+      ],
+      "full": "A building, a route, a thing at each spot. Keep it, or follow a word that glows."
+    },
+    "lucid": {
+      "img": "assets/glimpse/glimpse-lucid.jpg",
+      "light": null,
+      "try_find": "signal",
+      "alt": "A bedroom whose far wall dissolves into moonlit clouds, a door standing alone on a cloud, a sleeper in bed and a laptop showing a line of eye movements.",
+      "arrive": [
+        "Wait. Is the wall... gone?",
+        "Oh. We're in a dream. Look around."
+      ],
+      "finds": [
+        {
+          "id": "wall",
+          "object": "the wall dissolving into clouds",
+          "tip": "Is this a dream?",
+          "line": "A lucid dream is one where you realize you are dreaming, sometimes while it is still going on around you.",
+          "say": "Knowing you are dreaming, while you dream. Strange."
+        },
+        {
+          "id": "door",
+          "object": "the door on a cloud",
+          "tip": "How many people get here?",
+          "line": "A review of 50 years of research estimated that about 55 percent of people have had at least one, and about 23 percent have them monthly.",
+          "say": "More than half of people. Have you?"
+        },
+        {
+          "id": "eyes",
+          "object": "the sleeper's eyes",
+          "tip": "Can a sleeper talk?",
+          "line": "Because the eyes keep moving during REM, sleepers can use them to signal.",
+          "say": "The eyes still move, so the eyes can talk."
+        },
+        {
+          "id": "laptop",
+          "object": "the laptop showing eye movements",
+          "tip": "What did they say?",
+          "line": "In a study published in 2021, teams in the US, France, Germany and the Netherlands asked lucid dreamers simple questions while they slept. One man, asked for eight minus six, answered two with his eyes.",
+          "say": "Eight minus six. Two! From inside a dream.",
+          "react": {
+            "kind": "ink"
+          }
+        },
+        {
+          "id": "moon",
+          "object": "the moon over the clouds",
+          "tip": "Did it always work?",
+          "line": "Only some people managed it, and many answers were wrong or missing. Still, it was a real conversation with someone inside a dream.",
+          "say": "Not always. But once is enough to be amazing."
+        }
+      ],
+      "doors": [
+        {
+          "to": "rem",
+          "term": "REM"
+        },
+        {
+          "to": "surreal",
+          "term": "inside a dream"
+        }
+      ],
+      "full": "A real conversation with a dreamer. Keep it, or follow a word that glows."
+    }
+  }
+}

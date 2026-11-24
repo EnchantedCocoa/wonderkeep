@@ -8,6 +8,7 @@ import { openKeep } from './keep.js';
 import { refreshUI } from './ui.js';
 
 const IMG = { w: 1920, h: 1045 };
+const TOUCH = matchMedia('(hover: none)').matches; // no lantern on a touchscreen: the glints stay lit and the dark is lighter
 export let story = null; // { id, s (its entry), found: Set }
 export const storyOn = () => !!story;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -73,7 +74,7 @@ export function storyFrame(now) {
   const L = story.s.light || [0.5, 0.3], bx = ox + L[0] * W, by = oy + L[1] * H + (reduceMotion ? 0 : Math.sin(t * 7.3) * 4 + Math.sin(t * 13.1) * 3), st = root.style;
   st.setProperty('--lx', lx + 'px'); st.setProperty('--ly', ly + 'px'); st.setProperty('--bx', bx + 'px'); st.setProperty('--by', by + 'px');
   $('#sLantern').style.transform = `translate(${lx}px,${ly}px)`;
-  box.querySelectorAll('.glint').forEach((g) => { const r = g.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - lx, r.top + r.height / 2 - ly); g.style.setProperty('--near', Math.max(0, 1 - d / 260).toFixed(2)); });
+  box.querySelectorAll('.glint').forEach((g) => { const r = g.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - lx, r.top + r.height / 2 - ly); g.style.setProperty('--near', TOUCH ? '0.8' : Math.max(0, 1 - d / 260).toFixed(2)); });
   cx.clearRect(0, 0, cv.width, cv.height);
   for (const m of motes) {
     if (!reduceMotion) { m.y -= m.v * dt * 6; m.x += Math.sin(t * 0.4 + m.p) * 0.00025; if (m.y < 0) m.y = 1; }
@@ -166,6 +167,11 @@ export function closeBook() { if (spread.hidden) return; spread.hidden = true; b
 export const bookOpen = () => !spread.hidden;
 function follow(to, via) { closeBook(); say('Down we go!', 1600); track('word_door', { from: story && story.id, to, via }); goTunnel(to, 'link'); }
 book.addEventListener('click', openBook);
+spread.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const f = [...spread.querySelectorAll('button:not([disabled]),a[href]')].filter((x) => x.offsetParent), first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 $('#jClose').addEventListener('click', closeBook);
 spread.addEventListener('click', (e) => {
   if (e.target === spread) { closeBook(); return; }

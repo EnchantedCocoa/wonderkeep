@@ -162,6 +162,17 @@ for (const [id, sp] of Object.entries(story)) {
   }
 }
 console.log(`questions: ${qFiles} files, ${qPlaces} places`);
-console.log(`story: ${Object.keys(story).length} painted places`);
+// scenes written before their paintings: the same rules for lines and doors
+const drafts = read('story-drafts.json').places;
+for (const [id, sp] of Object.entries(drafts)) {
+  const w = cards[id], e = (m) => errors.push(`story draft ${id}: ${m}`);
+  if (!w) { e('no such place'); continue; }
+  for (const f of sp.finds) if (!squash(w.card).includes(squash(f.line))) e(`find ${f.id}: line is not in the card: ${f.line.slice(0, 60)}`);
+  for (const d of sp.doors) {
+    if (!(w.threads || []).some((t) => t.to === d.to)) e(`door ${d.term} leads to ${d.to}, which is not a thread from here`);
+    if (!sp.finds.some((f) => f.line.includes(d.term))) e(`door word "${d.term}" is in no line`);
+  }
+}
+console.log(`story: ${Object.keys(story).length} painted places, ${Object.keys(drafts).length} written ahead`);
 console.log(`content: ${dream.length} worlds and ${glimpses.length} glimpses,`, `${dream.flatMap((w) => w.claims).length + glimpses.flatMap((g) => g.claims).length} claims,`, `${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
