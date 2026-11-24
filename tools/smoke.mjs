@@ -152,8 +152,11 @@ async function tutorialFlow(p) {
   await p.keyboard.press('d'); await at('fork'); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
   await p.focus('.hot-branch'); await p.keyboard.press('Enter');
   await p.waitForFunction(() => window.__palace.state().coach === 'done', null, { timeout: 15000 });
+  // jumping into the hole, ahead of the tutorial, picks it up again in the place
+  await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.evaluate(() => { window.__palace.home(); }); await p.waitForFunction(() => window.__palace.idle() && window.__palace.mode() === 'palace', null, { timeout: 15000 });
+  await p.evaluate(() => window.__palace.replayTutorial()); await at('word');
+  await p.evaluate(() => window.__palace.jumpIn()); await at('lantern');
   // Skip ends it at once, and it stays ended
-  await p.evaluate(() => window.__palace.replayTutorial()); await at('lantern');
   await p.click('#coachSkip'); must(await p.isHidden('#coach') && (await p.evaluate(() => window.__palace.state().coach)) === 'done', 'skip');
   await p.evaluate(() => { window.__wkNoTutorial = true; });
   console.log('tutorial ok: eight steps, each waiting for its action; skip');

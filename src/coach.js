@@ -42,6 +42,7 @@ function advance(to) {
   if (state.coach === 'done') { hide(); setQuiet(false); toast(); }
 }
 function hide() { card.hidden = true; ring.hidden = true; }
+function jump(to) { track('tutorial', { step: STEPS[step()].id, skipped: 'ahead' }); state.coach = to; save(); stepStart = Date.now(); placeAt = null; moved = 0; }
 function toast() {
   card.hidden = false; ring.hidden = true; $('#coachStep').textContent = 'That’s it';
   $('#coachText').textContent = 'Keep wandering. Keep what you want to remember, and walk your Keep later to see what stayed with you.';
@@ -55,6 +56,10 @@ function tick() {
   // a place reached by a word skips nothing it still needs; the fork step waits for the first fork
   if (s.done()) { advance(step() + 1); s = STEPS[step()]; if (!s) return; }
   const at = here();
+  // you can get ahead of the tutorial (the hole skips picking a word; D skips the journal): it catches up to where you are
+  const idx = (id) => STEPS.findIndex((x) => x.id === id), forkAt = idx('fork');
+  if ((at === 'place' || at === 'journal') && s.where === 'hall') { jump(idx('lantern')); return; }
+  if (at === 'fork' && step() < forkAt) { jump(forkAt); return; }
   if (s.id === 'fork' && at === 'fork') sawFork = true;
   if (s.id === 'lantern' && at === 'place' && placeAt == null) { placeAt = story && story.id; moved = 0; }
   if (s.id === 'on' && placeAt == null && story) placeAt = story.id;
@@ -84,7 +89,7 @@ setInterval(tick, 250);
 
 // from the menu: start again from wherever you stand
 export function replayTutorial() {
-  const at = here(); placeAt = null; moved = 0; sawFork = false; stepStart = Date.now();
+  const at = here(); placeAt = null; moved = 0; sawFork = false; wordPicked = false; stepStart = Date.now();
   state.coach = at === 'fork' ? STEPS.findIndex((s) => s.id === 'fork') : at === 'place' || at === 'journal' ? STEPS.findIndex((s) => s.id === 'lantern') : 0; save();
   card.hidden = true; $('#coachText').dataset.id = ''; tick();
 }
