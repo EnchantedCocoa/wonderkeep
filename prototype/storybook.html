@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- 한 장소를 그림책 장면으로 보여 주는 목업: 등불, 찾을 것, 그림 속 문 단어, 수첩, 토끼 안내자 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jouvet's Cats Storybook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+/* layout: the painting covers the screen and drifts with your gaze; everything else lives inside the world (a lantern, a guide, a book) */
+:root{
+  color-scheme:dark;
+  --night:#07060e;      /* the dark around the painting */
+  --ink:#2a2030;        /* pen strokes */
+  --paper:#efe4cc;      /* journal and slips */
+  --paper-edge:#cdb68c;
+  --lamp:#ffc46e;       /* lamplight, glints, door words */
+  --leather:#5a3424;
+  --fell:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --ui:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--paper);font-family:var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;cursor:none;touch-action:none}
+#box{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#paint{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#cat{position:absolute;left:20.8%;top:47.8%;width:18.8%;height:19.1%;background-repeat:no-repeat;transform-origin:62% 70%;
+  -webkit-mask:radial-gradient(ellipse 50% 50% at 50% 55%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 55%,#000 62%,transparent 100%)}
+#cat.paw{animation:paw .5s ease-in-out 5}
+@keyframes paw{0%,100%{transform:none}30%{transform:rotate(-1.6deg) translate(-2px,1px)}60%{transform:rotate(1.2deg) translate(2px,-1px) scaleY(1.02)}}
+.tube{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.9),rgba(255,160,60,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity 1.2s}
+.lit .tube{opacity:1}
+#trace{position:absolute;left:60.5%;top:52%;width:8.5%;height:13%;overflow:visible;transform:skewY(-14deg) rotate(-4deg)}
+#trace path{fill:none;stroke:#8a2a1c;stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600}
+#trace text{font:italic 26px var(--fell);fill:#8a2a1c;opacity:0}
+#trace.on path{animation:pen 2.4s ease-out forwards}
+#trace.on text{animation:fadein .6s 2s forwards}
+@keyframes pen{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+
+/* the dark, the lamp's pool and your lantern */
+#dark{position:fixed;inset:0;pointer-events:none;background:rgba(5,4,14,.66);
+  -webkit-mask:radial-gradient(circle at var(--lx,50%) var(--ly,50%),transparent 0,transparent 90px,#000 290px),radial-gradient(circle at var(--bx,50%) var(--by,30%),transparent 0,transparent 120px,#000 440px);
+  -webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--lx,50%) var(--ly,50%),transparent 0,transparent 90px,#000 290px),radial-gradient(circle at var(--bx,50%) var(--by,30%),transparent 0,transparent 120px,#000 440px);mask-composite:intersect}
+#warm{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(255,190,110,.55),rgba(255,190,110,0) 260px)}
+#motes{position:fixed;inset:0;pointer-events:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,transparent 55%,rgba(4,3,10,.85))}
+#lantern{position:fixed;left:0;top:0;width:34px;height:46px;margin:-30px 0 0 -17px;pointer-events:none;z-index:30;filter:drop-shadow(0 0 10px rgba(255,190,100,.8))}
+
+/* glints: things the lantern catches */
+.glint{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;background:none;cursor:none;opacity:calc(.15 + var(--near,0) * .85)}
+.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:3px;margin:-1.5px 0 0 -15px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6e0,transparent);box-shadow:0 0 12px 3px rgba(255,196,110,.7);animation:twinkle 2.6s ease-in-out infinite}
+.glint::after{transform:rotate(90deg)}
+@keyframes twinkle{50%{transform:scale(1.35) rotate(var(--r,0deg));opacity:.7}}
+.glint::after{--r:90deg}
+.glint .lbl{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:max-content;font:italic 21px var(--fell);color:#fff3da;text-shadow:0 1px 8px #000,0 0 2px #000;opacity:0;transition:opacity .25s;pointer-events:none}
+.glint:hover .lbl,.glint:focus-visible .lbl{opacity:1}
+.glint:focus-visible{outline:2px dashed var(--lamp);outline-offset:6px;border-radius:50%;opacity:1}
+.glint.done{display:none}
+
+/* door words, written into the painting once you have earned them */
+.door{position:absolute;padding:4px 6px;border:0;background:none;cursor:none;font:italic clamp(20px,2.1vw,30px)/1 var(--fell);color:#ffe2a8;text-shadow:0 0 14px rgba(255,180,90,.9),0 0 3px #000;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
+.door.on{opacity:1;transform:none}
+.door .ty{display:block;font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp);margin-bottom:4px}
+.door .q{position:absolute;left:0;top:calc(100% + 8px);width:240px;padding:10px 12px;border-radius:4px;background:var(--paper);color:var(--ink);font:italic 17px/1.3 var(--fell);text-shadow:none;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.6);opacity:0;transition:opacity .2s;pointer-events:none}
+.door:hover .q,.door:focus-visible .q{opacity:1}
+.door:focus-visible{outline:2px dashed var(--lamp);outline-offset:4px}
+
+/* the place, stamped on arrival */
+#stamp{position:fixed;left:max(28px,env(safe-area-inset-left,0px));top:calc(22px + env(safe-area-inset-top,0px));z-index:20;pointer-events:none;transition:opacity 2s}
+#stamp p{margin:0;font:italic 17px var(--fell);color:#e8cf9c}
+#stamp h1{margin:2px 0 0;font:400 clamp(34px,4.4vw,58px)/1 var(--fell);color:#fff3da;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#stamp.dim{opacity:.35}
+
+/* the guide */
+#rabbit{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(-6px + env(safe-area-inset-bottom,0px));width:clamp(120px,13vw,170px);z-index:25;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#rabbit .ear{transform-origin:50% 100%;transform-box:fill-box;animation:ear 6s ease-in-out infinite}
+#rabbit .ear.r{animation-delay:-2.4s}
+@keyframes ear{0%,86%,100%{transform:none}90%{transform:rotate(-9deg)}95%{transform:rotate(4deg)}}
+#rabbit.talk .head{animation:nod .5s ease-in-out 2}
+@keyframes nod{50%{transform:translateY(2px) rotate(-2deg)}}
+#bubble{position:fixed;left:calc(max(10px,env(safe-area-inset-left,0px)) + clamp(110px,12vw,158px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:26;max-width:min(390px,calc(100vw - 190px));padding:14px 18px 15px;border-radius:18px 18px 18px 4px;background:var(--paper);color:var(--ink);font:italic 20px/1.38 var(--fell);box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+#bubble.on{opacity:1;transform:none}
+#bubble b{font-style:normal;font-weight:400;color:#7a3a10}
+
+/* a slip of paper: the line a find writes, before it flies into the book */
+.slip{position:fixed;z-index:28;width:min(330px,80vw);padding:16px 18px 14px;background:linear-gradient(176deg,var(--paper),#e6d6b4);color:var(--ink);font:italic 19px/1.4 var(--fell);border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.6);transform:rotate(-1.5deg);transition:transform .9s cubic-bezier(.6,-.1,.7,1),opacity .9s,left .9s cubic-bezier(.6,-.1,.7,1),top .9s cubic-bezier(.6,-.1,.7,1)}
+.slip p{margin:0;clip-path:inset(0 100% 0 0);animation:write 2.2s ease-out forwards}
+.slip .w{color:#6b2f86;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@keyframes write{to{clip-path:inset(0 -2% 0 0)}}
+.slip.fly{transform:rotate(8deg) scale(.12);opacity:0}
+
+/* the keeper's journal: shut in the corner, open as a spread */
+#book{position:fixed;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:94px;height:122px;padding:0;border:0;border-radius:4px 10px 10px 4px;cursor:none;
+  background:linear-gradient(90deg,#3e2218 0 9px,transparent 9px),radial-gradient(circle at 60% 35%,#7a4a32,var(--leather) 70%);box-shadow:inset -3px 0 0 #2a160e,inset 0 0 0 2px rgba(255,210,150,.12),0 10px 24px rgba(0,0,0,.7);color:#f2d79c;font:italic 13px/1.15 var(--fell);text-align:center}
+#book span{display:block;padding:0 10px 0 18px}
+#book b{display:block;margin-top:8px;font:700 12px var(--ui);letter-spacing:.06em}
+#book.glow{animation:bookglow 1.4s ease-out}
+@keyframes bookglow{30%{box-shadow:inset -3px 0 0 #2a160e,0 0 0 4px var(--lamp),0 0 40px 10px rgba(255,190,100,.7)}}
+#book:focus-visible{outline:2px dashed var(--lamp);outline-offset:4px}
+#spread{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(4,3,10,.6);cursor:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#pages{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(980px,100%);max-height:86vh;overflow:auto;background:linear-gradient(90deg,var(--paper) 0 49.6%,#b9a07a 49.6% 50.4%,var(--paper) 50.4%);color:var(--ink);border-radius:6px;box-shadow:0 0 0 10px var(--leather),0 30px 60px rgba(0,0,0,.7)}
+.pg{padding:34px 38px 30px;min-width:0;background:repeating-linear-gradient(transparent 0 33px,rgba(120,90,60,.16) 33px 34px)}
+.pg .place{margin:0;font:italic 16px var(--fell);color:#8a5f2a}
+.pg h2{margin:2px 0 18px;font:400 34px/1.05 var(--fell)}
+.pg h3{margin:22px 0 8px;font:700 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#7a5a38}
+.pg ol{margin:0;padding-left:24px;font:italic 19px/1.75 var(--fell)}
+.pg li.gap{color:#a8946f}
+.pg .idea{font:italic 21px/1.5 var(--fell)}
+.pg .src{margin-top:22px;font:13px/1.4 var(--ui);color:#6f5d45}
+.pg .src a{color:#6b2f86}
+.pg .w{display:inline;padding:0;border:0;background:none;font:inherit;color:#6b2f86;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.pg .w:focus-visible{outline:2px dashed #6b2f86}
+.ways{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ways button{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid rgba(90,60,40,.3);border-radius:4px;background:rgba(255,250,236,.5);color:var(--ink);font:italic 18px/1.35 var(--fell);cursor:pointer}
+.ways button small{display:block;font:700 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#8a5f2a;font-style:normal}
+.ways button:hover,.ways button:focus-visible{background:#fff7e0;outline:none;border-color:#8a5f2a}
+#seal{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:0;border-radius:999px;background:#7a1f1a;color:#ffe9d0;font:700 14px var(--ui);cursor:pointer;box-shadow:0 3px 0 #4a100c}
+#seal i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b23a2e,#6a1510);box-shadow:inset 0 0 0 3px rgba(255,200,170,.25)}
+#seal[disabled]{background:#8a6a50;box-shadow:none;cursor:default}
+#close{position:absolute;right:10px;top:8px;border:0;background:none;font:28px var(--fell);color:#7a5a38;cursor:pointer}
+#close:focus-visible{outline:2px dashed #7a5a38}
+
+/* down the hole */
+#hole{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;background:var(--night);color:var(--paper);opacity:0;pointer-events:none;transition:opacity .9s}
+#hole.on{opacity:1;pointer-events:auto;cursor:auto}
+#hole p{margin:0 0 10px;font:italic 20px var(--fell);color:#e8cf9c}
+#hole h2{margin:0 auto 26px;max-width:16em;font:400 clamp(28px,4vw,46px)/1.15 var(--fell);text-wrap:balance}
+#hole button{padding:10px 18px;border:1px solid #e8cf9c;border-radius:999px;background:none;color:#fff3da;font:15px var(--ui);cursor:pointer}
+#hole button:focus-visible{outline:2px dashed var(--lamp);outline-offset:3px}
+#hint{position:fixed;right:max(130px,calc(env(safe-area-inset-right,0px) + 130px));bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:24;margin:0;font:13px var(--ui);color:rgba(239,228,204,.55)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (hover:none){#stage,.glint,.door,#book{cursor:auto}#lantern{display:none}}
+@media (max-width:700px){#bubble{font-size:17px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}#hint{display:none}#pages{grid-template-columns:1fr;background:var(--paper)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.slip,.door,#bubble{transition-duration:.01s}}
+</style>
+
+</head><body>
+<div id="stage" aria-label="A sleep lab at night. Move the lantern to look around.">
+  <div id="box">
+    <img id="paint" src="../assets/glimpse/glimpse-cats.jpg" alt="A dim 1960s lab: a cat asleep in a padded box, wired to a recording machine whose paper trace curls out under a desk lamp.">
+    <div id="cat" aria-hidden="true"></div>
+    <div class="tube" style="left:69%;top:23.5%"></div><div class="tube" style="left:72.3%;top:25%"></div><div class="tube" style="left:75.4%;top:25.5%"></div><div class="tube" style="left:59%;top:42%"></div>
+    <svg id="trace" viewBox="0 0 160 200" aria-hidden="true"><path d="M8 190 L20 176 L26 182 L34 160 L40 168 L48 138 L54 150 L60 120 L66 132 L74 96 L80 112 L88 78 L94 92 L102 58 L108 70 L116 40 L122 54 L130 22 L136 34 L146 10"/><text x="100" y="130">REM</text></svg>
+    <button class="glint" id="g-dials" style="left:73%;top:37%" data-find="dials"><span class="lbl">Whose experiment is this?</span></button>
+    <button class="glint" id="g-trace" style="left:65%;top:61%" data-find="trace"><span class="lbl">Read the paper trace</span></button>
+    <button class="glint" id="g-cat" style="left:27.5%;top:58%" data-find="cat"><span class="lbl">Watch the cat</span></button>
+    <button class="door" id="d-still" style="left:12%;top:23%" data-to="still"><span class="ty">↓ Deeper</span>stayed still<span class="q">What if you woke up and your body stayed asleep?</span></button>
+    <button class="door" id="d-pounce" style="left:30%;top:19%" data-to="pounce"><span class="ty">↗ Leap</span>pounced and clawed<span class="q">Is your brain rehearsing danger?</span></button>
+  </div>
+</div>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div id="dark" aria-hidden="true"></div>
+<div id="warm" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="stamp"><p>A sleep lab in France, 1960s</p><h1>Jouvet's cats</h1></div>
+
+<svg id="rabbit" viewBox="0 0 170 210" aria-hidden="true">
+  <g fill="#f3ece0" stroke="#2a2030" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 210 C30 168 52 144 86 142 C122 140 146 166 148 210 Z"/>
+    <path d="M60 156 L86 186 L112 156" fill="#5b3b62"/><path d="M86 186 L86 210" />
+    <circle cx="86" cy="196" r="3" fill="#e8c46a"/>
+    <g class="head">
+      <path class="ear l" d="M62 70 C48 34 50 6 62 4 C76 2 80 36 78 68" /><path class="ear l" d="M64 60 C58 36 60 18 64 16 C70 16 72 38 72 60" fill="#efb7b0" stroke="none"/>
+      <path class="ear r" d="M96 68 C98 30 108 2 120 6 C132 10 122 40 110 72" /><path class="ear r" d="M102 62 C104 38 110 20 116 20 C122 22 116 44 108 64" fill="#efb7b0" stroke="none"/>
+      <ellipse cx="86" cy="106" rx="42" ry="40"/>
+      <circle cx="70" cy="100" r="9" fill="none" stroke-width="2.5"/><circle cx="104" cy="100" r="9" fill="none" stroke-width="2.5"/><path d="M79 100 L95 100" stroke-width="2"/>
+      <circle cx="71" cy="101" r="3" fill="#2a2030" stroke="none"/><circle cx="103" cy="101" r="3" fill="#2a2030" stroke="none"/>
+      <path d="M82 116 L90 116 L86 121 Z" fill="#d98a86" stroke-width="2"/><path d="M86 121 C84 128 78 128 76 125 M86 121 C88 128 94 128 96 125" fill="none" stroke-width="2"/>
+      <path d="M60 118 L38 114 M60 123 L40 126 M112 118 L134 114 M112 123 L132 126" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>
+<p id="bubble" role="status" aria-live="polite"></p>
+
+<button id="book" aria-haspopup="dialog" aria-keyshortcuts="J"><span>The keeper's journal</span><b id="count">0 of 3</b></button>
+<p id="hint">Move the lantern · Tab to reach things · J for the journal</p>
+
+<div id="spread" hidden role="dialog" aria-modal="true" aria-labelledby="jTitle">
+  <div id="pages">
+    <button id="close" aria-label="Close the journal">×</button>
+    <section class="pg">
+      <p class="place">A sleep lab in France, 1960s</p>
+      <h2 id="jTitle">Jouvet's cats</h2>
+      <ol id="jLines"></ol>
+      <p class="src">Source: <a href="https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368" target="_blank" rel="noopener">IFLScience on Jouvet's dorsal pons experiments</a></p>
+    </section>
+    <section class="pg">
+      <h3>The idea, so far</h3>
+      <p class="idea" id="jIdea">Not clear yet. Find the three things in the lab.</p>
+      <h3>Where next</h3>
+      <ul class="ways" id="jWays"></ul>
+      <button id="seal" disabled><i></i><span id="sealTxt">Keep this page</span></button>
+    </section>
+  </div>
+</div>
+
+<div id="hole" role="dialog" aria-labelledby="holeQ"><div><p>Down the rabbit hole, toward</p><h2 id="holeQ"></h2><button id="again">This mock ends here. Back to the lab</button></div></div>
+
+<svg id="lantern" viewBox="0 0 34 46" aria-hidden="true"><path d="M17 2 C12 2 10 5 10 7 L24 7 C24 5 22 2 17 2 Z" fill="#3a2a1c"/><rect x="8" y="8" width="18" height="4" rx="1" fill="#5a3a24"/><path d="M9 12 L25 12 L23 36 L11 36 Z" fill="#ffcf7a" stroke="#5a3a24" stroke-width="2"/><circle cx="17" cy="24" r="5" fill="#fff4d0"/><rect x="7" y="36" width="20" height="5" rx="1.5" fill="#5a3a24"/></svg>
+
+<script>
+const $ = (s) => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMG = { w: 1920, h: 1045 };
+// what each find writes, in the order of the card (all wording from the checked card in content/glimpses.json)
+const FINDS = {
+  dials: { n: 0, line: 'In the 1960s the French neuroscientist Michel Jouvet damaged a small region of the brainstem in cats, the <i>dorsal pons</i>.',
+    say: 'One small spot in the brainstem, damaged on purpose. Now watch what that does.' },
+  trace: { n: 1, line: 'Their brains still entered REM sleep,',
+    say: 'REM, says the paper. The dreaming stage. So its body should be lying limp. <b>Should</b> be.' },
+  cat: { n: 2, line: 'but their bodies no longer <span class="w">stayed still</span>. Fast asleep, some stretched out their paws and rocked their heads; the most active <span class="w">pounced and clawed</span> at the floor.',
+    say: 'Limp? It’s pawing at nothing. Asleep, and hunting!' },
+};
+const WAYS = {
+  still: { word: 'stayed still', type: '↓ Deeper', q: 'What if you woke up and your body stayed asleep?' },
+  pounce: { word: 'pounced and clawed', type: '↗ Leap', q: 'Is your brain rehearsing danger?' },
+};
+const found = new Set(); let kept = false;
+
+/* ------------------------------------------------ the painting, sized to cover, drifting with where you look */
+const box = $('#box'), cat = $('#cat');
+let W = 0, H = 0, ox = 0, oy = 0, aimX = 0, aimY = 0, gx = 0, gy = 0, lx = innerWidth / 2, ly = innerHeight / 2;
+function layout() {
+  const s = Math.max(innerWidth / IMG.w, innerHeight / IMG.h) * 1.07; W = IMG.w * s; H = IMG.h * s;
+  box.style.width = W + 'px'; box.style.height = H + 'px';
+  cat.style.backgroundImage = `url(${$('#paint').src})`;
+  cat.style.backgroundSize = `${W}px ${H}px`; cat.style.backgroundPosition = `${-0.208 * W}px ${-0.478 * H}px`;
+}
+addEventListener('resize', layout); layout();
+addEventListener('pointermove', (e) => { lx = e.clientX; ly = e.clientY; aimX = e.clientX / innerWidth - 0.5; aimY = e.clientY / innerHeight - 0.5; idle = 0; });
+
+/* ------------------------------------------------ dust in the lamplight */
+const cv = $('#motes'), cx = cv.getContext('2d'); let motes = [];
+function sizeMotes() { cv.width = innerWidth; cv.height = innerHeight; motes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.002 + Math.random() * 0.006, p: Math.random() * 6 })); }
+addEventListener('resize', sizeMotes); sizeMotes();
+
+/* ------------------------------------------------ the frame: drift, lantern, lamp, glints */
+const glints = [...document.querySelectorAll('.glint')], lantern = $('#lantern');
+let t0 = performance.now(), idle = 0, last = t0;
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now; idle += dt;
+  const k = RM ? 1 : 0.06; gx += (aimX - gx) * k; gy += (aimY - gy) * k;
+  const breathe = RM ? 0 : Math.sin(t * 0.15) * 6;
+  ox = (innerWidth - W) / 2 - gx * (W - innerWidth) * 0.9; oy = (innerHeight - H) / 2 - gy * (H - innerHeight) * 0.9 + breathe;
+  box.style.transform = `translate(${ox}px,${oy}px)`;
+  const root = document.documentElement.style, flick = RM ? 0 : Math.sin(t * 7.3) * 4 + Math.sin(t * 13.1) * 3;
+  root.setProperty('--lx', lx + 'px'); root.setProperty('--ly', ly + 'px');
+  root.setProperty('--bx', ox + 0.54 * W + 'px'); root.setProperty('--by', oy + 0.27 * H + flick + 'px');
+  lantern.style.transform = `translate(${lx}px,${ly}px)`;
+  // a glint brightens as the lantern comes near
+  glints.forEach((g) => { const r = g.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - lx, r.top + r.height / 2 - ly); g.style.setProperty('--near', Math.max(0, 1 - d / 260).toFixed(2)); });
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const bx = ox + 0.54 * W, by = oy + 0.27 * H;
+  for (const m of motes) {
+    if (!RM) { m.y -= m.v * dt * 6; m.x += Math.sin(t * 0.4 + m.p) * 0.00025; if (m.y < 0) m.y = 1; }
+    const px = m.x * cv.width - gx * 40, py = m.y * cv.height - gy * 30;
+    const light = Math.max(0, 1 - Math.hypot(px - bx, py - by) / 420) + Math.max(0, 1 - Math.hypot(px - lx, py - ly) / 240);
+    cx.fillStyle = `rgba(255,214,150,${Math.min(0.85, 0.08 + light * 0.7)})`; cx.beginPath(); cx.arc(px, py, m.r, 0, 7); cx.fill();
+  }
+  if (idle > 22 && found.size < 3 && !busy) { idle = 0; say(found.has('trace') ? 'Bring the lantern to the cat. Gently.' : 'Try the lantern near the curling paper.'); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ------------------------------------------------ the Rabbit */
+const bubble = $('#bubble'), rabbit = $('#rabbit'); let sayTimer = 0, busy = false;
+function say(html, ms = 6500) {
+  bubble.innerHTML = html; bubble.classList.add('on'); rabbit.classList.remove('talk'); void rabbit.offsetWidth; rabbit.classList.add('talk');
+  clearTimeout(sayTimer); sayTimer = setTimeout(() => bubble.classList.remove('on'), ms);
+}
+
+/* ------------------------------------------------ finding things */
+const book = $('#book');
+function find(id, from) {
+  if (found.has(id)) return; found.add(id); busy = true;
+  const f = FINDS[id];
+  // the thing itself answers: the cat paws, the pen draws, the tubes warm up
+  if (id === 'cat') { cat.classList.remove('paw'); void cat.offsetWidth; cat.classList.add('paw'); }
+  if (id === 'trace') $('#trace').classList.add('on');
+  if (id === 'dials') box.classList.add('lit');
+  $('#g-' + id).classList.add('done');
+  say(f.say);
+  // a slip of paper writes the line, then flies into the journal
+  const s = document.createElement('div'); s.className = 'slip'; s.innerHTML = `<p>${f.line}</p>`;
+  const r = from.getBoundingClientRect(); document.body.append(s);
+  s.style.left = Math.min(innerWidth - s.offsetWidth - 16, Math.max(16, r.left - s.offsetWidth / 2)) + 'px';
+  s.style.top = Math.max(16, Math.min(innerHeight - s.offsetHeight - 150, r.top - s.offsetHeight - 20)) + 'px';
+  setTimeout(() => {
+    const b = book.getBoundingClientRect(); s.style.left = b.left - s.offsetWidth / 2 + b.width / 2 + 'px'; s.style.top = b.top - s.offsetHeight / 2 + 'px'; s.classList.add('fly');
+    setTimeout(() => { s.remove(); book.classList.remove('glow'); void book.offsetWidth; book.classList.add('glow'); $('#count').textContent = `${found.size} of 3`; renderBook(); busy = false; afterFind(); }, RM ? 50 : 900);
+  }, RM ? 2500 : 3800);
+}
+function afterFind() {
+  if (found.has('cat')) document.querySelectorAll('.door').forEach((d) => d.classList.add('on'));
+  if (found.size === 3) setTimeout(() => say('That’s the page full. A small part of the brainstem keeps you still while you dream. Keep it, or follow a word that glows.', 9000), 400);
+  else if (found.has('cat') && found.size === 1) setTimeout(() => say('Something must normally hold the body still while we dream. What, though? Look around some more.'), 6800);
+}
+glints.forEach((g) => g.addEventListener('click', (e) => { e.stopPropagation(); find(g.dataset.find, g); }));
+// the cat keeps hunting in its sleep, now that you have seen it
+setInterval(() => { if (found.has('cat') && !RM) { cat.classList.remove('paw'); void cat.offsetWidth; cat.classList.add('paw'); } }, 7000);
+
+/* ------------------------------------------------ the journal */
+const spread = $('#spread');
+function renderBook() {
+  const ol = $('#jLines'); ol.textContent = '';
+  Object.entries(FINDS).sort((a, b) => a[1].n - b[1].n).forEach(([id, f]) => {
+    const li = document.createElement('li');
+    if (found.has(id)) li.innerHTML = f.line.replace(/<span class="w">(.*?)<\/span>/g, (_, w) => `<button class="w" data-to="${w === 'stayed still' ? 'still' : 'pounce'}">${w}</button>`);
+    else { li.className = 'gap'; li.textContent = '…'; }
+    ol.append(li);
+  });
+  $('#jIdea').textContent = found.size === 3 ? 'So a part of the brainstem normally keeps the body still while we dream.' : `Not clear yet. ${3 - found.size} more ${found.size === 2 ? 'thing' : 'things'} to find in the lab.`;
+  const ul = $('#jWays'); ul.textContent = '';
+  if (!found.has('cat')) { const li = document.createElement('li'); li.className = 'gap'; li.textContent = 'The way on is somewhere in what you have not found yet.'; li.style.cssText = 'font:italic 18px var(--fell);color:#a8946f'; ul.append(li); }
+  else Object.entries(WAYS).forEach(([k, w]) => { const li = document.createElement('li'), b = document.createElement('button'); b.dataset.to = k; b.innerHTML = `<small>${w.type} · ${w.word}</small>${w.q}`; li.append(b); ul.append(li); });
+  const seal = $('#seal'); seal.disabled = kept || found.size === 0; $('#sealTxt').textContent = kept ? 'Kept in the Keep' : 'Keep this page';
+}
+function openBook() { renderBook(); spread.hidden = false; $('#close').focus(); }
+function closeBook() { spread.hidden = true; book.focus(); }
+book.addEventListener('click', openBook);
+$('#close').addEventListener('click', closeBook);
+spread.addEventListener('click', (e) => { if (e.target === spread) closeBook(); const w = e.target.closest('[data-to]'); if (w) { closeBook(); dig(w.dataset.to); } });
+$('#seal').addEventListener('click', () => { kept = true; renderBook(); say('Kept. It’ll wait for you in the Keep, and you’ll give it your own words there.'); });
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !spread.hidden) closeBook();
+  else if ((e.key === 'j' || e.key === 'J') && spread.hidden && $('#hole').className !== 'on') openBook();
+});
+
+/* ------------------------------------------------ following a word, down the hole */
+function dig(to) {
+  const w = WAYS[to]; say('Down we go!', 2000);
+  setTimeout(() => { $('#holeQ').textContent = w.q; $('#hole').classList.add('on'); $('#again').focus(); }, RM ? 50 : 700);
+}
+document.querySelectorAll('.door').forEach((d) => d.addEventListener('click', (e) => { e.stopPropagation(); dig(d.dataset.to); }));
+$('#again').addEventListener('click', () => location.reload());
+
+/* ------------------------------------------------ arrival */
+setTimeout(() => say('Shh. Don’t wake it.', 2600), 900);
+setTimeout(() => say('Take the lantern and look around. Something in this lab doesn’t add up.', 7000), 3800);
+setTimeout(() => $('#stamp').classList.add('dim'), 6000);
+</script>
+</body></html>
