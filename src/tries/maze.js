@@ -34,7 +34,8 @@ export function mount(box, { done, reduceMotion }) {
     timers.push(setTimeout(() => done({ shown, note: `Your run took ${runSec} seconds. Asleep, the same cells fired in the same order in ${replaySec.toFixed(1)} seconds, about ${fast} times faster.` }), 900 + path.length * gap + (reduceMotion ? 50 : 900)));
   }
   const keys = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-  board.addEventListener('keydown', (e) => { const d = keys[e.key]; if (d) { e.preventDefault(); step(...d); } });
+  const onKey = (e) => { const d = keys[e.key]; if (d) { e.preventDefault(); step(...d); } };
+  addEventListener('keydown', onKey); // the arrows move the rat for as long as the try is open, wherever focus is
   board.addEventListener('click', (e) => { const s = e.target.closest('.sq'); if (!s) return; const x = +s.dataset.x, y = +s.dataset.y; if (Math.abs(x - pos[0]) + Math.abs(y - pos[1]) === 1) step(x - pos[0], y - pos[1]); });
   // Show me walks the shortest way
   box.querySelector('.t-show').addEventListener('click', () => {
@@ -45,6 +46,6 @@ export function mount(box, { done, reduceMotion }) {
     route.slice(1).forEach((k, i) => timers.push(setTimeout(() => { const [x, y] = k.split(',').map(Number); step(x - pos[0], y - pos[1]); }, (reduceMotion ? 30 : 380) * (i + 1))));
   });
   rat.setAttribute('transform', at(...pos)); light(path[0], 'fire');
-  setTimeout(() => board.focus({ preventScroll: true }), 50);
-  return () => timers.forEach(clearTimeout);
+  board.focus({ preventScroll: true });
+  return () => { timers.forEach(clearTimeout); removeEventListener('keydown', onKey); };
 }

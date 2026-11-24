@@ -974,6 +974,397 @@
         }
       ],
       "full": "The page is full. Keep it, or follow a word that glows."
+    },
+    "rem": {
+      "img": "assets/glimpse/glimpse-rem.jpg",
+      "light": [
+        0.7,
+        0.263
+      ],
+      "alt": "A small sleep lab at night: a sleeper on her side with electrodes in her hair, wires to a chart recorder whose paper trace spills onto the floor, a wall clock, a desk lamp and a moonlit window.",
+      "arrive": [
+        "Ten past four in the morning.",
+        "Shh. Somebody's dreaming in here, I think. Look around."
+      ],
+      "finds": [
+        {
+          "id": "eyes",
+          "tip": "Watch the sleeper's eyes",
+          "line": "In 1953, Eugene Aserinsky and Nathaniel Kleitman reported something odd about sleeping people: every so often, their eyes moved rapidly under closed lids. We now call that stage REM, for rapid eye movement.",
+          "say": "There! Under the lids. Did you see that?",
+          "react": {
+            "kind": "wiggle",
+            "box": [
+              0.52,
+              0.455,
+              0.075,
+              0.09
+            ]
+          },
+          "at": [
+            0.556,
+            0.5
+          ]
+        },
+        {
+          "id": "clock",
+          "tip": "Run the clock through the night",
+          "line": "You first reach it about 90 minutes after falling asleep, and you return several times a night, with each visit growing longer toward morning.",
+          "say": "Ninety minutes in, then again and again, longer each time.",
+          "try": "clock",
+          "at": [
+            0.85,
+            0.2
+          ]
+        },
+        {
+          "id": "trace",
+          "tip": "Read the trace",
+          "line": "During REM your brain is busy, and your most vivid dreams tend to come then, although dreams can happen in other stages too.",
+          "say": "A busy brain, and vivid dreams. Not only in REM, mind you.",
+          "react": {
+            "kind": "ink",
+            "box": [
+              0.77,
+              0.6,
+              0.085,
+              0.06
+            ],
+            "d": "M0 50 L8 20 L14 80 L20 15 L26 85 L32 25 L38 75 L44 10 L50 90 L56 20 L62 80 L68 30 L74 70 L80 15 L86 85 L92 35 L100 50",
+            "label": "REM"
+          },
+          "at": [
+            0.82,
+            0.66
+          ]
+        },
+        {
+          "id": "body",
+          "tip": "Why so still?",
+          "line": "Meanwhile, signals to your spinal cord leave your arms and legs limp, so your body lies still while the dream runs.",
+          "say": "Limp as a rag. So the dream can't make you move.",
+          "at": [
+            0.27,
+            0.6
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "to": "lucid",
+          "term": "vivid dreams",
+          "at": [
+            0.4,
+            0.3
+          ]
+        },
+        {
+          "to": "replay",
+          "term": "other stages",
+          "at": [
+            0.68,
+            0.16
+          ]
+        },
+        {
+          "to": "paralysis",
+          "term": "still",
+          "at": [
+            0.5,
+            0.9
+          ]
+        }
+      ],
+      "full": "This is where to look for dreams first. Keep it, or follow a word that glows."
+    },
+    "replay": {
+      "img": "assets/glimpse/glimpse-replay.jpg",
+      "light": [
+        0.634,
+        0.186
+      ],
+      "alt": "A wooden rat maze under a desk lamp: a white rat asleep beside a piece of cheese, wires from its head to an oscilloscope showing a row of spikes.",
+      "arrive": [
+        "Careful, it's asleep.",
+        "That rat ran this maze all afternoon. Look around."
+      ],
+      "finds": [
+        {
+          "id": "maze",
+          "tip": "How does a rat know where it is?",
+          "line": "A rat exploring a maze uses place cells, neurons in the hippocampus that fire in particular spots.",
+          "say": "Cells for places. A map inside the head.",
+          "try": "maze",
+          "at": [
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "id": "wire",
+          "tip": "What is the wire listening to?",
+          "line": "In 1994, Matthew Wilson and Bruce McNaughton recorded them and found that cells that fired together while the rat explored were more likely to fire together in its sleep afterward.",
+          "say": "The same cells, together again, in its sleep.",
+          "at": [
+            0.73,
+            0.38
+          ]
+        },
+        {
+          "id": "scope",
+          "tip": "Read the spikes",
+          "line": "Later work caught whole sequences repeating at a faster timescale, as if the day were on fast-forward.",
+          "say": "The whole afternoon, on fast-forward!",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.21,
+                0.31
+              ],
+              [
+                0.25,
+                0.31
+              ],
+              [
+                0.28,
+                0.31
+              ]
+            ]
+          },
+          "at": [
+            0.23,
+            0.32
+          ]
+        },
+        {
+          "id": "cheese",
+          "tip": "Does it matter?",
+          "line": "Does it matter? When researchers blocked the brain ripples that carry these bursts, rats did worse on a spatial memory task.",
+          "say": "Block the replay, and the rats get worse at the maze. So it matters.",
+          "at": [
+            0.82,
+            0.55
+          ]
+        },
+        {
+          "id": "rat",
+          "tip": "Is it dreaming?",
+          "line": "One catch: this replay was recorded in slow-wave sleep, not REM, and a rat cannot tell us what it dreamed.",
+          "say": "And it can't tell us. Typical rat.",
+          "at": [
+            0.745,
+            0.44
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "to": "loci",
+          "term": "hippocampus",
+          "at": [
+            0.25,
+            0.63
+          ]
+        },
+        {
+          "to": "rem",
+          "term": "slow-wave sleep",
+          "at": [
+            0.45,
+            0.07
+          ]
+        },
+        {
+          "to": "threat",
+          "term": "what it dreamed",
+          "at": [
+            0.88,
+            0.78
+          ]
+        }
+      ],
+      "full": "Sleep working on memory. Dreams? Still an open question. Keep it, or follow a word that glows."
+    },
+    "loci": {
+      "img": "assets/glimpse/glimpse-loci.jpg",
+      "light": [
+        0.79,
+        0.77
+      ],
+      "alt": "A Roman atrium at dusk: a sandal on a stone bench, columns and potted olive trees, a scroll before a statue in a lit shrine, and an oil lamp on the rim of the pool.",
+      "arrive": [
+        "A Roman house at dusk.",
+        "Someone left things all over this room. On purpose, I think."
+      ],
+      "finds": [
+        {
+          "id": "bench",
+          "tip": "Who sat here?",
+          "line": "An old story says the poet Simonides stepped out of a banquet just before the roof fell in, then named the crushed guests by remembering where each had sat.",
+          "say": "He remembered them by their seats. Grim, but clever.",
+          "at": [
+            0.12,
+            0.63
+          ]
+        },
+        {
+          "id": "sandal",
+          "tip": "Why leave a sandal here?",
+          "line": "It is probably legend, but Cicero and other Roman writers used it to teach the method of loci: picture a building, then leave what you want to remember at spots along a route, borrowing your sense of place.",
+          "say": "Leave a thing at each spot, then walk past them again later.",
+          "try": "route",
+          "at": [
+            0.19,
+            0.685
+          ]
+        },
+        {
+          "id": "scroll",
+          "tip": "Does it work?",
+          "line": "Does it work? In one 2017 study, novices trained for 30 minutes a day over 40 days. They went from recalling about 26 of 72 words to 62, and four months later were still more than 22 words above where they began.",
+          "say": "From 26 words to 62. I want to try that.",
+          "at": [
+            0.8,
+            0.57
+          ],
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.81,
+                0.53
+              ]
+            ]
+          }
+        },
+        {
+          "id": "lamp",
+          "tip": "Whose palace is this?",
+          "line": "You are walking through a palace of your own as you play this.",
+          "say": "That's us! Every page you keep goes into the Keep.",
+          "at": [
+            0.8,
+            0.82
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "to": "replay",
+          "term": "sense of place",
+          "at": [
+            0.57,
+            0.34
+          ]
+        },
+        {
+          "to": "temples",
+          "term": "Roman writers",
+          "at": [
+            0.27,
+            0.36
+          ]
+        }
+      ],
+      "full": "A building, a route, a thing at each spot. Keep it, or follow a word that glows."
+    },
+    "lucid": {
+      "img": "assets/glimpse/glimpse-lucid.jpg",
+      "light": [
+        0.383,
+        0.362
+      ],
+      "alt": "A bedroom whose far wall opens onto moonlit clouds, a door standing open on a cloud, a sleeper wired with electrodes, and a laptop on the nightstand showing eye movements.",
+      "arrive": [
+        "Wait. Is the wall... gone?",
+        "Oh. We're in a dream. Look around."
+      ],
+      "finds": [
+        {
+          "id": "wall",
+          "tip": "Is this a dream?",
+          "line": "A lucid dream is one where you realize you are dreaming, sometimes while it is still going on around you.",
+          "say": "Knowing you are dreaming, while you dream. Strange.",
+          "at": [
+            0.43,
+            0.31
+          ]
+        },
+        {
+          "id": "door",
+          "tip": "How many people get here?",
+          "line": "A review of 50 years of research estimated that about 55 percent of people have had at least one, and about 23 percent have them monthly.",
+          "say": "More than half of people. Have you?",
+          "at": [
+            0.835,
+            0.36
+          ]
+        },
+        {
+          "id": "eyes",
+          "tip": "Can a sleeper talk?",
+          "line": "Because the eyes keep moving during REM, sleepers can use them to signal.",
+          "say": "The eyes still move, so the eyes can talk.",
+          "try": "signal",
+          "at": [
+            0.19,
+            0.545
+          ]
+        },
+        {
+          "id": "laptop",
+          "tip": "What did they say?",
+          "line": "In a study published in 2021, teams in the US, France, Germany and the Netherlands asked lucid dreamers simple questions while they slept. One man, asked for eight minus six, answered two with his eyes.",
+          "say": "Eight minus six. Two! From inside a dream.",
+          "react": {
+            "kind": "glow",
+            "at": [
+              [
+                0.44,
+                0.47
+              ],
+              [
+                0.47,
+                0.47
+              ]
+            ]
+          },
+          "at": [
+            0.455,
+            0.49
+          ]
+        },
+        {
+          "id": "moon",
+          "tip": "Did it always work?",
+          "line": "Only some people managed it, and many answers were wrong or missing. Still, it was a real conversation with someone inside a dream.",
+          "say": "Not always. But once is enough to be amazing.",
+          "at": [
+            0.785,
+            0.155
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "to": "rem",
+          "term": "REM",
+          "at": [
+            0.2,
+            0.3
+          ]
+        },
+        {
+          "to": "surreal",
+          "term": "inside a dream",
+          "at": [
+            0.62,
+            0.2
+          ]
+        }
+      ],
+      "full": "A real conversation with a dreamer. Keep it, or follow a word that glows."
     }
   }
 }

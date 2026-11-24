@@ -39,101 +39,54 @@ p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_FAILED/.test(m.te
 const tap = (p, sel) => p.$eval(sel, (b) => b.click());
 const settle = async (p, ms = 250) => { await p.waitForTimeout(ms); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.evaluate(() => { window.__palace.finishRoom(); if (window.__palace.mode() === 'burrow') window.__palace.card(true); }); await p.waitForTimeout(150); };
 
-// The place screen: you arrive free to look; things to find write lines into the journal, the doors are open from the start,
-// Keep is one tap, and the room's interaction is an optional detour (predict, do, see) started from its object.
+// The four built rooms as painted scenes: finds by keyboard, and each room's try on paper (guess, do it, see your own result, then the reveal).
 async function rooms(p) {
   const must = (ok, m) => { if (!ok) throw new Error('rooms: ' + m); };
   const R = () => p.evaluate(() => window.__palace.room());
-  const lines = () => p.$$eval('#pageLines li', (l) => l.length);
-  const tryIn = async (id) => {
-    await p.evaluate((id) => window.__palace.visit(id), id);
-    await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'explore', null, { timeout: 15000 });
-    await p.evaluate(() => window.__palace.startTry());
-    await p.waitForFunction(() => window.__palace.room().stage === 'predict', null, { timeout: 5000 });
-  };
-  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500); // nothing seen yet
-  await p.evaluate(() => window.__palace.visit('rem'));
-  await p.waitForFunction(() => window.__palace.idle() && window.__palace.room() && window.__palace.room().stage === 'explore', null, { timeout: 15000 });
-  await p.waitForTimeout(400);
-  let spots = await p.evaluate(() => window.__palace.spots());
-  must(await p.isHidden('#worldcard') && await p.isVisible('#page') && !(await p.isDisabled('#btnKeep')) && await p.isHidden('#predictPanel'), 'arriving is not free: card, page, Keep or a panel');
-  must(['eyes', 'limp', 'clock'].every((id) => spots.some((x) => x.id === id && x.shown)) && !(await p.evaluate(() => window.__palace.portals())).length, 'spots on arrival (things to find only, no glowing doors): ' + JSON.stringify(spots));
-  must(await lines() === 0 && /3 things to find/.test(await p.textContent('#pageLeft')), 'the journal is not empty on arrival');
-  // a discovery by click, another by keyboard
-  await p.click('.hot[data-spot="eyes"]'); await p.waitForTimeout(200);
-  must(await lines() === 1 && /rapid eye movement/.test(await p.textContent('#pageLines')) && await p.isHidden('.hot[data-spot="eyes"]'), 'finding the eyes: ' + await lines() + ' ' + await p.textContent('#pageLines') + ' ' + await p.isHidden('.hot[data-spot="eyes"]'));
-  await p.focus('.hot[data-spot="limp"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
-  must(await lines() === 2, 'a spot cannot be found by keyboard');
-  // the clock starts the try: predict, then the night
-  await p.click('.hot[data-spot="clock"]');
-  await p.waitForFunction(() => window.__palace.room().stage === 'predict', null, { timeout: 5000 });
-  must(await p.isHidden('.hot[data-spot="eyes"]') && await p.isHidden('.hot[data-spot="clock"]') && await p.isDisabled('#btnKeep') && await p.isDisabled('#btnFork') && await p.isVisible('#predictPanel'), 'the spots or Keep stay up while you try');
-  must((await p.$$('#predictChoices .choice')).length === 3, 'rem does not offer three choices');
-  await p.click('#predictChoices .choice:nth-child(3)');
-  let r = await R(); must(r.stage === 'do' && r.correct === true && await p.isVisible('#remClock') && await p.isVisible('#btnShowMe'), 'after the guess: ' + JSON.stringify(r));
-  // the clock, by keyboard: 1:00 a.m. is deep or light sleep, 4:30 a.m. is REM, End is 7 a.m. and the reveal
-  await p.focus('#remClock'); for (let k = 0; k < 24; k++) await p.keyboard.press('ArrowRight');
-  must(/^1:00 a\.m\./.test(await p.textContent('#hintText')) && !/REM/.test(await p.textContent('#hintText')), 'clock at 1 a.m.: ' + await p.textContent('#hintText'));
-  // the clock hand itself: drag a quarter turn clockwise, from 6 round to 9, and three hours pass
-  const arc = await p.evaluate(() => Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (1 + i / 18); return window.__palace.toScreen([0.75 + Math.sin(a) * 0.22, 2.12 + Math.cos(a) * 0.22, -4.37]); }));
-  await p.mouse.move(arc[0].x, arc[0].y); await p.mouse.down();
-  for (const pt of arc.slice(1)) await p.mouse.move(pt.x, pt.y, { steps: 2 });
-  await p.mouse.up();
-  must(/^(3:5\d|4:0\d) a\.m\./.test(await p.textContent('#hintText')), 'dragging the clock hand: ' + await p.textContent('#hintText'));
-  must(await p.evaluate(() => window.__palace.room().stage === 'do'), 'the drag turned into something else');
-  await p.$eval('#remClock', (s) => { s.value = 330 + 30; s.dispatchEvent(new Event('input')); });
-  must(/^5:00 a\.m\.: REM sleep/.test(await p.textContent('#hintText')), 'clock at 5 a.m.: ' + await p.textContent('#hintText'));
-  await p.focus('#remClock'); await p.keyboard.press('End'); await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 5000 });
-  r = await R(); must(r.shown === false, 'the night counted as shown');
-  must(/Toward morning/.test(await p.textContent('#revealTitle')) && /longer than the one before/.test(await p.textContent('#revealText')), 'the reveal text is wrong');
-  await p.click('#btnRead');
-  r = await R(); must(r.stage === 'explore' && r.tried && await lines() === 3 && await p.evaluate(() => window.__palace.foundAll()), 'after the try: ' + JSON.stringify(r));
-  must(await p.$eval('#btnKeep', (b) => b.classList.contains('glow') && !b.disabled) && /page is full/.test(await p.textContent('#pageLeft')), 'a full page does not invite a keep');
-  // the lines' own words are the doors on: hovering one shows its question
-  const words = await p.$$eval('#pageLines .word', (b) => b.map((x) => x.dataset.to));
-  must(['lucid', 'cats', 'paralysis', 'babies'].every((to) => words.includes(to)), 'door words in the journal: ' + words);
-  await p.hover('#pageLines .word[data-to="paralysis"]'); await p.waitForFunction(() => getComputedStyle(document.querySelector('#pageLines .word[data-to="paralysis"] .wtip')).opacity === '1', null, { timeout: 3000 }).catch(() => {});
-  const wt = await p.$eval('#pageLines .word[data-to="paralysis"] .wtip', (t) => [getComputedStyle(t).opacity, t.textContent]);
-  must(wt[0] === '1' && /Deeper: What if you woke up/.test(wt[1]), 'a word does not show its question: ' + JSON.stringify(wt));
-  await p.mouse.move(640, 700);
-  // the full card is still there, behind a button
-  await p.click('#btnFullCard'); must(await p.isVisible('#worldcard') && await p.isVisible('#wcThreads'), 'the full card does not open with its threads');
-  await p.waitForFunction(() => window.__palace.sound().ducked, null, { timeout: 5000 }).catch(() => {});
-  must((await p.evaluate(() => window.__palace.sound())).ducked, 'the sound does not duck under the card');
-  await p.click('#btnCardClose'); must(await p.isHidden('#worldcard'), 'the card does not close');
-  // Show me plays the night through and leads to the reveal
-  await tryIn('rem');
-  await p.click('#predictChoices .choice:nth-child(1)'); await p.click('#btnShowMe');
-  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
-  r = await R(); must(r.shown === true && r.correct === false && /Right after you fall asleep/.test(await p.textContent('#revealTitle')), 'Show me: ' + JSON.stringify(r));
-  await p.click('#btnRead');
-  // the replay room: Show me runs the rat to the cheese, the cells replay in sleep, and the reveal opens with your own run
-  await tryIn('replay');
-  await p.click('#predictChoices .choice:nth-child(1)');
-  must(await p.isVisible('#hintControls .pad'), 'the replay room has no arrow pad');
-  await p.click('#btnShowMe');
-  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 30000 });
-  must(/^Your run took \d+ seconds\. Asleep, the same cells fired in the same order in [\d.]+ seconds, about \d+ times faster\./.test(await p.textContent('#revealText')), 'replay note: ' + await p.textContent('#revealText'));
-  await p.click('#btnRead');
-  // the memory palace room, by keyboard only: Enter leaves each of five things on the route, then 1 to 5 names them
-  await tryIn('loci');
-  await p.click('#predictChoices .choice:nth-child(3)'); await p.evaluate(() => document.activeElement && document.activeElement.blur());
-  for (let i = 0; i < 5; i++) { await p.waitForFunction(() => /Leave it at/.test(document.querySelector('#hintText').textContent), null, { timeout: 8000 }); await p.keyboard.press('Enter'); await p.waitForTimeout(150); }
-  for (let i = 0; i < 5; i++) { await p.waitForFunction(() => /What did you leave/.test(document.querySelector('#hintText').textContent) && document.querySelectorAll('#hintControls .pad button').length === 5, null, { timeout: 12000 }); await p.keyboard.press(String(i + 1)); await p.waitForTimeout(150); }
-  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
-  must(/^You named [0-5] of 5 things at their places/.test(await p.textContent('#revealText')), 'loci note: ' + await p.textContent('#revealText'));
-  await p.click('#btnRead');
-  // the lucid dreaming room, by keyboard: signal left-right-left-right, then answer eight minus six with two left-rights and Enter
-  await tryIn('lucid');
-  await p.click('#predictChoices .choice:nth-child(3)'); await p.evaluate(() => document.activeElement && document.activeElement.blur());
-  await p.waitForFunction(() => /The lab is listening/.test(document.querySelector('#hintText').textContent), null, { timeout: 8000 });
-  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(120); }
-  await p.waitForFunction(() => /eight minus six/.test(document.querySelector('#hintText').textContent), null, { timeout: 8000 });
-  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(120); }
-  await p.keyboard.press('Enter');
-  await p.waitForFunction(() => window.__palace.room().stage === 'see', null, { timeout: 15000 });
-  must(/answered with 2 left-right swings, which is right/.test(await p.textContent('#revealText')), 'lucid note: ' + await p.textContent('#revealText'));
-  await p.click('#btnRead');
+  const arrive = (id) => p.waitForFunction((id) => window.__palace.idle() && window.__palace.room() && window.__palace.room().world === id, id, { timeout: 15000 });
+  const count = (n, of) => p.waitForFunction(([n, of]) => document.querySelector('#sCount').textContent === `${n} of ${of}`, [n, of], { timeout: 12000 });
+  const findKey = async (id) => { await p.focus(`#story .glint[data-find="${id}"]`); await p.keyboard.press('Enter'); };
+  const openTry = async (id, choice) => { await findKey(id); await p.waitForSelector('#sTry .t-choices .mv', { timeout: 5000 }); await p.click(`#sTry .t-choices .mv >> nth=${choice}`); };
+  const written = async () => { await p.waitForSelector('#sTry .mv.dig', { timeout: 30000 }); };
+  await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500);
+  // REM: four finds; the clock, turned by its slider, then the reveal
+  await p.evaluate(() => window.__palace.enter('rem', 'door')); await arrive('rem'); await p.waitForTimeout(200);
+  let r = await R();
+  must(r.stage === 'explore' && await p.isVisible('#story') && await p.isHidden('#actions') && await p.isHidden('#hots') && (await p.$$('#story .glint')).length === 4 && /0 of 4/.test(await p.textContent('#sCount')), 'REM is not a painted scene');
+  await findKey('eyes'); await count(1, 4);
+  await openTry('clock', 2);
+  must(await p.isVisible('#tClockRange') && /11:00 p\.m\./.test(await p.textContent('.t-time')), 'the paper clock');
+  await p.$eval('#tClockRange', (x) => { x.value = 300; x.dispatchEvent(new Event('input')); });
+  must(/4:00 a\.m\./.test(await p.textContent('.t-time')), 'the clock does not turn: ' + await p.textContent('.t-time'));
+  await p.$eval('#tClockRange', (x) => { x.value = 480; x.dispatchEvent(new Event('input')); }); await written();
+  must(/Your guess was right/.test(await p.textContent('#tryQ')) && /Toward morning/.test(await p.textContent('#tryBody')), 'the REM reveal');
+  await p.click('#sTry .mv.dig'); await count(2, 4);
+  for (const id of ['trace', 'body']) { await findKey(id); await p.waitForTimeout(100); }
+  await count(4, 4);
+  must((await p.$$('#story .door.on')).length === 3, 'REM door words after the page is full');
+  // replay: Show me runs the rat to the cheese, then the same cells replay faster in its sleep
+  await p.evaluate(() => window.__palace.goTunnel('replay', 'object')); await arrive('replay'); await p.waitForTimeout(200);
+  await openTry('maze', 1); await p.click('#sTry .t-show'); await written();
+  must(/Your guess was right/.test(await p.textContent('#tryQ')) && /^Your run took \d+ seconds\. Asleep, the same cells fired in the same order in [\d.]+ seconds, about \d+ times faster\./.test(await p.textContent('#sTry .t-note')), 'replay note: ' + await p.textContent('#tryBody'));
+  await p.click('#sTry .mv.dig'); await count(1, 5);
+  // loci, by keyboard only: Enter leaves each of five things on the route, then the number keys name them
+  await p.evaluate(() => window.__palace.goTunnel('loci', 'object')); await arrive('loci'); await p.waitForTimeout(200);
+  await openTry('sandal', 2);
+  for (let i = 0; i < 5; i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(120); }
+  await p.waitForFunction(() => /What did you leave here/.test(document.querySelector('#sTry .t-time').textContent), null, { timeout: 8000 });
+  for (const k of ['4', '1', '5', '2', '3']) { await p.keyboard.press(k); await p.waitForTimeout(120); }
+  await written();
+  must(/^You named 5 of 5 things at their places/.test(await p.textContent('#sTry .t-note')), 'loci note: ' + await p.textContent('#tryBody'));
+  await p.click('#sTry .mv.dig'); await count(1, 4);
+  // lucid, by keyboard: signal left-right-left-right, then answer eight minus six with two left-rights
+  await p.evaluate(() => window.__palace.goTunnel('lucid', 'object')); await arrive('lucid'); await p.waitForTimeout(200);
+  await openTry('eyes', 2);
+  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(150); }
+  await p.waitForFunction(() => /eight minus six/.test(document.querySelector('#sTry .t-time').textContent), null, { timeout: 8000 });
+  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { await p.keyboard.press(k); await p.waitForTimeout(150); }
+  await p.click('#sTry [data-done]'); await written();
+  must(/answered with 2 left-right swings, which is right/.test(await p.textContent('#sTry .t-note')), 'lucid note: ' + await p.textContent('#tryBody'));
+  await p.click('#sTry .mv.dig'); await count(1, 5);
   // a place with a painting opens as a storybook scene: no page, no card, no buttons; glints, the Rabbit and the journal
   await p.evaluate(() => window.__palace.visit('paralysis')); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 }); await p.waitForTimeout(300);
   r = await R();
@@ -144,7 +97,7 @@ async function rooms(p) {
   must(tiers[0].look === 'film', 'the default look is ' + tiers[0].look);
   must(tiers[0].dof && tiers[0].bloom && !tiers[1].dof && tiers[1].bloom && !tiers[2].on && !tiers[2].bloom, 'quality tiers: ' + JSON.stringify(tiers));
   await p.evaluate(() => window.__palace.setQuality('high', false));
-  console.log('rooms ok: free arrival, discoveries by click and keyboard, the try as a detour, door words with their questions, card behind a button; replay, loci and lucid by keyboard; glimpse; quality tiers');
+  console.log('rooms ok: REM, replay, loci and lucid as painted scenes, each try on paper; paralysis; quality tiers');
 }
 
 // A painted place: glints by keyboard write lines into the journal, door words appear once their line is found,
@@ -176,28 +129,10 @@ async function storyFlow(p) {
   await p.keyboard.press('j'); await p.click('#jWays button[data-to="paralysis"]'); await arrive('paralysis');
   const s = await p.evaluate(() => window.__palace.state());
   must(s.path.join('>') === 'root>cats>paralysis' && (await p.$$('#story .glint')).length === 4 && /0 of 4/.test(await p.textContent('#sCount')), 'following a way: ' + s.path.join('>'));
-  // a try on paper: REM's clock, on a stand-in painting until REM's own arrives (the scene comes from story-drafts.json)
-  await p.evaluate(async () => {
-    const r = (await (await fetch('content/story-drafts.json')).json()).places.rem;
-    r.img = 'assets/glimpse/glimpse-paralysis.jpg'; r.light = [0.9, 0.25]; r.finds.forEach((f, k) => { f.at = [0.2 + k * 0.18, 0.5]; delete f.react; }); r.doors.forEach((d, k) => { d.at = [0.3 + k * 0.2, 0.2]; });
-    window.__palace.content.STORY.rem = r;
-  });
-  await p.evaluate(() => window.__palace.goTunnel('rem', 'object')); await arrive('rem'); await p.waitForTimeout(200);
-  await p.focus('#story .glint[data-find="clock"]'); await p.keyboard.press('Enter'); await p.waitForSelector('#sTry .t-choices .mv', { timeout: 5000 });
-  must(/vivid dreams come/.test(await p.textContent('#tryQ')), 'the try does not ask first');
-  await p.click('#sTry .t-choices .mv >> nth=2');
-  must(await p.isVisible('#tClockRange') && /11:00 p\.m\./.test(await p.textContent('.t-time')), 'the paper clock');
-  await p.$eval('#tClockRange', (s) => { s.value = 300; s.dispatchEvent(new Event('input')); });
-  must(/4:00 a\.m\./.test(await p.textContent('.t-time')), 'the clock does not turn: ' + await p.textContent('.t-time'));
-  await p.$eval('#tClockRange', (s) => { s.value = 480; s.dispatchEvent(new Event('input')); });
-  await p.waitForSelector('#sTry .mv.dig', { timeout: 5000 });
-  must(/Your guess was right/.test(await p.textContent('#tryQ')) && /Toward morning/.test(await p.textContent('#tryBody')), 'the reveal after the clock');
-  await p.click('#sTry .mv.dig'); await p.waitForFunction(() => /1 of 4/.test(document.querySelector('#sCount').textContent), null, { timeout: 8000 });
-  await p.evaluate(() => { delete window.__palace.content.STORY.rem; }); // REM stays a 3D room for the other tests
   // the hall has no painting up
   await p.keyboard.press('h'); await p.waitForFunction(() => window.__palace.idle() && window.__palace.mode() === 'palace', null, { timeout: 15000 });
   must(await p.isHidden('#story'), 'the painting stays up in the hall');
-  console.log('story ok: glints by keyboard, lines and door words, journal, seal, ways on, fork and back, the clock try on paper');
+  console.log('story ok: glints by keyboard, lines and door words, journal, seal, ways on, fork and back');
 }
 
 // The fork between places: every tunnel from here with its question; a tunnel by click or keyboard, Back to the place,
@@ -209,7 +144,7 @@ async function forkFlow(p) {
   const forked = () => p.waitForFunction(() => window.__palace.idle() && window.__palace.fork(), null, { timeout: 15000 });
   await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500);
   await p.evaluate(() => window.__palace.enter('rem', 'door')); await arrive();
-  await p.click('#btnFork'); await forked();
+  await p.keyboard.press('d'); await forked();
   let f = await F(); const th = await p.evaluate(() => window.__palace.content.threadsOf('rem').map((t) => t.to));
   must(f.from === 'rem' && f.branches.length === th.length && th.every((to) => f.branches.includes(to)), 'branches: ' + JSON.stringify(f));
   must((await p.$$('.hot-branch')).length === th.length && /Deeper/i.test(await p.textContent('.hot[data-spot="branch:paralysis"]')), 'tunnel labels');
@@ -245,10 +180,10 @@ async function flow(p) {
   await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await wait(800);
   let s = await S(); must(s.v === 3 && !s.kept.length && await p.isDisabled('#btnRecall'), 'reset is not an empty v3 palace');
   await p.click('#qText .door:nth-of-type(2)'); await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p, 600);
-  await p.click('#btnKeep'); await wait(300); // one tap, no form
+  await p.keyboard.press('k'); await wait(300); // one tap, no form
   s = await S(); must(s.kept[0].world === 'rem' && s.kept[0].sentence === '' && await p.isHidden('#keepPanel') && /No line of your own yet/.test(await p.textContent('#keptList')), 'one-tap keep: ' + JSON.stringify(s.kept));
   // the way on is a door in the room; paralysis gets a line through the API (where the hall will write it later), nightmare by one tap
-  await p.click('#wcThreads .thread[data-to="paralysis"]'); await settle(p, 600);
+  await tap(p, '#wcThreads .thread[data-to="paralysis"]'); await settle(p, 600);
   await p.evaluate((SECRET) => window.__palace.keep(`a stone on my chest ${SECRET}`), SECRET); await wait(300);
   await p.evaluate(() => window.__palace.goTunnel('nightmare', 'object')); await settle(p, 600); await p.keyboard.press('k'); await wait(300);
   await p.keyboard.press('h'); await wait(3500);
@@ -510,7 +445,7 @@ async function nav(p) {
   must(under.join() === 'rem,paralysis,cats,babies,blind', `worlds under "we" are ${under}`);
   await p.click('#qWorlds .thread[data-to="rem"]'); await settle(p);
   let c = await cur(); must(c.id === 'rem' && c.path === 'root>rem' && c.depth === 'Depth 1', JSON.stringify(c));
-  await p.click('#wcText .link:has-text("still")'); await settle(p);
+  await tap(p, '#wcText .link:has-text("still")'); await settle(p);
   await tap(p, '#wcThreads .thread[data-to="nightmare"]'); await settle(p);
   c = await cur(); must(c.path.split('>').length === 4 && c.depth === 'Depth 3', 'link: ' + JSON.stringify(c));
   await p.keyboard.press('Escape'); await settle(p);
@@ -522,7 +457,7 @@ async function nav(p) {
   c = await cur(); must(c.id === 'root' && c.depth === 'At the question' && c.mode === 'palace', 'H: ' + JSON.stringify(c));
   // Back from depth 1 is the hall too
   await p.evaluate(() => window.__palace.enter('rem', 'door')); await settle(p, 600);
-  await p.click('#btnPrev'); await settle(p, 1200);
+  await p.keyboard.press('Escape'); await settle(p, 1200);
   c = await cur(); must(c.mode === 'palace' && c.id === 'root', 'Back at depth 1: ' + JSON.stringify(c));
   // every room: threads are typed, lead only to places not seen, and each glows; otherwise Surface
   for (const id of live) {

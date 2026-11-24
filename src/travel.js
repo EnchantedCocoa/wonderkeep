@@ -170,7 +170,7 @@ export function goTunnel(id, via = 'object', path) {
     enterBurrow().then(() => fade(false, () => { busy = false; refreshUI(); }));
   }, 360);
   if (inVR || !target || via === 'back' || via === 'home' || via === 'map' || via === 'burrow') go();
-  else if (W.fork) tweenTo(target.clone(), P.deep, 850, go); // into the tunnel
+  else if (W.fork) { if (W.dive) W.dive(id); tweenTo(target.clone(), P.deep, 850, go); } // into the tunnel
   else tweenTo(camera.position.clone().lerp(target, 0.5), target, 750, go);
 }
 export function back() { if (mode === 'burrow' && W && W.fork) { leaveFork(); return; } if (mode === 'burrow' && state.path.length > 1) goTunnel(state.path[state.path.length - 2], 'back'); }

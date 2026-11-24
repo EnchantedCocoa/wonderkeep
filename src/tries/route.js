@@ -40,7 +40,7 @@ export function mount(box, { done, reduceMotion }) {
   }
   plan.addEventListener('click', (e) => { const s = e.target.closest('.stop'); if (s && phase === 'leave' && +s.dataset.i === i) leave(); });
   const onKey = (e) => { if (phase === 'name' && /^[1-5]$/.test(e.key)) { e.preventDefault(); name(+e.key - 1); } };
-  box.addEventListener('keydown', onKey);
+  addEventListener('keydown', onKey);
   prompt();
-  return () => timers.forEach(clearTimeout);
+  return () => { timers.forEach(clearTimeout); removeEventListener('keydown', onKey); };
 }

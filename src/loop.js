@@ -9,6 +9,7 @@ import { renderTrail } from './ui.js';
 import { annotOn, positionAnnotations } from './annotate.js';
 import { positionSpots } from './discover.js';
 import { storyFrame, storyOn } from './story.js';
+import { forkFrame } from './fork.js';
 import { setHover, walk } from './input.js';
 import { render, sizePost } from './post.js';
 import { controllerHit, controllers } from './xr.js';
@@ -38,7 +39,7 @@ export function frame(now) {
   if (world.visible && W) { const tt = t * slow, dd = dt * slow; W.updates.forEach((f) => f(tt, dd)); }
   const fm = fadeSphere.material; fm.opacity += clamp(fadeTarget - fm.opacity, -fadeSpeed * dt, fadeSpeed * dt);
   if (inVR) { let best = null; for (const c of controllers) { const m = controllerHit(c); if (m) best = m; } setHover(best); }
-  if (storyOn()) storyFrame(now); else render(t, dt, world.visible && W ? camera.position.distanceTo(W.look) : 8); // a painted place hides the 3D scene, so it is not drawn
+  if (storyOn()) storyFrame(now); else if (W && W.fork) forkFrame(); else render(t, dt, world.visible && W ? camera.position.distanceTo(W.look) : 8); // a painted place hides the 3D scene, so it is not drawn
   if (world.visible && W) positionSpots();
   if (annotOn) positionAnnotations();
 }

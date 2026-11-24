@@ -34,7 +34,7 @@ export function enterStory(id) {
   });
   (s.doors || []).forEach((d) => {
     const th = threadsOf(id).find((t) => t.to === d.to); if (!th || !NODES[d.to]) return;
-    const ty = TYPE[th.type] || TYPE.leap, b = el('button', 'door'); b.type = 'button'; b.dataset.to = d.to; b.style.left = pct(d.at[0]); b.style.top = pct(d.at[1]);
+    const ty = TYPE[th.type] || TYPE.leap, b = el('button', d.at[1] > 0.6 ? 'door up' : 'door'); b.type = 'button'; b.dataset.to = d.to; b.style.left = pct(d.at[0]); b.style.top = pct(d.at[1]);
     b.innerHTML = `<span class="ty">${ty.icon} ${ty.word}</span>${esc(d.term)}<span class="q">${esc(th.tease)}${isSeen(d.to) ? ` (been: ${esc(NODES[d.to].title)})` : ''}</span>`;
     b.setAttribute('aria-label', `${d.term}: ${ty.word.toLowerCase()}, ${th.tease}`);
     b.addEventListener('click', (e) => { e.stopPropagation(); follow(d.to, 'word'); });

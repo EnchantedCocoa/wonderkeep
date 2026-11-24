@@ -46,7 +46,8 @@ export function mount(box, { done, reduceMotion }) {
   box.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => look(b.dataset.d)));
   doneBtn.addEventListener('click', answer);
   box.querySelector('.t-show').addEventListener('click', () => { if (shown || phase !== 'signal') return; shown = true; seq = []; ['L', 'R', 'L', 'R'].forEach((d, i) => later(() => look(d), 400 * (i + 1))); });
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); look(e.key === 'ArrowLeft' ? 'L' : 'R'); } else if (e.key === 'Enter' && phase === 'answer' && e.target === doneBtn) answer(); });
-  setTimeout(() => box.querySelector('[data-d="L"]').focus({ preventScroll: true }), 50);
-  return () => { timers.forEach(clearTimeout); clearInterval(tick); };
+  const onKey = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); look(e.key === 'ArrowLeft' ? 'L' : 'R'); } };
+  addEventListener('keydown', onKey);
+  box.querySelector('[data-d="L"]').focus({ preventScroll: true });
+  return () => { timers.forEach(clearTimeout); clearInterval(tick); removeEventListener('keydown', onKey); };
 }
