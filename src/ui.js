@@ -99,7 +99,7 @@ $('#mEmpty').addEventListener('click', () => resetTo(EMPTY));
 $('#mDemo').addEventListener('click', () => resetTo(DEMO));
 $('#mVR').addEventListener('click', () => { closePanels(); enterVR(); });
 export function resetTo(which) {
-  closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone; s.coach = state.coach;
+  closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone; s.coach = which === DEMO ? state.coach : 0; // an empty palace starts the tutorial again
   replaceState(s); say(which === DEMO ? 'The demo palace is back: three places kept as doorways.' : 'A fresh palace. Pick a word of the question to step in.');
 }
 
