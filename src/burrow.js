@@ -38,7 +38,7 @@ export function renderBurrow() {
   };
   place({ id: 'root' }, 0, 'r');
   const width = Math.max(1, leaf) * COL, svg = $('#burrowSvg'); svg.textContent = '';
-  svg.setAttribute('viewBox', `${-COL / 2} 0 ${width} ${TOP + deepest * ROW + 52}`);
+  svg.setAttribute('viewBox', `${-COL / 2} 0 ${width} ${TOP + deepest * ROW + 52}`); svg.style.maxWidth = Math.max(width, COL * 3) + 'px';
   const info = $('#burrowInfo'), say = (t) => { info.textContent = t; };
   const onPath = (key) => !pos[key].n.stub && chain.includes(pos[key].n.id);
   // roots first, so nodes sit on top of them

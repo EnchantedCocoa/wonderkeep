@@ -13,6 +13,7 @@ import { annotOn, setAnnotate } from './annotate.js';
 import { enterVR } from './xr.js';
 import { hook, openShelf, startHook } from './hook.js';
 import { room } from './room.js';
+import { replayTutorial } from './coach.js';
 import { foundAll } from './discover.js';
 
 export function toggleHints() { if (!W) return; W.hint = !W.hint; renderActions(); say(W.hint ? 'Hints on: every path from here glows.' : defaultMsg()); }
@@ -89,6 +90,7 @@ $('#helpClose').addEventListener('click', closePanels);
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
 $('#mMap').addEventListener('click', () => { closePanels(); openMap(); });
 $('#mShelf').addEventListener('click', () => { closePanels(); if (mode === 'palace' && !hook) openShelf(); else say('The shelf of questions is in the Keep. Go back to the Keep first.'); });
+$('#mTutorial').addEventListener('click', () => { closePanels(); replayTutorial(); });
 $('#mReplay').addEventListener('click', () => { closePanels(); if (mode === 'palace') startHook(); else say('The intro plays in the Keep. Go back to the Keep first.'); });
 $('#mCode').addEventListener('click', showPalaceCode);
 $('#mLoad').addEventListener('click', loadPalaceCode);
@@ -97,7 +99,7 @@ $('#mEmpty').addEventListener('click', () => resetTo(EMPTY));
 $('#mDemo').addEventListener('click', () => resetTo(DEMO));
 $('#mVR').addEventListener('click', () => { closePanels(); enterVR(); });
 export function resetTo(which) {
-  closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone;
+  closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone; s.coach = state.coach;
   replaceState(s); say(which === DEMO ? 'The demo palace is back: three places kept as doorways.' : 'A fresh palace. Pick a word of the question to step in.');
 }
 

@@ -29,6 +29,7 @@ if (fs.existsSync(localThree)) await p.route('**/three.js/r128/three.min.js', r 
 if (fs.existsSync(localTone)) await p.route('**/npm/tone@15.1.22/build/Tone.js', r => r.fulfill({ path: localTone, contentType: 'text/javascript' }));
 await p.route('**/npm/three@0.128.0/examples/js/**', r => r.fulfill({ path: path.join(root, 'node_modules/three/examples/js', new URL(r.request().url()).pathname.split('/examples/js/')[1]), contentType: 'text/javascript' }));
 await p.route('**/fonts.googleapis.com/**', r => r.abort());
+await p.addInitScript(() => { window.__wkNoTutorial = true; }); // the tutorial has its own test; elsewhere it would sit over what the tests click
 await p.route('**/fonts.gstatic.com/**', r => r.abort());
 const errors = [];
 let audioFrozen = false; // set by the sound test when headless Chrome's audio clock stands still
@@ -133,6 +134,29 @@ async function storyFlow(p) {
   await p.keyboard.press('h'); await p.waitForFunction(() => window.__palace.idle() && window.__palace.mode() === 'palace', null, { timeout: 15000 });
   must(await p.isHidden('#story'), 'the painting stays up in the hall');
   console.log('story ok: glints by keyboard, lines and door words, journal, seal, ways on, fork and back');
+}
+
+// The tutorial on a fresh palace: each step waits for its action, the ring sits on the thing to do, and it ends at the first fork.
+async function tutorialFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('tutorial: ' + m); };
+  const at = (id) => p.waitForFunction((id) => window.__palace.tutorialStep() === id && !document.querySelector('#coach').hidden, id, { timeout: 15000 }).catch(async () => { throw new Error(`tutorial: never reached ${id}; at ${await p.evaluate(() => window.__palace.tutorialStep())}, note hidden: ${await p.isHidden('#coach')}`); });
+  await p.evaluate(() => { window.__palace.resetTo(window.__palace.EMPTY); window.__wkNoTutorial = false; window.__palace.replayTutorial(); });
+  await at('word'); await p.waitForSelector('#coachRing', { state: 'visible', timeout: 3000 }).catch(() => {});
+  must(/Pick the word/.test(await p.textContent('#coachText')) && await p.isVisible('#coachRing') && /Step 1 of 8/.test(await p.textContent('#coachStep')), 'step 1: ' + JSON.stringify([await p.textContent('#coachText'), await p.isVisible('#coachRing'), await p.textContent('#coachStep')]));
+  await p.click('#qText .door:nth-of-type(2)'); await at('place');
+  await p.click('#qWorlds .thread[data-to="cats"]'); await at('lantern');
+  await p.click('#coachNext'); await at('find');
+  await p.focus('#story .glint[data-find="cat"]'); await p.keyboard.press('Enter'); await at('book');
+  await p.keyboard.press('j'); await at('journal');
+  await p.keyboard.press('Escape'); await at('on');
+  await p.keyboard.press('d'); await at('fork'); await p.waitForFunction(() => window.__palace.idle(), null, { timeout: 15000 });
+  await p.focus('.hot-branch'); await p.keyboard.press('Enter');
+  await p.waitForFunction(() => window.__palace.state().coach === 'done', null, { timeout: 15000 });
+  // Skip ends it at once, and it stays ended
+  await p.evaluate(() => window.__palace.replayTutorial()); await at('lantern');
+  await p.click('#coachSkip'); must(await p.isHidden('#coach') && (await p.evaluate(() => window.__palace.state().coach)) === 'done', 'skip');
+  await p.evaluate(() => { window.__wkNoTutorial = true; });
+  console.log('tutorial ok: eight steps, each waiting for its action; skip');
 }
 
 // The fork between places: every tunnel from here with its question; a tunnel by click or keyboard, Back to the place,
@@ -548,6 +572,7 @@ try {
   await sound(p);
   await rooms(p);
   await storyFlow(p);
+  await tutorialFlow(p);
   await forkFlow(p);
   await nav(p);
   await journey(p);

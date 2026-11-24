@@ -570,3 +570,23 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 #app.infork .trail{display:none}
 #app.infork .soundbox{top:22px;opacity:.55}
 #app.infork .soundbox:hover,#app.infork .soundbox:focus-within{opacity:1}
+
+/* the tutorial: a note from the Rabbit beside a ring around the thing to do next */
+.coach-ring{position:absolute;z-index:19;border:3px solid #ffc46e;border-radius:14px;box-shadow:0 0 0 4px rgba(255,196,110,.25),0 0 30px rgba(255,196,110,.55);pointer-events:none;animation:cPulse 1.8s ease-in-out infinite}
+@keyframes cPulse{50%{box-shadow:0 0 0 10px rgba(255,196,110,.08),0 0 40px rgba(255,196,110,.75)}}
+.coach{position:absolute;z-index:20;display:flex;gap:12px;align-items:flex-start;width:min(380px,calc(100vw - 24px));padding:14px 16px 12px 12px;background:linear-gradient(176deg,#efe4cc,#e6d6b4);color:#2a2030;border-radius:6px;box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.coach .c-face{flex:0 0 54px;width:54px;height:auto}
+.coach .c-body{min-width:0}
+.coach .c-step{margin:0 0 3px;font:700 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:#8a5f2a}
+.coach .c-text{margin:0 0 10px;font:italic 19px/1.38 var(--font-display)}
+.coach .c-row{display:flex;gap:8px;flex-wrap:wrap}
+.coach .c-btn{padding:6px 12px;border:1px solid rgba(90,60,40,.4);border-radius:999px;background:#3a2a1c;color:#f6dca4;font:14px var(--font-ui);cursor:pointer}
+.coach .c-btn.quiet{background:none;color:#6a5a44;border-color:transparent}
+.coach .c-btn:focus-visible{outline:2px dashed #8a5f2a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.coach-ring{animation:none}}
+.coach{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.coach.by-rabbit{left:calc(max(10px,env(safe-area-inset-left,0px)) + clamp(110px,12vw,158px));bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.coach.by-rabbit .c-face{display:none}
+@media (max-width:760px){.coach,.coach.by-rabbit{left:12px;right:12px;width:auto;bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
+.coach.in-hall{left:auto;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){.coach.in-hall{left:12px;right:12px}}

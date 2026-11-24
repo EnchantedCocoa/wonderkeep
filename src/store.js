@@ -16,7 +16,7 @@ export const words = (s) => (s || '').trim().split(/\s+/).filter(Boolean);
 export const pointsOf = (id) => (WORLD[id].keyPoints && WORLD[id].keyPoints.length ? WORLD[id].keyPoints.map((k) => k.text) : [WORLD[id].summary]);
 
 export function fresh() {
-  return { v: 3, createdAt: iso(), question: QID, trail: ['root'], path: ['root'], current: 'root', seen: [], kept: [], dug: {}, hookDone: false, pulled: [], settings: { muted: false, volume: 0.8, captions: false }, test: null };
+  return { v: 3, createdAt: iso(), question: QID, trail: ['root'], path: ['root'], current: 'root', seen: [], kept: [], dug: {}, coach: 0, hookDone: false, pulled: [], settings: { muted: false, volume: 0.8, captions: false }, test: null };
 }
 export const EMPTY = 'empty', DEMO = 'demo';
 export function demo() {

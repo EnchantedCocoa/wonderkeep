@@ -42,7 +42,7 @@ export function enterStory(id) {
   });
   layout(); renderCount(); renderBook();
   const a = s.arrive || [];
-  a.forEach((line, k) => setTimeout(() => { if (story && story.id === id && !story.found.size) say(line, k === a.length - 1 ? 7000 : 2600); }, 700 + k * 2900));
+  a.forEach((line, k) => setTimeout(() => { if (story && story.id === id && !story.found.size && !quiet) say(line, k === a.length - 1 ? 7000 : 2600); }, 700 + k * 2900));
   setTimeout(() => { if (story && story.id === id) $('#sStamp').classList.add('dim'); }, 6000);
   return true;
 }
@@ -83,11 +83,13 @@ export function storyFrame(now) {
     cx.fillStyle = `rgba(255,214,150,${Math.min(0.85, 0.08 + light * 0.7)})`; cx.beginPath(); cx.arc(px, py, m.r, 0, 7); cx.fill();
   }
   // a nudge when nothing has been found for a while
-  if (idle > 24 && story.found.size < story.s.finds.length && !busy) { idle = 0; const f = story.s.finds.find((x) => !story.found.has(x.id)); say(`Try the lantern over there. ${f.tip}`); }
+  if (idle > 24 && story.found.size < story.s.finds.length && !busy && !quiet) { idle = 0; const f = story.s.finds.find((x) => !story.found.has(x.id)); say(`Try the lantern over there. ${f.tip}`); }
 }
 
 /* ------------------------------------------------------------------ the Rabbit */
-let sayTimer = 0, busy = false;
+let sayTimer = 0, busy = false, quiet = false;
+// while the tutorial speaks in a place, the Rabbit keeps its arrival lines and nudges to itself
+export function setQuiet(v) { if (v && !quiet) bubble.classList.remove('on'); quiet = v; }
 export function say(text, ms = 6500) {
   bubble.textContent = text; bubble.classList.add('on'); rabbit.classList.remove('talk'); void rabbit.getBoundingClientRect(); rabbit.classList.add('talk');
   clearTimeout(sayTimer); sayTimer = setTimeout(() => bubble.classList.remove('on'), ms);
