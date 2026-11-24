@@ -13,7 +13,7 @@ import { openKeep } from './keep.js';
 import { endRecall } from './recall.js';
 import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
 import { annotOn, setAnnotate } from './annotate.js';
-import { bookOpen, closeBook, openBook, storyOn } from './story.js';
+import { bookOpen, closeBook, closeTry, openBook, storyOn, tryOpen } from './story.js';
 
 /* ------------------------------------------------------------------ input */
 export const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -90,6 +90,7 @@ canvas.addEventListener('pointerleave', () => { if (!down && !dragging) setHover
 const keys = {};
 window.addEventListener('keydown', (e) => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (tryOpen() && e.key === 'Escape') { closeTry(); return; }
   if (bookOpen() && e.key === 'Escape') { closeBook(); return; }
   if (storyOn() && !panelOpen() && (e.key === 'j' || e.key === 'J') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (bookOpen()) closeBook(); else openBook(); return; }
   if (e.key === 'Escape') {

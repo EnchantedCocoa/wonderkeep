@@ -29,7 +29,7 @@ export function enterStory(id) {
   s.finds.forEach((f) => {
     const g = el('button', 'glint'); g.type = 'button'; g.dataset.find = f.id; g.style.left = pct(f.at[0]); g.style.top = pct(f.at[1]);
     g.setAttribute('aria-label', f.tip); g.append(el('span', 'lbl', esc(f.tip)));
-    g.addEventListener('click', (e) => { e.stopPropagation(); find(f.id, g); });
+    g.addEventListener('click', (e) => { e.stopPropagation(); if (f.try) openTry(f, g); else find(f.id, g); });
     box.append(g); buildReact(f);
   });
   (s.doors || []).forEach((d) => {
@@ -48,7 +48,7 @@ export function enterStory(id) {
 }
 export function leaveStory() {
   if (!story) return;
-  story = null; app.classList.remove('instory'); root.hidden = true; spread.hidden = true; bubble.classList.remove('on');
+  closeTry(); story = null; app.classList.remove('instory'); root.hidden = true; spread.hidden = true; bubble.classList.remove('on');
   document.querySelectorAll('.slip').forEach((e) => e.remove());
 }
 
@@ -184,3 +184,41 @@ $('#jFork').addEventListener('click', () => { closeBook(); openFork(); });
 $('#jBack').addEventListener('click', () => { closeBook(); back(); });
 $('#jHome').addEventListener('click', () => { closeBook(); home(); });
 $('#jMore').addEventListener('click', () => { closeBook(); const m = $('#menu'); m.hidden = false; const f = m.querySelector('button:not([disabled])'); if (f) f.focus({ preventScroll: true }); });
+
+/* ------------------------------------------------------------------ trying it: guess first, then do it on paper, then see; the line goes in the journal */
+const tryBox = $('#sTry'), tryQ = $('#tryQ'), tryBody = $('#tryBody');
+let trying = null;
+export const tryOpen = () => !!trying;
+async function openTry(f, from) {
+  if (trying || !story) return;
+  const p = WORLD[story.id].predict, mod = await import(`./tries/${f.try}.js`);
+  trying = { f, from, mod, p, dispose: null, t0: 0, correct: null, world: story.id };
+  tryBox.hidden = false; root.classList.add('trying'); say(p ? 'Guess first. Then we find out.' : 'Go on, try it.', 3500);
+  if (p) {
+    tryQ.textContent = p.question; tryBody.textContent = '';
+    const row = el('div', 't-choices');
+    p.options.forEach((o, i) => { const b = el('button', 'mv', esc(o)); b.type = 'button'; b.addEventListener('click', () => { trying.correct = i === p.answer; track('predict', { world: trying.world, choice: i, correct: trying.correct }); startDo(); }); row.append(b); });
+    tryBody.append(row); row.querySelector('button').focus({ preventScroll: true });
+  } else startDo();
+}
+function startDo() {
+  tryQ.textContent = trying.mod.intro; tryBody.textContent = ''; trying.t0 = performance.now();
+  trying.dispose = trying.mod.mount(tryBody, { reduceMotion, done: ({ shown }) => seeIt(shown) });
+}
+function seeIt(shown) {
+  if (!trying) return;
+  track('interact', { world: trying.world, sec: Math.round((performance.now() - trying.t0) / 1000), shown: !!shown });
+  const { p, correct } = trying;
+  tryQ.textContent = correct === true ? 'You guessed it.' : correct === false ? 'Not quite.' : 'There it is.';
+  tryBody.textContent = ''; if (p) tryBody.append(el('p', 't-reveal', esc(p.reveal)));
+  const b = el('button', 'mv dig', 'Write it in the journal'); b.type = 'button';
+  b.addEventListener('click', () => { const { f, from } = trying; closeTry(); find(f.id, from); });
+  tryBody.append(b); b.focus({ preventScroll: true });
+}
+export function closeTry() {
+  if (!trying) return;
+  if (trying.dispose) trying.dispose();
+  const back = trying.from; trying = null; tryBox.hidden = true; tryBody.textContent = ''; root.classList.remove('trying');
+  if (back && back.isConnected) back.focus({ preventScroll: true });
+}
+$('#tryClose').addEventListener('click', closeTry);
