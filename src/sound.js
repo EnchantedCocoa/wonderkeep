@@ -59,11 +59,13 @@ function build() {
 export const soundStats = () => ({ ready, failed, voices: ready ? 4 + 3 : 0, maxVoices: MAX_VOICES, reverbs: ready ? 1 : 0, scene, ducked: ducked(), melodyMuted: ready ? mel.mute : null, ambienceDb: ready ? amb.volume.value : null });
 
 /* ------------------------------------------------------------------ the mix for each moment */
+let rampAt = 0, lastAt = 0;
+const when = () => (rampAt = Math.max(T.now(), rampAt + 0.005)); // two level changes in the same instant (a card opened and shut at once) must not start at the same time, or Tone throws
 function applyLevels(ramp = 0.8) {
   if (!ready) return;
-  const s = settings(), base = LEVEL[scene] != null ? LEVEL[scene] : -4;
-  master.mute = !!s.muted; master.volume.rampTo(T.gainToDb(Math.max(0.0001, s.volume)), 0.2);
-  amb.volume.rampTo(base + (ducked() ? DUCK_DB : 0), ramp);
+  const s = settings(), base = LEVEL[scene] != null ? LEVEL[scene] : -4, at = when();
+  master.mute = !!s.muted; master.volume.rampTo(T.gainToDb(Math.max(0.0001, s.volume)), 0.2, at);
+  amb.volume.rampTo(base + (ducked() ? DUCK_DB : 0), ramp, at);
   mel.mute = ducked();
 }
 export function setScene(id, force) {
@@ -84,18 +86,19 @@ export function setScene(id, force) {
   schedule();
 }
 // a short swell into the new place's motif, as you pass through a door
-function swell() { amb.volume.rampTo(amb.volume.value + 3, 0.6); setTimeout(() => applyLevels(1.6), 900); motif(scene, 0.25); }
+function swell() { amb.volume.rampTo(amb.volume.value + 3, 0.6, when()); setTimeout(() => applyLevels(1.6), 900); motif(scene, 0.25); }
 export function motif(id, delay = 0) {
   if (!ready) return; const p = SOUND[id] || pal, now = T.now() + delay, step = id === 'replay' ? 0.32 : 0.45;
   p.motif.forEach((k, j) => poly.triggerAttackRelease(p.scale[k % p.scale.length], step * 1.6, now + j * step));
 }
 function schedule() {
-  const loop = (fn, sec, jitter = 0) => { const go = () => { fn(); timers.push(setTimeout(go, (sec + Math.random() * jitter) * 1000)); }; timers.push(setTimeout(go, sec * 1000)); };
+  // on a busy machine timers fire late and bunch up; a beat that would start before the last one is skipped, not thrown
+  const loop = (fn, sec, jitter = 0) => { const go = () => { try { fn(); } catch (e) { /* skip this beat */ } timers.push(setTimeout(go, (sec + Math.random() * jitter) * 1000)); }; timers.push(setTimeout(go, sec * 1000)); };
   // sparse notes from the palette, only between readings
   if (pal.density) loop(() => { if (ready && !ducked() && Math.random() < pal.density) poly.triggerAttackRelease(pal.scale[Math.floor(Math.random() * pal.scale.length)], 1.2); }, 0.5);
   if (scene === 'surreal') loop(() => poly.set({ detune: Math.sin(Date.now() / 4000) * 60 }), 0.25);
   const t = pal.tick; if (!t) return;
-  const at = () => T.now() + 0.02;
+  const at = () => (lastAt = Math.max(T.now() + 0.02, lastAt + 0.02));
   const kinds = {
     chime: () => tick.triggerAttackRelease(T.Frequency(pal.scale[Math.floor(Math.random() * pal.scale.length)]).transpose(12), 0.3, at()),
     beep: () => tick.triggerAttackRelease(1046, 0.06, at(), 0.35),
