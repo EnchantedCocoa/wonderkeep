@@ -5,7 +5,6 @@ import { isKept, isSeen, state } from './store.js';
 import { W } from './palace-scene.js';
 import { track } from './log.js';
 import { goTunnel, surface } from './travel.js';
-import { room } from './room.js';
 import { switchQuestion } from './hook.js';
 
 export let cardOpen = false;
@@ -72,7 +71,6 @@ export function renderCard() {
   $('#wcPlace').textContent = PLACES[id]; $('#wcTitle').textContent = NODES[id].title;
   cardText(id);
   $('#wcDraft').hidden = cardShown(id);
-  const stage = room && room.stage, leaving = stage === 'leave';
   const ul = $('#wcThreads'); ul.textContent = '';
   const doors = doorsFrom(id), been = seenFrom(id);
   doors.forEach((t) => { const li = el('li'); li.append(threadButton(t)); ul.append(li); });
@@ -86,12 +84,11 @@ export function renderCard() {
   if (!doors.length) { const li = el('li'), b = el('button', 'btn primary', 'Surface'); b.type = 'button'; b.id = 'btnSurface'; b.addEventListener('click', surface); li.append(b, el('p', 'small', 'Every door from here leads somewhere you have been. Surface to the map to find a place still dark.')); ul.append(li); }
   $('#wcBeen').textContent = been.length ? `You have been to: ${been.map((t) => NODES[t.to].title).join(', ')}.` : '';
   $('#wcFind').textContent = isKept(id) ? 'You kept this idea.' : doors.length ? 'Glowing things in this place lead on too.' : '';
-  // the way on shows only once the room is done; Continue gets you there from the card
-  ['#wcThreadsTitle', '#wcThreads', '#wcBeen', '#wcFind'].forEach((q) => ($(q).hidden = !leaving));
-  $('#btnContinue').hidden = stage !== 'read';
+  $('#btnContinue').hidden = true; // the way on is always open now: doors are in the room and on the card
 }
 export function setCardOpen(on) {
   cardOpen = on; $('#worldcard').hidden = !on;
   const t = $('#btnCard'); if (t) { t.textContent = on ? 'Hide card' : 'Show idea card'; t.setAttribute('aria-expanded', String(on)); }
   window.dispatchEvent(new CustomEvent('card', { detail: on }));
 }
+$('#btnCardClose').addEventListener('click', () => setCardOpen(false));

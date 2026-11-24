@@ -56,6 +56,8 @@ for (const w of dream) {
     if (!Array.isArray(w.keyPoints) || w.keyPoints.length < 2 || w.keyPoints.length > 3) e('hero needs 2-3 keyPoints');
   }
   for (const k of w.keyPoints || []) if (!(w.claims[k.claim] && w.claims[k.claim].checked)) e(`key point "${k.text}" has no checked claim`);
+  // a discovery writes a line into the journal: each needs a tip, a line and only checked claims
+  for (const x of w.discoveries || []) { if (!x.id || !x.tip || !x.line) e('a discovery needs id, tip and line'); if (!(x.claims || []).length || !x.claims.every((c) => w.claims[c] && w.claims[c].checked)) e(`discovery "${x.id}" has an unchecked or missing claim`); }
 }
 // new glimpses (content/glimpses.json): a 40-60 word card, 1-2 key points, 1-2 doors to real places, checked claims with sources, and a frame
 const glimpses = read('glimpses.json').glimpses, places = new Set([...dream.map((w) => w.id), ...glimpses.map((g) => g.id)]);

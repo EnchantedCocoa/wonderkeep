@@ -6,7 +6,6 @@ import { inVR } from './renderer.js';
 import { W } from './palace-scene.js';
 import { back, goTunnel, home, mode } from './travel.js';
 import { closeMap, mapOpen, openMap } from './map.js';
-import { cardOpen, setCardOpen } from './card.js';
 import { keep, openKeep, sentenceCount, unkeep } from './keep.js';
 import { endRecall, recall, renderRecall, startRecall, statusEl } from './recall.js';
 import { askConsent, closeDialog, loadPalaceCode, replaceState, showPalaceCode } from './test.js';
@@ -14,13 +13,15 @@ import { annotOn, setAnnotate } from './annotate.js';
 import { enterVR } from './xr.js';
 import { hook, openShelf, startHook } from './hook.js';
 import { room } from './room.js';
+import { foundAll } from './discover.js';
 
 export function toggleHints() { if (!W) return; W.hint = !W.hint; renderActions(); say(W.hint ? 'Hints on: every path from here glows.' : defaultMsg()); }
 export let baseMsg = '', hoverMsg = '';
 export function say(t) { baseMsg = t; statusEl.textContent = hoverMsg || baseMsg; }
 export function refreshStatus() { statusEl.textContent = hoverMsg || baseMsg; }
 function defaultMsg() {
-  if (mode === 'burrow') return 'Drag to look around. The threads on the card and anything glowing here lead on.';
+  if (mode === 'burrow' && room && room.stage !== 'explore') return 'Trying it out. When it is done, the room is yours again.';
+  if (mode === 'burrow') return 'Drag to look around. Tap the glowing marks: some hold the idea, the doors lead on.';
   if (mode === 'recall') return '';
   if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Pick a word of the question to go on, or start a recall walk.';
   return 'Each glowing word of the question is a door. Point at one to see the places behind it.';
@@ -46,7 +47,7 @@ function renderKept() {
   state.kept.forEach((k) => {
     const li = document.createElement('li'); li.className = 'item';
     const t = document.createElement('span'), nm = document.createElement('span'), ht = document.createElement('span');
-    nm.className = 'nm'; nm.textContent = NODES[k.world].title; ht.className = 'ht'; ht.textContent = k.sentence; t.append(nm, ht);
+    nm.className = 'nm'; nm.textContent = NODES[k.world].title; ht.className = 'ht'; ht.textContent = k.sentence || 'No line of your own yet.'; t.append(nm, ht);
     const rm = button('Remove', 'small quiet', () => unkeep(k.world)); rm.setAttribute('aria-label', `Remove ${NODES[k.world].title}`); rm.disabled = mode === 'recall';
     li.append(t, rm); ul.appendChild(li);
   });
@@ -59,12 +60,9 @@ export function renderActions() {
     if (hook) return;
     const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r);
   } else if (mode === 'burrow') {
-    const stage = room && room.stage, leaving = stage === 'leave', readable = leaving || stage === 'read';
-    if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Already kept' : 'Keep this', 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current) || !leaving; box.append(k); }
+    if (state.current !== 'root') { const k = button(isKept(state.current) ? 'Kept' : 'Keep this place', foundAll() && !isKept(state.current) ? 'primary glow' : 'primary', openKeep, 'btnKeep'); k.disabled = isKept(state.current) || !room || room.stage !== 'explore'; k.setAttribute('aria-keyshortcuts', 'K'); box.append(k); }
     const b = button('Back', '', back, 'btnPrev'); b.disabled = state.path.length < 2; b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
     if (state.current !== 'root') { const h = button('Home', '', home, 'btnHome'); h.setAttribute('aria-keyshortcuts', 'H'); box.append(h); }
-    const c = button(cardOpen ? 'Hide card' : 'Show idea card', 'quiet', () => setCardOpen(!cardOpen), 'btnCard'); c.setAttribute('aria-expanded', String(cardOpen)); c.setAttribute('aria-keyshortcuts', 'I'); c.hidden = !readable; box.append(c);
-    box.append(button(W && W.hint ? 'Hide hints' : 'Show hints', 'quiet', toggleHints, 'btnHint'));
   } else if (mode === 'recall') {
     box.append(button('End walk', 'quiet', endRecall, 'btnEnd'));
   }

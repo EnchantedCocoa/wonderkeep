@@ -13,7 +13,6 @@ import { openKeep } from './keep.js';
 import { endRecall } from './recall.js';
 import { closePanels, hoverMsg, panelOpen, refreshStatus, setHoverMsg } from './ui.js';
 import { annotOn, setAnnotate } from './annotate.js';
-import { room } from './room.js';
 
 /* ------------------------------------------------------------------ input */
 export const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -97,7 +96,8 @@ window.addEventListener('keydown', (e) => {
   if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (mode !== 'recall') toggleMap(); return; }
   if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'h' || e.key === 'H') { home(); return; }
-    if (e.key === 'i' || e.key === 'I') { if (room && (room.stage === 'read' || room.stage === 'leave')) setCardOpen(!cardOpen); return; }
+    if (e.key === 'i' || e.key === 'I') { setCardOpen(!cardOpen); return; }
+    if (e.key === 'k' || e.key === 'K') { openKeep(); return; }
   }
   keys[e.key.toLowerCase()] = true;
 });

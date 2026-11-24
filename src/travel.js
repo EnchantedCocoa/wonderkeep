@@ -9,6 +9,7 @@ import { HOLE_DOWN, SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick,
 import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
 import { portalUpdate, wisps } from './worlds.js';
 import { enterRoom, leaveRoom } from './room.js';
+import { resetSpots } from './discover.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, renderIsland, setCardOpen } from './card.js';
@@ -33,7 +34,7 @@ async function buildWorld(id) {
   const glimpse = WORLD[id] && WORLD[id].tier === 'glimpse', mod = await import(glimpse ? './rooms/glimpse.js' : './rooms/' + id + '.js');
   clearWorld();
   setW({ id, updates: [], portals: [], hint: false, look: v3(0, 1.5, -6) });
-  setRNG(seeded(id));
+  setRNG(seeded(id)); resetSpots(id);
   const out = mod.build(world, id) || {};
   setRNG(Math.random);
   if (out.look) W.look = out.look;
@@ -112,7 +113,7 @@ export let fadeTarget = 0, fadeSpeed = 3;
 export let mode = 'palace', busy = false;
 // the hall is home: state.current 'root' means you stand in it
 export function enterPalace() {
-  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld();
+  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; clearWorld(); resetSpots('root');
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);

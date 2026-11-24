@@ -319,3 +319,34 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 @media (prefers-reduced-motion:reduce){
   #fade,#loader{transition-duration:.05s}
 }
+
+/* ------------------------------------------------------------------ hotspots and the keeper's journal page (the new place screen) */
+.hots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hot{position:absolute;left:0;top:0;pointer-events:auto;margin:-22px 0 0 -22px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:#fff6e4}
+.hot-mark{position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle,#fff6e4 0 22%,rgba(242,184,75,.85) 23% 46%,rgba(242,184,75,0) 70%);box-shadow:0 0 18px 4px rgba(242,184,75,.45);animation:hotPulse 2.4s ease-in-out infinite}
+.hot-try .hot-mark{background:radial-gradient(circle,#fff6e4 0 22%,rgba(111,214,255,.85) 23% 46%,rgba(111,214,255,0) 70%);box-shadow:0 0 18px 4px rgba(111,214,255,.45)}
+.hot-door .hot-mark{inset:14px;background:radial-gradient(circle,#fff6e4 0 20%,rgba(185,147,214,.75) 21% 50%,rgba(185,147,214,0) 72%);box-shadow:0 0 12px 2px rgba(185,147,214,.4);animation:none}
+.hot-tip{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:max-content;max-width:260px;padding:6px 10px;border-radius:10px;background:rgba(18,19,42,.86);color:#f4ecd8;font:15px/1.3 var(--font-ui);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.hot:hover .hot-tip,.hot:focus-visible .hot-tip{opacity:1}
+.hot:focus-visible{outline:none}
+.hot:focus-visible .hot-mark{outline:3px solid #f2b84b;outline-offset:4px}
+@keyframes hotPulse{50%{transform:scale(1.25);box-shadow:0 0 26px 8px rgba(242,184,75,.55)}}
+
+.page{position:absolute;left:22px;top:84px;width:min(360px,32vw);max-height:calc(100vh - 200px);overflow:auto;padding:16px 18px 14px;background:linear-gradient(#f4ecd8,#ebe0c6);color:#3a2f22;border-radius:6px 14px 14px 6px;border-left:5px solid #b08a52;box-shadow:0 10px 30px rgba(5,5,20,.5);z-index:3}
+.page .place{margin:0;font:italic 16px/1.2 var(--font-display);color:#8a5f2a}
+.page h2{margin:2px 0 6px;font:400 26px/1.1 var(--font-display)}
+.page .line{margin:0 0 8px;font-size:16px;line-height:1.45;color:#4a3d2c}
+.page .lines{margin:0 0 8px;padding:0 0 0 20px;font:italic 18px/1.4 var(--font-display);color:#2c2318}
+.page .lines li{margin:0 0 7px}
+.page .lines li.new{animation:write 1.4s ease-out both;clip-path:inset(0 100% 0 0)}
+.page .left{margin:0 0 8px;font-size:14px;color:#7a6a52}
+.page .btn{color:#5a3f6a}
+#app:not(.inworld) .page{display:none}
+.btn.glow{box-shadow:0 0 0 3px rgba(242,184,75,.7),0 0 22px rgba(242,184,75,.6)}
+@media (max-width:760px){
+  .page{left:12px;right:12px;top:auto;bottom:118px;width:auto;max-height:34vh;padding:10px 12px}
+  .page h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.hot-mark{animation:none}.page .lines li.new{animation:none;clip-path:none}}
+#worldcard{z-index:5}
+.worldcard .cardclose{float:right;margin:-4px -6px 0 8px}

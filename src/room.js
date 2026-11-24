@@ -1,4 +1,5 @@
-// Every room walks the same stages: arrive, predict, do, see, read, leave. Owns the prediction and reveal panels.
+// A place is for exploring: you look, find things, follow doors and keep it, in any order. Trying a hero room's
+// interaction is a short detour from that: predict, do, see, then back to exploring. Owns the prediction and reveal panels.
 import { $, reduceMotion } from './env.js';
 import { WORLD } from './content.js';
 import { markSeen } from './store.js';
@@ -6,33 +7,30 @@ import { W, world, worldPick } from './palace-scene.js';
 import { renderCard, setCardOpen } from './card.js';
 import { refreshUI } from './ui.js';
 import { track } from './log.js';
+import { addDoorSpots, discover, positionSpots, renderPage } from './discover.js';
 
-export const STAGES = ['arrive', 'predict', 'do', 'see', 'read', 'leave'];
-export let room = null; // { world, stage, mod, choice, correct, t0, shown, interaction }
-let timer = 0;
+export const STAGES = ['explore', 'predict', 'do', 'see'];
+export let room = null; // { world, stage, mod, choice, correct, t0, shown, interaction, note, tried }
 
 const predictOf = (id) => (WORLD[id] && WORLD[id].predict) || null;
-const isGlimpse = (id) => id === 'root' || !WORLD[id] || WORLD[id].tier === 'glimpse';
-function applies(s) {
-  if (s === 'predict' || s === 'see') return !!predictOf(room.world);
-  if (s === 'do') return !!(room.mod && room.mod.interaction);
-  return true;
-}
 
-// called by travel.enterBurrow() once the scene is built; mod is the room's module
+// called by travel.enterBurrow() once the scene and its spots are built; mod is the room's module
 export function enterRoom(id, mod) {
   leaveRoom();
-  room = { world: id, stage: 'arrive', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null, note: '' };
-  if (isGlimpse(id)) { setStage('read'); setStage('leave'); return; }
-  setStage('arrive');
-  const r = room;
-  timer = setTimeout(() => { if (room === r) next(); }, reduceMotion ? 100 : 1600);
+  room = { world: id, stage: 'explore', mod, choice: null, correct: null, t0: 0, shown: false, interaction: null, note: '', tried: false };
+  markSeen(id); addDoorSpots(); setStage('explore');
+}
+// starts the room's interaction, asking its prediction first when it has one
+export function startTry() {
+  if (!room || room.stage !== 'explore' || !(room.mod && room.mod.interaction)) return;
+  setStage(predictOf(room.world) ? 'predict' : 'do');
 }
 export function next() {
   if (!room) return;
-  let i = STAGES.indexOf(room.stage) + 1;
-  while (i < STAGES.length && !applies(STAGES[i])) i++;
-  if (i < STAGES.length) setStage(STAGES[i]);
+  const at = room.stage;
+  if (at === 'predict') setStage('do');
+  else if (at === 'do') setStage(predictOf(room.world) ? 'see' : 'explore');
+  else if (at === 'see') { room.tried = true; if (room.mod.tryFinds) discover(room.mod.tryFinds); setStage('explore'); }
 }
 export function setStage(s) {
   room.stage = s;
@@ -40,10 +38,9 @@ export function setStage(s) {
   if (s === 'predict') renderPredict();
   else if (s === 'do') startDo();
   else if (s === 'see') renderReveal();
-  else if (s === 'read') { markSeen(room.world); setCardOpen(true); }
+  if (s !== 'explore') setCardOpen(false);
   window.dispatchEvent(new CustomEvent('stage', { detail: { world: room.world, stage: s } }));
-  renderCard(); refreshUI();
-  if (s === 'read') { const c = $('#btnContinue'); if (!c.hidden) c.focus({ preventScroll: true }); }
+  renderCard(); renderPage(); positionSpots(); refreshUI();
 }
 
 function renderPredict() {
@@ -98,19 +95,16 @@ function dispose() {
   picks.forEach((m) => { const k = worldPick.indexOf(m); if (k >= 0) worldPick.splice(k, 1); for (const f of ['pick', 'hover', 'activate', 'drag']) delete m.userData[f]; }); picks = [];
 }
 
-// test helper: skip to the end of the room
+// test helper: stop any interaction and stand in the place, free to explore
 export function finishRoom() {
   if (!room) return;
-  clearTimeout(timer); dispose();
-  if (STAGES.indexOf(room.stage) < STAGES.indexOf('read')) setStage('read');
-  if (room.stage !== 'leave') setStage('leave');
+  dispose(); if (room.stage !== 'explore') setStage('explore');
 }
 // called before any move out of a room
 export function leaveRoom() {
-  clearTimeout(timer); dispose(); room = null;
+  dispose(); room = null;
   ['#predictPanel', '#revealPanel', '#hintLine'].forEach((q) => ($(q).hidden = true));
 }
 
 $('#btnRead').addEventListener('click', () => { if (room && room.stage === 'see') next(); });
-$('#btnContinue').addEventListener('click', () => { if (room && room.stage === 'read') next(); });
 $('#btnShowMe').addEventListener('click', showMe);

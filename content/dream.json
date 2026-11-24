@@ -140,6 +140,33 @@
       "sources": [
         "https://pubmed.ncbi.nlm.nih.gov/13089671/",
         "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens"
+      ],
+      "discoveries": [
+        {
+          "id": "eyes",
+          "claims": [
+            0,
+            2
+          ],
+          "tip": "Watch the sleeper's eyes",
+          "line": "Every so often the sleeper's eyes dart under closed lids. That is rapid eye movement, REM, and the most vivid dreams tend to come then."
+        },
+        {
+          "id": "limp",
+          "claims": [
+            3
+          ],
+          "tip": "Why is the body so still?",
+          "line": "In REM, signals to the spinal cord leave the arms and legs limp, so the body lies still while the dream runs."
+        },
+        {
+          "id": "clock",
+          "claims": [
+            1
+          ],
+          "tip": "Run the clock through the night",
+          "line": "REM first comes about 90 minutes after you fall asleep and returns several times a night, each visit longer toward morning."
+        }
       ]
     },
     {

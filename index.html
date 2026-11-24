@@ -33,15 +33,27 @@
     </div>
     <p class="caption" id="caption" hidden></p>
 
+    <div class="hots" id="hots" aria-label="Things in this place"></div>
+
+    <aside class="page" id="page" hidden aria-labelledby="pageTitle">
+      <p class="place" id="pagePlace"></p>
+      <h2 id="pageTitle"></h2>
+      <p class="line" id="pageLine"></p>
+      <ol class="lines" id="pageLines" aria-live="polite"></ol>
+      <p class="left" id="pageLeft"></p>
+      <button class="btn small quiet" id="btnFullCard" aria-keyshortcuts="I">Read the whole idea</button>
+    </aside>
+
     <aside class="satchel" id="kept" aria-labelledby="keptTitle">
       <h2 id="keptTitle">Kept <small id="keptCount"></small></h2>
       <ul id="keptList"></ul>
-      <p class="empty" id="keptEmpty">Nothing kept yet. At the end of a place, keep its idea in one sentence of your own.</p>
+      <p class="empty" id="keptEmpty">Nothing kept yet. Keep any place you want to remember; you will give it a line of your own in the hall.</p>
     </aside>
 
     <aside class="worldcard" id="worldcard" aria-labelledby="wcTitle">
       <p class="place" id="wcPlace"></p>
       <h2 id="wcTitle"></h2>
+      <button class="btn small quiet cardclose" id="btnCardClose" aria-keyshortcuts="I">Close</button>
       <div id="cardBox">
         <p class="text" id="wcText"></p>
         <p class="draft" id="wcDraft" hidden>The full idea card for this place is still being fact-checked.</p>

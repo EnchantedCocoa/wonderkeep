@@ -1,6 +1,6 @@
 // The recall walk: retrace the kept places in order. Type the idea, take cues if needed, rate your confidence, then tick the key points you had.
 import { $ } from './env.js';
-import { NODES } from './content.js';
+import { NODES, WORLD } from './content.js';
 import { isGold, iso, now, pointsOf, save, state } from './store.js';
 import { bearingPos } from './helpers.js';
 import { DOOR_B, DOOR_R, doorways, setDoorway } from './palace-scene.js';
@@ -102,7 +102,7 @@ export function renderRecall() {
     const cues = el('div', 'cues'); cues.id = 'recallCues'; cues.setAttribute('aria-live', 'polite');
     if (recall.cueLevel >= 1) cues.append(el('p', 'cap', '♪ The sound of the place plays.'));
     if (recall.cueLevel >= 2) cues.append(el('p', 'cap', 'The doorway shows a glimpse of the place.'));
-    if (recall.cueLevel >= 3) cues.append(el('p', 'cap', `Your own sentence: “${k.sentence}”`));
+    if (recall.cueLevel >= 3) cues.append(el('p', 'cap', k.sentence ? `Your own sentence: “${k.sentence}”` : `The place in a line: ${(WORLD[k.world] && WORLD[k.world].summary) || NODES[k.world].title}`));
     body.append(cues);
     const c = btn(['Need a cue? Hear the place', 'Another cue: a glimpse of it', 'Last cue: your own sentence', 'No more cues'][recall.cueLevel], 'quiet', askCue, 'btnCue'); c.disabled = recall.cueLevel >= 3;
     row.append(c, btn('Pass', 'quiet', () => answer('', true), 'btnPass'), btn('Check', 'primary', () => answer($('#recallInput').value), 'btnCheck'));

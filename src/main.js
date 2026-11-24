@@ -21,7 +21,8 @@ import { frame, resize } from './loop.js';
 import { initPost, postStats, setLook, setQuality } from './post.js';
 import { enableSound, renderControls, soundStats } from './sound.js';
 import { ARRIVE, SKIP_INTRO, endHook, skipHook, startHook, threshold } from './hook.js';
-import { choose, finishRoom, next as nextStage, room, showMe } from './room.js';
+import { choose, finishRoom, next as nextStage, room, showMe, startTry } from './room.js';
+import { activate, discover, foundAll, spots } from './discover.js';
 
 const { NODES } = content;
 const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; };
@@ -46,7 +47,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
     doorAt: (i) => screenOf(doorwayWorld(i)), toScreen: (v) => screenOf(new THREE.Vector3(...v)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
     visit: (id) => { if (!NODES[id] || busy) return; closePanels(); if (mode === 'recall') endRecall(); if (id === 'root') { enterPalace(); return; } state.current = id; state.path = ['root', id]; setBusy(true); enterBurrow().then(() => setBusy(false)); },
-    room: () => room, choose, showMe, nextStage, finishRoom,
+    room: () => room, choose, showMe, nextStage, finishRoom, startTry, activate, discover, foundAll, spots: () => spots.map((s) => ({ id: s.id, kind: s.kind, shown: !s.el.hidden })),
     hints: toggleHints, enter, goTunnel, jumpIn, back, home, surface, nearestUnseen, openMap, closeMap, mapOpen: () => mapOpen, nodeState,
     doorsFrom: (id) => doorsFrom(id).map((t) => t.to), seenFrom: (id) => seenFrom(id).map((t) => t.to), content, card: setCardOpen, portals: () => (W ? W.portals.map((P) => P.id) : []),
     openKeep, keep, unkeep, climb,

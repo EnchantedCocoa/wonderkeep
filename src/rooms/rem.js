@@ -7,6 +7,8 @@ import { NIGHT, clockFaceTex, hypnogramTex, monitorScreen, panelTex, tilesTex } 
 import { bedWithSleeper } from '../world-objects.js';
 import { portal } from '../worlds.js';
 import { swapIn } from '../assets.js';
+import { addSpot } from '../discover.js';
+import { startTry } from '../room.js';
 
 const MODELS = new URLSearchParams(location.search).get('models') !== 'off';
 let R = null; // what the interaction moves: the monitor, the clock, the night bar
@@ -17,9 +19,10 @@ export function build(g) {
   // EEG electrodes are painted on the scalp, above the hairline
   const bed = bedWithSleeper(g, 0.35, -2.9, { blanket: 0x5a6fa0, frame: 0x6a6f80, electrodes: true }); bed.group.scale.setScalar(1.18);
   // the eyes under closed lids: in REM they jump side to side, in other stages they rest
-  let look = 0, want = 0, next = 0;
+  let look = 0, want = 0, next = 0, burst = 0, now = 0;
   W.updates.push((t) => {
-    if (R.scr.stage === 'REM') { if (t > next) { want = [-1, 1, -1, 0, 1][Math.floor(t * 7) % 5]; next = t + 0.18 + (Math.floor(t * 13) % 4) * 0.08; } } else want = 0;
+    now = t;
+    if (R.scr.stage === 'REM' || t < burst) { if (t > next) { want = [-1, 1, -1, 0, 1][Math.floor(t * 7) % 5]; next = t + 0.18 + (Math.floor(t * 13) % 4) * 0.08; } } else want = 0;
     look += (want - look) * 0.5; bed.look(look);
   });
   W.updates.push((t) => bed.breathe(t, 0.06, 1.6));
@@ -79,10 +82,15 @@ export function build(g) {
   portal(g, 'paralysis', bed.group, { at: v3(0.4, 0.95, -2.9), r: 0.95 });
   portal(g, 'lucid', mon, { at: v3(1.95, 1.42, -2.5), r: 0.6 });
   portal(g, 'replay', cage, { at: v3(-2.2, 1.3, -4.15), r: 0.5 });
+  // what there is to find here: the eyes, the still body, and the clock you can run through the night
+  addSpot({ id: 'eyes', at: v3(-0.55, 1.12, -2.9), act: () => { burst = now + 3; } });
+  addSpot({ id: 'limp', at: v3(1.05, 0.9, -2.6) });
+  addSpot({ id: 'clock', kind: 'try', at: v3(0.75, 2.12, -4.3), act: startTry });
   return { look: v3(0.15, 1.15, -3), fog: [0x10122a, 8, 26], bg: 0x0a0b18 };
 }
 
 /* ------------------------------------------------------------------ the interaction: 11 p.m. to 7 a.m. */
+export const tryFinds = 'clock'; // running the night through writes the clock's line into the journal
 const END = 480, STEP = 5;
 const NAME = { W: 'awake', N1: 'light sleep', N2: 'light sleep', N3: 'deep sleep', REM: 'REM sleep' };
 const stageAt = (m) => { let s = NIGHT[0][1]; for (const [at, st] of NIGHT) if (at <= m) s = st; return s; };

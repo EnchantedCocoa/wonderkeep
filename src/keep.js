@@ -1,4 +1,4 @@
-// Keeping a place: at the end of a room, one sentence in your own words. Kept places become doorways in the hall.
+// Keeping a place: one tap from anywhere in it; your own line comes later, in the hall. Kept places become doorways in the hall.
 import { $ } from './env.js';
 import { NODES } from './content.js';
 import { SENT_MAX, isKept, iso, save, state, words } from './store.js';
@@ -11,13 +11,9 @@ import { track } from './log.js';
 
 export function openKeep() {
   const id = state.current;
-  if (mode !== 'burrow' || id === 'root' || !room || room.stage !== 'leave') return;
+  if (mode !== 'burrow' || id === 'root' || !room) return;
   if (isKept(id)) { say(`You already kept ‘${NODES[id].title}’.`); return; }
-  if (inVR) { keep(NODES[id].title); return; } // no typing in a headset: the place's title stands in
-  closePanels();
-  $('#keepTitle').textContent = `Keep ‘${NODES[id].title}’`;
-  $('#keepSentence').value = ''; sentenceCount(); $('#keepPanel').hidden = false;
-  $('#keepSentence').focus({ preventScroll: true });
+  keep(''); // one tap: your own line is written later, when you place it in the Keep
 }
 // the sentence stops at 25 words
 export function sentenceCount() {
@@ -27,11 +23,11 @@ export function sentenceCount() {
 }
 export function keep(sentence) {
   const id = state.current; if (id === 'root' || isKept(id)) return;
-  const ws = words(sentence).slice(0, SENT_MAX); if (!ws.length) { say('Write the idea in one sentence of your own first.'); return; }
+  const ws = words(sentence || '').slice(0, SENT_MAX);
   state.kept.push({ world: id, sentence: ws.join(' '), keptAt: iso(), walks: [] }); save();
   track('keep', { world: id, words: ws.length });
   closePanels(); renderDoorways(); refreshWorldInfo(); buildVRPanel(); refreshUI();
-  say(`Kept ‘${NODES[id].title}’. It waits for you as a doorway in the hall.`);
+  say(`Kept ‘${NODES[id].title}’. It waits for you as a doorway in the hall, where you will give it a line of your own.`);
 }
 export function unkeep(world) {
   if (!isKept(world)) return;
