@@ -7,7 +7,6 @@ import { DOOR_B, DOOR_R, doorways, setDoorway } from './palace-scene.js';
 import { PALACE_EYE, PALACE_LOOK, busy, mode, recallPlaques, travel, setMode } from './travel.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
-import { faceArch, faceFront, hallOn, openHall } from './hall.js';
 import { track } from './log.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -18,7 +17,6 @@ const focusSoon = (sel) => setTimeout(() => { const x = $(sel); if (x) x.focus({
 export let recall = null;
 const item = () => state.kept[recall.order[recall.k]];
 function faceDoor(i, dur) {
-  if (hallOn()) { faceArch(i); return; } // the painted hall turns to the doorway's arch
   const pos = bearingPos(DOOR_B[i], DOOR_R), dir = pos.clone().normalize();
   travel(pos.clone().sub(dir.multiplyScalar(2.9)).setY(1.8), pos.clone().setY(1.3), dur || 1100);
 }
@@ -29,7 +27,6 @@ export function startRecall() {
   closePanels(); setHover(null); setMode('recall');
   recall = { order: state.kept.slice(0, DOOR_B.length).map((_, i) => i), k: 0, results: [], t0: now() };
   doorways.forEach((_, i) => setDoorway(i, { dark: true, glimpse: false }));
-  openHall(); // the hall again, lights down, its doorways dark and silent
   window.dispatchEvent(new CustomEvent('scene', { detail: 'recall' }));
   gotoStop(); refreshUI();
 }
@@ -70,12 +67,12 @@ export function nextStop() {
   recall.results.push({ world: k.world, cueLevel: recall.cueLevel, confidence: recall.confidence, points: points.length, recalled: points.filter(Boolean).length });
   recall.k++;
   if (recall.k < recall.order.length) { gotoStop(); return; }
-  recall.stage = 'done'; travel(PALACE_EYE, PALACE_LOOK, 1000); faceFront(); renderRecall();
+  recall.stage = 'done'; travel(PALACE_EYE, PALACE_LOOK, 1000); renderRecall();
   window.dispatchEvent(new CustomEvent('walk-end', { detail: { results: recall.results } }));
 }
 export function endRecall() {
   doorways.forEach((_, i) => setDoorway(i, { dark: false, glimpse: false }));
-  recall = null; setMode('palace'); recallPlaques.visible = false; closePanels(); travel(PALACE_EYE, PALACE_LOOK, 1000); openHall(); refreshUI();
+  recall = null; setMode('palace'); recallPlaques.visible = false; closePanels(); travel(PALACE_EYE, PALACE_LOOK, 1000); refreshUI();
   window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' })); window.dispatchEvent(new Event('walk-closed'));
 }
 export function buildRecallPlaques() { recallPlaques.visible = false; } // the recall walk needs typing, so it has no headset version

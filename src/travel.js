@@ -12,7 +12,6 @@ import { resetSpots } from './discover.js';
 import { renderBurrow } from './burrow.js';
 import { enterStory, leaveStory } from './story.js';
 import { closePano } from './pano.js';
-import { closeHall, hallDive, hallOn, openHall } from './hall.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, renderIsland, setCardOpen } from './card.js';
@@ -118,12 +117,11 @@ export function enterPalace() {
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);
-  if (!hook) openHall(); // the intro keeps the 3D hall until it ends
   renderIsland(); refreshUI(); window.dispatchEvent(new CustomEvent('scene', { detail: 'palace' }));
 }
 export async function enterBurrow() {
   const mod = await buildWorld(state.current);
-  closeHall(); $('#app').classList.remove('infork'); renderBurrow(); enterStory(state.current);
+  $('#app').classList.remove('infork'); renderBurrow(); enterStory(state.current);
   mode = 'burrow'; palace.visible = false; world.visible = true;
   $('#app').classList.add('inworld');
   if (inVR) { rig.position.set(0, 0, 0); rig.rotation.set(0, anglesFor(WORLD_EYE, W.look).yaw, 0); } else setView(WORLD_EYE, W.look);
@@ -145,7 +143,6 @@ export function enter(id, via = 'door') {
   }, 360);
   // a place picked by its word, or the hole itself, is reached by falling down the rabbit hole; a kept doorway or the map just goes
   if (inVR || (via !== 'door' && via !== 'hole')) { go(); return; }
-  if (hallOn()) { hallDive(); setTimeout(go, reduceMotion ? 60 : 850); return; } // the painted hall: down into the well
   tweenTo(new THREE.Vector3(0, 2.0, 1.2), new THREE.Vector3(0, -2, 0), 650, () => tweenTo(new THREE.Vector3(0, HOLE_DOWN, 0.02), new THREE.Vector3(0, HOLE_DOWN - 3, 0), 550, go));
 }
 // jumping into the hole itself: it takes you to the nearest place you have not seen

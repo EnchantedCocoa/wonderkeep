@@ -216,13 +216,10 @@ async function flow(p) {
   await p.evaluate(() => window.__palace.goTunnel('nightmare', 'object')); await settle(p, 600); await p.keyboard.press('k'); await wait(300);
   await p.keyboard.press('h'); await wait(3500);
   must((await doors()).map((d) => d.world).join() === 'rem,paralysis,nightmare', 'doorways: ' + JSON.stringify(await doors()));
-  const painted = await p.$$eval('#hPins .h-door', (bs) => bs.map((b) => b.dataset.world).join());
-  must(await p.isVisible('#panoCanvas') && painted === 'rem,paralysis,nightmare', 'the painted hall does not show the doorways: ' + painted);
   must((await p.$$('#keptList li')).length === 3 && !(await p.isDisabled('#btnRecall')), 'the Kept list or the recall button is wrong');
   console.log('keep ok: one-tap keeps, three doorways in order');
   // stop 1: only a number shows; confidence comes before the key points
   await p.click('#btnRecall'); await wait(1600);
-  must(await p.isVisible('#hallPaint') && await p.evaluate(() => document.querySelector('#hallPaint').classList.contains('walk')) && !(await p.$('#hPins .h-well')), 'the recall walk is not in the painted hall, lights down');
   must(/^Doorway 1 of 3$/.test(await p.textContent('#recallTitle')) && !/REM/.test(await p.textContent('#recallPanel')), 'stop 1 shows more than its number');
   must((await doors()).every((d) => d.dark), 'the doorways are not dark during the walk');
   must(await p.isHidden('#kept'), 'the Kept list shows the answers during the walk');
@@ -372,8 +369,7 @@ async function holeFlow(p) {
   const must = (ok, m) => { if (!ok) throw new Error('hole: ' + m); };
   await p.evaluate(() => { const P = window.__palace; P.resetTo(P.EMPTY); P.visit('root'); });
   await p.waitForFunction(() => window.__palace.mode() === 'palace' && window.__palace.idle(), null, { timeout: 20000 }); await p.waitForTimeout(1200);
-  // the hall is painted in 360°: the hole is the well's opening
-  const want = await p.evaluate(() => window.__palace.nearestUnseen()), box = await p.locator('#hPins .h-well').boundingBox(), at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const want = await p.evaluate(() => window.__palace.nearestUnseen()), at = await p.evaluate(() => window.__palace.toScreen([0, 0.05, 0]));
   await p.mouse.move(at.x, at.y); await p.waitForTimeout(200);
   must(/rabbit hole/.test(await p.textContent('#tip')), 'no tooltip over the hole: ' + await p.textContent('#tip'));
   await p.mouse.click(at.x, at.y);
