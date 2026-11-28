@@ -6,6 +6,7 @@ import { palaceUpdates, setHallLight } from './palace-scene.js';
 import { PALACE_EYE, PALACE_LOOK, mode, travel } from './travel.js';
 import { playCutscene, stopCutscene, wordmark } from './cutscene.js';
 import { closePanels, refreshUI } from './ui.js';
+import { closeHall, openHall } from './hall.js';
 import { enableSound, motif, setScene } from './sound.js';
 import { track } from './log.js';
 
@@ -33,7 +34,7 @@ palaceUpdates.push((t, dt) => { if (hook && hook.lit && hall < 1) { hall = Math.
 /* ------------------------------------------------------------------ the intro itself: nothing blocks, Skip shows at 0:05 */
 export function startHook() {
   if (hook) return;
-  closePanels(); hook = { t0: now(), timers: [], lit: false, skipped: false };
+  closePanels(); closeHall(); hook = { t0: now(), timers: [], lit: false, skipped: false };
   $('#app').classList.add('hooking'); hall = 0.18; setHallLight(hall); setScene('hook');
   travel(PALACE_EYE.clone().setY(1.75), new THREE.Vector3(0, 1.2, -2), reduceMotion ? 1 : 2500);
   hook.timers.push(setTimeout(() => { if (hook) $('#btnSkipIntro').hidden = false; }, 5000));
@@ -86,7 +87,7 @@ export function endHook(skipped) {
   hook.timers.forEach(clearTimeout); stopCutscene(true); state.hookDone = true; save();
   hook = null; hall = 1; setHallLight(1);
   $('#app').classList.remove('hooking'); $('#shelf').hidden = true; $('#journal').hidden = true; $('#btnSkipIntro').hidden = true;
-  lastSkipped = skipped; if (mode === 'palace') { travel(PALACE_EYE, PALACE_LOOK, 900); setScene('palace'); }
+  lastSkipped = skipped; if (mode === 'palace') { travel(PALACE_EYE, PALACE_LOOK, 900); setScene('palace'); openHall(); }
   refreshUI();
 }
 // logs the hook once, at the first step into a place

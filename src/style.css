@@ -611,3 +611,36 @@ body.pano-drag .story,body.pano-drag .forkpaint{cursor:grabbing}
 .s-pins > .away,.f-pins > .away{opacity:0 !important;pointer-events:none}
 #app.infork .burrow{left:22px;top:22px;bottom:auto;width:min(280px,26vw);max-height:230px}
 @media (max-width:760px){#app.infork .burrow{top:auto;bottom:118px;left:12px;right:12px;width:auto}}
+
+/* the painted hall */
+.hallpaint{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hallpaint[hidden]{display:none}
+.h-pins{position:absolute;inset:0;pointer-events:none}
+.h-pins > *{position:absolute;left:0;top:0;pointer-events:auto}
+.h-pins > .away{opacity:0 !important;pointer-events:none}
+.h-well{--s:var(--w,220px);width:calc(var(--s) * .9);height:calc(var(--s) * .17);margin:calc(var(--s) * -.085) 0 0 calc(var(--s) * -.45);padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;transition:box-shadow .3s,background .3s}
+.h-well:hover,.h-well:focus-visible{outline:none;background:radial-gradient(ellipse at center,rgba(190,150,255,.38),rgba(190,150,255,0) 72%);box-shadow:0 0 0 3px rgba(242,184,75,.85),0 0 42px rgba(242,184,75,.45)}
+.h-door{--s:var(--w,100px);display:block;width:calc(var(--s) * .78);height:calc(var(--s) * 1.5);margin:calc(var(--s) * -.72) 0 0 calc(var(--s) * -.39);padding:0;border:0;background:none;cursor:pointer}
+.h-pic{display:block;width:100%;height:100%;box-sizing:border-box;border-radius:999px 999px 6px 6px;overflow:hidden;border:3px solid rgba(242,184,75,.82);background:linear-gradient(#2a2552,#13112c);box-shadow:0 0 18px rgba(242,184,75,.35);transition:border-color .25s,box-shadow .25s}
+.h-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.h-cap{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(10,10,24,.8);color:#f2d9a6;font-size:13px;line-height:1.25}
+.h-door:hover .h-pic,.h-door:focus-visible .h-pic{border-color:#ffd27a;box-shadow:0 0 30px rgba(255,210,122,.75)}
+.h-door:focus-visible{outline:none}
+.h-door.due .h-pic{animation:hdue 2.2s ease-in-out infinite}
+@keyframes hdue{50%{box-shadow:0 0 36px rgba(255,210,122,.95)}}
+@media (prefers-reduced-motion:reduce){.h-door.due .h-pic{animation:none;box-shadow:0 0 32px rgba(255,210,122,.85)}}
+.hallpaint::after{content:"";position:absolute;inset:0;background:#05040c;opacity:0;transition:opacity .8s;pointer-events:none}
+.hallpaint.dive::after{opacity:.75}
+body.pano-drag .hallpaint{cursor:grabbing}
+#app.inhall .hud{z-index:2}
+
+.h-pins{z-index:1}
+.hallpaint::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(5,4,14,.35),rgba(5,4,14,.78));opacity:0;transition:opacity 1s;pointer-events:none}
+.hallpaint.walk::before{opacity:1}
+.h-num{display:none;position:absolute;left:0;right:0;top:42%;text-align:center;color:rgba(242,217,166,.85);font-family:var(--font-display);font-size:calc(var(--s) * .38);line-height:1;pointer-events:none}
+.h-door.dark .h-num{display:block}
+.h-door.dark .h-cap{display:none}
+.h-door.dark .h-pic{background:#05040c;border-color:rgba(242,184,75,.35);box-shadow:none}
+.h-door.dark .h-pic img{opacity:0;transition:opacity .6s}
+.h-door.dark.glimpse .h-pic img{opacity:.35}
+.hallpaint.walk .h-door{cursor:default}
