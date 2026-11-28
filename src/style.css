@@ -590,3 +590,24 @@ body{margin:0;height:100%;background:var(--page);color:var(--text);font-family:v
 @media (max-width:760px){.coach,.coach.by-rabbit{left:12px;right:12px;width:auto;bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
 .coach.in-hall{left:auto;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.coach.in-hall{left:12px;right:12px}}
+
+/* 360° places: the sphere is drawn on its own canvas, and the place's pins follow it */
+.pano-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;touch-action:none}
+.story.pano{background:transparent}
+.story.pano .s-box{display:none}
+.s-pins{position:absolute;inset:0;pointer-events:none}
+.s-pins > *{position:absolute;left:0;top:0;pointer-events:auto}
+.story .s-pins .react.glow{width:60px;margin:-30px 0 0 -30px}
+.story.pano .s-dark{background:rgba(5,4,14,.5)}
+body.pano-drag .story,body.pano-drag .forkpaint{cursor:grabbing}
+
+.forkpaint{background:transparent}
+.f-pins{position:absolute;inset:0;pointer-events:none}
+.f-pins > *{position:absolute;left:0;top:0;pointer-events:auto}
+.f-pins .f-cave{width:15vw;height:22vw;max-width:220px;max-height:300px;pointer-events:none}
+.f-pins .f-glow{width:9vw;max-width:150px;pointer-events:none}
+.forkpaint::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .8s;pointer-events:none}
+.forkpaint.dive::after{opacity:.7}
+.s-pins > .away,.f-pins > .away{opacity:0 !important;pointer-events:none}
+#app.infork .burrow{left:22px;top:22px;bottom:auto;width:min(280px,26vw);max-height:230px}
+@media (max-width:760px){#app.infork .burrow{top:auto;bottom:118px;left:12px;right:12px;width:auto}}

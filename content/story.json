@@ -4,10 +4,10 @@
     "cats": {
       "img": "assets/glimpse/glimpse-cats.jpg",
       "light": [
-        0.54,
-        0.27
+        0.505,
+        0.42
       ],
-      "alt": "A dim 1960s lab: a cat asleep in a padded box, wired to a recording machine whose paper trace curls out under a desk lamp.",
+      "alt": "A 1960s sleep lab all around you: a cat asleep in a padded box on the desk, wired to a recording machine with a curling paper trace under a desk lamp; shelves of equipment, a chalkboard of brain-wave sketches, a filing cabinet, a lab coat, a door and a moonlit window.",
       "arrive": [
         "Shh. Don't wake it.",
         "Take the lantern and look around. Something in this lab doesn't add up."
@@ -16,8 +16,8 @@
         {
           "id": "dials",
           "at": [
-            0.73,
-            0.37
+            0.738,
+            0.4
           ],
           "tip": "Whose experiment is this?",
           "line": "In the 1960s the French neuroscientist Michel Jouvet damaged a small region of the brainstem in cats, the dorsal pons.",
@@ -26,20 +26,16 @@
             "kind": "glow",
             "at": [
               [
-                0.69,
-                0.235
+                0.62,
+                0.43
               ],
               [
-                0.723,
-                0.25
+                0.64,
+                0.43
               ],
               [
-                0.754,
-                0.255
-              ],
-              [
-                0.59,
-                0.42
+                0.66,
+                0.43
               ]
             ]
           }
@@ -47,41 +43,38 @@
         {
           "id": "trace",
           "at": [
-            0.65,
-            0.61
+            0.559,
+            0.575
           ],
           "tip": "Read the paper trace",
           "line": "Their brains still entered REM sleep,",
           "say": "REM, says the paper. The dreaming stage. So its body should be lying limp. Should be.",
           "react": {
-            "kind": "ink",
-            "box": [
-              0.605,
-              0.52,
-              0.085,
-              0.13
-            ],
-            "skew": -14,
-            "d": "M5 95 L12 88 L16 91 L21 80 L25 84 L30 69 L34 75 L37 60 L41 66 L46 48 L50 56 L55 39 L59 46 L64 29 L67 35 L72 20 L76 27 L81 11 L85 17 L91 5",
-            "label": "REM"
+            "kind": "glow",
+            "at": [
+              [
+                0.56,
+                0.56
+              ]
+            ]
           }
         },
         {
           "id": "cat",
           "at": [
-            0.275,
-            0.58
+            0.392,
+            0.559
           ],
           "tip": "Watch the cat",
           "line": "but their bodies no longer stayed still. Fast asleep, some stretched out their paws and rocked their heads; the most active pounced and clawed at the floor.",
           "say": "Limp? It's pawing at nothing. Asleep, and hunting!",
           "react": {
-            "kind": "wiggle",
-            "box": [
-              0.208,
-              0.478,
-              0.188,
-              0.191
+            "kind": "glow",
+            "at": [
+              [
+                0.39,
+                0.55
+              ]
             ]
           }
         }
@@ -91,28 +84,30 @@
           "to": "paralysis",
           "term": "stayed still",
           "at": [
-            0.12,
-            0.23
+            0.361,
+            0.4
           ]
         },
         {
           "to": "threat",
           "term": "pounced and clawed",
           "at": [
-            0.3,
-            0.19
+            0.44,
+            0.3
           ]
         }
       ],
-      "full": "That's the page full. Something in the brainstem keeps you still while you dream. Keep it, or follow a word that glows."
+      "full": "That's the page full. Something in the brainstem keeps you still while you dream. Keep it, or follow a word that glows.",
+      "pano": "assets/pano/cats.jpg",
+      "view": 0.5
     },
     "paralysis": {
       "img": "assets/glimpse/glimpse-paralysis.jpg",
       "light": [
-        0.9,
-        0.25
+        0.613,
+        0.39
       ],
-      "alt": "A dark bedroom seen from the bed at night: a clock on the nightstand, a door ajar onto blackness, moonlight through the window.",
+      "alt": "A dark bedroom at night seen from the bed: rumpled covers, an alarm clock and a glass of water on the nightstand, a door open onto blackness, moonlight through the window, a dresser, a chair with clothes and a wardrobe.",
       "arrive": [
         "3:07 in the morning, and you are awake.",
         "Can you move? Try. Then look around the room."
@@ -121,8 +116,8 @@
         {
           "id": "body",
           "at": [
-            0.5,
-            0.8
+            0.505,
+            0.815
           ],
           "tip": "Try to move",
           "line": "During REM, your brain keeps your arms and legs from moving, which stops you from acting out your dreams.",
@@ -131,8 +126,8 @@
         {
           "id": "clock",
           "at": [
-            0.17,
-            0.57
+            0.167,
+            0.551
           ],
           "tip": "What time is it?",
           "line": "Normally that shutdown ends before you wake. Sometimes the timing slips, and you are awake with a body that will not answer. That is sleep paralysis.",
@@ -141,8 +136,8 @@
             "kind": "glow",
             "at": [
               [
-                0.17,
-                0.56
+                0.167,
+                0.54
               ]
             ]
           }
@@ -150,8 +145,8 @@
         {
           "id": "window",
           "at": [
-            0.92,
-            0.32
+            0.613,
+            0.435
           ],
           "tip": "Is this rare?",
           "line": "A review pooling 35 studies and more than 36,000 people found that about 7.6 percent of the general population has had it at least once, and the rate among students was far higher, around 28 percent.",
@@ -160,8 +155,8 @@
             "kind": "glow",
             "at": [
               [
-                0.93,
-                0.25
+                0.613,
+                0.42
               ]
             ]
           }
@@ -169,8 +164,8 @@
         {
           "id": "door",
           "at": [
-            0.5,
-            0.4
+            0.388,
+            0.466
           ],
           "tip": "Is someone there?",
           "line": "Episodes usually pass within seconds or minutes. Some people also feel a presence in the room, or a weight on the chest.",
@@ -182,20 +177,22 @@
           "to": "cats",
           "term": "acting out your dreams",
           "at": [
-            0.62,
-            0.66
+            0.505,
+            0.7
           ]
         },
         {
           "to": "nightmare",
           "term": "a weight on the chest",
           "at": [
-            0.66,
-            0.16
+            0.846,
+            0.233
           ]
         }
       ],
-      "full": "It has a name, at least. The page is full: keep it, or follow a word that glows."
+      "full": "It has a name, at least. The page is full: keep it, or follow a word that glows.",
+      "pano": "assets/pano/paralysis.jpg",
+      "view": 0.5
     },
     "nightmare": {
       "img": "assets/glimpse/glimpse-nightmare.jpg",
@@ -978,10 +975,10 @@
     "rem": {
       "img": "assets/glimpse/glimpse-rem.jpg",
       "light": [
-        0.7,
-        0.263
+        0.6,
+        0.4
       ],
-      "alt": "A small sleep lab at night: a sleeper on her side with electrodes in her hair, wires to a chart recorder whose paper trace spills onto the floor, a wall clock, a desk lamp and a moonlit window.",
+      "alt": "A small sleep lab all around you: a woman asleep on a metal bed with electrodes in her hair, wires to a chart recorder whose trace spills onto the floor, a wall clock, a desk lamp, a moonlit window, a door, a sink and a desk with a notebook.",
       "arrive": [
         "Ten past four in the morning.",
         "Shh. Somebody's dreaming in here, I think. Look around."
@@ -993,17 +990,17 @@
           "line": "In 1953, Eugene Aserinsky and Nathaniel Kleitman reported something odd about sleeping people: every so often, their eyes moved rapidly under closed lids. We now call that stage REM, for rapid eye movement.",
           "say": "There! Under the lids. Did you see that?",
           "react": {
-            "kind": "wiggle",
-            "box": [
-              0.52,
-              0.455,
-              0.075,
-              0.09
+            "kind": "glow",
+            "at": [
+              [
+                0.536,
+                0.53
+              ]
             ]
           },
           "at": [
-            0.556,
-            0.5
+            0.536,
+            0.536
           ]
         },
         {
@@ -1013,8 +1010,8 @@
           "say": "Ninety minutes in, then again and again, longer each time.",
           "try": "clock",
           "at": [
-            0.85,
-            0.2
+            0.705,
+            0.322
           ]
         },
         {
@@ -1023,19 +1020,21 @@
           "line": "During REM your brain is busy, and your most vivid dreams tend to come then, although dreams can happen in other stages too.",
           "say": "A busy brain, and vivid dreams. Not only in REM, mind you.",
           "react": {
-            "kind": "ink",
-            "box": [
-              0.77,
-              0.6,
-              0.085,
-              0.06
-            ],
-            "d": "M0 50 L8 20 L14 80 L20 15 L26 85 L32 25 L38 75 L44 10 L50 90 L56 20 L62 80 L68 30 L74 70 L80 15 L86 85 L92 35 L100 50",
-            "label": "REM"
+            "kind": "glow",
+            "at": [
+              [
+                0.66,
+                0.68
+              ],
+              [
+                0.68,
+                0.62
+              ]
+            ]
           },
           "at": [
-            0.82,
-            0.66
+            0.66,
+            0.7
           ]
         },
         {
@@ -1044,8 +1043,8 @@
           "line": "Meanwhile, signals to your spinal cord leave your arms and legs limp, so your body lies still while the dream runs.",
           "say": "Limp as a rag. So the dream can't make you move.",
           "at": [
-            0.27,
-            0.6
+            0.388,
+            0.621
           ]
         }
       ],
@@ -1054,36 +1053,38 @@
           "to": "lucid",
           "term": "vivid dreams",
           "at": [
-            0.4,
-            0.3
+            0.326,
+            0.35
           ]
         },
         {
           "to": "replay",
           "term": "other stages",
           "at": [
-            0.68,
-            0.16
+            0.889,
+            0.233
           ]
         },
         {
           "to": "paralysis",
           "term": "still",
           "at": [
-            0.5,
-            0.9
+            0.427,
+            0.776
           ]
         }
       ],
-      "full": "This is where to look for dreams first. Keep it, or follow a word that glows."
+      "full": "This is where to look for dreams first. Keep it, or follow a word that glows.",
+      "pano": "assets/pano/rem.jpg",
+      "view": 0.5
     },
     "replay": {
       "img": "assets/glimpse/glimpse-replay.jpg",
       "light": [
-        0.634,
-        0.186
+        0.508,
+        0.388
       ],
-      "alt": "A wooden rat maze under a desk lamp: a white rat asleep beside a piece of cheese, wires from its head to an oscilloscope showing a row of spikes.",
+      "alt": "A research lab at night all around you: a wooden maze with a white rat asleep beside a piece of cheese, wires to an oscilloscope showing spikes, a cork board of maze diagrams, cages of sleeping rats, shelves of jars, a sink and a moonlit window.",
       "arrive": [
         "Careful, it's asleep.",
         "That rat ran this maze all afternoon. Look around."
@@ -1096,8 +1097,8 @@
           "say": "Cells for places. A map inside the head.",
           "try": "maze",
           "at": [
-            0.6,
-            0.6
+            0.485,
+            0.66
           ]
         },
         {
@@ -1106,8 +1107,8 @@
           "line": "In 1994, Matthew Wilson and Bruce McNaughton recorded them and found that cells that fired together while the rat explored were more likely to fire together in its sleep afterward.",
           "say": "The same cells, together again, in its sleep.",
           "at": [
-            0.73,
-            0.38
+            0.598,
+            0.497
           ]
         },
         {
@@ -1119,22 +1120,18 @@
             "kind": "glow",
             "at": [
               [
-                0.21,
-                0.31
+                0.33,
+                0.47
               ],
               [
-                0.25,
-                0.31
-              ],
-              [
-                0.28,
-                0.31
+                0.35,
+                0.47
               ]
             ]
           },
           "at": [
-            0.23,
-            0.32
+            0.342,
+            0.466
           ]
         },
         {
@@ -1143,8 +1140,8 @@
           "line": "Does it matter? When researchers blocked the brain ripples that carry these bursts, rats did worse on a spatial memory task.",
           "say": "Block the replay, and the rats get worse at the maze. So it matters.",
           "at": [
-            0.82,
-            0.55
+            0.679,
+            0.59
           ]
         },
         {
@@ -1153,8 +1150,8 @@
           "line": "One catch: this replay was recorded in slow-wave sleep, not REM, and a rat cannot tell us what it dreamed.",
           "say": "And it can't tell us. Typical rat.",
           "at": [
-            0.745,
-            0.44
+            0.617,
+            0.543
           ]
         }
       ],
@@ -1163,28 +1160,30 @@
           "to": "loci",
           "term": "hippocampus",
           "at": [
-            0.25,
-            0.63
+            0.563,
+            0.295
           ]
         },
         {
           "to": "rem",
           "term": "slow-wave sleep",
           "at": [
-            0.45,
-            0.07
+            0.873,
+            0.31
           ]
         },
         {
           "to": "threat",
           "term": "what it dreamed",
           "at": [
-            0.88,
-            0.78
+            0.05,
+            0.466
           ]
         }
       ],
-      "full": "Sleep working on memory. Dreams? Still an open question. Keep it, or follow a word that glows."
+      "full": "Sleep working on memory. Dreams? Still an open question. Keep it, or follow a word that glows.",
+      "pano": "assets/pano/replay.jpg",
+      "view": 0.5
     },
     "loci": {
       "img": "assets/glimpse/glimpse-loci.jpg",
@@ -1272,10 +1271,10 @@
     "lucid": {
       "img": "assets/glimpse/glimpse-lucid.jpg",
       "light": [
-        0.383,
-        0.362
+        0.466,
+        0.435
       ],
-      "alt": "A bedroom whose far wall opens onto moonlit clouds, a door standing open on a cloud, a sleeper wired with electrodes, and a laptop on the nightstand showing eye movements.",
+      "alt": "A bedroom that turns into a dream around you: a sleeper with electrodes in bed, a laptop showing eye movements, bookshelves, and beyond them moonlit clouds, a lone door open on a cloud, a stair of cloud and floating books.",
       "arrive": [
         "Wait. Is the wall... gone?",
         "Oh. We're in a dream. Look around."
@@ -1287,8 +1286,8 @@
           "line": "A lucid dream is one where you realize you are dreaming, sometimes while it is still going on around you.",
           "say": "Knowing you are dreaming, while you dream. Strange.",
           "at": [
-            0.43,
-            0.31
+            0.582,
+            0.388
           ]
         },
         {
@@ -1297,8 +1296,8 @@
           "line": "A review of 50 years of research estimated that about 55 percent of people have had at least one, and about 23 percent have them monthly.",
           "say": "More than half of people. Have you?",
           "at": [
-            0.835,
-            0.36
+            0.672,
+            0.42
           ]
         },
         {
@@ -1308,8 +1307,8 @@
           "say": "The eyes still move, so the eyes can talk.",
           "try": "signal",
           "at": [
-            0.19,
-            0.545
+            0.349,
+            0.598
           ]
         },
         {
@@ -1321,18 +1320,14 @@
             "kind": "glow",
             "at": [
               [
-                0.44,
-                0.47
-              ],
-              [
-                0.47,
-                0.47
+                0.508,
+                0.49
               ]
             ]
           },
           "at": [
-            0.455,
-            0.49
+            0.508,
+            0.505
           ]
         },
         {
@@ -1341,8 +1336,8 @@
           "line": "Only some people managed it, and many answers were wrong or missing. Still, it was a real conversation with someone inside a dream.",
           "say": "Not always. But once is enough to be amazing.",
           "at": [
-            0.785,
-            0.155
+            0.613,
+            0.233
           ]
         }
       ],
@@ -1351,20 +1346,22 @@
           "to": "rem",
           "term": "REM",
           "at": [
-            0.2,
-            0.3
+            0.116,
+            0.233
           ]
         },
         {
           "to": "surreal",
           "term": "inside a dream",
           "at": [
-            0.62,
-            0.2
+            0.893,
+            0.35
           ]
         }
       ],
-      "full": "A real conversation with a dreamer. Keep it, or follow a word that glows."
+      "full": "A real conversation with a dreamer. Keep it, or follow a word that glows.",
+      "pano": "assets/pano/lucid.jpg",
+      "view": 0.5
     }
   }
 }

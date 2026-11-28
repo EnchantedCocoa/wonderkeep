@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- 360도 그림 파노라마 시험 페이지: 그림 한 장을 구 안쪽에 입혀 둘러보게 한다 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panorama test</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;cursor:grab}</style></head>
+<body><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+const src = new URLSearchParams(location.search).get('img') || '../art-src/cats-360.jpg';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 100);
+const tex = new THREE.TextureLoader().load(src); tex.encoding = THREE.sRGBEncoding; r.outputEncoding = THREE.sRGBEncoding;
+const geo = new THREE.SphereGeometry(10, 96, 64); geo.scale(-1, 1, 1);
+scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex })));
+let yaw = +(new URLSearchParams(location.search).get('yaw') || 0), pitch = 0, down = null;
+addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY, yaw, pitch]; });
+addEventListener('pointerup', () => { down = null; });
+addEventListener('pointermove', (e) => { if (!down) return; yaw = down[2] + (e.clientX - down[0]) * 0.15; pitch = Math.max(-80, Math.min(80, down[3] + (e.clientY - down[1]) * 0.15)); });
+addEventListener('resize', () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+(function f() { const y = THREE.MathUtils.degToRad(yaw), p = THREE.MathUtils.degToRad(pitch); cam.lookAt(Math.sin(y) * Math.cos(p), Math.sin(p), -Math.cos(y) * Math.cos(p)); r.render(scene, cam); requestAnimationFrame(f); })();
+window.setView = (y, p) => { yaw = y; pitch = p; };
+</script></body></html>

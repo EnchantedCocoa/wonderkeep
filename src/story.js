@@ -6,6 +6,7 @@ import { track } from './log.js';
 import { back, goTunnel, home, openFork } from './travel.js';
 import { openKeep } from './keep.js';
 import { refreshUI } from './ui.js';
+import { closePano, openPano, project, renderPano, turnTo } from './pano.js';
 
 const IMG = { w: 1920, h: 1045 };
 const TOUCH = matchMedia('(hover: none)').matches; // no lantern on a touchscreen: the glints stay lit and the dark is lighter
@@ -14,7 +15,7 @@ export const storyOn = () => !!story;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pct = (v) => (v * 100).toFixed(2) + '%';
-const app = $('#app'), root = $('#story'), box = $('#sBox'), img = $('#sPaint'), bubble = $('#sBubble'), rabbit = $('#sRabbit'), book = $('#sBook'), spread = $('#sSpread');
+const app = $('#app'), root = $('#story'), box = $('#sBox'), pins = $('#sPins'), img = $('#sPaint'), bubble = $('#sBubble'), rabbit = $('#sRabbit'), book = $('#sBook'), spread = $('#sSpread');
 
 /* ------------------------------------------------------------------ entering and leaving a painted place */
 export function enterStory(id) {
@@ -23,22 +24,25 @@ export function enterStory(id) {
   app.classList.add('instory'); root.hidden = false;
   img.src = s.img; img.alt = s.alt || PLACES[id];
   $('#sPlace').textContent = PLACES[id]; $('#sTitle').textContent = NODES[id].title; $('#sStamp').classList.remove('dim');
-  box.querySelectorAll('.glint,.door,.react,.s-overlay').forEach((e) => e.remove());
+  root.querySelectorAll('.glint,.door,.react,.s-overlay').forEach((e) => e.remove());
+  const pano = !!s.pano, host = pano ? pins : box; root.classList.toggle('pano', pano);
+  if (pano) openPano(s.pano, s.view || 0.5); else closePano();
+  const place = (e, at) => { if (pano) { e.dataset.u = at[0]; e.dataset.v = at[1]; e.addEventListener('focus', () => turnTo(at[0], at[1])); } else { e.style.left = pct(at[0]); e.style.top = pct(at[1]); } };
   // a real artwork set into the painting's empty frame, kept in its own shape
   if (s.overlay) { const o = el('img', 's-overlay'); o.src = s.overlay.src; o.alt = ''; Object.assign(o.style, { left: pct(s.overlay.box[0]), top: pct(s.overlay.box[1]), width: pct(s.overlay.box[2]), height: pct(s.overlay.box[3]) }); box.append(o); }
   s.finds.forEach((f) => {
-    const g = el('button', 'glint'); g.type = 'button'; g.dataset.find = f.id; g.style.left = pct(f.at[0]); g.style.top = pct(f.at[1]);
+    const g = el('button', 'glint'); g.type = 'button'; g.dataset.find = f.id; place(g, f.at);
     g.setAttribute('aria-label', f.tip); g.append(el('span', 'lbl', esc(f.tip)));
     g.addEventListener('click', (e) => { e.stopPropagation(); if (f.try) openTry(f, g); else find(f.id, g); });
-    box.append(g); buildReact(f);
+    host.append(g); buildReact(f, host, place);
   });
   (s.doors || []).forEach((d) => {
     const th = threadsOf(id).find((t) => t.to === d.to); if (!th || !NODES[d.to]) return;
-    const ty = TYPE[th.type] || TYPE.leap, b = el('button', d.at[1] > 0.6 ? 'door up' : 'door'); b.type = 'button'; b.dataset.to = d.to; b.style.left = pct(d.at[0]); b.style.top = pct(d.at[1]);
+    const ty = TYPE[th.type] || TYPE.leap, b = el('button', d.at[1] > 0.6 ? 'door up' : 'door'); b.type = 'button'; b.dataset.to = d.to; place(b, d.at);
     b.innerHTML = `<span class="ty">${ty.icon} ${ty.word}</span>${esc(d.term)}<span class="q">${esc(th.tease)}${isSeen(d.to) ? ` (been: ${esc(NODES[d.to].title)})` : ''}</span>`;
     b.setAttribute('aria-label', `${d.term}: ${ty.word.toLowerCase()}, ${th.tease}`);
     b.addEventListener('click', (e) => { e.stopPropagation(); follow(d.to, 'word'); });
-    box.append(b);
+    host.append(b);
   });
   layout(); renderCount(); renderBook();
   const a = s.arrive || [];
@@ -48,7 +52,7 @@ export function enterStory(id) {
 }
 export function leaveStory() {
   if (!story) return;
-  closeTry(); story = null; app.classList.remove('instory'); root.hidden = true; spread.hidden = true; bubble.classList.remove('on');
+  closeTry(); closePano(); story = null; app.classList.remove('instory'); root.hidden = true; spread.hidden = true; bubble.classList.remove('on');
   document.querySelectorAll('.slip').forEach((e) => e.remove());
 }
 
@@ -70,11 +74,21 @@ export function storyFrame(now) {
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now; idle += dt;
   const k = reduceMotion ? 1 : 0.06; gx += (aimX - gx) * k; gy += (aimY - gy) * k;
   const ox = (innerWidth - W) / 2 - gx * (W - innerWidth) * 0.9, oy = (innerHeight - H) / 2 - gy * (H - innerHeight) * 0.9 + (reduceMotion ? 0 : Math.sin(t * 0.15) * 6);
-  box.style.transform = `translate(${ox}px,${oy}px)`;
-  const L = story.s.light || [0.5, 0.3], bx = ox + L[0] * W, by = oy + L[1] * H + (reduceMotion ? 0 : Math.sin(t * 7.3) * 4 + Math.sin(t * 13.1) * 3), st = root.style;
+  const flick = reduceMotion ? 0 : Math.sin(t * 7.3) * 4 + Math.sin(t * 13.1) * 3, L = story.s.light || [0.5, 0.3];
+  let bx, by;
+  if (story.s.pano) {
+    // 360°: draw the sphere, then move every pin to where its point of the painting is now (hidden when behind you)
+    renderPano();
+    pins.querySelectorAll('[data-u]').forEach((e) => { const q = project(+e.dataset.u, +e.dataset.v); e.classList.toggle('away', !q); if (q) e.style.transform = `translate(${q.x}px,${q.y}px)`; });
+    const q = project(L[0], L[1]); bx = q ? q.x : -2000; by = q ? q.y + flick : -2000;
+  } else {
+    box.style.transform = `translate(${ox}px,${oy}px)`;
+    bx = ox + L[0] * W; by = oy + L[1] * H + flick;
+  }
+  const st = root.style;
   st.setProperty('--lx', lx + 'px'); st.setProperty('--ly', ly + 'px'); st.setProperty('--bx', bx + 'px'); st.setProperty('--by', by + 'px');
   $('#sLantern').style.transform = `translate(${lx}px,${ly}px)`;
-  box.querySelectorAll('.glint').forEach((g) => { const r = g.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - lx, r.top + r.height / 2 - ly); g.style.setProperty('--near', TOUCH ? '0.8' : Math.max(0, 1 - d / 260).toFixed(2)); });
+  root.querySelectorAll('.glint').forEach((g) => { const r = g.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - lx, r.top + r.height / 2 - ly); g.style.setProperty('--near', TOUCH ? '0.8' : Math.max(0, 1 - d / 260).toFixed(2)); });
   cx.clearRect(0, 0, cv.width, cv.height);
   for (const m of motes) {
     if (!reduceMotion) { m.y -= m.v * dt * 6; m.x += Math.sin(t * 0.4 + m.p) * 0.00025; if (m.y < 0) m.y = 1; }
@@ -96,9 +110,9 @@ export function say(text, ms = 6500) {
 }
 
 /* ------------------------------------------------------------------ reactions: what a found thing does */
-function buildReact(f) {
+function buildReact(f, host, place) {
   const r = f.react; if (!r) return;
-  if (r.kind === 'glow') r.at.forEach(([x, y]) => { const g = el('div', 'react glow'); g.dataset.find = f.id; g.style.left = pct(x); g.style.top = pct(y); box.append(g); });
+  if (r.kind === 'glow') r.at.forEach((at) => { const g = el('div', 'react glow'); g.dataset.find = f.id; place(g, at); host.append(g); });
   else if (r.kind === 'wiggle') { const w = el('div', 'react wiggle'); w.dataset.find = f.id; w._box = r.box; Object.assign(w.style, { left: pct(r.box[0]), top: pct(r.box[1]), width: pct(r.box[2]), height: pct(r.box[3]), backgroundImage: `url(${story.s.img})` }); box.append(w); }
   else if (r.kind === 'ink') {
     const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'react ink'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('preserveAspectRatio', 'none'); s.dataset.find = f.id;
@@ -108,7 +122,7 @@ function buildReact(f) {
     box.append(s);
   }
 }
-function react(id) { box.querySelectorAll(`.react[data-find="${id}"]`).forEach((e) => { e.classList.remove('on'); void e.getBoundingClientRect(); e.classList.add('on'); }); }
+function react(id) { root.querySelectorAll(`.react[data-find="${id}"]`).forEach((e) => { e.classList.remove('on'); void e.getBoundingClientRect(); e.classList.add('on'); }); }
 
 /* ------------------------------------------------------------------ finding things */
 // a line with the place's door words as buttons
@@ -121,7 +135,7 @@ export function find(id, from) {
   if (!story || story.found.has(id)) return;
   const f = story.s.finds.find((x) => x.id === id); if (!f) return;
   story.found.add(id); busy = true; track('discover', { world: story.id, id });
-  box.querySelector(`.glint[data-find="${id}"]`).classList.add('done');
+  root.querySelector(`.glint[data-find="${id}"]`).classList.add('done');
   react(id); if (f.say) say(f.say);
   const sid = story.id, done = () => { busy = false; if (!story || story.id !== sid) return; book.classList.remove('glow'); void book.offsetWidth; book.classList.add('glow'); renderCount(); renderBook(); afterFind(f); };
   // a slip writes the line, then flies into the journal
@@ -137,7 +151,7 @@ export function find(id, from) {
 }
 function afterFind(f) {
   const doorsNow = (story.s.doors || []).filter((d) => story.s.finds.some((x) => story.found.has(x.id) && x.line.includes(d.term)));
-  doorsNow.forEach((d) => { const b = box.querySelector(`.door[data-to="${d.to}"]`); if (b) b.classList.add('on'); });
+  doorsNow.forEach((d) => { const b = root.querySelector(`.door[data-to="${d.to}"]`); if (b) b.classList.add('on'); });
   if (story.found.size === story.s.finds.length) setTimeout(() => story && say(story.s.full || 'That’s the page full. Keep it, or follow a word that glows.', 9000), 300);
 }
 export const pageFull = () => !!story && story.found.size === story.s.finds.length;

@@ -108,6 +108,7 @@ async function storyFlow(p) {
   const arrive = (id) => p.waitForFunction((id) => window.__palace.idle() && window.__palace.room() && window.__palace.room().world === id, id, { timeout: 15000 });
   await p.evaluate(() => window.__palace.resetTo(window.__palace.EMPTY)); await p.waitForTimeout(500);
   await p.evaluate(() => window.__palace.enter('cats', 'door')); await arrive('cats'); await p.waitForTimeout(300);
+  must(await p.isVisible('#panoCanvas'), 'the lab is not a 360 degree room');
   must(await p.isVisible('#story') && (await p.$$('#story .glint')).length === 3 && /0 of 3/.test(await p.textContent('#sCount')), 'arriving at cats');
   must(await p.$eval('#story .door[data-to="paralysis"]', (d) => getComputedStyle(d).visibility) === 'hidden', 'a door word shows before its line is found');
   await p.focus('#story .glint[data-find="cat"]'); await p.keyboard.press('Enter');

@@ -11,6 +11,7 @@ import { enterRoom, leaveRoom } from './room.js';
 import { resetSpots } from './discover.js';
 import { renderBurrow } from './burrow.js';
 import { enterStory, leaveStory } from './story.js';
+import { closePano } from './pano.js';
 import { closePanels, refreshUI, say } from './ui.js';
 import { setHover } from './input.js';
 import { renderCard, renderIsland, setCardOpen } from './card.js';
@@ -112,7 +113,7 @@ export let fadeTarget = 0, fadeSpeed = 3;
 export let mode = 'palace', busy = false;
 // the hall is home: state.current 'root' means you stand in it
 export function enterPalace() {
-  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; leaveStory(); clearWorld(); resetSpots('root'); $('#app').classList.remove('infork'); renderBurrow();
+  leaveRoom(); state.current = 'root'; state.path = ['root']; save(); mode = 'palace'; palace.visible = true; world.visible = false; leaveStory(); closePano(); clearWorld(); resetSpots('root'); $('#app').classList.remove('infork'); renderBurrow();
   $('#app').classList.remove('inworld'); $('#banner').classList.remove('on');
   scene.background.copy(PALACE_BG); scene.fog.color.set(0x1b1c38); scene.fog.near = 15; scene.fog.far = 34;
   if (inVR) { rig.position.set(PALACE_EYE.x, 0, PALACE_EYE.z); rig.rotation.set(0, anglesFor(PALACE_EYE, PALACE_LOOK).yaw, 0); } else setView(PALACE_EYE, PALACE_LOOK);

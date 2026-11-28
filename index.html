@@ -15,9 +15,13 @@
 <div id="app">
   <canvas id="scene" tabindex="-1" role="img" aria-label="The Keep: a round hall at night, with a doorway along its lantern route for each place you kept. The question's words are doors into its places."></canvas>
 
+  <!-- 360° painted places and the fork draw on this canvas, under their own overlays -->
+  <canvas class="pano-canvas" id="panoCanvas" hidden aria-hidden="true"></canvas>
+
   <!-- a painted place: the painting, the lantern, the Rabbit and the keeper's journal -->
   <div class="story" id="story" hidden>
     <div class="s-box" id="sBox"><img id="sPaint" alt="" draggable="false"></div>
+    <div class="s-pins" id="sPins"></div>
     <canvas class="s-motes" id="sMotes" aria-hidden="true"></canvas>
     <div class="s-dark" aria-hidden="true"></div>
     <div class="s-warm" aria-hidden="true"></div>
@@ -78,7 +82,7 @@
 
   <!-- the fork between places: B's painted burrow, one lit tunnel per question -->
   <div class="forkpaint" id="forkPaint" aria-label="A fork in the burrow">
-    <div class="f-box" id="fBox"><div class="f-zoom" id="fZoom"><img src="assets/fork/fork-burrow.jpg" alt="A rabbit burrow: a round earthen chamber under hanging roots, a rabbit beside a lantern, and five tunnel mouths in the far wall." draggable="false"></div></div>
+    <div class="f-pins" id="fPins" role="group" aria-label="A rabbit burrow: a round earthen chamber under hanging roots with five tunnel mouths, each lit from deep inside"></div>
     <div class="s-vignette" aria-hidden="true"></div>
   </div>
 

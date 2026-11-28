@@ -147,6 +147,7 @@ for (const [id, sp] of Object.entries(story)) {
   if (!w.claims.every((c) => c.checked)) e('the card is not fully checked');
   if (!fs.existsSync(path.join(root, sp.img))) e(`no painting at ${sp.img}`);
   if (sp.overlay && !fs.existsSync(path.join(root, sp.overlay.src))) e(`no overlay at ${sp.overlay.src}`);
+  if (sp.pano && !fs.existsSync(path.join(root, sp.pano))) e(`no panorama at ${sp.pano}`);
   if (!sp.alt || !Array.isArray(sp.arrive) || !sp.full) e('needs alt, arrive and full');
   if (!Array.isArray(sp.finds) || sp.finds.length < 2 || sp.finds.length > 5) e('needs 2 to 5 finds');
   const ids = new Set();
