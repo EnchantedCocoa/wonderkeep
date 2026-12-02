@@ -136,7 +136,8 @@ kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7p
       <button class="thread" data-to="threat"><span class="ico">🐾</span><b>The pounce</b><span>Was the sleeping cat practising the hunt?</span></button>
     </div>
     <p class="picked" id="picked" aria-live="polite"></p>
-    <div class="row" style="margin-top:14px"><button class="btn sec" id="restart">Play again</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
   </div>
 </div>
 
@@ -383,14 +384,10 @@ function fitAll() { fitCat(); fitTrace(); fitLanes(); }
 addEventListener('resize', fitAll);
 $('#start').onclick = () => { $('#intro').hidden = true; fitAll(); startHold(); };
 $('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#ask').hidden = true; $('#keys').style.opacity = 1; $('#sideT').textContent = 'You are the switch'; $('#sideNote').textContent = 'During REM the dreaming brain sends movements down toward the body. You sit in the brainstem. Stop each one at the line before it reaches a muscle.'; $('#next').hidden = true; startHold(); };
-$('#end').addEventListener('click', e => {
-  const b = e.target.closest('.thread'); if (!b) return;
-  const names = { paralysis: 'sleep paralysis: you wake up, and your body hasn\'t', threat: 'threat rehearsal: a dream chase, and whether dreams practise danger' };
-  $('#picked').textContent = 'That door would lead to ' + names[b.dataset.to] + '. (Not built in this test.)';
-});
 window.__cats = { get S() { return S; }, press, startCut, finish };
 reset(); fitAll(); S.phase = 'intro';
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('cats');</script>
 </body>
 </html>

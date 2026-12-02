@@ -279,10 +279,10 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => predict(b.da
 $('#start').onclick = () => { $('#intro').hidden = true; fit(); startNight(); say('Run! Up to jump, down to duck.', 3500); };
 $('#toEnd').onclick = () => { $('#mid').hidden = true; $('#end').hidden = false; $('#climb').focus(); };
 $('#restart').onclick = () => location.reload();
-$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the shoe on the Keep\'s stairs. (Not built in this test.)'; };
 window.__threat = { get S() { return S; }, jump, duck, showMid };
 reset(); fit();
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('threat');</script>
 </body>
 </html>

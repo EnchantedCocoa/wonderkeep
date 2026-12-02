@@ -268,10 +268,10 @@ $('#start').onclick = () => {
 };
 $('#restart').onclick = () => { location.reload(); };
 Object.keys(known).forEach(k => delete known[k]);
-$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the shadow on the Keep\'s reading chair. (Not built in this test.)'; };
 window.__par = { get S() { return S; }, tryAct, think, pickThought, startBreathe, finish };
 reset(); setPan(0.5);
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('paralysis');</script>
 </body>
 </html>

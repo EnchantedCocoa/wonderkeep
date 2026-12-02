@@ -489,11 +489,11 @@ $('#again').onclick = () => playBurst(true);
 $('#next').onclick = nextBurst;
 $('#start').onclick = () => { $('#intro').hidden = true; fit(); fitWave(); startRun(); say('Follow your nose. The cheese glows a little, even in the dark.', 5000); };
 $('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#ask').hidden = true; $('#brainNote').textContent = 'Each of these place cells fires when the rat is in its own patch of the maze. The colours match the floor.'; $('#next').hidden = true; $('#next').textContent = 'Next'; $('#next').onclick = nextBurst; startRun(); };
-$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the cheese on the hearth. (Not built in this test.)'; };
 
 window.__replay = { get S() { return S; }, M, step, foundCheese, startNight, choose, get order() { return order; }, block, startBlock, finish };
 reset(); fit(); fitWave(); drawMaze();
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('replay');</script>
 </body>
 </html>

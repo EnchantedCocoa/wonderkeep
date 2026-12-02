@@ -1,0 +1,111 @@
+{
+  "first": "sleeplab",
+  "scenes": {
+    "sleeplab": {
+      "title": "The sleep lab",
+      "parent": null,
+      "threads": [
+        { "to": "lucid", "label": "The darting eyes", "tease": "Why do they move? Could a dreamer use them to signal you?" },
+        { "to": "cats", "label": "The flat chin line", "tease": "Why does the body go still while the brain is busy?" },
+        { "to": "replay", "label": "The big slow waves", "tease": "She had nothing to tell you from there. So what is that sleep doing?" }
+      ],
+      "keepsake": {
+        "object": "the polygraph strip",
+        "spot": "the clock",
+        "picture": "Mira's polygraph strip winds round and round the tall clock, each loop longer than the last, rattling every time the clock strikes.",
+        "meaning": "REM comes back about every 90 minutes through the night, and each visit is longer toward morning.",
+        "wrong": ["You dream only once a night, just before you wake up.", "REM comes right as you fall asleep, then stops for the night."],
+        "source": { "label": "NICHD", "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens" },
+        "checked": true
+      }
+    },
+    "replay": {
+      "title": "Memory replay",
+      "parent": "sleeplab",
+      "threads": [],
+      "keepsake": {
+        "object": "the cheese",
+        "spot": "the hearth",
+        "picture": "A wedge of cheese races round and round the hearth, faster and faster, the way the rat ran its route again in its sleep.",
+        "meaning": "The sleeping brain replays the day's routes, fast, and blocking that replay hurts memory.",
+        "wrong": ["The sleeping brain switches off, so nothing from the day comes back.", "Sleep wipes the day's routes to make room for new ones."],
+        "source": { "label": "Girardeau et al. 2009", "url": "https://doi.org/10.1038/nn.2384" },
+        "checked": true
+      }
+    },
+    "cats": {
+      "title": "Jouvet's cats",
+      "parent": "sleeplab",
+      "threads": [
+        { "to": "paralysis", "label": "The switch, stuck on", "tease": "What if you woke up and the brakes stayed on?" },
+        { "to": "threat", "label": "The pounce", "tease": "Was the sleeping cat practising the hunt?" }
+      ],
+      "keepsake": {
+        "object": "the cat's collar",
+        "spot": "the door",
+        "picture": "The cat's red collar hangs on the door handle with a light switch on it. Flick it off, and the door can't budge.",
+        "meaning": "A switch in the brainstem keeps the body still while you dream.",
+        "wrong": ["Your muscles are simply too tired to move in sleep.", "You lie still because nothing happens in a dream."],
+        "source": { "label": "IFLScience on Jouvet's experiments", "url": "https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368" },
+        "checked": true
+      }
+    },
+    "lucid": {
+      "title": "Lucid dreaming",
+      "parent": "sleeplab",
+      "threads": [],
+      "keepsake": {
+        "object": "the eye",
+        "spot": "the window",
+        "picture": "A huge eye fills the window, glancing left, right, left, right, signalling out of the dream.",
+        "meaning": "Some dreamers know they're dreaming and can signal out to the lab with their eyes.",
+        "wrong": ["Nobody can know they're dreaming while it's happening.", "Dreamers answer the lab by speaking out loud."],
+        "source": { "label": "NSF", "url": "https://www.nsf.gov/science-matters/scientists-break-through-wall-sleep-untapped-world-dreams" },
+        "checked": true
+      }
+    },
+    "paralysis": {
+      "title": "Sleep paralysis",
+      "parent": "cats",
+      "threads": [],
+      "keepsake": {
+        "object": "the shadow",
+        "spot": "the reading chair",
+        "picture": "A heavy shadow sits in the reading chair, pressing the cushion flat. Its eyes move; nothing else does.",
+        "meaning": "Sleep paralysis is REM's stillness carrying on after you wake up.",
+        "wrong": ["It means something really is in the room with you.", "It happens because you fell asleep with your eyes open."],
+        "source": { "label": "Sharpless and Barber, a clinician's guide", "url": "https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT" },
+        "checked": true
+      }
+    },
+    "threat": {
+      "title": "Threat rehearsal",
+      "parent": "cats",
+      "threads": [],
+      "keepsake": {
+        "object": "the running shoe",
+        "spot": "the stairs",
+        "picture": "One running shoe waits on the stairs, mid-stride, laces trailing. It never quite takes the next step.",
+        "meaning": "Dreams may rehearse danger, but the evidence is mixed.",
+        "wrong": ["Studies prove that dreams train us to escape danger.", "People in dangerous places always have more threat dreams."],
+        "source": { "label": "Valli et al. 2007", "url": "https://pubmed.ncbi.nlm.nih.gov/17702604/" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["sleeplab", "replay", "cats", "paralysis", "threat", "lucid"],
+  "practice": {
+    "items": [
+      { "id": "key", "object": "the key", "spot": "the doormat", "plain": "A key lying on the doormat.", "vivid": "A giant iron key under the doormat, so big the mat bulges and you trip over it." },
+      { "id": "candle", "object": "the candle", "spot": "the bench", "plain": "A candle standing on the bench.", "vivid": "A candle on the bench, dripping wax so fast it pours off the edge in a waterfall." },
+      { "id": "feather", "object": "the feather", "spot": "the coat hook", "plain": "A feather hanging on the coat hook.", "vivid": "A peacock feather on the coat hook, tickling the back of your neck every time you pass." }
+    ],
+    "result": "That's the method of loci. In one 2017 study, novices practised it for 30 minutes a day over 40 days and went from recalling about 26 of 72 words to 62.",
+    "source": { "label": "Dresler et al. 2017, in ScienceDaily", "url": "https://www.sciencedaily.com/releases/2017/03/170308131236.htm" },
+    "checked": true
+  },
+  "why": {
+    "intro": "So, why do we dream?",
+    "close": "There isn't one answer yet. Every spot in your Keep is a piece of evidence, and one of them is still argued over. Walk the Keep again tomorrow and see what stayed."
+  }
+}

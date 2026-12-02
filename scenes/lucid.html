@@ -350,12 +350,12 @@ $('#padL').onclick = () => look('L'); $('#padR').onclick = () => look('R');
 $('#send').onclick = send; $('#hear').onclick = hear;
 $('#start').onclick = () => { $('#intro').hidden = true; buildRoom(); say('This feels like home... mostly. Look closer at things. Is anything here impossible?', 6000); };
 $('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#signal').hidden = true; $('#eyes').hidden = true; $('#room').style.display = ''; buildRoom(); };
-$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would wake up, climb back up the well and set the eye in the Keep\'s window. (Not built in this test.)'; };
 addEventListener('resize', fitEog);
 window.__lucid = { get S() { return S; }, look, send, examine, drift };
 reset(); fitEog();
 new ResizeObserver(fitEog).observe(ev);
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('lucid');</script>
 </body>
 </html>

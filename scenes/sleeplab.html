@@ -60,6 +60,8 @@ h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
 .goal b{color:var(--gold)}
 .how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
 .how kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:14px}.keep .ico{font-size:40px}.keep .small{font-size:14px;opacity:.85}
+.go.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
 .go{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:12px 22px;font-size:18px;font-weight:700}
 .hyp{width:100%;height:150px;display:block;background:#0f0d1d;border-radius:8px;margin-top:8px}
 .fact{margin:14px 0 0;font-size:16px}
@@ -150,6 +152,7 @@ h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
     <p class="sr" id="hypText"></p>
     <p style="font-size:13px;opacity:.8;margin:6px 0 0"><span style="color:var(--rem)">■</span> REM, the dreaming stage · <span style="color:var(--gold)">▲</span> when you woke her</p>
     <p class="fact"><b>What you just saw:</b> REM first comes about 90 minutes after you fall asleep and returns several times a night, each visit longer toward morning. <a href="https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens" target="_blank" rel="noopener">Source: NICHD</a></p>
+    <div class="keep"><span class="ico">📜</span><div><b>You keep Mira's polygraph strip.</b><br><span class="small">In the Keep it winds round the tall clock, each loop longer than the last: REM comes back about every 90 minutes, longer toward morning.</span></div></div>
     <h2>Something you noticed</h2>
     <p style="margin:0;font-size:15px;opacity:.85">Pick the thing you most want to understand.</p>
     <div class="threads">
@@ -158,7 +161,8 @@ h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
       <button class="thread" data-to="replay"><span class="ico">🌊</span><b>The big slow waves</b><span>She had nothing to tell you from there. So what is that sleep doing?</span></button>
     </div>
     <p class="picked" id="picked" aria-live="polite"></p>
-    <div class="row"><button class="go" id="again">Try another night</button></div>
+    <div class="row"><button class="go" id="climb">Climb back to the Keep</button><button class="go sec" id="again">Try another night</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0;font-size:14px;opacity:.85"></p>
   </div>
 </div>
 
@@ -423,16 +427,12 @@ addEventListener('keydown', e => {
   else if (k === 'd') $('#words').click();
 });
 addEventListener('keyup', e => { if (e.key.toLowerCase() === 'f') setFF(false); });
-$('#end').addEventListener('click', e => {
-  const b = e.target.closest('.thread'); if (!b) return;
-  const names = { lucid: 'Lucid dreaming: you are the dreamer, signalling the lab with your eyes', cats: "Jouvet's cats: you are the switch that keeps a sleeping body still", replay: 'Memory replay: you are the rat in a maze, and find out what a sleeping brain goes over' };
-  $('#picked').textContent = 'That door would lead to ' + names[b.dataset.to] + '. (Not built in this test.)';
-});
 
 // test hook
 window.__lab = { get st() { return st; }, stageAt: t => stageAt(t), wake, finish, setT: t => { st.t = t; } };
 reset(); fit(); drawTrace(); drawEye('W');
 requestAnimationFrame(frame);
 </script>
+<script type="module">import { wire } from './scene.js'; wire('sleeplab');</script>
 </body>
 </html>
