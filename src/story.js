@@ -27,6 +27,8 @@ export function enterStory(id) {
   root.querySelectorAll('.glint,.door,.react,.s-overlay').forEach((e) => e.remove());
   const pano = !!s.pano, host = pano ? pins : box; root.classList.toggle('pano', pano);
   if (pano) openPano(s.pano, s.view || 0.5); else closePano();
+  // a 360° room says so as you arrive, so it is not taken for a flat picture
+  const dragCue = $('#sDrag'); dragCue.classList.remove('on'); if (pano) { void dragCue.offsetWidth; dragCue.classList.add('on'); }
   const place = (e, at) => { if (pano) { e.dataset.u = at[0]; e.dataset.v = at[1]; e.addEventListener('focus', () => turnTo(at[0], at[1])); } else { e.style.left = pct(at[0]); e.style.top = pct(at[1]); } };
   // a real artwork set into the painting's empty frame, kept in its own shape
   if (s.overlay) { const o = el('img', 's-overlay'); o.src = s.overlay.src; o.alt = ''; Object.assign(o.style, { left: pct(s.overlay.box[0]), top: pct(s.overlay.box[1]), width: pct(s.overlay.box[2]), height: pct(s.overlay.box[3]) }); box.append(o); }

@@ -3,8 +3,8 @@ import { $, reduceMotion } from './env.js';
 
 const canvas = $('#panoCanvas');
 // a flat view of a sphere stretches toward its edges, so the view stays narrow enough to look undistorted:
-// at most 95° across and 75° up and down (a 16:9 screen gets about 63° up and down)
-const FOV = () => Math.min(75, (2 * Math.atan(Math.tan((95 * Math.PI) / 360) / (innerWidth / innerHeight)) * 180) / Math.PI);
+// at most 108° across and 80° up and down (a 16:9 screen gets about 75° up and down)
+const FOV = () => Math.min(80, (2 * Math.atan(Math.tan((108 * Math.PI) / 360) / (innerWidth / innerHeight)) * 180) / Math.PI);
 let renderer = null, scene, cam, mesh, u = 0.5, pitch = 0, vu = 0, on = false, src = '';
 export const panoOn = () => on;
 // a point in the painting (u across, v down, both 0..1) as a direction from the middle of the sphere
