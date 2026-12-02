@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- 자각몽(꿈속 신호 보내기) 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucid dreaming (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--glass:rgba(14,12,28,.82);--ok:#9be3b0;--bad:#ff8f7a;--dream:#b9a7ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060f;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.bg{position:fixed;inset:0;background:url(../assets/glimpse/glimpse-lucid.jpg) center/cover;filter:brightness(.4);transition:filter 1s}
+body.lucid .bg{filter:brightness(.85) saturate(1.3)}
+.hud{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;z-index:4}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:10px 14px}
+.goal{font-size:17px;max-width:620px}.goal b{color:var(--gold)}
+.stab{display:flex;align-items:center;gap:8px;font-size:14px}
+.stab .bar{width:150px;height:10px;border-radius:6px;background:#2b2540;overflow:hidden}
+.stab .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7d6bff,#d8ccff)}
+.room{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(900px,calc(100% - 32px));aspect-ratio:16/9;border-radius:18px;overflow:hidden;z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.6);background:linear-gradient(#3a3166 0 62%,#6b4e3a 62% 100%)}
+.room.wobble{animation:wob 6s ease-in-out infinite}
+@keyframes wob{0%,100%{filter:hue-rotate(0) blur(0)}50%{filter:hue-rotate(12deg) blur(.5px)}}
+.room.drift{animation:drift 1.2s forwards}
+@keyframes drift{to{filter:blur(14px) brightness(1.8);opacity:0}}
+.room .win{position:absolute;left:62%;top:12%;width:22%;height:34%;border:8px solid #6b5640;border-radius:6px;background:linear-gradient(#141a3a,#2b3570)}
+.room .door{position:absolute;left:8%;top:18%;width:13%;height:44%;background:#5b4330;border-radius:6px 6px 0 0;box-shadow:inset -6px 0 0 #4a3626}
+.room .rug{position:absolute;left:30%;top:74%;width:40%;height:14%;border-radius:50%;background:#7a4b5e;opacity:.8}
+.obj{position:absolute;transform:translate(-50%,-50%);background:none;border:0;font-size:clamp(28px,5vw,54px);line-height:1;padding:6px;border-radius:14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));transition:transform .2s}
+.obj:hover{transform:translate(-50%,-50%) scale(1.15)}
+.obj.checked::after{content:'';position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.obj .moon2{position:absolute;left:70%;top:-30%;font-size:.8em}
+.look{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;width:min(560px,calc(100% - 32px));background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.look[hidden]{display:none}
+.look p{margin:0 0 10px;font-family:'IM Fell English',serif;font-size:19px}
+.btn{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid rgba(29,26,43,.4);color:var(--ink);font-weight:400}
+.dark .btn.sec,.card .btn.sec{border-color:rgba(244,239,228,.45);color:#f4efe4}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+/* signal phase */
+.signal{position:fixed;inset:0;z-index:3;display:grid;grid-template-columns:1fr 360px;gap:16px;padding:90px 16px 16px}
+.signal[hidden]{display:none}
+.voice{align-self:start;justify-self:center;margin-top:4vh;font-family:'IM Fell English',serif;font-size:clamp(26px,4vw,46px);color:#fffaf0;text-shadow:0 0 18px rgba(185,167,255,.9);min-height:1.3em;text-align:center;letter-spacing:.04em}
+.voice small{display:block;font:14px 'Atkinson Hyperlegible';opacity:.8;letter-spacing:0;text-shadow:none}
+.eyes[hidden]{display:none}
+.eyes{position:fixed;left:calc(50% - 180px);top:36%;transform:translateX(-50%);display:flex;gap:40px;z-index:4}
+.eye{width:110px;height:64px;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(185,167,255,.6)}
+.eye i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#6c8cff,#1c2a6b 60%,#000 62%);transition:left .12s}
+.lab{align-self:stretch;display:flex;flex-direction:column;gap:10px}
+.lab h2{margin:0;font-size:22px}
+.lab .btn.sec{border-color:rgba(244,239,228,.45);color:#f4efe4}
+.lab canvas{width:100%;height:110px;display:block;background:var(--paper);border-radius:8px}
+.small{font-size:13px;opacity:.85}
+.pads{display:flex;gap:10px}
+.pads button{flex:1;border:1px solid #514a73;background:#221d3b;color:#fff;border-radius:12px;padding:14px;font-size:20px}
+.pads button.on{background:rgba(185,167,255,.35)}
+.count{font-size:15px}
+.count b{color:var(--dream)}
+.rabbit{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:flex-end;gap:8px;max-width:min(400px,calc(100% - 32px));pointer-events:none}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.3s}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(7,6,15,.6);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#151226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}.card h2{font-size:22px;margin:16px 0 4px}
+.goalbig{font-size:20px;margin:10px 0 12px}.goalbig b{color:var(--gold)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
+kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.facts{margin:6px 0 0;padding-left:20px;font-size:15px}.facts li{margin:4px 0}.facts a{color:var(--gold);font-size:13px}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:10px}.keep .ico{font-size:40px}
+.score{display:flex;gap:10px;margin-top:8px}
+.score div{flex:1;background:#221d3b;border-radius:10px;padding:10px;text-align:center}
+.score b{display:block;font-size:28px;color:var(--gold)}
+@media (max-width:820px){
+  html,body{overflow:auto}
+  .room{position:relative;left:auto;top:auto;transform:none;margin:150px auto 200px}
+  .signal{position:relative;display:flex;flex-direction:column;padding:150px 12px 120px}
+  .eyes{position:static;transform:none;justify-content:center;margin:10px 0}
+  .eye{width:80px;height:48px}
+  .rabbit{top:8px;bottom:auto;max-width:70%}.bun{font-size:28px}
+  .hud{top:auto;position:absolute}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="hud">
+  <div class="panel goal" id="goal">Something here is impossible. Find it.</div>
+  <div class="panel stab" id="stabBox">Dream <div class="bar"><i id="stab"></i></div></div>
+</div>
+
+<div class="room wobble" id="room" role="group" aria-label="A dream room"></div>
+<div class="look" id="look" hidden role="dialog" aria-live="polite"><p id="lookText"></p><div class="row" id="lookBtns"></div></div>
+
+<div class="signal" id="signal" hidden>
+  <div class="voice" id="voice" aria-live="polite"></div>
+  <div class="lab panel">
+    <h2>The lab's screen</h2>
+    <p class="small" style="margin:0">Somewhere outside the dream, your sleeping eyes are being recorded. This is what the researcher sees.</p>
+    <canvas id="eog" aria-hidden="true"></canvas>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="pads"><button id="padL" aria-label="Look left">◀ Left</button><button id="padR" aria-label="Look right">Right ▶</button></div>
+    <div class="row"><button class="btn" id="send">Done signalling (Enter)</button><button class="btn sec" id="hear">Listen again (H)</button></div>
+  </div>
+</div>
+<div class="eyes" id="eyes" hidden aria-hidden="true"><div class="eye"><i></i></div><div class="eye"><i></i></div></div>
+
+<div class="rabbit" aria-live="polite"><div class="bubble" id="bubble"></div><div class="bun" aria-hidden="true">🐇</div></div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>The dreamer's message</h1>
+    <p class="serif" style="opacity:.8;margin:0">A sleep lab, 2021. You've volunteered to sleep here, wired up, with one job.</p>
+    <p class="goalbig">Realise you're <b>dreaming</b>, then <b>answer the lab's question</b> from inside the dream.</p>
+    <p style="margin:0 0 12px">Before you fell asleep, you agreed on a code with the researchers. Your body can't move in REM, but your eyes can.</p>
+    <div class="how">
+      <kbd>← →</kbd><span>Look left, look right. Left then right counts as one.</span>
+      <kbd>L R L R</kbd><span>"I'm dreaming, and I can hear you."</span>
+      <kbd>L R × the answer</kbd><span>Then one left-right for each number in the answer.</span>
+    </div>
+    <p class="small" style="margin:0 0 16px">First, though, you have to notice you're dreaming. Look around the room and find something that couldn't happen awake.</p>
+    <button class="btn" id="start">Fall asleep</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">A message from a dream</h1>
+    <p id="endLine" style="margin:0"></p>
+    <div class="score"><div><b id="youScore">0 of 3</b>your answers got through</div><div><b>18%</b>of answers were correct in the real study</div></div>
+    <h2>What you just saw</h2>
+    <ul class="facts">
+      <li>About 55% of people have had at least one lucid dream, and about 23% have them monthly, across 50 years of studies. <a href="https://pubmed.ncbi.nlm.nih.gov/27337287/" target="_blank" rel="noopener">Source</a></li>
+      <li>In 2021, teams in four countries traded questions and answers with lucid dreamers in REM, using eye signals. One sleeper, asked eight minus six, answered two. <a href="https://www.nsf.gov/science-matters/scientists-break-through-wall-sleep-untapped-world-dreams" target="_blank" rel="noopener">NSF</a></li>
+      <li>Correct answers came 18.4% of the time across 158 attempts, and six people answered correctly. <a href="https://newatlas.com/science/lucid-dream-communication/" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+    <p class="small" style="margin:8px 0 0">The code of left-right glances here is the game's version. The dream rooms are made up.</p>
+    <div class="keep"><span class="ico">👁️</span><div><b>You keep the eye.</b><br><span class="small">In the Keep it sits in the window, blinking left, right, left, right: some dreamers know they're dreaming and can signal out with their eyes.</span></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Dream again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+// ---- dream objects ----
+// kind: 'normal', 'odd' (strange but possible), 'impossible' (the dream sign)
+const NORMAL = [
+  { e: '🛋️', t: 'A sofa. Soft, a bit worn.' }, { e: '🪴', t: 'A potted plant. It could use some water.' }, { e: '💡', t: 'A lamp. It switches on and off, like a lamp should.' },
+  { e: '📚', t: 'A pile of books. The titles stay put when you read them twice.' }, { e: '☕', t: 'A mug of tea, still warm.' }, { e: '🧸', t: 'An old teddy bear.' }, { e: '🎸', t: 'A guitar with one string missing.' }
+];
+const ODD = [
+  { e: '🐈', t: 'A cat on the table. Not your cat. Strange, but cats get in everywhere.' },
+  { e: '☂️', t: 'An open umbrella, indoors. Odd, and supposedly bad luck, but people do it.' },
+  { e: '🧦', t: 'One sock, by itself, on the lampshade. Messy, but possible.' },
+  { e: '🍕', t: 'A slice of pizza on the bookshelf. Someone was hungry.' }
+];
+const IMPOSSIBLE = [
+  { e: '🕰️', t: 'The clock has fourteen numbers, and its hands are running backwards.' },
+  { e: '🐟', t: 'A goldfish swimming slowly through the air. No bowl, no water.' },
+  { e: '✋', t: 'You look at your hand. You count six fingers. You count again: seven.' },
+  { e: '🚪', t: 'You open the cupboard and there is a whole beach inside, with waves.' },
+  { e: '🪞', t: 'In the mirror, your reflection waves. You didn\'t.' },
+  { e: '🌙', t: 'Through the window: two moons, side by side.', win: true }
+];
+const SPOTS = [[18, 70], [33, 55], [47, 82], [62, 66], [78, 78], [88, 54], [26, 38], [52, 40]];
+
+// ---- state ----
+let S;
+function reset() {
+  S = { phase: 'intro', room: 0, stab: 1, checked: 0, lucidAt: 0, q: 0, answers: [], moves: [], said: {}, wrongCalls: 0 };
+  document.body.classList.remove('lucid');
+}
+
+// ---- rabbit ----
+let bubT;
+function say(t, ms = 5500) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+
+// ---- the dream rooms ----
+const ROOM_SECONDS = 32;
+function buildRoom() {
+  const R = $('#room'); R.className = 'room' + (reduce ? '' : ' wobble'); R.innerHTML = '<div class="win"></div><div class="door"></div><div class="rug"></div>';
+  const imp = pick(IMPOSSIBLE), odd = shuffle(ODD).slice(0, 2), norm = shuffle(NORMAL).slice(0, 4);
+  const items = shuffle([{ ...imp, kind: 'impossible' }, ...odd.map(o => ({ ...o, kind: 'odd' })), ...norm.map(n => ({ ...n, kind: 'normal' }))]);
+  const spots = shuffle(SPOTS);
+  items.forEach((it, i) => {
+    const b = document.createElement('button'); b.className = 'obj';
+    let [x, y] = spots[i];
+    if (it.win) { x = 73; y = 29; b.innerHTML = '🌕<span class="moon2">🌕</span>'; } else b.textContent = it.e;
+    b.style.left = x + '%'; b.style.top = y + '%';
+    b.setAttribute('aria-label', 'Look closer at ' + (it.win ? 'the window' : it.t.split('.')[0].toLowerCase()));
+    b.onclick = () => examine(it, b);
+    R.appendChild(b);
+  });
+  S.stab = 1; S.phase = 'room';
+  $('#goal').innerHTML = `Dream ${S.room + 1} of 3. <b>Something here is impossible.</b> Look closer at things to find it.`;
+  setTimeout(() => R.querySelector('.obj').focus(), 50);
+}
+function examine(it, btn) {
+  if (S.phase !== 'room') return;
+  btn.classList.add('checked'); S.checked++;
+  S.stab = Math.max(0, S.stab - 0.04);
+  $('#lookText').textContent = it.t;
+  const B = $('#lookBtns'); B.innerHTML = '';
+  const mk = (label, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = label; b.onclick = fn; B.appendChild(b); return b; };
+  mk('That\'s impossible. I\'m dreaming!', 'btn', () => call(it));
+  mk('Possible. Keep looking', 'btn sec', () => { $('#look').hidden = true; btn.focus(); });
+  $('#look').hidden = false; B.firstChild.focus();
+}
+function call(it) {
+  $('#look').hidden = true;
+  if (it.kind === 'impossible') return becomeLucid(it);
+  S.wrongCalls++; S.stab = Math.max(0, S.stab - 0.22);
+  say(it.kind === 'odd' ? 'Strange, yes. But that could happen awake. The dream wobbles... look for something that couldn\'t.' : 'That seems perfectly ordinary. The dream wobbles. Careful.', 5000);
+}
+function drift() {
+  S.phase = 'drifting'; $('#look').hidden = true;
+  $('#room').classList.add('drift');
+  S.room++;
+  if (S.room >= 3) { say('You woke up without ever realising you were dreaming. It happens to most of us, most nights.', 6000); setTimeout(() => { reset(); S.phase = 'woke'; showWoke(); }, 1600); return; }
+  say(S.room === 1 ? 'The dream drifted into a new room before you noticed. Look for things that couldn\'t happen awake.' : 'Drifting again. Last chance before you wake up.', 5000);
+  setTimeout(buildRoom, 1300);
+}
+function showWoke() { $('#goal').innerHTML = 'You woke up. <b>Try another night?</b>'; const R = $('#room'); R.className = 'room'; R.innerHTML = '<div class="win"></div><div class="door"></div><div class="rug"></div>'; const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Fall asleep again'; b.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'; b.onclick = () => { reset(); buildRoom(); }; R.appendChild(b); b.focus(); }
+
+// ---- lucid: signal the lab ----
+const QUESTIONS = [{ q: 'eight minus six', a: 2 }, { q: 'one plus two', a: 3 }, { q: 'five minus four', a: 1 }];
+function becomeLucid(it) {
+  S.phase = 'lucid'; document.body.classList.add('lucid');
+  $('#room').style.display = 'none';
+  $('#signal').hidden = false; $('#eyes').hidden = false;
+  $('#stabBox').style.visibility = 'visible';
+  $('#goal').innerHTML = '<b>You\'re dreaming, and you know it.</b> First tell the lab: left, right, left, right.';
+  say('You did it! The colours just got sharper. Now tell the lab you\'re lucid: left, right, left, right.', 6500);
+  S.stab = 1; S.moves = []; S.signalStage = 'lrlr'; drawEog(); updCount();
+  $('#voice').innerHTML = '';
+  setTimeout(() => $('#padL').focus(), 50);
+}
+function look(dir) {
+  if (S.phase !== 'lucid' && S.phase !== 'answer') return;
+  S.moves.push({ d: dir, t: performance.now() });
+  document.querySelectorAll('.eye i').forEach(i => { i.style.left = dir === 'L' ? '25%' : '75%'; });
+  clearTimeout(look.t); look.t = setTimeout(() => document.querySelectorAll('.eye i').forEach(i => i.style.left = '50%'), 350);
+  const p = dir === 'L' ? $('#padL') : $('#padR'); p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 150);
+  eogPulse(dir);
+  updCount();
+  if (S.phase === 'lucid' && S.moves.length === 4) setTimeout(lrlrDone, 400);
+}
+// count completed left-then-right pairs in the current signal
+function pairs() { let n = 0; for (let i = 0; i < S.moves.length - 1; i++) if (S.moves[i].d === 'L' && S.moves[i + 1].d === 'R') { n++; i++; } return n; }
+function updCount() {
+  const seq = S.moves.map(m => m.d).join(' ');
+  $('#count').innerHTML = S.phase === 'answer' ? `Your signal: <b>${seq || '...'}</b> = ${pairs()} left-right${pairs() === 1 ? '' : 's'}` : `Your signal: <b>${seq || '...'}</b>`;
+}
+function lrlrDone() {
+  const ok = S.moves.map(m => m.d).join('') === 'LRLR';
+  if (!ok) { say('The lab saw a jumble. Clear it and try again: left, right, left, right.', 4000); S.moves = []; updCount(); return; }
+  S.phase = 'answer'; S.q = 0; S.moves = [];
+  say('On the lab\'s screen: L R L R. They know you\'re lucid! Now listen. Their question is coming through.', 5500);
+  setTimeout(askQ, 2000);
+}
+function garble(text, amount) {
+  return text.split('').map(c => c !== ' ' && Math.random() < amount ? pick(['~', '·', '≈', '∴', '?']) : c).join('');
+}
+function askQ() {
+  const Q = QUESTIONS[S.q], amount = [0.05, 0.18, 0.3][S.q];
+  S.heard = garble(Q.q, amount); S.moves = []; updCount();
+  $('#voice').innerHTML = `“${S.heard}”<small>A voice from somewhere outside the dream. Answer with one left-right for each.</small>`;
+  $('#goal').innerHTML = `Question ${S.q + 1} of 3. <b>Answer with your eyes</b>, then press Done.`;
+  S.stab = Math.min(1, S.stab + 0.35);
+}
+function hear() {
+  if (S.phase !== 'answer') return;
+  S.stab = Math.max(0, S.stab - 0.15);
+  const Q = QUESTIONS[S.q]; S.heard = garble(Q.q, [0, 0.07, 0.14][S.q]);
+  $('#voice').innerHTML = `“${S.heard}”<small>Listening again thins the dream a little.</small>`;
+}
+function send() {
+  if (S.phase === 'lucid') return lrlrDone();
+  if (S.phase !== 'answer') return;
+  const Q = QUESTIONS[S.q], n = pairs(), clean = S.moves.map(m => m.d).join('') === 'LR'.repeat(n);
+  const right = clean && n === Q.a;
+  S.answers.push(right);
+  say(right ? `The lab sees ${'L R '.repeat(n).trim()}: ${n}. Correct! A real answer from inside a dream.` : clean ? `The lab reads ${n}. They asked "${Q.q}", which is ${Q.a}. Missed, like most answers in the real study.` : 'The lab saw a jumble they couldn\'t read. That one\'s lost, like many real answers.', 6500);
+  next();
+}
+function next() {
+  S.q++;
+  if (S.q < 3) setTimeout(askQ, 2200);
+  else { S.phase = 'done'; setTimeout(finish, 2600); }
+}
+function finish() {
+  S.phase = 'end'; const n = S.answers.filter(Boolean).length;
+  $('#youScore').textContent = `${n} of 3`;
+  $('#endLine').textContent = `You noticed you were dreaming${S.room ? ' on dream ' + (S.room + 1) : ' in the first room'}, told the lab with L R L R, and got ${n} of 3 answers through.`;
+  $('#end').hidden = false; $('#climb').focus();
+}
+
+// ---- lab trace ----
+const ev = $('#eog'), ex = ev.getContext('2d');
+let EW = 300, EH = 110, ecols = [], target = 0, cur = 0;
+function fitEog() { const r = ev.getBoundingClientRect(); EW = ev.width = Math.round(r.width) || 300; EH = ev.height = 110; ecols = []; }
+function eogPulse(d) { target = d === 'L' ? 0.8 : -0.8; clearTimeout(eogPulse.t); eogPulse.t = setTimeout(() => target = 0, 300); }
+function drawEog() {
+  cur += (target - cur) * 0.5;
+  ecols.push(cur + (Math.random() - 0.5) * 0.05 + (Math.random() < 0.02 ? (Math.random() - 0.5) * 0.3 : 0)); if (ecols.length > EW) ecols.shift();
+  ex.clearRect(0, 0, EW, EH); ex.strokeStyle = 'rgba(80,60,40,.15)'; ex.beginPath(); ex.moveTo(0, EH / 2); ex.lineTo(EW, EH / 2); ex.stroke();
+  ex.fillStyle = 'rgba(29,26,43,.5)'; ex.font = '11px Atkinson Hyperlegible'; ex.fillText('left', 4, 14); ex.fillText('right', 4, EH - 6);
+  ex.strokeStyle = '#4b2a9a'; ex.lineWidth = 1.6; ex.beginPath(); const off = EW - ecols.length;
+  ecols.forEach((v, i) => { const y = EH / 2 - v * EH * 0.42; i ? ex.lineTo(off + i, y) : ex.moveTo(off + i, y); }); ex.stroke();
+  ex.fillStyle = '#b2402c'; ex.fillRect(EW - 2, 0, 2, EH);
+}
+
+// ---- loop ----
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (S.phase === 'room') {
+    S.stab -= dt / ROOM_SECONDS;
+    if (S.stab <= 0.3 && !S.said.low) { S.said.low = 1; say('The room is starting to blur. If you\'re going to notice, notice soon.', 3500); }
+    if (S.stab <= 0) { S.said.low = 0; drift(); }
+  } else if (S.phase === 'answer') {
+    S.stab -= dt / 40;
+    if (S.stab <= 0) { S.answers.push(false); say('The dream faded before you finished. That answer never reached the lab.', 5000); S.stab = 0.01; S.phase = 'fading'; setTimeout(() => { S.phase = 'answer'; next(); }, 100); }
+  }
+  $('#stab').style.width = Math.max(0, S.stab * 100) + '%';
+  if (!$('#signal').hidden) drawEog();
+  requestAnimationFrame(frame);
+}
+
+// ---- input ----
+addEventListener('keydown', e => {
+  if (!$('#intro').hidden || !$('#end').hidden || e.repeat) return;
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'ArrowRight') { if (S.phase === 'lucid' || S.phase === 'answer') { e.preventDefault(); look(k === 'ArrowLeft' ? 'L' : 'R'); } }
+  else if (k === 'Enter' && (S.phase === 'lucid' || S.phase === 'answer') && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); send(); }
+  else if (k.toLowerCase() === 'h') hear();
+  else if (k === 'Escape') $('#look').hidden = true;
+});
+$('#padL').onclick = () => look('L'); $('#padR').onclick = () => look('R');
+$('#send').onclick = send; $('#hear').onclick = hear;
+$('#start').onclick = () => { $('#intro').hidden = true; buildRoom(); say('This feels like home... mostly. Look closer at things. Is anything here impossible?', 6000); };
+$('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#signal').hidden = true; $('#eyes').hidden = true; $('#room').style.display = ''; buildRoom(); };
+$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would wake up, climb back up the well and set the eye in the Keep\'s window. (Not built in this test.)'; };
+addEventListener('resize', fitEog);
+window.__lucid = { get S() { return S; }, look, send, examine, drift };
+reset(); fitEog();
+new ResizeObserver(fitEog).observe(ev);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
