@@ -44,7 +44,7 @@ export function renderTrail() {
 // the Kept list: each place with your sentence, and a way to remove it
 function renderKept() {
   $('#kept').hidden = mode === 'recall'; // during the walk the list would give the answers away
-  const ul = $('#keptList'); ul.innerHTML = ''; const n = state.kept.length;
+  const ul = $('#keptList'); ul.innerHTML = ''; const n = state.kept.length; $('#kept').classList.toggle('empty-kept', !n);
   $('#keptCount').textContent = n ? String(n) : ''; $('#keptEmpty').hidden = n > 0;
   state.kept.forEach((k) => {
     const li = document.createElement('li'); li.className = 'item';
