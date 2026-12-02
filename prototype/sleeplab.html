@@ -1,0 +1,438 @@
+<!doctype html>
+<!-- 수면 실험실 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep lab (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--rem:#b48cff;--bad:#ff8f7a;--ok:#9be3b0;--glass:rgba(14,12,28,.78)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060f;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bg{position:fixed;inset:0;background:url(../assets/glimpse/glimpse-rem.jpg) center/cover;filter:brightness(.55) saturate(.9);transition:filter 1.2s}
+.bg.lit{filter:brightness(.85)}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.hud{position:fixed;left:16px;top:14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;z-index:3}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:10px 14px;backdrop-filter:blur(4px)}
+.clock{font-family:'IM Fell English',serif;font-size:40px;line-height:1;letter-spacing:1px}
+.clock small{display:block;font:12px 'Atkinson Hyperlegible';opacity:.75;letter-spacing:0;margin-top:4px}
+.slots{display:flex;gap:8px;margin-top:6px}
+.slot{width:34px;height:42px;border-radius:4px;border:1.5px dashed rgba(244,239,228,.45);display:grid;place-items:center;font-size:18px}
+.slot.full{border:1.5px solid var(--rem);background:rgba(180,140,255,.25);animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.pat{margin-top:6px;font-size:13px;opacity:.9}
+.pat b{letter-spacing:2px;color:var(--gold)}
+.label{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.eyecam{position:fixed;right:16px;top:14px;z-index:3;text-align:center}
+.eyecam canvas{display:block;border-radius:8px;background:#2a1f22}
+.rig{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(980px,calc(100% - 32px));z-index:3;display:flex;gap:14px;align-items:stretch}
+.paper{flex:1;background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 10px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);position:relative}
+.paper canvas{display:block;width:100%;height:210px}
+.paper .names{position:absolute;left:14px;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-around;font-size:12px;font-weight:700;pointer-events:none}
+.paper .names span{background:rgba(243,234,214,.9);padding:0 4px;border-radius:3px;width:max-content}
+.desc{font-size:13px;margin:4px 2px 0;min-height:1.4em;color:#4a4060}
+.controls{display:flex;flex-direction:column;gap:10px;width:190px}
+.wake{flex:1;border:0;border-radius:12px;background:var(--gold);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 6px 0 #a3803f;transition:transform .08s}
+.wake:active,.wake.press{transform:translateY(4px);box-shadow:0 2px 0 #a3803f}
+.wake small{display:block;font-size:12px;font-weight:400}
+.wake:disabled{opacity:.5;cursor:default}
+.sec{border:1px solid rgba(244,239,228,.4);background:var(--glass);color:#f4efe4;border-radius:10px;padding:8px;font-size:14px}
+.sec[aria-pressed=true]{background:rgba(232,194,122,.3)}
+.rabbit{position:fixed;right:16px;bottom:270px;z-index:4;display:flex;align-items:flex-end;gap:8px;max-width:min(380px,calc(100% - 32px));pointer-events:none}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.3s}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.report{position:fixed;left:16px;top:150px;z-index:4;width:min(360px,calc(100% - 32px));background:var(--paper);color:var(--ink);border-radius:6px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateX(-120%) rotate(-2deg);transition:transform .35s}
+.report.on{transform:none}
+.report .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.report .said{font-family:'IM Fell English',serif;font-size:18px;margin-top:4px}
+.report .note{font-size:12px;opacity:.7;margin-top:6px}
+.tag.rem{color:#6b3fd1}.tag.meh{color:#8a6a2a}.tag.bad{color:#b2402c}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(7,6,15,.6);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#151226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}
+.card h2{font-size:24px;margin:18px 0 6px}
+.goal{font-size:20px;margin:10px 0 14px}
+.goal b{color:var(--gold)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
+.how kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.go{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:12px 22px;font-size:18px;font-weight:700}
+.hyp{width:100%;height:150px;display:block;background:#0f0d1d;border-radius:8px;margin-top:8px}
+.fact{margin:14px 0 0;font-size:16px}
+.fact a{color:var(--gold);font-size:13px}
+.threads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.thread{background:#221d3b;border:1px solid #3f3866;border-radius:12px;color:#f4efe4;padding:12px;text-align:left}
+.thread:hover{border-color:var(--gold)}
+.thread .ico{font-size:28px;display:block}
+.thread b{display:block;margin:4px 0 2px}
+.thread span{font-size:13px;opacity:.8}
+.picked{margin-top:10px;font-size:14px;color:var(--gold);min-height:1.4em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ff-badge{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:5;background:var(--glass);padding:4px 12px;border-radius:20px;font-size:14px;opacity:0;transition:.2s}
+.ff-badge.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:720px){
+  .rig{flex-direction:column}
+  .controls{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .wake{grid-column:1/-1;padding:12px 0}
+  .sec{font-size:13px;padding:6px}
+  .eyecam{top:auto;bottom:400px;left:16px;right:auto;padding:6px 8px}
+  .paper canvas{height:160px}
+  .rabbit{bottom:400px;max-width:calc(100% - 150px)}
+  .eyecam canvas{width:96px;height:64px}
+  .clock{font-size:30px}
+  .threads{grid-template-columns:1fr}
+  .report{top:auto;bottom:510px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<div class="hud">
+  <div class="panel"><div class="clock" id="clock">23:00<small id="phase">Lights out</small></div></div>
+  <div class="panel">
+    <div class="label">Dream reports</div>
+    <div class="slots" id="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+    <div class="pat">Mira's patience <b id="pat">●●●●●●</b></div>
+  </div>
+</div>
+
+<div class="eyecam panel"><div class="label">Eye camera</div><canvas id="eye" width="140" height="90" aria-hidden="true"></canvas></div>
+
+<div class="ff-badge" id="ff">▶▶ Fast-forward</div>
+
+<div class="report" id="report" role="status" aria-live="polite"></div>
+
+<div class="rabbit" aria-live="polite"><div class="bubble" id="bubble"></div><div class="bun" aria-hidden="true">🐇</div></div>
+
+<div class="rig">
+  <div class="paper">
+    <canvas id="trace" aria-hidden="true"></canvas>
+    <div class="names"><span>Brain</span><span>Eyes</span><span>Chin muscle</span></div>
+    <p class="desc" id="desc" aria-live="off"></p>
+  </div>
+  <div class="controls">
+    <button class="wake" id="wake" disabled>Wake Mira<small>Space</small></button>
+    <button class="sec" id="ffBtn">Hold to fast-forward (F)</button>
+    <button class="sec" id="hint">Ask the Rabbit (H)</button>
+    <button class="sec" id="words" aria-pressed="false">Describe the lines (D)</button>
+  </div>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>The sleep lab</h1>
+    <p class="serif" style="opacity:.8;margin:0">A lab at night. Mira has volunteered to sleep here, wired up to the machine.</p>
+    <p class="goal">Your goal: collect <b>3 vivid dream reports</b> before <b>7 a.m.</b></p>
+    <p style="margin:0 0 12px">Wake Mira when you think she's dreaming, and ask what she saw. Wake her at the wrong moment and she'll have nothing to tell you. Wake her too often and she'll go home.</p>
+    <div class="how">
+      <kbd>Space</kbd><span>Wake Mira</span>
+      <kbd>F</kbd><span>Hold to fast-forward the night</span>
+      <kbd>H</kbd><span>Ask the Rabbit for a hint</span>
+      <kbd>D</kbd><span>Describe the three lines in words</span>
+    </div>
+    <button class="go" id="start">Start the night</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endTitle">
+    <h1 id="endTitle">Morning</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>Mira's night</h2>
+    <canvas class="hyp" id="hyp" aria-describedby="hypText"></canvas>
+    <p class="sr" id="hypText"></p>
+    <p style="font-size:13px;opacity:.8;margin:6px 0 0"><span style="color:var(--rem)">■</span> REM, the dreaming stage · <span style="color:var(--gold)">▲</span> when you woke her</p>
+    <p class="fact"><b>What you just saw:</b> REM first comes about 90 minutes after you fall asleep and returns several times a night, each visit longer toward morning. <a href="https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens" target="_blank" rel="noopener">Source: NICHD</a></p>
+    <h2>Something you noticed</h2>
+    <p style="margin:0;font-size:15px;opacity:.85">Pick the thing you most want to understand.</p>
+    <div class="threads">
+      <button class="thread" data-to="lucid"><span class="ico">👁️</span><b>The darting eyes</b><span>Why do they move? Could a dreamer use them to signal you?</span></button>
+      <button class="thread" data-to="cats"><span class="ico">💪</span><b>The flat chin line</b><span>Why does the body go still while the brain is busy?</span></button>
+      <button class="thread" data-to="replay"><span class="ico">🌊</span><b>The big slow waves</b><span>She had nothing to tell you from there. So what is that sleep doing?</span></button>
+    </div>
+    <p class="picked" id="picked" aria-live="polite"></p>
+    <div class="row"><button class="go" id="again">Try another night</button></div>
+  </div>
+</div>
+
+<script>
+// ---- night schedule (game minutes after 23:00) ----
+const NIGHT = 480, BASE_SPEED = 3.6, FF_SPEED = 4, MAX_WAKES = 6, NEED = 3, WAKE_GAP = 12;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const STAGE_NAME = { W: 'Awake', N1: 'Dozing', N2: 'Light sleep', N3: 'Deep sleep', R: 'REM' };
+
+// a template night: cycles of about 90 minutes, deep sleep early, REM growing toward morning
+const TEMPLATE = [['W',0],['N1',10],['N2',18],['N3',38],['N2',70],['R',90,12],['N2',102],['N3',118],['N2',150],['R',178,20],['N2',198],['N3',214],['N2',232],['R',266,26],['N2',292],['R',330,34],['N2',364],['R',402,42],['N2',444],['N1',462],['W',472]];
+function makeNight() {
+  const j = () => Math.round((Math.random() - 0.5) * 14);
+  let shift = 0, segs = [];
+  TEMPLATE.forEach(([s, t, len], i) => {
+    if (i > 1 && s === 'R') shift = j();
+    segs.push({ s, t: Math.max(i ? segs[i - 1].t + 4 : 0, t + (i > 1 ? shift : 0)) });
+  });
+  segs.push({ s: 'W', t: NIGHT + 1 });
+  let rem = 0;
+  segs.forEach(g => { if (g.s === 'R') g.rem = rem++; });
+  return segs;
+}
+const baseAt = (t) => { const S = st.night; for (let i = S.length - 2; i >= 0; i--) if (t >= S[i].t) return S[i]; return S[0]; };
+function stageAt(t) {
+  for (const w of st.wakes) if (t >= w.t && t < w.t + WAKE_GAP) return t < w.t + 5 ? 'W' : 'N1';
+  const g = baseAt(t);
+  if (g.s === 'R' && st.broken.has(g.rem) && t >= st.broken.get(g.rem)) return 'N2';
+  return g.s;
+}
+
+// ---- illustrative dream reports (examples written for the game, not real lab records) ----
+const DREAMS = [
+  '"I was in my grandmother\'s kitchen, but it was on a boat, and the sea kept coming in through the oven."',
+  '"I was late for an exam in a school with no doors. Every hallway led back to the gym."',
+  '"A giant owl was teaching me to drive. I wasn\'t scared at all, which was the strange part."',
+  '"I could breathe underwater, and my old dog was there, swimming beside me like it was normal."',
+  '"The city was made of paper and it started raining. I was trying to fold the buildings back up."',
+  '"I was flying over a field of clocks. They were all saying different times, out loud."'
+];
+const FRAGMENTS = ['"Something about... a list? Or a door. I don\'t know."', '"I was thinking about work, I think. Nothing really happened."', '"Hm? Just... numbers. Kind of."'];
+const GROGGY = ['"Mmf... nothing. What time is it?"', '"Wha... no. Nothing. Let me sleep."', '"...Were you talking to me?"'];
+const AWAKE = ['"I wasn\'t even asleep yet."', '"I\'m awake! I was just lying here."'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---- state ----
+let st;
+function reset() {
+  st = { t: 0, running: false, ff: false, night: makeNight(), wakes: [], broken: new Map(), got: [], left: MAX_WAKES, hints: 0, ended: false, said: {}, dreamPool: DREAMS.slice().sort(() => Math.random() - 0.5) };
+  $('#slots').querySelectorAll('.slot').forEach(s => { s.className = 'slot'; s.textContent = ''; });
+  updatePat(); updateClock();
+  $('#picked').textContent = '';
+}
+
+// ---- traces ----
+const cv = $('#trace'), cx = cv.getContext('2d');
+let W = 0, H = 0, cols = [];
+function fit() {
+  const r = cv.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
+  cv.width = W; cv.height = H; cols = [];
+}
+addEventListener('resize', fit);
+let ph = 0, eog = 0, eogT = 0, spindle = 0, twitch = 0, blink = 0;
+function sample(stage, dt) {
+  ph += dt;
+  const n = () => Math.random() * 2 - 1;
+  let brain, eye, mus;
+  // eye: rapid jumps in REM, occasional blinks awake, slow drift otherwise
+  eogT -= dt;
+  if (stage === 'R' && eogT <= 0) { eog = n() * 0.9; eogT = 0.05 + Math.random() * 0.2; }
+  else if (stage === 'W' && eogT <= 0) { blink = 0.12; eogT = 0.8 + Math.random() * 1.5; eog = n() * 0.4; }
+  else if (stage !== 'R' && stage !== 'W') eog += (Math.sin(ph * 0.7) * 0.2 - eog) * dt * 0.8;
+  if (blink > 0) blink -= dt;
+  eye = eog + (blink > 0 ? 0.8 : 0) + n() * 0.03;
+  if (stage === 'N3') brain = Math.sin(ph * 2 * Math.PI * 1.1) * 0.75 + Math.sin(ph * 2 * Math.PI * 0.6) * 0.2 + n() * 0.06;
+  else if (stage === 'N2') {
+    if (spindle <= 0 && Math.random() < dt * 0.35) spindle = 0.7;
+    if (spindle > 0) spindle -= dt;
+    brain = Math.sin(ph * 2 * Math.PI * 5) * 0.2 + (spindle > 0 ? Math.sin(ph * 2 * Math.PI * 13) * 0.35 * Math.sin(spindle / 0.7 * Math.PI) : 0) + n() * 0.1;
+  } else if (stage === 'R') brain = ((ph * 4) % 1 - 0.5) * 0.25 + n() * 0.16;
+  else if (stage === 'N1') brain = Math.sin(ph * 2 * Math.PI * 6) * 0.15 + n() * 0.14;
+  else brain = Math.sin(ph * 2 * Math.PI * 10) * 0.18 + n() * 0.16;
+  // chin muscle: busy awake, quieter asleep, flat in REM with rare twitches
+  if (stage === 'R') { if (Math.random() < dt * 0.5) twitch = 0.06; if (twitch > 0) twitch -= dt; mus = n() * (twitch > 0 ? 0.3 : 0.015); }
+  else mus = n() * (stage === 'W' ? 0.5 : stage === 'N1' ? 0.3 : 0.18);
+  return [brain, eye, mus];
+}
+function drawTrace() {
+  cx.clearRect(0, 0, W, H);
+  const lanes = 3, lh = H / lanes;
+  cx.strokeStyle = 'rgba(80,60,40,.12)'; cx.lineWidth = 1;
+  for (let x = W % 40; x < W; x += 40) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
+  for (let i = 1; i < lanes; i++) { cx.beginPath(); cx.moveTo(0, i * lh); cx.lineTo(W, i * lh); cx.stroke(); }
+  const colors = ['#1d1a2b', '#4b2a9a', '#7a3326'];
+  for (let k = 0; k < lanes; k++) {
+    cx.strokeStyle = colors[k]; cx.lineWidth = 1.4; cx.beginPath();
+    const off = W - cols.length;
+    cols.forEach((c, i) => { const y = lh * (k + 0.5) - c[k] * lh * 0.45; i ? cx.lineTo(off + i, y) : cx.moveTo(off + i, y); });
+    cx.stroke();
+  }
+  // pen
+  if (cols.length) { cx.fillStyle = '#b2402c'; cx.fillRect(W - 2, 0, 2, H); }
+}
+
+// ---- eye camera ----
+const ev = $('#eye'), ex = ev.getContext('2d');
+function drawEye(stage) {
+  const w = ev.width, h = ev.height; ex.clearRect(0, 0, w, h);
+  ex.fillStyle = '#c99a86'; ex.fillRect(0, 0, w, h);
+  const open = stage === 'W' && st.running;
+  ex.save(); ex.translate(w / 2, h / 2);
+  ex.beginPath(); ex.ellipse(0, 0, 46, open ? 22 : 18, 0, 0, Math.PI * 2);
+  ex.fillStyle = open ? '#fff' : '#d8ab96'; ex.fill();
+  const x = Math.max(-26, Math.min(26, eog * 30));
+  if (open) { ex.fillStyle = '#4a3326'; ex.beginPath(); ex.arc(x, 0, 11, 0, 7); ex.fill(); }
+  else { // the bulge of the eye moving under a closed lid
+    ex.fillStyle = 'rgba(120,70,55,.35)'; ex.beginPath(); ex.ellipse(x, -2, 14, 10, 0, 0, 7); ex.fill();
+    ex.strokeStyle = '#5b3a2c'; ex.lineWidth = 2.5; ex.beginPath(); ex.ellipse(0, 0, 46, 18, 0, 0.15, Math.PI - 0.15); ex.stroke();
+    ex.lineWidth = 1.5; for (let i = -4; i <= 4; i++) { ex.beginPath(); ex.moveTo(i * 9, 17); ex.lineTo(i * 10, 24); ex.stroke(); }
+  }
+  ex.restore();
+}
+
+// ---- words for the lines (same information without the picture) ----
+function describe(stage) {
+  const d = { W: 'Brain: quick and busy. Eyes: open, blinking. Chin muscle: tense.', N1: 'Brain: slowing a little. Eyes: drifting. Chin muscle: relaxing.', N2: 'Brain: steady, with short bursts now and then. Eyes: still. Chin muscle: relaxed.', N3: 'Brain: big, slow, rolling waves. Eyes: still. Chin muscle: relaxed.', R: 'Brain: quick and busy again. Eyes: darting side to side. Chin muscle: completely flat.' };
+  return d[stage];
+}
+
+// ---- rabbit ----
+let bubT;
+function say(text, ms = 5000) { const b = $('#bubble'); b.textContent = text; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+function hint() {
+  if (!st.running) return;
+  st.hints++;
+  const s = stageAt(st.t);
+  if (s === 'R') say('Look at her eyes darting, and that chin line has gone flat. If she\'s ever dreaming, it\'s now!');
+  else if (s === 'N3') say('Those big slow waves? She\'s deep under. Wake her now and you\'ll get a grumble, not a dream.');
+  else if (s === 'W' || s === 'N1') say('She\'s barely asleep. Give her time.');
+  else say('Not yet. Watch for the eyes to start darting while the chin line goes flat.');
+}
+
+// ---- HUD ----
+const hhmm = t => { const m = (23 * 60 + Math.floor(t)) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+function updateClock() { $('#clock').firstChild.nodeValue = hhmm(st.t); }
+function updatePat() { $('#pat').textContent = '●'.repeat(st.left) + '○'.repeat(MAX_WAKES - st.left); $('#pat').setAttribute('aria-label', st.left + ' wakings left'); }
+
+// ---- waking ----
+let repT;
+function report(cls, tag, text, note) {
+  const r = $('#report');
+  r.innerHTML = `<div class="tag ${cls}">${tag}</div><div class="said">“${text.replace(/^"|"$/g, '')}”</div>${note ? `<div class="note">${note}</div>` : ''}`;
+  r.classList.add('on'); clearTimeout(repT); repT = setTimeout(() => r.classList.remove('on'), 5200);
+}
+function wake() {
+  if (!st.running || st.ended) return;
+  const b = $('#wake'); b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 120);
+  const s = stageAt(st.t), g = baseAt(st.t);
+  st.wakes.push({ t: st.t, s });
+  st.left--;
+  updatePat();
+  if (s === 'R') {
+    st.broken.set(g.rem, st.t);
+    st.got.push(st.t);
+    const slot = $('#slots').children[st.got.length - 1]; slot.className = 'slot full'; slot.textContent = '☾';
+    report('rem', 'Vivid dream', st.dreamPool.pop(), 'Example report, written for this game.');
+    say(st.got.length === 1 ? 'A real dream! Remember what the lines looked like just then.' : st.got.length === 2 ? 'Two! You\'re reading her like a book.' : 'Three dreams!', 4500);
+    if (st.got.length >= NEED) return setTimeout(() => finish(true), 1800);
+  } else if (s === 'N2') {
+    report('meh', 'Just a fragment', pick(FRAGMENTS));
+    if (!st.said.n2) { st.said.n2 = 1; say('A thought, not a dream. She was in light sleep. Close, though.'); }
+  } else if (s === 'N3') {
+    report('bad', 'Groggy', pick(GROGGY));
+    if (!st.said.n3) { st.said.n3 = 1; say('Groggy, nothing to tell. Look how big and slow those waves were.'); }
+  } else {
+    report('bad', 'Not asleep', pick(AWAKE));
+  }
+  if (st.left <= 0 && st.got.length < NEED) { st.ended = true; setTimeout(() => { say('She\'s pulling the wires off. "I\'m going home."', 3000); }, 600); setTimeout(() => finish(false, 'quit'), 2600); }
+}
+
+// ---- loop ----
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (st.running && !st.ended) {
+    const sp = BASE_SPEED * (st.ff ? FF_SPEED : 1);
+    st.t += dt * sp;
+    if (st.t >= NIGHT) { st.t = NIGHT; finish(false, 'morning'); }
+    updateClock();
+    const s = stageAt(st.t);
+    $('#phase').textContent = st.t < 10 ? 'Lights out' : st.t > 450 ? 'Nearly morning' : 'Night';
+    // paper speed: a few pixels a frame, faster when fast-forwarding
+    const steps = Math.max(1, Math.round(dt * 60 * (st.ff ? 3 : 1.6)));
+    for (let i = 0; i < steps; i++) cols.push(sample(s, dt / steps * (st.ff ? 1.6 : 1)));
+    if (cols.length > W) cols.splice(0, cols.length - W);
+    drawTrace(); drawEye(s);
+    if (wordsOn) $('#desc').textContent = describe(s);
+    if (!st.said.first && st.t > 60) { st.said.first = 1; say('She\'s asleep. The first dream usually doesn\'t come for a while. You can hold F.'); }
+    if (!st.said.late && st.t > 330 && st.got.length < 2) { st.said.late = 1; say('It\'s getting light. If she dreams now, the dreams should be long ones.'); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---- end screen ----
+function finish(won, why) {
+  if (st.done) return;
+  st.done = st.ended = true; st.running = false; st.ff = false; $('#ff').classList.remove('on');
+  $('#wake').disabled = true;
+  $('#bg').classList.add('lit');
+  const n = st.got.length;
+  $('#endTitle').textContent = won ? `Three dreams by ${hhmm(st.t)}` : why === 'quit' ? 'Mira went home' : 'Morning';
+  $('#endLine').textContent = won ? `You woke her ${st.wakes.length} times and got ${n} vivid dreams${st.hints ? `, with ${st.hints} hint${st.hints > 1 ? 's' : ''}` : ''}. Look at when the purple REM bars came.`
+    : `${n} of 3 dreams. ${why === 'quit' ? 'Too many wakings at the wrong moments.' : 'The night ran out.'} Look at where the purple REM bars were, then try another night.`;
+  $('#end').hidden = false;
+  drawHyp();
+  $('#again').focus();
+}
+function drawHyp() {
+  const c = $('#hyp'), r = c.getBoundingClientRect(); c.width = r.width; c.height = r.height;
+  const g = c.getContext('2d'), w = c.width, h = c.height, pad = 34, top = 14, bot = h - 24;
+  const rows = { W: 0, R: 1, N1: 2, N2: 3, N3: 4 }, ry = s => top + rows[s] * (bot - top) / 4;
+  const xs = t => pad + (w - pad - 10) * t / NIGHT;
+  g.font = '11px Atkinson Hyperlegible, sans-serif'; g.fillStyle = 'rgba(244,239,228,.6)';
+  ['Awake', 'REM', 'Dozing', 'Light', 'Deep'].forEach((l, i) => g.fillText(l, 0, top + i * (bot - top) / 4 + 4));
+  for (let hr = 0; hr <= 8; hr += 2) g.fillText(hhmm(hr * 60).slice(0, 5), xs(hr * 60) - 14, h - 6);
+  const end = st.t;
+  let prev = null, txt = [];
+  for (let t = 0; t <= NIGHT; t += 1) {
+    const s = t <= end ? stageAt(t) : baseAt(t).s;
+    if (s === 'R') { g.fillStyle = t <= end ? '#b48cff' : 'rgba(180,140,255,.3)'; g.fillRect(xs(t), ry('R') - 6, xs(1) - xs(0) + 0.6, 12); }
+    if (prev !== null) {
+      g.strokeStyle = t <= end ? 'rgba(244,239,228,.8)' : 'rgba(244,239,228,.25)'; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(xs(t - 1), ry(prev)); g.lineTo(xs(t), ry(prev)); if (s !== prev) g.lineTo(xs(t), ry(s)); g.stroke();
+    }
+    if (s === 'R' && prev !== 'R') txt.push(hhmm(t));
+    prev = s;
+  }
+  st.wakes.forEach(k => { g.fillStyle = '#e8c27a'; g.beginPath(); const x = xs(k.t); g.moveTo(x, top - 12); g.lineTo(x - 5, top - 3); g.lineTo(x + 5, top - 3); g.fill(); });
+  $('#hypText').textContent = 'REM periods started at ' + txt.join(', ') + ', each lasting longer than the one before. You woke her at ' + (st.wakes.map(k => hhmm(k.t)).join(', ') || 'no time') + '.';
+}
+
+// ---- input ----
+let wordsOn = false;
+function setFF(on) { if (!st.running) on = false; st.ff = on; $('#ff').classList.toggle('on', on); $('#ffBtn').setAttribute('aria-pressed', on); }
+$('#start').onclick = () => { $('#intro').hidden = true; begin(); };
+$('#again').onclick = () => { $('#end').hidden = true; $('#bg').classList.remove('lit'); reset(); begin(); };
+function begin() { fit(); st.running = true; $('#wake').disabled = false; $('#wake').focus(); say('Dreams are richest in REM sleep. Watch her eyes and the three lines on the paper.', 6000); }
+$('#wake').onclick = wake;
+$('#hint').onclick = hint;
+$('#words').onclick = () => { wordsOn = !wordsOn; $('#words').setAttribute('aria-pressed', wordsOn); $('#desc').setAttribute('aria-live', wordsOn ? 'polite' : 'off'); if (!wordsOn) $('#desc').textContent = ''; };
+const ffb = $('#ffBtn');
+ffb.addEventListener('pointerdown', e => { e.preventDefault(); setFF(true); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => ffb.addEventListener(ev, () => setFF(false)));
+addEventListener('keydown', e => {
+  if (e.repeat && e.key.toLowerCase() !== 'f') return;
+  if (!$('#intro').hidden || !$('#end').hidden) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'enter') { e.preventDefault(); wake(); }
+  else if (k === 'f') setFF(true);
+  else if (k === 'h') hint();
+  else if (k === 'd') $('#words').click();
+});
+addEventListener('keyup', e => { if (e.key.toLowerCase() === 'f') setFF(false); });
+$('#end').addEventListener('click', e => {
+  const b = e.target.closest('.thread'); if (!b) return;
+  const names = { lucid: 'Lucid dreaming: you are the dreamer, signalling the lab with your eyes', cats: "Jouvet's cats: you are the switch that keeps a sleeping body still", replay: 'Memory replay: you are the rat in a maze, and find out what a sleeping brain goes over' };
+  $('#picked').textContent = 'That door would lead to ' + names[b.dataset.to] + '. (Not built in this test.)';
+});
+
+// test hook
+window.__lab = { get st() { return st; }, stageAt: t => stageAt(t), wake, finish, setT: t => { st.t = t; } };
+reset(); fit(); drawTrace(); drawEye('W');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
