@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- 주베의 고양이(뇌간 스위치) 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jouvet's cats (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--glass:rgba(14,12,28,.82);--ok:#9be3b0;--bad:#ff8f7a;--rem:#b48cff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060f;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.bg{position:fixed;inset:0;background:url(../assets/glimpse/glimpse-cats.jpg) center/cover;filter:brightness(.35) blur(1px);transform:scale(1.03);z-index:0}
+.stage{position:fixed;inset:0;display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px;z-index:2}
+.left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:10px 14px}
+.goal{font-size:17px}.goal b{color:var(--gold)}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.still{display:flex;gap:6px;align-items:center;font-size:14px}
+.still i{width:14px;height:14px;border-radius:50%;background:var(--ok);display:inline-block}
+.still i.off{background:#3a3354}
+.catbox{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(255,214,150,.18),rgba(0,0,0,0) 60%)}
+#cat{width:100%;height:100%;display:block}
+.paper{background:var(--paper);border-radius:10px;padding:6px 8px;position:relative}
+.paper canvas{display:block;width:100%;height:120px}
+.paper .names{position:absolute;left:12px;top:6px;bottom:6px;display:flex;flex-direction:column;justify-content:space-around;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none}
+.paper .names span{background:rgba(243,234,214,.9);padding:0 4px;border-radius:3px;width:max-content}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.side h2{margin:0;font-size:22px}
+#lanes{width:100%;flex:1;min-height:260px;display:block;border-radius:10px;background:#120f22}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{border:1px solid #514a73;background:#221d3b;color:#f4efe4;border-radius:10px;padding:10px 4px;font-size:14px}
+.key b{display:block;font-size:20px}
+.key.hit{background:rgba(155,227,176,.3);border-color:var(--ok)}
+.key.miss{background:rgba(255,143,122,.3);border-color:var(--bad)}
+.small{font-size:13px;opacity:.85}
+.desc{font-size:14px;color:var(--gold);min-height:1.4em;margin:0}
+.btn{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
+.btn[hidden]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ask[hidden]{display:none}
+.rabbit{position:fixed;left:16px;bottom:160px;z-index:5;display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100% - 32px));pointer-events:none}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.3s;order:2}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(7,6,15,.65);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#151226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}
+.card h2{font-size:22px;margin:16px 0 4px}
+.goalbig{font-size:20px;margin:10px 0 12px}.goalbig b{color:var(--gold)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
+kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.facts{margin:6px 0 0;padding-left:20px;font-size:15px}.facts li{margin:4px 0}.facts a{color:var(--gold);font-size:13px}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:10px}.keep .ico{font-size:40px}
+.threads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.thread{background:#221d3b;border:1px solid #3f3866;border-radius:12px;color:#f4efe4;padding:12px;text-align:left}
+.thread:hover{border-color:var(--gold)}
+.thread .ico{font-size:26px;display:block}.thread b{display:block;margin:4px 0 2px}.thread span{font-size:13px;opacity:.8}
+.picked{margin-top:8px;font-size:14px;color:var(--gold);min-height:1.4em}
+@media (max-width:820px){
+  html,body{overflow:auto}
+  .stage{position:relative;display:flex;flex-direction:column;padding:12px}
+  .left{display:contents}
+  .top{order:1}.catbox{order:2;min-height:30vh}.side{order:3}.paper{order:4}
+  #sideNote,.side h2{display:none}
+  #lanes{min-height:200px}
+  .threads{grid-template-columns:1fr}
+  .rabbit{top:8px;bottom:auto;right:8px;left:auto;max-width:70%}.bun{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stage">
+  <div class="left">
+    <div class="top">
+      <div class="panel goal" id="goal">Keep the sleeping cat still.</div>
+      <div class="panel still" id="stillBox" aria-label="Twitches allowed">Twitches left <i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="catbox"><canvas id="cat" role="img" aria-label="A cat asleep on a cushion"></canvas></div>
+    <div class="paper"><canvas id="trace" aria-hidden="true"></canvas><div class="names"><span>Brain</span><span>Eyes</span><span>Muscle</span></div></div>
+  </div>
+  <div class="side panel">
+    <h2 id="sideT">You are the switch</h2>
+    <p class="small" id="sideNote" style="margin:0">During REM the dreaming brain sends movements down toward the body. You sit in the brainstem. Stop each one at the line before it reaches a muscle.</p>
+    <canvas id="lanes" aria-hidden="true"></canvas>
+    <div class="keys" id="keys"><button class="key" data-l="0"><b>J</b>Head</button><button class="key" data-l="1"><b>K</b>Front paws</button><button class="key" data-l="2"><b>L</b>Back paws</button></div>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <div class="ask" id="ask" hidden>
+      <p style="margin:0 0 6px"><b id="askQ">Look at the paper. Is this cat awake?</b></p>
+      <div class="row" id="askBtns"></div>
+    </div>
+    <div class="row"><button class="btn" id="next" hidden>Next</button><button class="btn sec" id="easy" aria-pressed="false">Slower pulses (E)</button><button class="btn sec" id="words" aria-pressed="false">Describe (D)</button></div>
+  </div>
+</div>
+
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>The cat's brakes</h1>
+    <p class="serif" style="opacity:.8;margin:0">A sleep lab in France, the 1960s. A cat sleeps on a cushion, wired to the machine.</p>
+    <p class="goalbig">You're a tiny switch in its brainstem. <b>Keep the cat still</b> through its dream.</p>
+    <p style="margin:0 0 12px">When the cat reaches REM, its dreaming brain starts sending movements down to its body. Catch each one at the line. Let four through and the cat jerks itself awake.</p>
+    <div class="how">
+      <kbd>J</kbd><span>Stop a movement to the head</span>
+      <kbd>K</kbd><span>Stop a movement to the front paws</span>
+      <kbd>L</kbd><span>Stop a movement to the back paws</span>
+      <kbd>E</kbd><span>Slower pulses, if it's too fast</span>
+    </div>
+    <button class="btn" id="start">Start</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">The brakes, found</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just saw</h2>
+    <ul class="facts">
+      <li>In REM, signals to the spinal cord leave the arm and leg muscles limp. <a href="https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens" target="_blank" rel="noopener">NICHD</a></li>
+      <li>In the 1960s and 70s Michel Jouvet damaged a small part of the brainstem, the dorsal pons, in cats. <a href="https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368" target="_blank" rel="noopener">Source</a></li>
+      <li>In REM those cats stretched their paws and rocked their heads, and the most active pounced and clawed at the floor. <a href="https://www.iflscience.com/why-dont-we-act-out-our-dreams-we-found-out-when-we-zapped-cats-dorsal-pons-79368" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+    <p class="small" style="margin:8px 0 0">So a spot in the brainstem normally keeps the body still while we dream. The pulses and lanes are a game picture of that, not a wiring diagram.</p>
+    <div class="keep"><span class="ico">🐈</span><div><b>You keep the cat's collar.</b><br><span class="small">In the Keep it hangs on the door with a light switch on it: a brainstem switch keeps the body still while you dream.</span></div></div>
+    <h2>Something you noticed</h2>
+    <div class="threads">
+      <button class="thread" data-to="paralysis"><span class="ico">🛏️</span><b>The switch, stuck on</b><span>What if you woke up and the brakes stayed on?</span></button>
+      <button class="thread" data-to="threat"><span class="ico">🐾</span><b>The pounce</b><span>Was the sleeping cat practising the hunt?</span></button>
+    </div>
+    <p class="picked" id="picked" aria-live="polite"></p>
+    <div class="row" style="margin-top:14px"><button class="btn sec" id="restart">Play again</button></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANES = ['Head', 'Front paws', 'Back paws'], KEYS = ['j', 'k', 'l'], LC = ['#8bd3dd', '#f4a259', '#c3a6ff'];
+
+// ---- state ----
+let S;
+function reset() {
+  S = { phase: 'intro', stage: 'N2', t: 0, pulses: [], spawned: 0, total: 22, caught: 0, missed: 0, lives: 4, nextP: 0, cut: false, act: null, actT: 0, easy: S?.easy || false, said: {} };
+  updLives();
+}
+function updLives() { [...$('#stillBox').querySelectorAll('i')].forEach((i, k) => i.classList.toggle('off', k >= S.lives)); $('#stillBox').setAttribute('aria-label', S.lives + ' twitches left'); }
+
+// ---- rabbit ----
+let bubT;
+function say(t, ms = 5500) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+let wordsOn = false;
+const desc = t => { if (wordsOn) $('#desc').textContent = t; };
+
+// ---- the cat ----
+const cc = $('#cat'), cx = cc.getContext('2d');
+let CW = 600, CH = 400;
+function fitCat() { const r = cc.getBoundingClientRect(); CW = cc.width = Math.round(r.width); CH = cc.height = Math.round(r.height); }
+const twitch = [0, 0, 0]; // head, front, back: 1 = just twitched, decays
+function drawCat(now) {
+  cx.clearRect(0, 0, CW, CH);
+  const s = Math.min(CW / 640, CH / 380), ox = CW / 2, oy = CH * 0.62;
+  cx.save(); cx.translate(ox, oy); cx.scale(s, s);
+  const breathe = Math.sin(now / 700) * (S.stage === 'R' ? 1.5 : 3);
+  // act-out motion after the cut
+  let lift = 0, lean = 0, headRock = 0, frontReach = 0, backKick = 0, claw = 0;
+  if (S.act) {
+    const a = S.actT;
+    if (S.act === 'stretch') frontReach = Math.min(1, a / 0.6) * (0.8 + 0.2 * Math.sin(a * 6));
+    if (S.act === 'rock') headRock = Math.sin(a * 5) * 0.35;
+    if (S.act === 'pounce') { const p = Math.min(1, a / 1.1); lift = Math.sin(p * Math.PI) * 70; lean = Math.sin(p * Math.PI) * 50; frontReach = p; backKick = Math.sin(p * Math.PI); }
+    if (S.act === 'claw') { frontReach = 0.8; claw = Math.sin(a * 14); }
+  }
+  // cushion
+  cx.fillStyle = '#7a3b4f'; cx.beginPath(); cx.ellipse(0, 40, 260, 46, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#93506a'; cx.beginPath(); cx.ellipse(0, 26, 250, 38, 0, 0, 7); cx.fill();
+  // shadow
+  cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(lean, 30, 170 - lift, 18, 0, 0, 7); cx.fill();
+  cx.translate(lean, -lift);
+  const fur = '#d9a066', dark = '#a8723f';
+  // tail
+  cx.strokeStyle = fur; cx.lineWidth = 22; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(-140, 0); cx.bezierCurveTo(-230, -10, -220, 60 + Math.sin(now / 900) * 6 + twitch[2] * -30, -120, 40); cx.stroke();
+  // back paws
+  const bk = twitch[2] * 26 + backKick * 40;
+  cx.fillStyle = fur; cx.beginPath(); cx.ellipse(-95 - bk, 18, 34, 18, 0.2, 0, 7); cx.fill();
+  // body
+  cx.fillStyle = fur; cx.beginPath(); cx.ellipse(-10, -30 - breathe, 150, 72 + breathe, 0, 0, 7); cx.fill();
+  cx.strokeStyle = dark; cx.lineWidth = 7; cx.lineCap = 'round';
+  [-70, -30, 10].forEach(x => { cx.beginPath(); cx.moveTo(x, -95 - breathe); cx.quadraticCurveTo(x + 14, -70, x + 6, -50); cx.stroke(); });
+  // front paws
+  const fr = twitch[1] * 30 + frontReach * 70;
+  cx.fillStyle = '#e8b57c';
+  cx.beginPath(); cx.ellipse(115 + fr, 22 - frontReach * 10, 34, 16, 0, 0, 7); cx.fill();
+  cx.beginPath(); cx.ellipse(95 + fr * 0.8, 30 - frontReach * 6, 32, 15, 0, 0, 7); cx.fill();
+  if (frontReach > 0.5 || claw) { cx.strokeStyle = '#fff6e6'; cx.lineWidth = 3; for (let k = 0; k < 3; k++) { const x = 145 + fr + claw * 6; cx.beginPath(); cx.moveTo(x, 14 + k * 7); cx.lineTo(x + 12, 12 + k * 7 + claw * 3); cx.stroke(); } }
+  // head
+  cx.save(); cx.translate(120, -50); cx.rotate(headRock + twitch[0] * 0.25 - lift * 0.003);
+  cx.fillStyle = fur;
+  cx.beginPath(); cx.moveTo(-42, -30); cx.lineTo(-30, -82); cx.lineTo(-6, -44); cx.fill();
+  cx.beginPath(); cx.moveTo(42, -30); cx.lineTo(30, -82); cx.lineTo(6, -44); cx.fill();
+  cx.fillStyle = '#f2b8a6'; cx.beginPath(); cx.moveTo(-34, -40); cx.lineTo(-28, -70); cx.lineTo(-14, -46); cx.fill(); cx.beginPath(); cx.moveTo(34, -40); cx.lineTo(28, -70); cx.lineTo(14, -46); cx.fill();
+  cx.fillStyle = fur; cx.beginPath(); cx.ellipse(0, -10, 56, 48, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#f6dcc0'; cx.beginPath(); cx.ellipse(0, 10, 30, 22, 0, 0, 7); cx.fill();
+  // closed eyes, darting a little under the lids in REM
+  const dart = S.stage === 'R' ? Math.sin(now / 60) * 2.5 : 0;
+  cx.strokeStyle = '#4a2f1e'; cx.lineWidth = 3.5;
+  [-20, 20].forEach(x => { cx.beginPath(); cx.arc(x + dart, -12, 10, 0.15 * Math.PI, 0.85 * Math.PI); cx.stroke(); });
+  cx.fillStyle = '#c86b6b'; cx.beginPath(); cx.moveTo(-6, 4); cx.lineTo(6, 4); cx.lineTo(0, 11); cx.fill();
+  cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = 1.5; [[-1, 1], [1, 1]].forEach(([d]) => { for (let k = 0; k < 3; k++) { cx.beginPath(); cx.moveTo(d * 22, 12 + k * 5); cx.lineTo(d * 60, 6 + k * 9); cx.stroke(); } });
+  cx.restore();
+  cx.restore();
+  // dream thought: faint while in REM
+  if (S.stage === 'R') { cx.globalAlpha = 0.35 + 0.15 * Math.sin(now / 400); cx.fillStyle = '#fffaf0'; [[0.62, 0.28, 10], [0.66, 0.2, 16], [0.72, 0.1, 34]].forEach(([x, y, r]) => { cx.beginPath(); cx.arc(CW * x, CH * y + 30, r * s, 0, 7); cx.fill(); }); cx.font = `${30 * s}px serif`; cx.fillText('🐁', CW * 0.72 - 15 * s, CH * 0.1 + 40); cx.globalAlpha = 1; }
+  if (S.phase === 'awake') { cx.font = `bold ${40 * s}px Atkinson Hyperlegible`; cx.fillStyle = '#ff8f7a'; cx.fillText('!', CW * 0.65, CH * 0.25); }
+  twitch.forEach((v, i) => twitch[i] = Math.max(0, v - 0.05));
+}
+
+// ---- trace ----
+const tv = $('#trace'), tx = tv.getContext('2d');
+let TW = 600, TH = 120, cols = [], ph = 0, eog = 0, eogT = 0, spike = 0;
+function fitTrace() { const r = tv.getBoundingClientRect(); TW = tv.width = Math.round(r.width); TH = tv.height = 120; cols = []; }
+function traceStep(dt) {
+  ph += dt; const n = () => Math.random() * 2 - 1, st = S.stage;
+  eogT -= dt;
+  if (st === 'R' && eogT <= 0) { eog = n() * 0.9; eogT = 0.05 + Math.random() * 0.2; } else if (st !== 'R') eog *= 0.97;
+  const brain = st === 'R' ? ((ph * 4) % 1 - 0.5) * 0.25 + n() * 0.16 : Math.sin(ph * 2 * Math.PI * 4) * 0.25 + n() * 0.1;
+  let mus;
+  if (spike > 0) { spike -= dt; mus = n() * 0.9; }
+  else if (st === 'R') mus = S.cut ? n() * (S.act ? 0.75 : 0.25) : n() * 0.02;
+  else mus = n() * 0.18;
+  cols.push([brain, eog + n() * 0.03, mus]); if (cols.length > TW) cols.shift();
+  tx.clearRect(0, 0, TW, TH); const lh = TH / 3;
+  tx.strokeStyle = 'rgba(80,60,40,.12)'; for (let i = 1; i < 3; i++) { tx.beginPath(); tx.moveTo(0, i * lh); tx.lineTo(TW, i * lh); tx.stroke(); }
+  ['#1d1a2b', '#4b2a9a', '#7a3326'].forEach((c, k) => { tx.strokeStyle = c; tx.lineWidth = 1.3; tx.beginPath(); const off = TW - cols.length; cols.forEach((v, i) => { const y = lh * (k + .5) - v[k] * lh * 0.45; i ? tx.lineTo(off + i, y) : tx.moveTo(off + i, y); }); tx.stroke(); });
+  tx.fillStyle = '#b2402c'; tx.fillRect(TW - 2, 0, 2, TH);
+}
+
+// ---- lanes ----
+const lv = $('#lanes'), lx = lv.getContext('2d');
+let LW = 300, LH = 300;
+function fitLanes() { const r = lv.getBoundingClientRect(); LW = lv.width = Math.round(r.width); LH = lv.height = Math.round(r.height); }
+const GATE = 0.78, WIN = 0.075; // gate line position and catch window (fractions of lane height)
+function drawLanes() {
+  lx.clearRect(0, 0, LW, LH);
+  const w = LW / 3;
+  lx.font = '12px Atkinson Hyperlegible, sans-serif'; lx.textAlign = 'center';
+  for (let i = 0; i < 3; i++) {
+    lx.fillStyle = i % 2 ? '#17132b' : '#1b1731'; lx.fillRect(i * w, 0, w, LH);
+    lx.fillStyle = 'rgba(244,239,228,.55)'; lx.fillText('Brain', i * w + w / 2, 16); lx.fillText(LANES[i], i * w + w / 2, LH - 8);
+  }
+  // the switch line
+  const gy = LH * GATE, broken = S.cut;
+  lx.fillStyle = broken ? 'rgba(255,143,122,.25)' : 'rgba(232,194,122,.22)'; lx.fillRect(0, gy - LH * WIN, LW, LH * WIN * 2);
+  lx.strokeStyle = broken ? '#ff8f7a' : '#e8c27a'; lx.lineWidth = 3; lx.setLineDash(broken ? [8, 10] : []); lx.beginPath(); lx.moveTo(0, gy); lx.lineTo(LW, gy); lx.stroke(); lx.setLineDash([]);
+  lx.fillStyle = broken ? '#ff8f7a' : '#e8c27a'; lx.textAlign = 'left'; lx.fillText(broken ? 'switch cut' : 'the switch (you)', 6, gy - LH * WIN - 4);
+  S.pulses.forEach(p => {
+    const x = p.lane * w + w / 2, y = p.y * LH;
+    lx.globalAlpha = p.dead ? Math.max(0, p.fade) : 1;
+    lx.fillStyle = p.caught ? '#9be3b0' : LC[p.lane];
+    lx.beginPath(); lx.arc(x, y, p.caught ? 14 + (1 - p.fade) * 12 : 12, 0, 7); lx.fill();
+    if (!p.caught) { lx.strokeStyle = LC[p.lane]; lx.globalAlpha *= 0.4; lx.lineWidth = 4; lx.beginPath(); lx.moveTo(x, y - 12); lx.lineTo(x, y - 40); lx.stroke(); }
+    lx.globalAlpha = 1;
+  });
+  lx.textAlign = 'start';
+}
+
+// ---- phases ----
+// 1 hold: sleep -> REM, pulses come, catch them
+function startHold() {
+  S.phase = 'hold'; S.stage = 'N2'; S.t = 0;
+  $('#goal').innerHTML = 'The cat is in light sleep. <b>Wait for REM</b>, then stop every movement at the line.';
+  say('It\'s asleep, but not dreaming yet. Watch the paper. When the eyes start darting, get ready.', 6000);
+}
+function spawn() {
+  const lane = Math.floor(Math.random() * 3);
+  S.pulses.push({ lane, y: 0.05, caught: false, dead: false, fade: 1 });
+  S.spawned++;
+  desc('A movement heads for the ' + LANES[lane].toLowerCase() + '.');
+}
+function press(l) {
+  const kb = $('#keys').children[l];
+  if (S.phase !== 'hold' || S.stage !== 'R') { flash(kb, 'miss'); return; }
+  const cand = S.pulses.filter(p => p.lane === l && !p.dead && Math.abs(p.y - GATE) < WIN * 1.2).sort((a, b) => Math.abs(a.y - GATE) - Math.abs(b.y - GATE))[0];
+  if (cand) { cand.caught = cand.dead = true; S.caught++; flash(kb, 'hit'); desc('Stopped.'); if (!S.said.first) { S.said.first = 1; say('Caught it. The cat didn\'t even flinch.', 3000); } }
+  else flash(kb, 'miss');
+}
+function flash(el, c) { el.classList.add(c); setTimeout(() => el.classList.remove(c), 160); }
+function getThrough(p) {
+  p.dead = true; S.missed++; S.lives--; updLives();
+  twitch[p.lane] = 1; spike = 0.35;
+  desc('That one got through: the ' + LANES[p.lane].toLowerCase() + ' twitched.');
+  if (S.lives === 2) say('Careful, it\'s twitching. The muscle line on the paper should stay flat in REM.', 4500);
+  if (S.lives <= 0) { S.phase = 'awake'; S.stage = 'W'; say('Too many got through. The cat jerked itself awake. Let it settle and try again.', 5000); setTimeout(() => { const e = S.easy; reset(); S.easy = e; startHold(); }, 3500); }
+}
+// 2 the cut
+function startCut() {
+  S.phase = 'cutintro'; S.pulses = []; S.stage = 'N2';
+  $('#goal').innerHTML = 'You held the brakes the whole dream.';
+  $('#sideT').textContent = 'Jouvet\'s experiment';
+  $('#sideNote').textContent = 'In the 1960s, Michel Jouvet damaged a small part of the brainstem in cats, the dorsal pons. That is roughly where you have been sitting.';
+  say('Now the real experiment. Jouvet damaged this spot in the brainstem. Your switch is about to be cut.', 7000);
+  $('#keys').style.opacity = 0.35;
+  $('#next').hidden = false; $('#next').textContent = 'Cut the switch'; $('#next').onclick = () => { $('#next').hidden = true; S.cut = true; S.phase = 'cut'; S.t = 0; S.nextP = 0; $('#goal').innerHTML = 'The switch is cut. The cat sleeps on. <b>Watch.</b>'; };
+  $('#next').focus();
+}
+function startAsk() {
+  S.phase = 'ask'; $('#ask').hidden = false;
+  $('#askQ').textContent = 'The cat is moving. Look at the paper: is it awake?';
+  const B = $('#askBtns'); B.innerHTML = '';
+  [['Awake', false], ['Asleep, in REM', true]].forEach(([l, right]) => {
+    const b = document.createElement('button'); b.className = 'btn sec'; b.textContent = l;
+    b.onclick = () => {
+      if (right) { B.querySelectorAll('button').forEach(x => x.disabled = true); b.style.borderColor = 'var(--ok)'; say('Asleep! Fast busy brain, darting eyes, eyes shut. It\'s dreaming, and now its body joins in.', 6000); $('#askQ').textContent = 'Asleep, in REM. With the switch cut, the dream movements reach the body.'; setTimeout(() => { S.phase = 'show'; S.act = 'pounce'; S.actT = 0; }, 1200); }
+      else { b.disabled = true; b.style.borderColor = 'var(--bad)'; say('Look again: the eyes are shut but darting, and the brain line is fast and busy. That\'s REM, not waking.', 5000); }
+    };
+    B.appendChild(b);
+  });
+  B.firstChild.focus();
+}
+function finish() {
+  S.phase = 'end'; $('#end').hidden = false;
+  $('#endLine').textContent = `You stopped ${S.caught} dream movements and let ${S.missed} through. Then, with the switch cut, the sleeping cat stretched, rocked its head and pounced at a mouse that wasn't there.`;
+  $('#end .thread').focus();
+}
+
+// ---- loop ----
+let last = 0, holdDone = false;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  S.t += dt;
+  if (S.phase === 'hold') {
+    if (S.stage === 'N2' && S.t > 5) { S.stage = 'R'; S.nextP = S.t + 1.4; $('#goal').innerHTML = '<b>REM!</b> Stop every movement at the line.'; say('Eyes darting: it\'s dreaming. Here come the movements!', 3500); }
+    if (S.stage === 'R') {
+      const speed = (S.easy ? 0.22 : 0.32) + Math.min(0.18, S.spawned * 0.008);
+      if (S.spawned < S.total && S.t >= S.nextP) { spawn(); if (S.spawned > 10 && Math.random() < 0.3) { spawn(); S.pulses[S.pulses.length - 1].y = -0.12; } S.nextP = S.t + (S.easy ? 1.5 : 1.05) - Math.min(0.4, S.spawned * 0.02); }
+      S.pulses.forEach(p => { if (!p.dead) { p.y += dt * speed; if (p.y > GATE + WIN) getThrough(p); } else p.fade -= dt * 2.5; });
+      S.pulses = S.pulses.filter(p => p.fade > 0);
+      if (S.spawned >= S.total && !S.pulses.some(p => !p.dead) && S.phase === 'hold') { S.phase = 'held'; S.stage = 'N2'; setTimeout(startCut, 1500); }
+    }
+  } else if (S.phase === 'cut') {
+    if (S.t > 3 && S.stage !== 'R') { S.stage = 'R'; say('REM again. Nothing is stopping the movements now.', 3500); }
+    if (S.stage === 'R') {
+      if (S.t >= S.nextP) { const lane = Math.floor(Math.random() * 3); S.pulses.push({ lane, y: 0.05, caught: false, dead: false, fade: 1 }); S.nextP = S.t + 0.5; }
+      S.pulses.forEach(p => { if (!p.dead) { p.y += dt * 0.5; if (p.y > 0.98) { p.dead = true; } } else p.fade -= dt * 3; });
+      S.pulses = S.pulses.filter(p => p.fade > 0);
+      if (!S.act && S.t > 5) { S.act = 'stretch'; S.actT = 0; desc('The sleeping cat stretches its paws.'); }
+      if (S.act === 'stretch' && S.actT > 2.2) { S.act = 'rock'; S.actT = 0; desc('It rocks its head.'); }
+      if (S.act === 'rock' && S.actT > 2.4) startAsk();
+    }
+  } else if (S.phase === 'show') {
+    if (S.t >= S.nextP) { S.pulses.push({ lane: Math.floor(Math.random() * 3), y: 0.05, dead: false, fade: 1 }); S.nextP = S.t + 0.4; }
+    S.pulses.forEach(p => { if (!p.dead) { p.y += dt * 0.55; if (p.y > 0.98) p.dead = true; } else p.fade -= dt * 3; });
+    S.pulses = S.pulses.filter(p => p.fade > 0);
+    if (S.act === 'pounce' && S.actT > 1.2) { S.act = 'claw'; S.actT = 0; desc('It pounces, and claws at the floor.'); }
+    if (S.act === 'claw' && S.actT > 2.2) { S.act = 'pounce'; S.actT = 0; S.pounces = (S.pounces || 0) + 1; }
+    if ((S.pounces || 0) >= 1 && !S.said.end) { S.said.end = 1; $('#next').hidden = false; $('#next').textContent = 'See what you found'; $('#next').onclick = finish; say('Fast asleep, and hunting a mouse that only exists in its dream.', 6000); }
+  }
+  if (S.act) S.actT += dt * (reduce ? 0.6 : 1);
+  if (S.phase !== 'intro' && S.phase !== 'end') { drawCat(now); traceStep(dt); drawLanes(); }
+  requestAnimationFrame(frame);
+}
+
+// ---- input ----
+addEventListener('keydown', e => {
+  if (!$('#intro').hidden || !$('#end').hidden || e.repeat) return;
+  const k = e.key.toLowerCase(), i = KEYS.indexOf(k);
+  if (i >= 0) { e.preventDefault(); press(i); }
+  else if (k === 'e') $('#easy').click();
+  else if (k === 'd') $('#words').click();
+});
+document.querySelectorAll('.key').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); press(+b.dataset.l); }));
+$('#easy').onclick = () => { S.easy = !S.easy; $('#easy').setAttribute('aria-pressed', S.easy); };
+$('#words').onclick = () => { wordsOn = !wordsOn; $('#words').setAttribute('aria-pressed', wordsOn); if (!wordsOn) $('#desc').textContent = ''; };
+function fitAll() { fitCat(); fitTrace(); fitLanes(); }
+addEventListener('resize', fitAll);
+$('#start').onclick = () => { $('#intro').hidden = true; fitAll(); startHold(); };
+$('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#ask').hidden = true; $('#keys').style.opacity = 1; $('#sideT').textContent = 'You are the switch'; $('#sideNote').textContent = 'During REM the dreaming brain sends movements down toward the body. You sit in the brainstem. Stop each one at the line before it reaches a muscle.'; $('#next').hidden = true; startHold(); };
+$('#end').addEventListener('click', e => {
+  const b = e.target.closest('.thread'); if (!b) return;
+  const names = { paralysis: 'sleep paralysis: you wake up, and your body hasn\'t', threat: 'threat rehearsal: a dream chase, and whether dreams practise danger' };
+  $('#picked').textContent = 'That door would lead to ' + names[b.dataset.to] + '. (Not built in this test.)';
+});
+window.__cats = { get S() { return S; }, press, startCut, finish };
+reset(); fitAll(); S.phase = 'intro';
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
