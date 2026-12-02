@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- 수면 마비 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep paralysis (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--glass:rgba(10,10,24,.82);--ok:#9be3b0;--bad:#ff8f7a;--calm:#8bd3dd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05050c;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.view{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+.room{position:absolute;top:0;height:100%;aspect-ratio:1920/1045;min-width:130%;background:url(../assets/glimpse/glimpse-paralysis.jpg) center/cover;filter:brightness(.75);transition:filter 1.5s}
+.room.lit{filter:brightness(1.25) saturate(.8)}
+.figure{position:absolute;left:48.6%;top:30%;width:5.5%;height:34%;transform:translateX(-50%);border-radius:45% 45% 10% 10%/30% 30% 10% 10%;background:radial-gradient(ellipse at 50% 18%,#000 0 28%,rgba(0,0,0,.92) 30%,rgba(0,0,0,.85) 60%,rgba(0,0,0,0) 75%);opacity:0;transition:opacity 1s,transform 1s;filter:blur(2px)}
+.figure i{position:absolute;top:13%;width:7%;height:2.2%;background:#d9e2ff;border-radius:50%;box-shadow:0 0 8px #bfcbff;opacity:.0;transition:opacity .6s}
+.figure i:first-child{left:38%}.figure i:last-child{left:55%}
+.weight{position:fixed;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,0));opacity:0;transition:opacity 1s;pointer-events:none}
+.vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--f,0) * 340px) rgba(0,0,0,.95);transition:box-shadow .5s}
+.hud{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;z-index:4;pointer-events:none}
+.hud>*{pointer-events:auto}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.3);border-radius:12px;padding:10px 14px}
+.goal{font-size:17px;max-width:560px}.goal b{color:var(--gold)}
+.fear{display:flex;align-items:center;gap:8px;font-size:14px}
+.fear .bar{width:150px;height:10px;border-radius:6px;background:#2b2540;overflow:hidden}
+.fear .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4a259,#ff5a5a);transition:width .3s}
+.body{font-size:13px;display:grid;grid-template-columns:auto auto;gap:2px 12px}
+.body b{font-weight:400;color:var(--bad)}.body b.ok{color:var(--ok)}
+.caption{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:4;font-style:italic;color:#d9e2ff;font-size:18px;text-shadow:0 0 10px #000;opacity:0;transition:opacity .6s;text-align:center;pointer-events:none}
+.caption.on{opacity:1}
+.act{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;width:min(720px,calc(100% - 32px))}
+.act[hidden]{display:none}
+.tries{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:11px 18px;font-weight:700}
+.btn.sec{background:var(--glass);border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
+.btn[hidden]{display:none}
+.thoughts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thought{background:rgba(255,250,240,.95);color:var(--ink);border:0;border-radius:18px;padding:14px;font-family:'IM Fell English',serif;font-size:18px;text-align:center}
+.thought:disabled{opacity:.45}
+.breath{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ringbox{position:relative;width:170px;height:170px}
+.ring,.guide{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.guide{border:3px dashed rgba(139,211,221,.8)}
+.ring{background:radial-gradient(circle,rgba(139,211,221,.55),rgba(139,211,221,.1));box-shadow:0 0 30px rgba(139,211,221,.4)}
+.ringbox span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;text-shadow:0 0 6px #000}
+.wear{width:min(380px,90%);height:10px;border-radius:6px;background:#2b2540;overflow:hidden}
+.wear i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8bd3dd,#9be3b0)}
+.holdbtn{padding:14px 30px;font-size:18px}
+.rabbit{position:fixed;right:16px;top:120px;z-index:6;display:flex;align-items:flex-start;gap:8px;max-width:min(380px,calc(100% - 32px));pointer-events:none;opacity:.92}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 4px 14px 14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(-6px);transition:.3s}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:36px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));opacity:.8}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(5,5,12,.7);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#141226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:680px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}.card h2{font-size:22px;margin:16px 0 4px}
+.goalbig{font-size:20px;margin:10px 0 12px}.goalbig b{color:var(--gold)}
+.facts{margin:6px 0 0;padding-left:20px;font-size:15px}.facts li{margin:4px 0}.facts a{color:var(--gold);font-size:13px}
+.paint{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;margin-top:8px}
+.paint img{width:100%;border-radius:8px}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:10px}.keep .ico{font-size:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:13px;opacity:.85}
+label.toggle{display:flex;gap:8px;align-items:center;font-size:15px;margin:0 0 16px}
+@media (max-width:820px){
+  .thoughts{grid-template-columns:1fr}
+  .paint{grid-template-columns:1fr}
+  .rabbit{top:auto;bottom:260px}
+  .hud .body{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="view" id="view" aria-label="Your bedroom, seen from bed. Use the arrow keys to look around." role="img">
+  <div class="room" id="room"><div class="figure" id="fig"><i></i><i></i></div></div>
+</div>
+<div class="weight" id="weight"></div>
+<div class="vig" id="vig"></div>
+<div class="hud">
+  <div class="panel goal" id="goal">3:07 a.m. You're awake. <b>Get up.</b></div>
+  <div class="panel fear" id="fearBox">Fear <div class="bar"><i id="fear"></i></div></div>
+  <div class="panel body" aria-label="What your body can do"><span>Arms, legs</span><b id="bLimb">?</b><span>Voice</span><b id="bVoice">?</b><span>Eyes</span><b id="bEyes">?</b><span>Breath</span><b id="bBreath">?</b></div>
+</div>
+<div class="caption" id="cap" aria-live="polite"></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+
+<div class="act" id="actTry" hidden><div class="tries">
+  <button class="btn sec" data-try="sit">Sit up</button><button class="btn sec" data-try="arm">Reach for the lamp</button><button class="btn sec" data-try="call">Call out</button><button class="btn sec" data-try="look">Look around (← →)</button><button class="btn sec" data-try="breathe">Breathe</button>
+</div></div>
+<div class="act" id="actThink" hidden><p class="panel" style="margin:0 0 8px;text-align:center">What is happening to you?</p><div class="thoughts" id="thoughts"></div></div>
+<div class="act breath" id="actBreathe" hidden>
+  <div class="ringbox"><div class="guide" id="guide"></div><div class="ring" id="ring"></div><span id="ringT">breathe in</span></div>
+  <button class="btn holdbtn" id="hold">Hold to breathe in (Space)</button>
+  <div class="small">Match the dashed circle. Your body wakes up as REM wears off.</div>
+  <div class="wear" aria-label="REM wearing off"><i id="wear"></i></div>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>3:07 a.m.</h1>
+    <p class="serif" style="opacity:.8;margin:0">Your own bedroom. You've just woken up, or you think you have.</p>
+    <p class="goalbig">Something is wrong. <b>Work out what's happening</b>, and get through it.</p>
+    <p style="margin:0 0 12px">This scene is a little eerie, but it's short and you can't lose. You can't move much, so look around with the arrow keys or by dragging, and try what you can.</p>
+    <label class="toggle"><input type="checkbox" id="gentle"> Gentler version (no figure in the doorway)</label>
+    <button class="btn" id="start">Open your eyes</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">It has a name</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just went through</h2>
+    <ul class="facts">
+      <li>Sleep paralysis happens when REM's muscle shutdown carries over into waking. <a href="https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT" target="_blank" rel="noopener">Source</a></li>
+      <li>A review of 35 studies (over 36,000 people) found about 7.6% of people have had it at least once, and about 28% of students. <a href="https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT" target="_blank" rel="noopener">Source</a></li>
+      <li>Episodes usually last from seconds to 20 minutes, about 6 minutes on average. Yours was sped up. <a href="https://www.dovepress.com/a-clinicianrsquos-guide-to-recurrent-isolated-sleep-paralysis-peer-reviewed-article-NDT" target="_blank" rel="noopener">Source</a></li>
+      <li>They can bring a sensed presence, fear, sounds or sights that aren't there, and pressure on the chest. <a href="https://pubmed.ncbi.nlm.nih.gov/10487786/" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+    <div class="paint"><img src="../assets/glimpse/nightmare-painting.jpg" alt="Henry Fuseli's painting The Nightmare: a sleeping woman with a creature crouched on her chest"><div class="small" style="opacity:1">People have painted that weight for centuries. Henry Fuseli made <i>The Nightmare</i> in 1781, with a creature crouched on a sleeper's chest. The "mare" in nightmare was an evil spirit that tormented sleepers, not a horse. <a style="color:var(--gold)" href="https://smarthistory.org/henry-fuseli-the-nightmare/" target="_blank" rel="noopener">Smarthistory</a></div></div>
+    <div class="keep"><span class="ico">🌑</span><div><b>You keep the shadow.</b><br><span class="small">In the Keep it sits, heavy, on the reading chair: sleep paralysis is REM's stillness carrying on after you wake.</span></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S;
+function reset() { S = { phase: 'intro', fear: 0, tries: new Set(), t: 0, events: 0, pan: 0.5, breathT: 0, holding: false, wear: 0, guessed: false, wrong: 0, panics: 0, said: {} }; setBody({}); }
+function setBody(b) { [['bLimb', 'limb'], ['bVoice', 'voice'], ['bEyes', 'eyes'], ['bBreath', 'breath']].forEach(([id, k]) => { const el = $('#' + id); el.textContent = b[k] === undefined ? '?' : b[k] ? 'working' : 'won\'t move'; el.className = b[k] ? 'ok' : ''; }); }
+const known = {};
+function know(k, v) { known[k] = v; setBody(known); }
+let bubT; function say(t, ms = 6000) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+let capT; function cap(t, ms = 3500) { const c = $('#cap'); c.textContent = t; c.classList.add('on'); clearTimeout(capT); capT = setTimeout(() => c.classList.remove('on'), ms); }
+function fear(d) { S.fear = Math.max(0, Math.min(100, S.fear + d)); }
+
+// ---- looking around: only the eyes move ----
+function setPan(p) {
+  S.pan = Math.max(0, Math.min(1, p));
+  const room = $('#room'), vw = innerWidth, rw = room.getBoundingClientRect().width;
+  room.style.left = -(rw - vw) * S.pan + 'px';
+}
+let drag = null;
+$('#view').addEventListener('pointerdown', e => { drag = { x: e.clientX, p: S.pan }; });
+addEventListener('pointermove', e => { if (drag && S.phase !== 'intro') { setPan(drag.p - (e.clientX - drag.x) / innerWidth); looked(); } });
+addEventListener('pointerup', () => drag = null);
+function looked() {
+  if (!known.eyes) { S.tries.add('look'); know('eyes', true); say('Your eyes move. That\'s something.', 3500); }
+  if (S.pan < 0.2 && !S.said.clock) { S.said.clock = 1; cap('The clock: just past three.'); }
+  if (S.pan > 0.4 && S.pan < 0.6 && S.events >= 1 && !S.said.door) { S.said.door = 1; if (!S.gentle) { fear(8); cap('Something in the doorway. Was it always there?'); } else cap('The doorway is very dark.'); }
+}
+
+// ---- phase 1: try to get up ----
+function tryAct(k) {
+  if (S.phase !== 'try') return;
+  S.tries.add(k);
+  if (k === 'sit') { fear(10); know('limb', false); cap('You try to sit up. Nothing. Your body is a weight.'); }
+  if (k === 'arm') { fear(10); know('limb', false); cap('Your arm won\'t answer. Not even a finger.'); }
+  if (k === 'call') { fear(12); know('voice', false); cap('You try to shout. No sound comes out.'); }
+  if (k === 'look') { setPan(S.pan < 0.5 ? 0.85 : 0.1); looked(); }
+  if (k === 'breathe') { know('breath', true); cap('You can breathe. Slowly. Just about.'); fear(-4); }
+  if (S.tries.size >= 3 && !S.said.intrude) { S.said.intrude = 1; setTimeout(intrude, 1200); }
+}
+function intrude() {
+  S.phase = 'intrude'; S.events = 1;
+  $('#goal').innerHTML = 'You can\'t move. And you don\'t feel alone.';
+  cap('[a low whisper, near the door]', 4000);
+  if (!S.gentle) { $('#fig').style.opacity = 0.75; }
+  fear(15);
+  setTimeout(() => { S.events = 2; $('#weight').style.opacity = 0.9; cap('A weight settles on your chest. Breathing is harder.', 4000); fear(12); }, 3500);
+  setTimeout(think, 7500);
+}
+
+// ---- phase 2: what is happening? ----
+function think() {
+  S.phase = 'think'; $('#actTry').hidden = true; $('#actThink').hidden = false;
+  $('#goal').innerHTML = '<b>What is happening?</b> Pick the thought you believe.';
+  say('Think. What do you know? You\'ve just come out of sleep. You can\'t move, but your eyes can...', 7000);
+  const T = $('#thoughts'); T.innerHTML = '';
+  [['Someone is in the room with me.', 'ghost'], ['My body is still in REM sleep.', 'rem'], ['I\'m trapped like this for good.', 'trap']].sort(() => Math.random() - 0.5).forEach(([t, k]) => {
+    const b = document.createElement('button'); b.className = 'thought'; b.textContent = '“' + t + '”';
+    b.onclick = () => pickThought(k, b); T.appendChild(b);
+  });
+  T.firstChild.focus();
+}
+function pickThought(k, b) {
+  if (k === 'rem') {
+    S.guessed = true; fear(-35);
+    say('Yes. Your brain woke up, but REM\'s muscle shutdown hasn\'t switched off yet. It has a name: sleep paralysis. It passes.', 8000);
+    $('#fig').style.opacity = S.gentle ? 0 : 0.35;
+    $('#actThink').hidden = true; setTimeout(startBreathe, 2500);
+  } else {
+    S.wrong++; b.disabled = true; fear(18);
+    if (k === 'ghost' && !S.gentle) { $('#fig').style.opacity = 1; $('#fig').querySelectorAll('i').forEach(i => i.style.opacity = 0.9); }
+    say(k === 'ghost' ? 'The fear makes the shape sharper... but think about what your body is doing. Where have you seen a body that can\'t move while the eyes still can?' : 'That thought only feeds the fear. Remember the sleep lab: in REM the body lies still while the eyes keep moving.', 7000);
+  }
+}
+
+// ---- phase 3: breathe through it ----
+const CYCLE = 8; // seconds: 4 in, 4 out
+function startBreathe() {
+  S.phase = 'breathe'; S.breathT = 0; $('#actBreathe').hidden = false; $('#hold').focus();
+  $('#goal').innerHTML = 'It will pass. <b>Breathe with the circle</b> until your body catches up.';
+}
+function finish() {
+  S.phase = 'end';
+  $('#actBreathe').hidden = true; $('#weight').style.opacity = 0; $('#fig').style.opacity = 0; $('#room').classList.add('lit'); know('limb', true); know('voice', true);
+  cap('Your finger twitches. Then your hand. You sit up.', 3000);
+  say('There. Just a dark doorway. Your body caught up with your brain.', 4000);
+  setTimeout(() => {
+    $('#endLine').textContent = S.wrong ? `You worked it out after ${S.wrong} frightening guess${S.wrong > 1 ? 'es' : ''}, then breathed through it.` : 'You worked out what was happening straight away, then breathed through it.';
+    $('#end').hidden = false; $('#climb').focus();
+  }, 3200);
+}
+
+// ---- loop ----
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (S.phase !== 'intro' && S.phase !== 'end') S.t += dt;
+  if (S.phase === 'try' && S.t > 14 && !S.said.nudge) { S.said.nudge = 1; say('Try a few things. Sit up, call out, look around.', 4000); }
+  if (S.phase === 'breathe') {
+    S.breathT += dt;
+    const ph = (S.breathT % CYCLE) / CYCLE, inhale = ph < 0.5;
+    const g = inhale ? ph * 2 : 2 - ph * 2; // 0..1 guide size
+    S.ring = Math.max(0, Math.min(1, (S.ring || 0) + (S.holding ? 1 : -1) * dt / (CYCLE / 2)));
+    const size = s => 60 + s * 100;
+    $('#guide').style.width = $('#guide').style.height = size(g) + 'px';
+    $('#ring').style.width = $('#ring').style.height = size(S.ring) + 'px';
+    $('#ringT').textContent = inhale ? 'breathe in' : 'breathe out';
+    const match = Math.abs(g - S.ring) < 0.22;
+    fear(match ? -dt * 6 : dt * 4);
+    S.wear = Math.min(1, S.wear + dt * (S.fear < 60 ? 1 : 0.4) / 26);
+    $('#wear').style.width = S.wear * 100 + '%';
+    if (!S.gentle) $('#fig').style.opacity = Math.max(0, S.fear / 100 * 0.8);
+    $('#weight').style.opacity = 0.2 + S.fear / 100 * 0.7;
+    if (S.fear >= 100) { S.panics++; S.fear = 70; say('A wave of panic. That happens. Find the circle again.', 4000); }
+    if (S.wear >= 1) finish();
+  }
+  $('#fear').style.width = S.fear + '%';
+  $('#vig').style.setProperty('--f', S.fear / 100);
+  requestAnimationFrame(frame);
+}
+
+// ---- input ----
+document.querySelectorAll('[data-try]').forEach(b => b.onclick = () => tryAct(b.dataset.try));
+const hold = on => { if (S.phase === 'breathe') { S.holding = on; $('#hold').textContent = on ? 'Breathing in... (release to breathe out)' : 'Hold to breathe in (Space)'; } };
+$('#hold').addEventListener('pointerdown', e => { e.preventDefault(); hold(true); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#hold').addEventListener(ev, () => hold(false)));
+addEventListener('keydown', e => {
+  if (!$('#intro').hidden || !$('#end').hidden) return;
+  if (e.key === ' ' && S.phase === 'breathe') { e.preventDefault(); if (!e.repeat) hold(true); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setPan(S.pan + (e.key === 'ArrowLeft' ? -0.12 : 0.12)); looked(); }
+});
+addEventListener('keyup', e => { if (e.key === ' ') hold(false); });
+addEventListener('resize', () => setPan(S.pan));
+$('#start').onclick = () => {
+  S.gentle = $('#gentle').checked; $('#intro').hidden = true; S.phase = 'try'; $('#actTry').hidden = false; setPan(0.5);
+  $('#actTry').querySelector('button').focus();
+  setTimeout(() => say('Morning already? No... it\'s still dark.', 3500), 800);
+};
+$('#restart').onclick = () => { location.reload(); };
+Object.keys(known).forEach(k => delete known[k]);
+$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the shadow on the Keep\'s reading chair. (Not built in this test.)'; };
+window.__par = { get S() { return S; }, tryAct, think, pickThought, startBreathe, finish };
+reset(); setPan(0.5);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
