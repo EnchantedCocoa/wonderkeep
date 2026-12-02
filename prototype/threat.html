@@ -1,0 +1,288 @@
+<!doctype html>
+<!-- 위협 시뮬레이션(꿈속 추격과 예측) 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat rehearsal (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--glass:rgba(10,10,24,.82);--ok:#9be3b0;--bad:#ff8f7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05050c;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.bg{position:fixed;inset:0;background:url(../assets/glimpse/glimpse-threat.jpg) center/cover;filter:brightness(.45)}
+.hud{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;z-index:4}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.3);border-radius:12px;padding:10px 14px}
+.goal{font-size:17px;max-width:620px}.goal b{color:var(--gold)}
+.meter{display:flex;align-items:center;gap:8px;font-size:14px}
+.meter .bar{width:170px;height:10px;border-radius:6px;background:#2b2540;overflow:hidden;position:relative}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8bd3dd,#9be3b0)}
+.stats{font-size:14px}
+#run{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 32px));aspect-ratio:2.4/1;border-radius:16px;z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.7);background:#0d0b1c}
+.pads{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:12px;z-index:4}
+.pads button{border:1px solid #514a73;background:var(--glass);color:#fff;border-radius:12px;padding:12px 22px;font-size:17px}
+.pads[hidden]{display:none}
+.btn{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:11px 18px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
+.btn[hidden]{display:none}
+.rabbit{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;align-items:flex-end;gap:8px;max-width:min(420px,calc(100% - 32px));pointer-events:none}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.3s}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(5,5,12,.65);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#141226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:680px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}.card h2{font-size:22px;margin:16px 0 4px}
+.goalbig{font-size:20px;margin:10px 0 12px}.goalbig b{color:var(--gold)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
+kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cmp div{background:#221d3b;border-radius:12px;padding:12px;text-align:center}
+.cmp b{display:block;font-size:26px;color:var(--gold)}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choice{background:#221d3b;border:1px solid #3f3866;border-radius:12px;color:#f4efe4;padding:12px 14px;text-align:left;font-size:16px}
+.choice:hover{border-color:var(--gold)}
+.choice.picked{border-color:var(--gold);background:rgba(232,194,122,.15)}
+.towns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.town{background:#221d3b;border-radius:12px;padding:14px;position:relative;min-height:120px}
+.town b{display:block;font-size:17px}
+.town .badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transform:scale(.6);transition:.5s}
+.town .badge.on{opacity:1;transform:none}
+.badge.fewer{background:rgba(155,227,176,.2);color:var(--ok);border:1px solid var(--ok)}
+.badge.more{background:rgba(255,143,122,.2);color:var(--bad);border:1px solid var(--bad)}
+.verdict{margin-top:12px;font-size:17px;min-height:1.5em}
+.facts{margin:6px 0 0;padding-left:20px;font-size:15px}.facts li{margin:4px 0}.facts a{color:var(--gold);font-size:13px}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:10px}.keep .ico{font-size:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:13px;opacity:.85}
+@media (max-width:820px){
+  #run{aspect-ratio:1.4/1;top:48%}
+  .cmp,.towns{grid-template-columns:1fr}
+  .rabbit{top:8px;bottom:auto;max-width:70%}.bun{font-size:28px}
+  .hud{top:auto;bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="hud">
+  <div class="panel goal" id="goal">Run!</div>
+  <div class="panel meter">Escape <div class="bar"><i id="prog"></i></div></div>
+  <div class="panel stats" id="stats">Night 1</div>
+</div>
+<canvas id="run" role="img" aria-label="A dream chase through a dark forest"></canvas>
+<div class="pads" id="pads" hidden><button id="jumpB">▲ Jump</button><button id="duckB">▼ Duck</button></div>
+<div class="rabbit" aria-live="polite"><div class="bubble" id="bubble"></div><div class="bun" aria-hidden="true">🐇</div></div>
+<p class="sr" id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Something in the trees</h1>
+    <p class="serif" style="opacity:.8;margin:0">A dream. A forest at night. Something with bright eyes has seen you.</p>
+    <p class="goalbig"><b>Escape the chase</b>. Then dream it again, and see if practice helps.</p>
+    <div class="how">
+      <kbd>↑</kbd><span>or Space: jump over roots</span>
+      <kbd>↓</kbd><span>duck under branches</span>
+    </div>
+    <p class="small" style="margin:0 0 16px">Each stumble lets it close in. If it catches you, you wake with a start and try again.</p>
+    <button class="btn" id="start">Run</button>
+  </div>
+</div>
+
+<div class="overlay" id="mid" hidden>
+  <div class="card" role="dialog" aria-labelledby="midT">
+    <h1 id="midT">Practice in the dark</h1>
+    <div class="cmp"><div><b id="n1">0</b>stumbles, night 1</div><div><b id="n2">0</b>stumbles, night 2</div></div>
+    <p id="midLine" style="margin:0"></p>
+    <p style="margin:12px 0 0">In 2000, the Finnish researcher Antti Revonsuo proposed that dreaming evolved to rehearse threats, so our ancestors could practise danger in safety. <a style="color:var(--gold);font-size:13px" href="https://cambridge.org/core/journals/behavioral-and-brain-sciences/article/reinterpretation-of-dreams-an-evolutionary-hypothesis-of-the-function-of-dreaming/EE0E7DB39E361540D2DDA79C262EDA7E" target="_blank" rel="noopener">Source</a></p>
+    <h2>Test the idea</h2>
+    <p style="margin:0">Researchers compared 208 people in a high-crime area of South Africa with 116 people in a low-crime area of Wales. If dreams are practice for danger, what should they find?</p>
+    <div class="choices" id="choices">
+      <button class="choice" data-c="more">People in the more dangerous place have <b>more</b> threat dreams.</button>
+      <button class="choice" data-c="fewer">People in the more dangerous place have <b>fewer</b> threat dreams.</button>
+      <button class="choice" data-c="same">There's no difference.</button>
+    </div>
+    <div class="towns" id="towns" hidden>
+      <div class="town"><b>High-crime area, South Africa</b><span class="small">208 people</span><br><span class="badge fewer" id="badgeSA">Fewer threat dreams</span></div>
+      <div class="town"><b>Low-crime area, Wales</b><span class="small">116 people</span><br><span class="badge more" id="badgeW">More threat dreams</span></div>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <div class="row" style="margin-top:10px"><button class="btn" id="toEnd" hidden>See what you found</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">Practice, or only fear?</h1>
+    <h2>What you just saw</h2>
+    <ul class="facts">
+      <li>Revonsuo (2000) proposed that dreaming evolved to rehearse threats. <a href="https://cambridge.org/core/journals/behavioral-and-brain-sciences/article/reinterpretation-of-dreams-an-evolutionary-hypothesis-of-the-function-of-dreaming/EE0E7DB39E361540D2DDA79C262EDA7E" target="_blank" rel="noopener">Source</a></li>
+      <li>Being chased is among the three most common dream themes. But many other common dreams are pleasant or modern, and snakes and earthquakes are rare. <a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/prevalence-of-typical-dream-themes-challenges-the-specificity-of-the-threat-simulation-theory/4E21FF951D3E0028B5A218E34CCF8C80" target="_blank" rel="noopener">Source</a></li>
+      <li>The South African group reported significantly fewer threat dreams than the Welsh group, the opposite of what the theory predicts. <a href="https://pubmed.ncbi.nlm.nih.gov/17702604/" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+    <p class="small" style="margin:8px 0 0">So dreaming might rehearse danger, but the evidence is mixed, and scientists still argue about it. Your chase was a game, not a measure of anything.</p>
+    <div class="keep"><span class="ico">👟</span><div><b>You keep the running shoe.</b><br><span class="small">In the Keep it waits on the stairs, mid-stride: dreams may rehearse danger, but the evidence is mixed.</span></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the same course both nights, so the second run is a rehearsal: [distance, type]
+const COURSE = [[14, 'root'], [24, 'branch'], [33, 'root'], [40, 'root'], [50, 'branch'], [58, 'root'], [64, 'branch'], [72, 'root'], [78, 'branch'], [84, 'root'], [90, 'root'], [95, 'branch']];
+const LEN = 100, SPEED = 3.4; // course units per second
+let S;
+function reset() { S = { phase: 'intro', night: 1, stumbles: [0, 0], said: {} }; }
+function startNight() {
+  Object.assign(S, { phase: 'run', d: 0, gap: 1, y: 0, vy: 0, duck: 0, hitT: 0, obs: COURSE.map(([at, type]) => ({ at, type, hit: false, passed: false })) });
+  $('#goal').innerHTML = S.night === 1 ? '<b>Run!</b> Jump the roots, duck the branches.' : 'Night 2. <b>The same forest, the same chase.</b> Do you remember it?';
+  $('#stats').textContent = `Night ${S.night} · stumbles 0`;
+  $('#pads').hidden = false; $('#jumpB').focus();
+}
+let bubT; function say(t, ms = 5500) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+
+// ---- drawing ----
+const cv = $('#run'), cx = cv.getContext('2d');
+let W = 1000, H = 420;
+function fit() { const r = cv.getBoundingClientRect(); W = cv.width = Math.round(r.width); H = cv.height = Math.round(r.height); }
+addEventListener('resize', fit);
+const trees = Array.from({ length: 40 }, (_, i) => ({ x: i * 37 + Math.random() * 20, h: 0.5 + Math.random() * 0.5, w: 10 + Math.random() * 18, layer: i % 3 }));
+function draw(now) {
+  const g = H * 0.78, px = W * 0.38, unit = W / 18; // pixels per course unit
+  const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#1a1638'); sky.addColorStop(1, '#2b2140');
+  cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(230,230,255,.85)'; cx.beginPath(); cx.arc(W * 0.82, H * 0.18, H * 0.07, 0, 7); cx.fill();
+  // parallax trees
+  [0.2, 0.45, 0.8].forEach((sp, layer) => {
+    cx.fillStyle = ['#2a2348', '#1f1a38', '#141026'][layer];
+    trees.filter(t => t.layer === layer).forEach(t => {
+      const span = W * 1.6, x = ((t.x * W / 400 - (reduce ? 0 : S.d * unit * sp)) % span + span) % span - W * 0.2;
+      cx.fillRect(x, g - H * t.h * (0.6 + layer * 0.25), t.w * (1 + layer * 0.5), H * t.h * (0.6 + layer * 0.25));
+    });
+  });
+  // mist
+  cx.fillStyle = 'rgba(180,170,230,.08)'; cx.fillRect(0, g - H * 0.12, W, H * 0.12);
+  // ground
+  cx.fillStyle = '#1b1426'; cx.fillRect(0, g, W, H - g);
+  cx.fillStyle = '#2a2036'; cx.fillRect(0, g, W, 4);
+  // obstacles
+  S.obs.forEach(o => {
+    const x = px + (o.at - S.d) * unit;
+    if (x < -80 || x > W + 80) return;
+    if (o.type === 'root') { cx.fillStyle = o.hit ? '#6b4b5a' : '#5a3d2b'; cx.beginPath(); cx.ellipse(x, g, unit * 0.45, H * 0.07, 0, Math.PI, 0); cx.fill(); cx.strokeStyle = '#3d2a1e'; cx.lineWidth = 3; cx.stroke(); }
+    else { cx.fillStyle = o.hit ? '#4a5a4b' : '#2f3d2a'; cx.fillRect(x - unit * 0.6, g - H * 0.36, unit * 1.2, H * 0.08); cx.fillStyle = '#3c5233'; for (let k = 0; k < 4; k++) { cx.beginPath(); cx.arc(x - unit * 0.5 + k * unit * 0.33, g - H * 0.27, H * 0.035, 0, 7); cx.fill(); } cx.fillStyle = '#2b2116'; cx.fillRect(x + unit * 0.55, g - H * 0.6, 8, H * 0.6); }
+  });
+  // the dreamer
+  const ph = now / 90, py = g - S.y, ducking = S.duck > 0;
+  cx.save(); cx.translate(px, py);
+  if (S.hitT > 0) cx.rotate(Math.sin(now / 40) * 0.15);
+  cx.strokeStyle = '#f4efe4'; cx.fillStyle = '#f4efe4'; cx.lineWidth = 5; cx.lineCap = 'round';
+  const hgt = ducking ? 0.55 : 1, leg = Math.sin(ph) * (S.y > 2 ? 0.2 : 1);
+  cx.beginPath(); cx.arc(0, -H * 0.2 * hgt - 14, 11, 0, 7); cx.fill();
+  cx.beginPath(); cx.moveTo(0, -H * 0.2 * hgt); cx.lineTo(ducking ? 14 : 4, -H * 0.08 * hgt); cx.stroke();
+  cx.beginPath(); cx.moveTo(ducking ? 14 : 4, -H * 0.08 * hgt); cx.lineTo(16 * leg, 0); cx.moveTo(ducking ? 14 : 4, -H * 0.08 * hgt); cx.lineTo(-16 * leg, 0); cx.stroke();
+  cx.beginPath(); cx.moveTo(2, -H * 0.16 * hgt); cx.lineTo(18 * leg, -H * 0.1 * hgt); cx.moveTo(2, -H * 0.16 * hgt); cx.lineTo(-18 * leg, -H * 0.12 * hgt); cx.stroke();
+  cx.restore();
+  // the pursuer: closer as the gap shrinks
+  const bx = px - S.gap * W * 0.3 - W * 0.06;
+  cx.fillStyle = 'rgba(5,3,12,.92)'; cx.beginPath(); cx.ellipse(bx, g - H * 0.14, W * 0.07, H * 0.16, 0, 0, 7); cx.fill();
+  cx.beginPath(); cx.ellipse(bx - W * 0.03, g - H * 0.1, W * 0.08, H * 0.12, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#ffe9a8'; cx.shadowColor = '#ffe9a8'; cx.shadowBlur = 12;
+  [0, 1].forEach(k => { cx.beginPath(); cx.arc(bx + W * 0.025 + k * 14, g - H * 0.22, 4, 0, 7); cx.fill(); });
+  cx.shadowBlur = 0;
+}
+
+// ---- running ----
+function jump() { if (S.phase === 'run' && S.y <= 0.5) { S.vy = H * 1.15; S.duck = 0; } }
+function duck() { if (S.phase === 'run' && S.y <= 0.5) S.duck = 0.55; }
+function stumble(o) {
+  o.hit = true; S.hitT = 0.4; S.gap -= 0.24; S.stumbles[S.night - 1]++;
+  $('#stats').textContent = `Night ${S.night} · stumbles ${S.stumbles[S.night - 1]}`;
+  if (!S.said.st) { S.said.st = 1; say(o.type === 'root' ? 'Jump the roots!' : 'Duck under the branches!', 2500); }
+  if (S.gap <= 0) caught();
+}
+function caught() {
+  S.phase = 'caught'; $('#pads').hidden = true;
+  say('It caught you, and you woke with a start. Heart pounding. Close your eyes. The same dream again...', 5000);
+  setTimeout(() => { S.stumbles[S.night - 1] = S.stumbles[S.night - 1]; startNight(); }, 3000);
+}
+function escaped() {
+  S.phase = 'escaped'; $('#pads').hidden = true;
+  if (S.night === 1) {
+    say('You got away! You wake up... then fall asleep again. The same forest. The same eyes.', 5000);
+    setTimeout(() => { S.night = 2; startNight(); }, 3500);
+  } else setTimeout(showMid, 1200);
+}
+function showMid() {
+  S.phase = 'mid';
+  const [a, b] = S.stumbles;
+  $('#n1').textContent = a; $('#n2').textContent = b;
+  $('#midLine').textContent = b < a ? 'You stumbled less the second time. You had practised this danger, safely, in a dream.' : b === a ? 'About the same both nights. Some practice shows up later, and some doesn\'t show up at all.' : 'More stumbles the second time. Practice doesn\'t always help straight away.';
+  $('#mid').hidden = false; $('#choices button').focus();
+}
+function predict(c, btn) {
+  if (S.predicted) return; S.predicted = c;
+  document.querySelectorAll('.choice').forEach(b => { b.disabled = true; }); btn.classList.add('picked');
+  $('#towns').hidden = false;
+  setTimeout(() => $('#badgeSA').classList.add('on'), 600);
+  setTimeout(() => $('#badgeW').classList.add('on'), 1100);
+  setTimeout(() => {
+    $('#verdict').innerHTML = c === 'fewer' ? '<b style="color:var(--ok)">You called it.</b> But notice: that\'s the opposite of what the theory predicted. It expected <b>more</b> threat dreams where life is more dangerous.'
+      : c === 'more' ? '<b style="color:var(--bad)">Surprise!</b> That\'s what the theory predicted, but the study found the opposite: <b>fewer</b> threat dreams in the more dangerous place.'
+      : 'Not quite: there was a difference, and it went the opposite way to the theory. <b>Fewer</b> threat dreams in the more dangerous place.';
+    $('#toEnd').hidden = false; $('#toEnd').focus();
+  }, 1700);
+}
+
+// ---- loop ----
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (S.phase === 'run') {
+    S.d += dt * SPEED * (S.hitT > 0 ? 0.5 : 1);
+    S.gap = Math.min(1, S.gap + dt * 0.02);
+    if (S.hitT > 0) S.hitT -= dt;
+    if (S.y > 0 || S.vy > 0) { S.y += S.vy * dt; S.vy -= H * 3.6 * dt; if (S.y <= 0) { S.y = 0; S.vy = 0; } }
+    if (S.duck > 0) S.duck -= dt;
+    S.obs.forEach(o => {
+      if (o.passed || o.hit) return;
+      const rel = o.at - S.d;
+      if (Math.abs(rel) < 0.35) {
+        const safe = o.type === 'root' ? S.y > H * 0.06 : S.duck > 0;
+        if (!safe) stumble(o);
+      }
+      if (rel < -0.35) o.passed = true;
+      if (rel > 2.2 && rel < 2.2 + dt * SPEED && S.night === 1) $('#sr').textContent = o.type === 'root' ? 'Root ahead: jump.' : 'Branch ahead: duck.';
+    });
+    $('#prog').style.width = Math.min(100, S.d / LEN * 100) + '%';
+    if (S.d >= LEN && S.phase === 'run') escaped();
+  }
+  if (S.phase !== 'intro') draw(now);
+  requestAnimationFrame(frame);
+}
+
+// ---- input ----
+addEventListener('keydown', e => {
+  if (!$('#intro').hidden || !$('#mid').hidden || !$('#end').hidden) return;
+  if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w') { e.preventDefault(); jump(); }
+  if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); duck(); }
+});
+$('#jumpB').addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+$('#duckB').addEventListener('pointerdown', e => { e.preventDefault(); duck(); });
+document.querySelectorAll('.choice').forEach(b => b.onclick = () => predict(b.dataset.c, b));
+$('#start').onclick = () => { $('#intro').hidden = true; fit(); startNight(); say('Run! Up to jump, down to duck.', 3500); };
+$('#toEnd').onclick = () => { $('#mid').hidden = true; $('#end').hidden = false; $('#climb').focus(); };
+$('#restart').onclick = () => location.reload();
+$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the shoe on the Keep\'s stairs. (Not built in this test.)'; };
+window.__threat = { get S() { return S; }, jump, duck, showMid };
+reset(); fit();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
