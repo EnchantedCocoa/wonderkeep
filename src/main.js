@@ -25,8 +25,10 @@ import { choose, finishRoom, next as nextStage, room, showMe, startTry } from '.
 import { activate, discover, foundAll, spots } from './discover.js';
 import { replayTutorial, skipTutorial, tutorialStep } from './coach.js';
 import { setView as panoView } from './pano.js';
+import { arrive as keepArrive, hallHint, kw, startWalk } from './keepwalk.js';
+import { load as journey, reset as resetJourney } from './journey.js';
 
-const { NODES } = content;
+const { JOURNEY, NODES } = content;
 const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; };
 
 /* ------------------------------------------------------------------ start */
@@ -43,8 +45,16 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   if (switched && !state.hookDone) { state.hookDone = true; save(); }
   // a door from another question: fall down this hall's hole into its place
   const arrive = (() => { try { const s = sessionStorage.getItem(ARRIVE); sessionStorage.removeItem(ARRIVE); return s; } catch (e) { return null; } })();
-  const begin = () => threshold(() => { if (!state.hookDone) startHook(); else if (arrive && NODES[arrive]) enter(arrive, 'hole'); else welcomeBack(); });
-  if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
+  const begin = () => threshold(() => { if (!state.hookDone) startHook(); else if (JOURNEY) keepArrive(false); else if (arrive && NODES[arrive]) enter(arrive, 'hole'); else welcomeBack(); });
+  // climbing back up the well from a scene: no threshold again; the sound starts at the first click or key
+  const from = new URLSearchParams(location.search).get('from');
+  if (from) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u.href); }
+  if (JOURNEY && from && state.hookDone) {
+    if (!state.settings.muted) { const on = () => { enableSound(); removeEventListener('pointerdown', on); removeEventListener('keydown', on); }; addEventListener('pointerdown', on); addEventListener('keydown', on); }
+    keepArrive(true);
+  } else if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
+  addEventListener('hook-end', () => { if (JOURNEY) hallHint(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); // back from a scene page: start the hall afresh
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },
     doorAt: (i) => screenOf(doorwayWorld(i)), toScreen: (v) => screenOf(new THREE.Vector3(...v)), doorways: () => doorways.map((D) => ({ world: D.world, dark: D.dark, glimpse: D.glimpse })),
@@ -55,6 +65,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     openKeep, keep, unkeep, climb,
     startRecall, askCue, answer, rate, tick, confirmTicks, nextStop, endRecall, recall: () => recall,
     startTest, results, showPalaceCode, readPalaceCode, encode, decode, migrateV1, migrateV2, readLog, welcomeBack, sound: soundStats, enableSound, post: postStats, setLook, setQuality, skipHook, startHook, endHook, due: () => state.kept.filter(isDue).map((k) => k.world), gold: () => state.kept.filter(isGold).map((k) => k.world),
+    journey, resetJourney, keepArrive, startWalk, kw: () => kw,
     setAnnotate, resetTo, DEMO, EMPTY, state: () => state, mode: () => mode, idle: () => !busy, setView: (p, l) => setView(new THREE.Vector3(...p), new THREE.Vector3(...l)),
   };
   window.dispatchEvent(new Event('palace-ready'));

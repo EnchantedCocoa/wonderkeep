@@ -87,7 +87,7 @@ export function endHook(skipped) {
   hook = null; hall = 1; setHallLight(1);
   $('#app').classList.remove('hooking'); $('#shelf').hidden = true; $('#journal').hidden = true; $('#btnSkipIntro').hidden = true;
   lastSkipped = skipped; if (mode === 'palace') { travel(PALACE_EYE, PALACE_LOOK, 900); setScene('palace'); }
-  refreshUI();
+  refreshUI(); window.dispatchEvent(new Event('hook-end'));
 }
 // logs the hook once, at the first step into a place
 let lastSkipped = null;

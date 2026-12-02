@@ -1,6 +1,6 @@
 // The Keep's hall, styled after the intro's paintings: a moonlit round arcade, the lantern route, a doorway for each kept place; plus the shared world group
 import { FONT_DISPLAY, FONT_UI } from './env.js';
-import { HALL, NODES, QUESTION } from './content.js';
+import { HALL, JOURNEY, NODES, QUESTION } from './content.js';
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); // '#rrggbb' to [r, g, b]
 const rgba = (hex, a) => `rgba(${rgbOf(hex).join(',')},${a})`;
 import { state } from './store.js';
@@ -277,13 +277,14 @@ function darkTexture(n) {
 const doorGroup = new THREE.Group(); palace.add(doorGroup);
 const doorGeo = new THREE.PlaneGeometry(1.1, 1.7), frameGeo = new THREE.PlaneGeometry(1.24, 1.84);
 export const doorways = []; // { grp, plane, frame, tex, darkTex, world, dark, glimpse, hover }
+export const afterDoorways = []; // run once the doorways and cloths are redrawn (the dream question's Keep spots)
 export function renderDoorways() {
   doorways.forEach((D) => {
     const k = palacePick.indexOf(D.plane); if (k >= 0) palacePick.splice(k, 1);
     D.tex.dispose(); D.darkTex.dispose(); D.plane.material.dispose(); D.frame.material.dispose(); doorGroup.remove(D.grp);
   });
   doorways.length = 0;
-  state.kept.slice(0, DOOR_B.length).forEach((k, i) => {
+  (JOURNEY ? [] : state.kept).slice(0, DOOR_B.length).forEach((k, i) => { // the dream question keeps its keepsakes at fixed spots instead
     const grp = new THREE.Group(); grp.position.copy(bearingPos(DOOR_B[i], DOOR_R)); grp.lookAt(0, 0, 0); doorGroup.add(grp);
     const frame = new THREE.Mesh(frameGeo, new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.8, toneMapped: false, fog: false }));
     frame.position.y = 1.3; grp.add(frame);
@@ -295,6 +296,7 @@ export function renderDoorways() {
     doorways.push(D);
   });
   cloths.forEach((m, i) => (m.visible = i >= doorways.length || i >= DOOR_B.length)); // a kept place's cloth is lifted
+  afterDoorways.forEach((f) => f());
 }
 // dark: black with only its number; glimpse (while dark): the picture at 35 % brightness
 export function setDoorway(i, o) {

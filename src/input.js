@@ -1,6 +1,6 @@
 // 포인터와 키보드 입력, 시선 조작을 처리하는 모듈
 import { $ } from './env.js';
-import { NODES, TYPE } from './content.js';
+import { JOURNEY, NODES, TYPE } from './content.js';
 import { state } from './store.js';
 import { clamp } from './helpers.js';
 import { camera, canvas, inVR, pitch, yaw, setPitch, setYaw } from './renderer.js';
@@ -23,6 +23,7 @@ function hintFor(p) {
   if (!p) return '';
   if (p.kind === 'doorway') { const k = state.kept[p.i]; return k ? `${NODES[k.world].title}: ${k.sentence}` : ''; }
   if (p.kind === 'portal') return `${TYPE[p.type].icon} ${TYPE[p.type].word}: ${p.tease}`;
+  if (p.kind === 'hole' && JOURNEY) return 'Jump into the well. It goes down into the question.';
   if (p.kind === 'hole') return nearestUnseen() ? 'Jump into the rabbit hole. It takes you to a place you have not seen.' : 'You have seen every place here. The map (M) takes you back to one.';
   if (p.kind === 'room') return p.tip;
   if (p.kind === 'plaque') return { keep: 'Keep this idea as a doorway in the hall.', back: 'Climb back up to the palace.' }[p.action] || '';
@@ -97,7 +98,7 @@ window.addEventListener('keydown', (e) => {
     const open = panelOpen(); if (!$('#dialog').hidden && !$('#dialogRow .btn.quiet')) return; // a dialog with one way out stays
     closePanels(); $('#dialog').hidden = true; if (annotOn) setAnnotate(false); if (!open && mode === 'burrow') back(); return;
   }
-  if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (mode !== 'recall') toggleMap(); return; }
+  if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (mode !== 'recall' && !JOURNEY) toggleMap(); return; }
   if (mode === 'burrow' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'h' || e.key === 'H') { home(); return; }
     if (e.key === 'i' || e.key === 'I') { setCardOpen(!cardOpen); return; }

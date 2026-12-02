@@ -15,6 +15,8 @@ export const QUESTION_KEY = 'wonderkeep:question';
 const asked = new URLSearchParams(location.search).get('q') || (() => { try { return localStorage.getItem(QUESTION_KEY); } catch (e) { return null; } })();
 export const Q = BANK.find((q) => q.id === asked) || BANK.find((q) => q.id === dream.question);
 export const QID = Q.id, IS_DREAM = QID === dream.question;
+// the dream question is played as six scenes and the Keep (scenes/, keepwalk.js); ?classic keeps the old places and word doors
+export const JOURNEY = IS_DREAM && !new URLSearchParams(location.search).has('classic');
 export const QUESTION = Q.text;
 export const DOORS = Q.doors; // [{ word, opens }]
 export const HALL = { ...halls.default, ...(halls[QID] || {}) }; // the hall's colours for this question

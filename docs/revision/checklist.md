@@ -67,3 +67,12 @@ Tick a box only after seeing it pass. One step per session, each its own commit,
 - [ ] Painted frames for the 120 new places (prompts in `docs/revision/frame-prompts.md`; B)
 
 The function-level build spec for steps 0, 2a–2c and 3 is `docs/revision/spec-plumbing.md`.
+
+## Step 7. Live the experiment (dream question; B approved Dec 2)
+- [x] The six scenes move from `prototype/` to `scenes/`; `src/journey.js` saves what you did and kept (`wonderkeep:journey`); `content/journey.json` holds each keepsake's spot, picture, meaning, source and misconception choices
+- [x] `scenes/scene.js`: every scene's end card keeps its object, its threads open the next scene (ticked once done), Climb back goes to the Keep; `?doors` lands at the bottom of the well with the doors from there
+- [x] Hall (dream only): the well always leads to the sleep lab (its doors once it is done); the question's word doors and the old tutorial are off; the Rabbit points at the well
+- [x] Six Keep spots in the hall under cloths (clock, hearth, door, chair, stairs, window) and their keepsakes; three entrance spots for the practice (doormat, bench, coat hook)
+- [x] `src/keepwalk.js`: practice on first climb (pick the vivid picture, turn away, walk back, the 26 → 62 of 72 words line); place each new keepsake; recall walk (object of six, meaning of three, misses replay and come back at the end); "So, why do we dream?" once all six are placed; a walk on a later visit
+- [x] Smoke test: every scene page loads; climb, practice, place and walk by keyboard
+- [ ] B plays it through and reacts; then the accessibility checklist by hand on the six scenes

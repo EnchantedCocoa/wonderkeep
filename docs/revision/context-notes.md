@@ -120,3 +120,11 @@ Decisions and the reasons behind them, newest last. Append as the work goes.
 - Doors between questions: a place may carry `across: { q, to, tease }`. Each question's `threadsInto` has exactly one such place. The card shows it as a dashed "Another question" door. Taking it saves, reloads into that question's hall without the intro (`wonderkeep:skipIntro`), and falls down the hole into the place (`wonderkeep:arrive` in sessionStorage).
 - Helpers picked targets only from places that existed before this round, so no door points at a place being written at the same time.
 - Helpers ran two at a time: fourteen at once waited on the memory gate and most were stopped.
+
+## Dec 2: live the experiment, wired into the game
+- B picked concept C and six activities for the Dec 4 submission. Each activity stays its own page (`scenes/*.html`): they are 2D, canvas or DOM, and share nothing with the 3D room code, so a page per scene is the least risky way to finish. The Keep stays the 3D hall B asked for back.
+- Pages talk through `wonderkeep:journey` in localStorage (done scenes, keepsakes waiting to be placed, placed ones, whether the practice is done, walks). Nothing leaves the device.
+- Only the dream question changes. The other 13 questions keep the old word doors and places.
+- Second and later trips down the well open the sleep lab at its doors (`?doors`) instead of replaying the whole night.
+- The Keep's six spots are fixed per scene, in route order left to right: clock (sleep lab), hearth (replay), door (cats), chair (paralysis), stairs (threat), window (lucid). Until a keepsake is placed its spot stays under a dust cloth, so the Keep fills in as you learn.
+- Recall asks two things at each empty spot: which object (of all six), then what it means (of three; the two wrong ones are common misconceptions). A miss shows the picture again and the spot comes back at the end of the walk.

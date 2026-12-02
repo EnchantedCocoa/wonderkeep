@@ -1,6 +1,6 @@
 // The idea card (text, linked words, the doors on), and the question in the hall whose words are doors
 import { $ } from './env.js';
-import { DOORS, NODES, PLACES, TYPE, WORLD, acrossOf, cardShown, live, threadsOf, worldsUnder } from './content.js';
+import { DOORS, JOURNEY, NODES, PLACES, TYPE, WORLD, acrossOf, cardShown, live, threadsOf, worldsUnder } from './content.js';
 import { isKept, isSeen, state } from './store.js';
 import { W } from './palace-scene.js';
 import { track } from './log.js';
@@ -45,6 +45,8 @@ function cardText(id) {
 export let pulled = null;
 export function renderIsland() {
   const q = $('#qText'); q.textContent = '';
+  // the dream question: the words are not doors; the well in the floor is the way in
+  if (JOURNEY) { q.textContent = NODES.root.title; $('#qOpens').textContent = 'The well in the middle of the floor goes down into it.'; $('#qWorlds').textContent = ''; return; }
   const words = Object.fromEntries(DOORS.map((d) => [d.word, d]));
   // door words can be phrases ("Mona Lisa", "still stand"), so split on the door words themselves, longest first
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp(`\\b(${DOORS.map((d) => d.word).sort((a, b) => b.length - a.length).map(esc).join('|')})\\b`);

@@ -1,5 +1,6 @@
 // 처음 하는 사람을 위한 튜토리얼: 토끼가 한 번에 한 가지씩, 해야 할 곳에 고리를 두르고 직접 해 보게 한다
 import { $ } from './env.js';
+import { JOURNEY } from './content.js';
 import { state, save } from './store.js';
 import { W } from './palace-scene.js';
 import { mode } from './travel.js';
@@ -22,7 +23,7 @@ const STEPS = [
 let moved = 0, lastX = null, lastY = null, placeAt = null, stepStart = Date.now(), sawFork = false, wordPicked = false, rafOn = false;
 const card = $('#coach'), ring = $('#coachRing');
 const step = () => (typeof state.coach === 'number' ? state.coach : state.coach === 'done' ? -1 : 0);
-const active = () => !window.__wkNoTutorial && step() >= 0 && step() < STEPS.length; // the smoke test turns it off, except where it tests it
+const active = () => !JOURNEY && !window.__wkNoTutorial && step() >= 0 && step() < STEPS.length; // the smoke test turns it off, except where it tests it
 const firstGlint = () => document.querySelector('#story .glint:not(.done)');
 $('#qText').addEventListener('click', (e) => { if (e.target.closest('.door')) wordPicked = true; });
 addEventListener('pointermove', (e) => { if (lastX != null) moved += Math.hypot(e.clientX - lastX, e.clientY - lastY); lastX = e.clientX; lastY = e.clientY; });

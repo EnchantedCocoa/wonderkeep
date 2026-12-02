@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const page = process.env.PAGE || (fs.existsSync(path.join(root, 'index.html')) ? 'index.html' : 'prototype/rabbit-hole-palace.html');
+// the older tests play the dream question's old places (?classic); keepFlow plays the six scenes and the Keep
+const page = process.env.PAGE || 'index.html?classic';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -303,7 +304,7 @@ async function testMode(p) {
   const must = (ok, m) => { if (!ok) throw new Error('test mode: ' + m); };
   const wait = (ms) => p.waitForTimeout(ms);
   await p.evaluate(() => localStorage.clear());
-  await p.goto(base + page + '?test', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 }); await wait(900);
+  await p.goto(base + page + (page.includes('?') ? '&' : '?') + 'test', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__palace, null, { timeout: 60000 }); await wait(900);
   must(/Before you start/.test(await p.textContent('#dialogTitle')), 'consent is not first');
   await p.fill('#testerCode', 't99'); await p.click('#btnConsent'); await wait(300);
   must(await p.isVisible('#threshold'), 'the threshold does not follow consent'); await p.click('#btnEnterQuiet'); await wait(1000);
@@ -563,6 +564,66 @@ async function journey(p) {
   console.log('journey ok: outward doors, been line, Surface, map states and travel, M and Esc; full run saw', trail.length, 'places once each');
 }
 
+// The dream question as six scenes and the Keep: every scene page loads, its end card keeps a thing and opens the next scene, a second trip
+// lands at the bottom of the well; back in the Keep, the practice, placing and the recall walk play by keyboard.
+async function keepFlow(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('keep: ' + m); };
+  const J = () => p.evaluate(() => JSON.parse(localStorage.getItem('wonderkeep:journey') || 'null'));
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'content/journey.json'), 'utf8'));
+  await p.goto(base + 'scenes/sleeplab.html');
+  await p.evaluate(() => { localStorage.removeItem('wonderkeep:journey'); localStorage.setItem('wonderkeep:question', 'dream'); const at = new Date().toISOString(), s = JSON.parse(localStorage.getItem('wonderkeep:v3')) || { v: 3, createdAt: at, question: 'dream', trail: ['root'], path: ['root'], current: 'root', seen: [], kept: [], dug: {}, coach: 'done', hookDone: true, pulled: [], settings: { muted: true, volume: 0.8, captions: false }, test: null }; s.hookDone = true; s.current = 'root'; s.path = ['root']; localStorage.setItem('wonderkeep:v3', JSON.stringify(s)); });
+  for (const id of data.order) { await p.goto(base + `scenes/${id}.html`); await p.waitForSelector('#start'); await p.waitForTimeout(300); }
+  // the sleep lab's night ends: its strip waits for the Keep; a thread opens Jouvet's cats
+  await p.goto(base + 'scenes/sleeplab.html'); await p.waitForTimeout(400);
+  await p.evaluate(() => { document.querySelector('#intro').hidden = true; window.__lab.finish(); });
+  await p.waitForFunction(() => /put it in your Keep/.test(document.querySelector('#climbNote').textContent), null, { timeout: 5000 });
+  must(JSON.stringify((await J()).pending) === '["sleeplab"]', 'the strip is not waiting: ' + JSON.stringify(await J()));
+  await p.click('.thread[data-to=cats]'); await p.waitForURL(/scenes\/cats\.html$/); await p.waitForSelector('#start'); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.querySelector('#intro').hidden = true; window.__cats.finish(); }); await p.waitForTimeout(400);
+  must(await p.isVisible('#climb') && (await J()).pending.length === 2, 'cats end card');
+  // a second trip down: the doors from the bottom of the well, Jouvet's cats ticked and its two tunnels shown
+  await p.goto(base + 'scenes/sleeplab.html?doors'); await p.waitForSelector('.wk-hub');
+  const doors = await p.$$eval('.wk-door', (es) => es.map((e) => e.textContent));
+  must(doors.length === 5 && doors.some((t) => /flat chin line.*Done/.test(t)) && doors.some((t) => /pounce/.test(t)), 'bottom of the well: ' + doors);
+  await p.click('#wkUp'); await p.waitForURL(/index\.html\?from=sleeplab/);
+  await p.waitForFunction(() => window.__palace && window.__palace.kw() && window.__palace.kw().step === 'intro', null, { timeout: 60000 });
+  must(!/from=/.test(p.url()), 'the from= stays in the address');
+  // the practice, all by keyboard: Enter on the focused button; pick the second choice, then the right thing on the way back
+  const kw = () => p.evaluate(() => window.__palace.kw());
+  const until = (f, arg) => p.waitForFunction(f, arg, { timeout: 15000 });
+  await until(() => document.activeElement && document.activeElement.id === 'kwGo'); await p.keyboard.press('Enter');
+  for (let i = 0; i < 3; i++) {
+    await until((i) => window.__palace.kw().step === 'place' && window.__palace.kw().i === i && document.querySelectorAll('.kw-choice:not([disabled])').length === 2 && document.activeElement.classList.contains('kw-choice'), i);
+    await p.keyboard.press('Enter'); await until(() => document.activeElement && document.activeElement.id === 'kwNext'); await p.keyboard.press('Enter');
+  }
+  for (let i = 0; i < 3; i++) {
+    await until((i) => window.__palace.kw().step === 'recall' && window.__palace.kw().i === i && document.querySelectorAll('.kw-choice:not([disabled])').length === 3, i);
+    await p.click(`.kw-choice >> nth=${i}`); await until(() => document.querySelector('#kwNext')); await p.click('#kwNext');
+  }
+  await until(() => window.__palace.kw().step === 'result'); must(/26 of 72 words to 62/.test(await p.textContent('#kw')), 'the loci study line');
+  await p.click('#kwGo');
+  for (const id of ['sleeplab', 'cats']) { await until((o) => document.querySelector('#kwSeen') && document.querySelector('#kwTitle').textContent.toLowerCase().startsWith(o), data.scenes[id].keepsake.object); must((await p.textContent('#kw')).includes(data.scenes[id].keepsake.meaning), 'placing ' + id); await p.click('#kwSeen'); }
+  await until(() => document.querySelector('#kwWalkGo')); await p.click('#kwWalkGo');
+  // the walk: a wrong thing first at the clock (it comes back at the end), then everything right
+  let missed = false, steps = 0;
+  while (steps++ < 12) {
+    await until(() => { const x = window.__palace.kw(); return x.step === 'done' || (x.step === 'object' && document.querySelectorAll('.kw-choice:not([disabled])').length === 6); });
+    const st = await kw(); if (st.step === 'done') break;
+    const k = data.scenes[st.scene].keepsake, obj = k.object[0].toUpperCase() + k.object.slice(1);
+    if (!missed) { missed = true; await p.click('.kw-choice:not(:text-is("' + obj + '")) >> nth=0'); await until(() => document.querySelector('#kwNext')); must(await p.isVisible('.kw-choice.wrong') && (await p.textContent('#kwFb')).includes(k.meaning), 'a miss shows the picture'); await p.click('#kwNext'); continue; }
+    await p.click(`.kw-choice:text-is("${obj}")`);
+    await until(() => window.__palace.kw().step === 'meaning' && document.querySelectorAll('.kw-choice').length === 3);
+    await p.click(`.kw-choice:text-is("${k.meaning.replace(/"/g, '\\"')}")`); await p.waitForTimeout(1300);
+  }
+  const j = await J();
+  must(j.placed.length === 2 && j.practiced && j.walks.length === 1 && j.walks[0].n === 2 && j.walks[0].first === 1 && !j.pending.length, 'saved walk: ' + JSON.stringify(j));
+  await until(() => document.querySelector('#kwDone')); await p.click('#kwDone');
+  await until(() => window.__palace.mode() === 'palace' && document.querySelector('#kwJump'));
+  await p.evaluate(() => { window.__wkLeave = (u) => { window.__left = u; }; }); await p.click('#kwJump');
+  await until(() => window.__left); must(await p.evaluate(() => window.__left) === 'scenes/sleeplab.html?doors', 'the well goes to the sleep lab\'s doors');
+  console.log('keep ok: six scene pages, end cards and threads, bottom of the well, practice, placing, recall walk with a miss that comes back, the well');
+}
+
 let failed = false;
 try {
   await p.goto(base + page, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -590,6 +651,7 @@ try {
   await holeFlow(p);
   await questions(p);
   await acrossFlow(p);
+  await keepFlow(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 // with the audio clock stopped every Tone event lands on the same instant, and Tone refuses to schedule them; that says nothing about the game

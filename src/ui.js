@@ -1,10 +1,12 @@
 // 상태 메시지, 패널, 버튼, 길 표시(breadcrumb), 가방 목록 등 HUD 갱신
 import { $ } from './env.js';
-import { NODES } from './content.js';
+import { JOURNEY, NODES } from './content.js';
 import { DEMO, EMPTY, demo, fresh, isKept, state } from './store.js';
 import { inVR } from './renderer.js';
 import { W } from './palace-scene.js';
-import { back, goTunnel, home, mode, openFork } from './travel.js';
+import { back, goTunnel, home, jumpIn, mode, openFork } from './travel.js';
+import { load as journey, reset as resetJourney } from './journey.js';
+import { startWalk } from './keepwalk.js';
 import { closeMap, mapOpen, openMap } from './map.js';
 import { keep, openKeep, sentenceCount, unkeep } from './keep.js';
 import { endRecall, recall, renderRecall, startRecall, statusEl } from './recall.js';
@@ -24,7 +26,8 @@ function defaultMsg() {
   if (mode === 'burrow' && W && W.fork) return `Pick a tunnel: each follows a different question from ${NODES[state.current].title}. Back returns you there.`;
   if (mode === 'burrow' && room && room.stage !== 'explore') return 'Trying it out. When it is done, the room is yours again.';
   if (mode === 'burrow') return 'Drag to look around and tap the glowing marks. Underlined words lead on, or dig on to see every tunnel from here.';
-  if (mode === 'recall') return '';
+  if (mode === 'recall' || mode === 'keep') return '';
+  if (JOURNEY) return 'The well in the middle of the floor goes down into the question. Click it, or press Jump into the well.';
   if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Pick a word of the question to go on, or start a recall walk.';
   return 'Each glowing word of the question is a door. Point at one to see the places behind it.';
 }
@@ -43,7 +46,7 @@ export function renderTrail() {
 }
 // the Kept list: each place with your sentence, and a way to remove it
 function renderKept() {
-  $('#kept').hidden = mode === 'recall'; // during the walk the list would give the answers away
+  $('#kept').hidden = mode === 'recall' || JOURNEY; // during the walk the list would give the answers away; the dream question keeps things at spots instead
   const ul = $('#keptList'); ul.innerHTML = ''; const n = state.kept.length; $('#kept').classList.toggle('empty-kept', !n);
   $('#keptCount').textContent = n ? String(n) : ''; $('#keptEmpty').hidden = n > 0;
   state.kept.forEach((k) => {
@@ -60,7 +63,8 @@ export function renderActions() {
   const box = $('#actions'); box.innerHTML = '';
   if (mode === 'palace') {
     if (hook) return;
-    const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r);
+    if (JOURNEY) { box.append(button('Jump into the well', 'primary', jumpIn, 'btnWell')); if (journey().placed.length) box.append(button('Walk the Keep', '', startWalk, 'btnWalkKeep')); }
+    else { const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r); }
   } else if (mode === 'burrow') {
     if (W && W.fork) {
       const b = button(`Back to ${NODES[state.current].title}`, '', back, 'btnPrev'); b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
@@ -97,6 +101,18 @@ $('#mLoad').addEventListener('click', loadPalaceCode);
 $('#mTest').addEventListener('click', () => { closePanels(); askConsent(); });
 $('#mEmpty').addEventListener('click', () => resetTo(EMPTY));
 $('#mDemo').addEventListener('click', () => resetTo(DEMO));
+// the dream question's journey has no map, tutorial or palace codes; it can be started over
+if (JOURNEY) {
+  ['#mMap', '#mTutorial', '#mCode', '#mLoad', '#mEmpty', '#mDemo'].forEach((s) => { $(s).hidden = true; });
+  $('#mJourney').hidden = false;
+  $('#app').classList.add('journey');
+  $('#helpPanel ol').innerHTML = ['The well in the middle of the Keep\'s floor goes down into the question. Each scene down there puts you inside a real experiment, and you run it yourself.',
+    'When a scene ends you keep one thing. Follow a thread to the next scene, or climb back up the well.',
+    'Back in the Keep, you leave each thing at its own spot as a strange picture. That is the keeper\'s way of remembering, the method of loci.',
+    'Then the lights go down and you walk the spots from memory. Walk them again on a later day to make them stay.'].map((t) => `<li>${t}</li>`).join('');
+  $('#helpPanel ol + p').textContent = 'Tab and Enter work everywhere, and each scene lists its own keys before you start. In the Keep, W A S D walks and the arrow keys turn. N turns the sound on or off.';
+  $('#mJourney').addEventListener('click', () => { closePanels(); if (!confirm('Start the journey over? Your Keep will be emptied.')) return; resetJourney(); location.reload(); });
+}
 $('#mVR').addEventListener('click', () => { closePanels(); enterVR(); });
 export function resetTo(which) {
   closePanels(); closeDialog(); const s = which === DEMO ? demo() : fresh(); s.settings = state.settings; s.test = state.test; s.hookDone = !!state.hookDone; s.coach = which === DEMO ? state.coach : 0; // an empty palace starts the tutorial again
