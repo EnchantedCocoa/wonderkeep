@@ -42,13 +42,35 @@ const look = (id, dur) => new Promise((res) => { const v = spotView(id); travel(
 function busyKeep(kind) { closePanels(); setHover(null); setMode('keep'); kw = { kind }; $('#app').classList.add('keeping'); refreshUI(); }
 function freeKeep() { setMode('palace'); kw = null; setHallLight(1); $('#app').classList.remove('keeping'); refreshUI(); }
 
+/* ------------------------------------------------------------------ the first visit: how the rabbit hole works */
+const TOUR = [
+  ['Follow your curiosity down', 'Every question here has a hole under it. The well in the middle of the floor goes down into this one: why do we dream?'],
+  ['Live the experiment', 'Each tunnel drops you into a real experiment, like a sleep lab at night or Jouvet\'s sleeping cats. You don\'t read about it. You try it.'],
+  ['Pick the next tunnel', 'When one ends, it shows the tunnels that lead off it. Take whichever you are curious about. There is no wrong order.'],
+  ['Bring something back', 'Each experiment gives you a keepsake. Climb back up the well whenever you like, and I\'ll show you how to keep it here so it stays with you.'],
+];
+let skipNow = null; // what Escape does while a tutorial is open
+export async function tour() {
+  D = D || await loadData(); busyKeep('tour');
+  const done = () => { skipNow = null; const j = load(); j.toured = true; save(j); freeKeep(); hallHint(); };
+  skipNow = done;
+  const step = (i) => {
+    if (i >= TOUR.length) { done(); return; }
+    kw.step = i; const [title, text] = TOUR[i], last = i === TOUR.length - 1;
+    show({ kick: `How it works · ${i + 1} of ${TOUR.length}`, title, text: [text],
+      buttons: [[last ? 'Got it' : 'Next', () => step(i + 1), 'primary', 'kwGo'], ...(last ? [] : [['Skip', done, 'quiet', 'kwSkip']])] });
+  };
+  step(0);
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && skipNow) { e.stopPropagation(); skipNow(); } }, true);
+
 /* ------------------------------------------------------------------ in the hall: the Rabbit points at the well */
 export async function hallHint() {
   D = D || await loadData(); if (mode !== 'palace') return;
   const j = load(), n = j.placed.length, total = D.order.length;
   const btns = [['Jump into the well', () => { hidePanel(); jumpIn(); }, 'primary', 'kwJump']];
   if (n) btns.push(['Walk the Keep', () => startWalk(), '', 'kwWalk']);
-  btns.push(['Hide', hidePanel, 'quiet']);
+  btns.push(['How it works', () => tour(), 'quiet', 'kwHow'], ['Hide', hidePanel, 'quiet']);
   const text = !Object.keys(j.done).length
     ? ['The keeper\'s well in the middle of the floor goes down into the question. Jump in, and find out for yourself what sleeping brains do.']
     : n >= total ? ['Every spot in your Keep is filled. Walk it again to see what stayed, or go back down the well.'] : [`${n} of ${total} spots in your Keep are filled. The well is waiting.`];
@@ -61,6 +83,7 @@ export async function arrive(fromWell) {
   D = D || await loadData(); const j = load(); syncSpots(j);
   if (fromWell) { setView(new THREE.Vector3(0, -1.4, 0.05), new THREE.Vector3(0, 6, -0.6)); await new Promise((r) => travel(new THREE.Vector3(0, 2.0, 1.6), new THREE.Vector3(0, 1.1, -3), 1300, r)); }
   if (j.pending.length) { if (!j.practiced) practice(); else placeAll(); return; }
+  if (!fromWell && !j.toured && !Object.keys(j.done).length) { tour(); return; }
   if (j.placed.length && !j.walks.some((w) => dayOf(w.at) === dayOf(now()))) { welcome(j); return; }
   hallHint();
 }
@@ -73,15 +96,20 @@ function welcome(j) {
 /* ------------------------------------------------------------------ the practice: three lost things by the door */
 async function practice() {
   busyKeep('practice'); const items = D.practice.items; kw.step = 'intro';
-  await new Promise((r) => travel(new THREE.Vector3(0, 1.9, 1.4), new THREE.Vector3(0, 1.2, 6), 1200, r));
+  let stopped = false;
+  const finishPractice = () => { stopped = true; skipNow = null; const j = load(); j.practiced = true; save(j); items.forEach((it) => showSpot(it.id, true, false)); placeAll(); };
+  const skip = ['Skip practice', () => { track('kw_practice_skip', { step: kw && kw.step }); finishPractice(); }, 'quiet', 'kwSkip'];
+  skipNow = skip[1];
+  await new Promise((r) => travel(new THREE.Vector3(0, 1.9, 1.4), new THREE.Vector3(0, 1.2, 6), 1200, r)); if (stopped) return;
   show({ kick: 'The Rabbit', title: 'Before you set it down', text: ['The keeper never wrote things down. They left each thing they wanted to remember at a spot in the Keep, as a picture too strange to forget, then walked past the spots to bring it all back.', 'Try it with three things the keeper lost by the door: a key, a candle and a feather.'],
-    buttons: [['Show me', () => placePractice(0), 'primary', 'kwGo']] });
+    buttons: [['Show me', () => placePractice(0), 'primary', 'kwGo'], skip] });
   async function placePractice(i) {
+    if (stopped) return;
     if (i >= items.length) { turnAway(); return; }
-    const it = items[i]; kw.step = 'place'; kw.i = i; await look(it.id, 900);
+    const it = items[i]; kw.step = 'place'; kw.i = i; await look(it.id, 900); if (stopped) return;
     const opts = shuffle([['plain', it.plain], ['vivid', it.vivid]]);
     show({ kick: `Practice ${i + 1} of 3`, title: `Leave ${it.object} on ${it.spot}`, text: ['Which picture will you remember tomorrow?'],
-      choices: opts.map(([kind, label]) => [label, (b) => picked(kind, b)]) });
+      choices: opts.map(([kind, label]) => [label, (b) => picked(kind, b)]), buttons: [skip] });
     function picked(kind, b) {
       track('kw_practice_pick', { item: it.id, kind }); showSpot(it.id, true, true);
       $('#kwChoices').querySelectorAll('button').forEach((x) => { x.disabled = true; }); b.classList.add(kind === 'vivid' ? 'right' : 'wrong');
@@ -93,18 +121,19 @@ async function practice() {
   }
   async function turnAway() {
     kw.step = 'away'; items.forEach((it) => showSpot(it.id, true, false));
-    show({ kick: 'The Rabbit', text: ['Now turn away, and walk back to the door in your head.'] });
+    show({ kick: 'The Rabbit', text: ['Now turn away, and walk back to the door in your head.'], buttons: [skip] });
     await new Promise((r) => travel(PALACE_EYE, PALACE_LOOK, 1100, r)); await wait(900);
     let right = 0;
-    for (let i = 0; i < items.length; i++) right += await askPractice(i);
-    kw.step = 'result';
+    for (let i = 0; i < items.length; i++) { if (stopped) return; right += await askPractice(i); }
+    if (stopped) return;
+    kw.step = 'result'; skipNow = null;
     show({ kick: 'The method of loci', title: `${right} of 3 from memory`, text: [D.practice.result, sourceLink(D.practice.source), 'Now do it for real, with what you brought back up the well.'],
-      buttons: [['Set it down', () => { const j = load(); j.practiced = true; save(j); items.forEach((it) => showSpot(it.id, true, false)); placeAll(); }, 'primary', 'kwGo']] });
+      buttons: [['Set it down', () => { stopped = true; const j = load(); j.practiced = true; save(j); items.forEach((it) => showSpot(it.id, true, false)); placeAll(); }, 'primary', 'kwGo']] });
   }
   function askPractice(i) {
     return new Promise(async (res) => {
-      const it = items[i]; kw.step = 'recall'; kw.i = i; await look(it.id, 900);
-      show({ kick: `Walk back ${i + 1} of 3`, title: `What was on ${it.spot}?`, choices: items.map((x) => [cap(x.object), (b) => answer(x.id === it.id, b)]) });
+      const it = items[i]; kw.step = 'recall'; kw.i = i; await look(it.id, 900); if (stopped) return;
+      show({ kick: `Walk back ${i + 1} of 3`, title: `What was on ${it.spot}?`, choices: items.map((x) => [cap(x.object), (b) => answer(x.id === it.id, b)]), buttons: [skip] });
       function answer(ok, b) {
         showSpot(it.id, true, true); $('#kwChoices').querySelectorAll('button').forEach((x) => { x.disabled = true; if (x.textContent === cap(it.object)) x.classList.add('right'); });
         if (!ok) b.classList.add('wrong');
