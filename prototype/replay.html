@@ -1,0 +1,499 @@
+<!doctype html>
+<!-- 기억 재생(쥐 미로) 장면의 독립 실행형 플레이 테스트 프로토타입 (게임 본체와 분리) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory replay (playtest)</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a2b;--paper:#f3ead6;--gold:#e8c27a;--glass:rgba(14,12,28,.8);--ok:#9be3b0;--bad:#ff8f7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060f;color:#f4efe4;font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.bg{position:fixed;inset:0;background:url(../assets/glimpse/glimpse-replay.jpg) center/cover;filter:brightness(.3) blur(2px);transform:scale(1.04)}
+.stage{position:fixed;inset:0;display:grid;grid-template-columns:1fr 330px;gap:16px;padding:16px;z-index:2}
+.left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--glass);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:10px 14px}
+.goal{font-size:17px}
+.goal b{color:var(--gold)}
+.lamp{display:flex;align-items:center;gap:8px;font-size:14px}
+.lamp .bar{width:140px;height:10px;border-radius:6px;background:#2b2540;overflow:hidden}
+.lamp .bar i{display:block;height:100%;background:linear-gradient(90deg,#e8a24a,#ffe1a0);width:100%}
+.runs{display:flex;gap:6px;font-size:14px}
+.runs span{padding:2px 9px;border-radius:12px;border:1px solid #514a73}
+.runs span.done{background:rgba(155,227,176,.2);border-color:var(--ok)}
+.runs span.now{border-color:var(--gold);color:var(--gold)}
+.mazebox{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+#maze{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.brain{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.brain h2{font-size:22px;margin:0}
+.neurons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.n{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#1d1a2b;opacity:.35;transition:opacity .25s,transform .25s;position:relative}
+.n.fire{opacity:1;transform:scale(1.18);box-shadow:0 0 22px 6px currentColor}
+.n span{color:#1d1a2b}
+.small{font-size:13px;opacity:.85}
+#wave{width:100%;height:70px;display:block;background:var(--paper);border-radius:8px}
+body.running #wave{display:none}
+.desc{font-size:14px;color:var(--gold);min-height:1.4em}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice{background:#221d3b;border:1px solid #3f3866;border-radius:10px;padding:6px;color:#f4efe4;text-align:center;font-size:13px}
+.choice canvas{width:100%;display:block;border-radius:6px;background:#15122a}
+.choice.right{border-color:var(--ok);background:rgba(155,227,176,.15)}
+.choice.wrong{border-color:var(--bad);opacity:.6}
+.choice:disabled{cursor:default}
+.btn{border:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
+.btn[hidden]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.rabbit{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;align-items:flex-end;gap:8px;max-width:min(430px,calc(100% - 32px));pointer-events:none}
+.bubble{background:#fffaf0;color:var(--ink);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.3s;order:2}
+.bubble.on{opacity:1;transform:none}
+.bun{font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.pad{display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center}
+.pad button{border-radius:10px;border:1px solid #514a73;background:var(--glass);color:#fff;font-size:22px}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(7,6,15,.65);padding:16px;overflow:auto}
+.overlay[hidden]{display:none}
+.card{background:#151226;border:1px solid rgba(232,194,122,.4);border-radius:16px;padding:24px 26px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:34px;margin:0 0 6px}
+.card h2{font-size:22px;margin:16px 0 4px}
+.card .goalbig{font-size:20px;margin:10px 0 12px}
+.card .goalbig b{color:var(--gold)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 18px}
+kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7px;font:13px monospace}
+.facts{margin:6px 0 0;padding-left:20px;font-size:15px}
+.facts li{margin:4px 0}
+.facts a{color:var(--gold);font-size:13px}
+.keep{display:flex;gap:14px;align-items:center;background:#221d3b;border-radius:12px;padding:12px;margin-top:10px}
+.keep .ico{font-size:40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){
+  html,body{overflow:auto}
+  .stage{position:relative;display:flex;flex-direction:column;padding:12px 12px 110px}
+  .left{display:contents}
+  .top{order:1}.brain{order:2;padding:8px 10px}.mazebox{order:3;min-height:46vh}.pad{display:grid;position:fixed;right:8px;bottom:8px;z-index:6;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}
+  .brain h2,#brainNote{display:none}
+  .neurons{grid-template-columns:repeat(8,1fr);gap:5px;margin:0}
+  .n{font-size:12px}
+  #wave{height:44px}
+  .rabbit{bottom:8px;left:8px;max-width:calc(100% - 180px)}
+  .bun{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stage">
+  <div class="left">
+    <div class="top">
+      <div class="panel goal" id="goal">Find the cheese before the lamp goes out.</div>
+      <div class="panel lamp" id="lampBox">🪔 <div class="bar"><i id="oil"></i></div></div>
+      <div class="panel runs" id="runs"><span>Run 1</span><span>Run 2</span><span>Run 3</span></div>
+    </div>
+    <div class="mazebox"><canvas id="maze" aria-label="Maze seen from above" role="img"></canvas></div>
+    <div class="pad" id="pad" aria-label="Move the rat"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="d" data-d="0,1" aria-label="Down">▼</button><button class="r" data-d="1,0" aria-label="Right">▶</button></div>
+  </div>
+  <div class="brain panel">
+    <h2>The rat's brain</h2>
+    <p class="small" id="brainNote" style="margin:0">Each of these place cells fires when the rat is in its own patch of the maze. The colours match the floor.</p>
+    <div class="neurons" id="neurons"></div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <div id="ask" hidden>
+      <p style="margin:0 0 6px"><b id="askQ">Which run is the sleeping brain replaying?</b><br><span class="small">Point at a run to see its route on the maze.</span></p>
+      <div class="choices" id="choices"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sec" id="again">Play it again, slower (R)</button></div>
+    </div>
+    <div class="row"><button class="btn" id="next" hidden>Next</button><button class="btn sec" id="words" aria-pressed="false">Describe in words (D)</button></div>
+  </div>
+</div>
+
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>The rat in the maze</h1>
+    <p class="serif" style="opacity:.8;margin:0">A lab, 1994. Wires listen to single cells in a rat's brain while it explores.</p>
+    <p class="goalbig">You're the rat. <b>Find the cheese three times</b>, before your lamp burns out.</p>
+    <p style="margin:0 0 12px">Then the rat goes to sleep, and you watch what its brain does in the dark.</p>
+    <div class="how">
+      <kbd>← ↑ → ↓</kbd><span>Move (or W A S D, or the arrows on screen)</span>
+      <kbd>D</kbd><span>Describe the brain cells in words</span>
+    </div>
+    <button class="btn" id="start">Start</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">The rat remembers</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just saw</h2>
+    <ul class="facts">
+      <li>Cells that fired together while a rat explored were more likely to fire together in its sleep afterward. <a href="https://doi.org/10.1126/science.8036517" target="_blank" rel="noopener">Wilson &amp; McNaughton 1994</a></li>
+      <li>Whole sequences replayed at a faster timescale, in bursts during slow-wave sleep. <a href="https://doi.org/10.1523/JNEUROSCI.19-21-09497.1999" target="_blank" rel="noopener">Source</a></li>
+      <li>When the bursts were blocked after training, rats did worse on a spatial memory task. <a href="https://doi.org/10.1038/nn.2384" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+    <p class="small" style="margin:8px 0 0">One catch: this replay happens in slow-wave sleep, not REM, and a rat can't tell us what it dreamed. Your runs and the race are game illustrations, not real data.</p>
+    <div class="keep"><span class="ico">🧀</span><div><b>You keep the cheese.</b><br><span class="small">In the Keep it will race around the hearth, faster and faster: the sleeping brain replays the day's routes, fast, and blocking that hurts memory.</span></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZC = ['#f4a259', '#8bd3dd', '#f582ae', '#b8de6f', '#c3a6ff', '#ffd166', '#6fd6a8', '#ff8f7a'];
+const ZL = 'ABCDEFGH';
+
+// ---- maze: a seeded maze, 11 x 7 rooms (23 x 15 tiles) ----
+const SX = 11, SY = 7, CW = 11, CH = 7, GW = CW * 2 + 1, GH = CH * 2 + 1;
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function carve(seed) {
+  const r = rng(seed), g = Array.from({ length: GH }, () => Array(GW).fill(1)), seen = new Set();
+  const st = [[5, 3]]; seen.add('5,3'); g[SY][SX] = 0;
+  while (st.length) {
+    const [x, y] = st[st.length - 1];
+    const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy, dx, dy]).filter(([a, b]) => a >= 0 && b >= 0 && a < CW && b < CH && !seen.has(a + ',' + b));
+    if (!nb.length) { st.pop(); continue; }
+    const [a, b, dx, dy] = nb[Math.floor(r() * nb.length)];
+    g[y * 2 + 1 + dy][x * 2 + 1 + dx] = 0; g[b * 2 + 1][a * 2 + 1] = 0; seen.add(a + ',' + b); st.push([a, b]);
+  }
+  return g;
+}
+const zoneOf = (x, y) => Math.min(3, Math.floor(x / (GW / 4))) + (y < GH / 2 ? 0 : 4);
+function bfs(g, sx, sy) {
+  const prev = {}, q = [[sx, sy]], k = (x, y) => x + ',' + y; prev[k(sx, sy)] = null;
+  while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy; if (!g[b] || g[b][a] !== 0 || k(a, b) in prev) continue; prev[k(a, b)] = [x, y]; q.push([a, b]); } }
+  return (tx, ty) => { const p = []; let c = [tx, ty]; while (c) { p.unshift(c); c = prev[k(c[0], c[1])]; } return p; };
+}
+const squash = a => a.filter((z, i) => z !== a[i - 1]);
+// pick a maze whose three cheese spots sit in different zones, at the far ends of different routes
+function makeMaze() {
+  for (let seed = 7; seed < 6000; seed++) {
+    const g = carve(seed), r = rng(seed * 31);
+    // open every side of the start room, and knock out a few walls so routes can split and loop
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => g[SY + dy][SX + dx] = 0);
+    for (let k = 0; k < 4; k++) { const x = 2 + 2 * Math.floor(r() * (CW - 1)), y = 1 + 2 * Math.floor(r() * CH); if (x < GW - 1) g[y][x] = 0; }
+    const path = bfs(g, SX, SY), ends = [];
+    for (let y = 1; y < GH; y += 2) for (let x = 1; x < GW; x += 2) {
+      const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => g[y + dy][x + dx] === 0).length;
+      if (open === 1) { const p = path(x, y); if (p.length >= 22 && p.length <= 56) ends.push({ e: [x, y], p, dir: p[1].join(','), seq: squash(p.map(q => zoneOf(...q))).join('') }); }
+    }
+    // three dead ends reached by leaving the start in three different directions, through different areas
+    const byDir = {};
+    ends.forEach(c => { if (!byDir[c.dir] || byDir[c.dir].p.length < c.p.length) byDir[c.dir] = c; });
+    const pickd = Object.values(byDir).filter(c => c.seq.length >= 3);
+    if (pickd.length < 3) continue;
+    pickd.sort((a, b) => a.p.length - b.p.length);
+    const three = pickd.slice(-3), last = new Set(three.map(c => c.seq.slice(-1)));
+    if (last.size === 3 && new Set(three.map(c => c.seq)).size === 3) return { g, cheese: three.map(c => c.e), seed };
+  }
+}
+const M = makeMaze();
+
+// ---- state ----
+let S;
+function reset() {
+  S = { phase: 'intro', run: 0, rat: [SX, SY], drawPos: [SX, SY], oil: 1, trail: [[SX, SY]], zones: [zoneOf(SX, SY)], runs: [], seen: new Set(), burst: 0, picked: false, blocked: 0, ripples: 0, misses: 0, said: {} };
+  document.querySelectorAll('#runs span').forEach(s => s.className = '');
+}
+
+// ---- drawing the maze ----
+const cv = $('#maze'), cx = cv.getContext('2d');
+let U = 12, T = 24;
+const UW = (GW - 1) * 2 + 1, UH = (GH - 1) * 2 + 1;
+const P0 = i => (i >> 1) * 4 + (i & 1), SZ = i => (i & 1 ? 3 : 1), CEN = f => (2 * f + 0.5);
+function fit() {
+  const box = cv.parentElement.getBoundingClientRect();
+  U = Math.max(5, Math.floor(Math.min(box.width / UW, box.height / UH))); T = U * 2;
+  cv.width = UW * U; cv.height = UH * U;
+}
+addEventListener('resize', () => { fit(); fitWave(); });
+function drawMaze(opts = {}) {
+  const g = M.g, dark = S.phase === 'run';
+  cx.fillStyle = '#100d1c'; cx.fillRect(0, 0, cv.width, cv.height);
+  const [rx, ry] = S.drawPos, rad = 2 + 3.5 * S.oil;
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const d = Math.hypot(x - rx, y - ry);
+    let vis = dark ? (d < rad ? 1 - Math.max(0, d - rad + 1.2) / 1.2 : S.seen.has(x + ',' + y) ? 0.22 : 0) : 1;
+    if (dark && d < rad) S.seen.add(x + ',' + y);
+    if (vis <= 0) continue;
+    cx.globalAlpha = vis;
+    const X = P0(x) * U, Y = P0(y) * U, w = SZ(x) * U, h = SZ(y) * U;
+    if (g[y][x]) { cx.fillStyle = '#5a4876'; cx.fillRect(X, Y, w, h); }
+    else { cx.fillStyle = '#e9dcc0'; cx.fillRect(X, Y, w, h); cx.fillStyle = ZC[zoneOf(x, y)]; cx.globalAlpha = vis * 0.4; cx.fillRect(X, Y, w, h); }
+  }
+  cx.globalAlpha = 1;
+  // zone letters, faint
+  if (!dark || opts.letters) { cx.font = `bold ${U * 2.4}px Atkinson Hyperlegible`; cx.fillStyle = 'rgba(29,26,43,.16)'; for (let z = 0; z < 8; z++) { const zx = (z % 4 + 0.5) * UW / 4, zy = z < 4 ? UH * 0.25 : UH * 0.75; cx.fillText(ZL[z], zx * U - U * 0.8, zy * U + U * 0.8); } }
+  // trail
+  const tr = opts.trail || (S.phase === 'run' ? S.trail : S.preview != null && S.runs[S.preview] ? S.runs[S.preview].trail : null);
+  if (S.preview != null && !opts.trail && S.phase !== 'run') opts.trailColor = 'rgba(29,26,43,.75)';
+  if (tr && tr.length > 1) { cx.strokeStyle = opts.trailColor || 'rgba(232,162,74,.55)'; cx.lineWidth = T * 0.18; cx.lineJoin = 'round'; cx.beginPath(); tr.forEach(([x, y], i) => i ? cx.lineTo(CEN(x) * U, CEN(y) * U) : cx.moveTo(CEN(x) * U, CEN(y) * U)); cx.stroke(); }
+  // cheese
+  if (S.phase === 'run') { const [chx, chy] = M.cheese[S.run]; const d = Math.hypot(chx - rx, chy - ry); cx.globalAlpha = d < rad ? 1 : 0.35 + 0.15 * Math.sin(performance.now() / 300); cx.font = `${U * 2.2}px serif`; cx.fillText('🧀', CEN(chx) * U - U * 1.2, CEN(chy) * U + U * 0.8); cx.globalAlpha = 1; }
+  // rats
+  (opts.rats || [{ p: S.drawPos, sleep: S.phase === 'night' || S.phase === 'block' }]).forEach(r => {
+    cx.font = `${U * 2.3}px serif`; const px = CEN(r.p[0]) * U, py = CEN(r.p[1]) * U; if (r.label) { cx.fillStyle = r.color; cx.beginPath(); cx.arc(px, py, U * 1.6, 0, 7); cx.fill(); }
+    cx.fillText(r.sleep ? '💤' : '🐀', px - U * 1.25, py + U * 0.85);
+  });
+  // lamp glow vignette
+  if (dark) { const gr = cx.createRadialGradient(CEN(rx) * U, CEN(ry) * U, T, CEN(rx) * U, CEN(ry) * U, rad * T * 1.2); gr.addColorStop(0, 'rgba(255,190,90,.12)'); gr.addColorStop(1, 'rgba(255,190,90,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, cv.width, cv.height); }
+}
+
+// ---- neurons ----
+const NB = $('#neurons');
+ZL.split('').forEach((l, i) => { const d = document.createElement('div'); d.className = 'n'; d.style.background = ZC[i]; d.style.color = ZC[i]; d.innerHTML = `<span>${l}</span>`; NB.appendChild(d); });
+const fire = (z, ms = 380) => { const n = NB.children[z]; n.classList.add('fire'); setTimeout(() => n.classList.remove('fire'), ms); };
+
+// ---- slow-wave trace ----
+const wv = $('#wave'), wx = wv.getContext('2d');
+let WW = 300, WH = 70, wcols = [], wph = 0, ripple = 0, waveOn = false;
+function fitWave() { const r = wv.getBoundingClientRect(); WW = wv.width = Math.round(r.width) || 300; WH = wv.height = 70; wcols = []; }
+function waveStep(dt) {
+  wph += dt;
+  let v = Math.sin(wph * 2 * Math.PI * 0.9) * 0.55 + (Math.random() * 2 - 1) * 0.06;
+  if (ripple > 0) { ripple -= dt; v += Math.sin(wph * 2 * Math.PI * 30) * 0.5 * Math.sin(Math.max(0, ripple) / 0.45 * Math.PI); }
+  wcols.push(v); if (wcols.length > WW) wcols.shift();
+  wx.clearRect(0, 0, WW, WH); wx.strokeStyle = '#1d1a2b'; wx.lineWidth = 1.3; wx.beginPath();
+  const off = WW - wcols.length; wcols.forEach((c, i) => { const y = WH / 2 - c * WH * 0.42; i ? wx.lineTo(off + i, y) : wx.moveTo(off + i, y); }); wx.stroke();
+  wx.fillStyle = '#b2402c'; wx.fillRect(WW - 2, 0, 2, WH);
+}
+
+// ---- rabbit ----
+let bubT;
+function say(t, ms = 5500) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), ms); }
+let wordsOn = false;
+const desc = t => { if (wordsOn) $('#desc').textContent = t; };
+
+// ---- running the maze ----
+const RUN_SECONDS = 50;
+let held = null, stepT = 0;
+function startRun() {
+  document.body.classList.add('running');
+  S.phase = 'run'; S.rat = [SX, SY]; S.drawPos = [SX, SY]; S.oil = 1; S.trail = [[SX, SY]]; S.zones = [zoneOf(SX, SY)]; S.t0 = performance.now();
+  document.querySelectorAll('#runs span').forEach((s, i) => s.className = i < S.run ? 'done' : i === S.run ? 'now' : '');
+  $('#goal').innerHTML = `Run ${S.run + 1} of 3: <b>find the cheese</b> before the lamp goes out.` + (S.run ? ' It has moved.' : '');
+  $('#lampBox').style.visibility = 'visible';
+  fire(zoneOf(SX, SY));
+}
+function step(dx, dy) {
+  if (S.phase !== 'run') return;
+  const [x, y] = S.rat, nx = x + dx, ny = y + dy;
+  if (M.g[ny]?.[nx] !== 0) return;
+  S.rat = [nx, ny]; S.trail.push([nx, ny]);
+  const z = zoneOf(nx, ny);
+  if (z !== S.zones[S.zones.length - 1]) { S.zones.push(z); fire(z); desc(`The rat entered area ${ZL[z]}. Cell ${ZL[z]} fires.`); if (!S.said.cell) { S.said.cell = 1; say('See that? Each time you cross into a new colour, its brain cell on the right fires.'); } }
+  const [cx2, cy2] = M.cheese[S.run];
+  if (nx === cx2 && ny === cy2) foundCheese();
+}
+function foundCheese() {
+  S.runs.push({ zones: S.zones.slice(), trail: S.trail.slice(), secs: (performance.now() - S.t0) / 1000 });
+  S.phase = 'pause'; S.run++;
+  document.querySelectorAll('#runs span')[S.run - 1].className = 'done';
+  if (S.run < 3) { say(['Cheese! Now it\'s somewhere else. Same maze, though, and you\'ve seen some of it.', 'Two down. One more, and the lamp is fresh.'][S.run - 1], 4000); setTimeout(startRun, 1600); }
+  else { say('Three cheeses! The rat is full and sleepy.', 3000); setTimeout(startNight, 2200); }
+}
+function lampOut() {
+  S.phase = 'pause'; say('The lamp went out. Back to the start, with a new lamp. You remember the walls you saw.', 4500);
+  setTimeout(() => { S.run = S.run; const keep = S.seen; startRun(); S.seen = keep; }, 1800);
+}
+
+// ---- the night: replay bursts ----
+const BURSTS = [{ speed: 5, label: 'first' }, { speed: 11, label: 'faster' }, { speed: 11, part: true, noise: true, label: 'part' }];
+let order;
+function startNight() {
+  document.body.classList.remove('running'); setTimeout(fitWave, 0);
+  S.phase = 'night'; S.burst = 0; waveOn = true;
+  $('#goal').innerHTML = 'Night. <b>Watch the cells.</b> Which run is the sleeping brain going over?';
+  $('#lampBox').style.visibility = 'hidden';
+  $('#brainNote').textContent = 'The rat is asleep in deep, slow-wave sleep. Watch the trace: a sharp ripple means a burst is coming.';
+  order = [0, 1, 2].sort(() => Math.random() - 0.5);
+  buildChoices();
+  setTimeout(playBurst, 1500);
+}
+function burstSeq(b) {
+  const run = S.runs[order[S.burst]], z = squash(run.zones);
+  if (!b.part) return z;
+  // the shortest ending that no other run shares
+  for (let n = 2; n <= z.length; n++) { const tail = z.slice(-n).join(''); if (S.runs.every((r, i) => i === order[S.burst] || !squash(r.zones).join('').includes(tail))) return z.slice(-n); }
+  return z;
+}
+let playing = false;
+function playBurst(slow) {
+  if (playing) return; playing = true;
+  const b = BURSTS[S.burst], seq = burstSeq(b), gap = 1000 / (slow ? 2.5 : b.speed);
+  ripple = 0.45 + seq.length * gap / 1000;
+  $('#ask').hidden = false; document.querySelectorAll('.choice').forEach(c => c.disabled = true);
+  $('#askQ').textContent = b.part ? 'Only part of a run this time, with some stray cells. Which run?' : S.burst === 1 ? 'Faster this time. Which run?' : 'Which run is the sleeping brain replaying?';
+  desc('Burst: ' + seq.map(z => ZL[z]).join(' → '));
+  seq.forEach((z, i) => setTimeout(() => fire(z, Math.min(380, gap * 0.9)), 450 + i * gap));
+  if (b.noise && !slow) [0.3, 0.7].forEach(f => setTimeout(() => fire(Math.floor(Math.random() * 8), 200), 450 + f * seq.length * gap));
+  setTimeout(() => { playing = false; if (!S.picked) document.querySelectorAll('.choice').forEach(c => c.disabled = false); }, 500 + seq.length * gap);
+  if (S.burst === 0 && !slow) setTimeout(() => say('There! A burst of cells, all in a row. Does that order remind you of anything?'), 600 + seq.length * gap);
+}
+function buildChoices() {
+  const C = $('#choices'); C.innerHTML = '';
+  S.runs.forEach((r, i) => {
+    const b = document.createElement('button'); b.className = 'choice'; b.dataset.i = i;
+    const c = document.createElement('canvas'); c.width = GW * 8; c.height = GH * 8; b.appendChild(c);
+    b.append(`Run ${i + 1}: ` + squash(r.zones).map(z => ZL[z]).join(''));
+    b.setAttribute('aria-label', `Run ${i + 1}, through areas ${squash(r.zones).map(z => ZL[z]).join(', ')}`);
+    const g = c.getContext('2d');
+    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { g.fillStyle = M.g[y][x] ? '#3b2f4f' : ZC[zoneOf(x, y)]; g.globalAlpha = M.g[y][x] ? 1 : 0.45; g.fillRect(x * 8, y * 8, 8, 8); }
+    g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); r.trail.forEach(([x, y], k) => k ? g.lineTo(x * 8 + 4, y * 8 + 4) : g.moveTo(x * 8 + 4, y * 8 + 4)); g.stroke();
+    b.onclick = () => choose(i);
+    ['pointerenter', 'focus'].forEach(ev => b.addEventListener(ev, () => S.preview = i));
+    ['pointerleave', 'blur'].forEach(ev => b.addEventListener(ev, () => { if (S.preview === i) S.preview = null; }));
+    C.appendChild(b);
+  });
+}
+function choose(i) {
+  if (S.picked || playing || S.phase !== 'night') return;
+  const right = order[S.burst], btns = [...document.querySelectorAll('.choice')];
+  if (i === right) {
+    S.picked = true; btns[i].classList.add('right'); btns.forEach(b => b.disabled = true);
+    const run = S.runs[right], seq = burstSeq(BURSTS[S.burst]);
+    const burstSecs = (seq.length / BURSTS[S.burst].speed).toFixed(1);
+    say(S.burst === 0 ? `Yes, run ${i + 1}! Your ${Math.round(run.secs)}-second run, played back in about ${burstSecs} seconds.` : S.burst === 1 ? 'Right again. Same order, even faster.' : 'Just the ending, and you still caught it.', 5000);
+    $('#next').hidden = false; $('#next').focus();
+  } else {
+    btns[i].classList.add('wrong'); btns[i].disabled = true;
+    say('Not that one. Watch the order the colours light up in, then compare the routes.', 4000);
+  }
+}
+function nextBurst() {
+  $('#next').hidden = true; S.picked = false;
+  if (S.phase === 'night') {
+    S.burst++;
+    if (S.burst < 3) { document.querySelectorAll('.choice').forEach(c => c.classList.remove('right', 'wrong')); setTimeout(playBurst, 900); }
+    else startBlock();
+  } else if (S.phase === 'raced') finish();
+}
+
+// ---- block the ripples ----
+let blockT = 0, nextRip = 0, ripOpen = 0;
+function startBlock() {
+  S.phase = 'block'; $('#ask').hidden = true; S.ripples = 0; S.blocked = 0;
+  $('#goal').innerHTML = 'A second rat, a second night. <b>Press Space the moment a ripple appears</b> to block it.';
+  $('#brainNote').textContent = 'Researchers asked whether replay matters. To test it, they blocked the ripples in some rats. You are the blocker now.';
+  say('Does replay actually do anything? Let\'s find out. Press Space whenever a ripple starts. Block as many as you can.', 7000);
+  nextRip = 3.5; blockT = 0;
+  addBlockBtn();
+}
+function addBlockBtn() { $('#next').hidden = false; $('#next').textContent = 'Block! (Space)'; $('#next').onclick = block; }
+function block() {
+  if (S.phase !== 'block') return;
+  if (performance.now() < S.cool) return flashGoal('Too jumpy. Wait for a ripple', 'var(--bad)');
+  if (ripOpen > 0) { S.blocked++; ripOpen = 0; ripple = 0; NB.querySelectorAll('.n').forEach(n => n.classList.remove('fire')); desc('Blocked.'); flashGoal('Blocked!', 'var(--ok)'); }
+  else { S.cool = performance.now() + 1200; flashGoal('Nothing to block yet', 'var(--bad)'); }
+}
+function flashGoal(t, col) { const g = $('#goal'); const old = g.innerHTML; g.innerHTML = `<b style="color:${col}">${t}</b> Blocked ${S.blocked} of ${S.ripples}.`; clearTimeout(g._t); g._t = setTimeout(() => { if (S.phase === 'block') g.innerHTML = old; }, 900); }
+function blockTick(dt) {
+  blockT += dt;
+  if (ripOpen > 0) { ripOpen -= dt; if (ripOpen <= 0) { S.misses++; desc('That ripple got through.'); } }
+  if (blockT >= nextRip && S.ripples < 6) {
+    S.ripples++; ripple = 0.9; ripOpen = 0.9; desc('A ripple!');
+    const z = squash(S.runs[2].zones); z.forEach((q, i) => setTimeout(() => { if (ripOpen > 0) fire(q, 120); }, 150 + i * 70));
+    nextRip = blockT + 2.4 + Math.random() * 2.6;
+  }
+  if (S.ripples >= 6 && ripOpen <= 0 && blockT > nextRip - 1) startRace();
+}
+
+// ---- the morning race ----
+function startRace() {
+  S.phase = 'race'; waveOn = false; $('#next').hidden = true; $('#next').textContent = 'Next'; $('#next').onclick = nextBurst;
+  $('#goal').innerHTML = `Morning. Both rats look for the last cheese. <b style="color:#9be3b0">Rat A</b> slept normally. <b style="color:#ff8f7a">Rat B</b> had ${S.blocked} of 6 ripples blocked.`;
+  const target = M.cheese[2], path = bfs(M.g, SX, SY)(...target);
+  const A = { p: [SX, SY], i: 0, done: 0, color: 'rgba(155,227,176,.8)', label: 'A' };
+  const B = { p: [SX, SY], i: 0, done: 0, color: 'rgba(255,143,122,.8)', label: 'B' };
+  // rat B's route: the right path, plus a wrong branch explored to its dead end at some junctions
+  const onPath = new Set(path.map(p => p.join(','))), q = 0.06 + S.blocked * 0.07, broute = [path[0]];
+  const nbrs = ([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => M.g[b][a] === 0);
+  const vis = new Set();
+  const explore = (at, d = 0) => { vis.add(at.join(',')); broute.push(at); if (d > 7) return; nbrs(at).filter(n => !vis.has(n.join(',')) && !onPath.has(n.join(','))).slice(0, 1).forEach(n => { explore(n, d + 1); broute.push(at); }); };
+  let detours = 0;
+  path.forEach((c, i) => {
+    if (i) broute.push(c);
+    if (i === path.length - 1) return;
+    nbrs(c).filter(n => !onPath.has(n.join(',')) && !vis.has(n.join(','))).forEach(n => { if (broute.length > path.length * (1 + S.blocked * 0.3)) return;
+      if (Math.random() < q || (S.blocked >= 3 && !detours && i > path.length / 3)) { detours++; explore(n); broute.push(c); } });
+  });
+  let t = 0;
+  const tick = () => {
+    if (S.phase !== 'race') return;
+    t++;
+    if (!A.done) { A.i++; A.p = path[A.i]; if (A.i >= path.length - 1) A.done = t; }
+    if (!B.done) { B.i++; B.p = broute[B.i]; if (B.i >= broute.length - 1) B.done = t; }
+    drawMaze({ rats: [A, B] });
+    if (A.done && B.done) { S.race = { a: A.done, b: B.done }; S.phase = 'raced'; $('#goal').innerHTML += `<br>Rat A: ${A.done} steps. Rat B: ${B.done} steps.`; say(B.done > A.done * 1.3 ? 'Rat B kept taking wrong turns. Blocking the replay made it forget the way.' : 'Close this time. You let some ripples through, so rat B kept part of its memory.', 6000); $('#next').hidden = false; $('#next').textContent = 'See what you found'; $('#next').focus(); return; }
+    setTimeout(tick, 70);
+  };
+  tick();
+}
+
+// ---- end ----
+function finish() {
+  S.phase = 'end'; $('#end').hidden = false;
+  $('#endLine').textContent = `You found all three cheeses, caught the brain replaying your runs, and blocked ${S.blocked} of 6 ripples. Rat B took ${S.race.b} steps to rat A's ${S.race.a}.`;
+  $('#climb').focus();
+}
+
+// ---- loop ----
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (S.phase === 'run') {
+    S.oil = Math.max(0, S.oil - dt / RUN_SECONDS);
+    $('#oil').style.width = (S.oil * 100) + '%';
+    if (held) { stepT -= dt; if (stepT <= 0) { step(...held); stepT = 0.11; } }
+    const k = reduce ? 1 : Math.min(1, dt * 18);
+    S.drawPos = [S.drawPos[0] + (S.rat[0] - S.drawPos[0]) * k, S.drawPos[1] + (S.rat[1] - S.drawPos[1]) * k];
+    if (S.oil <= 0) lampOut();
+    drawMaze();
+    if (!S.said.lamp && S.oil < 0.35) { S.said.lamp = 1; say('The lamp is running low. Hurry!', 3000); }
+  } else if (S.phase === 'night' || S.phase === 'block') {
+    if (S.phase === 'block') blockTick(dt);
+    drawMaze();
+  }
+  if (waveOn) waveStep(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---- input ----
+const DIRS = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+addEventListener('keydown', e => {
+  if (!$('#intro').hidden || !$('#end').hidden) return;
+  const k = e.key.toLowerCase();
+  if (S.phase === 'run' && DIRS[k]) { e.preventDefault(); if (!e.repeat) { held = DIRS[k]; step(...held); stepT = 0.22; } return; }
+  if (k === 'd' && S.phase !== 'run') return $('#words').click();
+  if (k === ' ' && S.phase === 'block') { e.preventDefault(); return block(); }
+  if (k === 'r' && S.phase === 'night') return playBurst(true);
+  if (['1', '2', '3'].includes(k) && S.phase === 'night') return choose(+k - 1);
+});
+addEventListener('keyup', e => { const d = DIRS[e.key.toLowerCase()]; if (d && held === d) held = null; });
+document.querySelectorAll('#pad button').forEach(b => {
+  const d = b.dataset.d.split(',').map(Number);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); held = d; step(...d); stepT = 0.25; });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { held = null; }));
+});
+$('#words').onclick = () => { wordsOn = !wordsOn; $('#words').setAttribute('aria-pressed', wordsOn); if (!wordsOn) $('#desc').textContent = ''; };
+$('#again').onclick = () => playBurst(true);
+$('#next').onclick = nextBurst;
+$('#start').onclick = () => { $('#intro').hidden = true; fit(); fitWave(); startRun(); say('Follow your nose. The cheese glows a little, even in the dark.', 5000); };
+$('#restart').onclick = () => { $('#end').hidden = true; reset(); $('#ask').hidden = true; $('#brainNote').textContent = 'Each of these place cells fires when the rat is in its own patch of the maze. The colours match the floor.'; $('#next').hidden = true; $('#next').textContent = 'Next'; $('#next').onclick = nextBurst; startRun(); };
+$('#climb').onclick = () => { $('#climbNote').textContent = 'In the full game, you would climb back up the well and set the cheese on the hearth. (Not built in this test.)'; };
+
+window.__replay = { get S() { return S; }, M, step, foundCheese, startNight, choose, get order() { return order; }, block, startBlock, finish };
+reset(); fit(); fitWave(); drawMaze();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
