@@ -5,7 +5,7 @@ const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); 
 const rgba = (hex, a) => `rgba(${rgbOf(hex).join(',')},${a})`;
 import { state } from './store.js';
 import { bearingPos, makeCanvas, rad, speckle, wrapLines } from './helpers.js';
-import { scene, texFrom } from './renderer.js';
+import { camera, renderer, scene, texFrom } from './renderer.js';
 import { dotTexture, glowTexture, makeGlow, questionTex } from './textures.js';
 
 /* ------------------------------------------------------------------ geometry helpers */
@@ -213,6 +213,13 @@ palaceUpdates.push((t, dt) => {
   if (!fall.visible) return;
   tumblers.forEach((o) => { o.rotation.x += o.userData.spin.x * dt; o.rotation.y += o.userData.spin.y * dt; o.rotation.z += o.userData.spin.z * dt; o.position.y -= dt * 1.4; });
   const p = moteGeo.attributes.position; for (let i = 0; i < moteN; i++) { let y = p.getY(i) + dt * 3; if (y > 0) y -= HOLE_D + FALL_D; p.setY(i, y); } p.needsUpdate = true;
+});
+// warm up once while you stand in the hall: build the shaders (the shaft's light changes every lit material) and send its textures to the GPU, so the jump doesn't stall
+let fallWarm = false;
+palaceUpdates.push((t) => {
+  if (fallWarm || t < 2 || !renderer) return; fallWarm = true;
+  fall.visible = true; renderer.compile(scene, camera); fall.visible = false;
+  [fallTex, clockFace, dotTexture].forEach((tx) => renderer.initTexture(tx));
 });
 // start: the deep shaft opens under the swirl; step(y, k): the camera is at depth y, k is 0..1 through the fall; end: put it all back
 export const fallShaftCtl = {
