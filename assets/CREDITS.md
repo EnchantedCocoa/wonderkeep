@@ -12,3 +12,5 @@ Every file under `assets/` that the game did not make itself, with its source an
 The painted frames in `intro/` and `glimpse/glimpse-*.jpg` were made by B for this project.
 
 The painted cat in `cats/` (one still and five short clips) was made for this project with Higgsfield (GPT Image 2.5 for the still, from B's `glimpse-cats.jpg` as the style reference; Seedance 2.5 for the clips), paid from B's credits with B's approval on Dec 2.
+
+The ten painted backdrops in `live/` (one per experiment scene for the forget, sky, dinosaurs, pyramids and writing questions) were made for this project with Higgsfield (GPT Image 2.5, with B's `glimpse-rem.jpg` and `glimpse-lucid.jpg` as style references), paid from B's credits with B's approval on Dec 3 (5 credits).
