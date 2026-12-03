@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- 하늘 질문의 둘째 실험 장면: 공기를 지구에서 화성의 먼지 낀 공기로 바꾸고 해를 내려, 한낮의 버터스카치 하늘과 푸른 노을을 본다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A sky full of dust</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#sky{width:min(900px,100%);height:auto;aspect-ratio:900/400;border-radius:16px;border:1px solid rgba(232,194,122,.3)}
+.ctl{width:min(900px,100%)}
+input[type=range]{flex:1;min-width:180px;accent-color:#e8c27a}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/mars.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">Two skies, one Sun.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="sky" width="900" height="400" role="img" aria-label="A sky over a landscape, with the Sun."></canvas>
+  <div class="box ctl">
+    <div class="row">
+      <button class="chip on" id="earth" aria-pressed="true">Earth's air</button>
+      <button class="chip" id="mars" aria-pressed="false">Mars's air</button>
+      <label for="sun" style="margin-left:12px">Sun</label><input type="range" id="sun" min="0" max="100" value="85" aria-valuetext="high in the sky">
+      <span class="small" id="sunT">high</span>
+    </div>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>A sky full of dust</h1>
+    <p class="serif" style="opacity:.8;margin:0">Dusk on Mars. A rover on a ridge, its tracks in the red dust.</p>
+    <p class="goalbig">Swap Earth's air for Mars's, <b>and see what happens to the sky</b>.</p>
+    <p style="margin:0 0 12px">Mars's air is thin, mostly carbon dioxide, and full of fine dust. Move the Sun, switch the air, and find out what colour the Martian sky is, at noon and at sunset.</p>
+    <button class="btn" id="start">Open the sky</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">Blue sunsets on a red planet</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🫙</span><div id="keepLine"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cv = $('#sky'), g = cv.getContext('2d');
+let S = { phase: 'intro', mars: false, sun: 0.85, seen: {} };
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+// sky colours at the zenith and the horizon, for high sun (day) and the Sun on the horizon (set); Mars sets with a blue glow round the Sun
+const SKY = {
+  earth: { dayTop: [52, 110, 210], dayLow: [150, 190, 235], setTop: [24, 34, 80], setLow: [245, 120, 50], halo: [255, 210, 120], ground: [30, 40, 36] },
+  mars: { dayTop: [176, 128, 84], dayLow: [214, 170, 120], setTop: [60, 40, 36], setLow: [150, 92, 62], halo: [130, 160, 205], ground: [96, 42, 24] },
+};
+function draw() {
+  const P = SKY[S.mars ? 'mars' : 'earth'], k = 1 - Math.min(1, S.sun / 0.6); // 0 at high sun, 1 at sunset
+  const top = mix(P.dayTop, P.setTop, k), low = mix(P.dayLow, P.setLow, k);
+  const gr = g.createLinearGradient(0, 0, 0, 320); gr.addColorStop(0, css(top)); gr.addColorStop(1, css(low)); g.fillStyle = gr; g.fillRect(0, 0, 900, 400);
+  const sx = 640, sy = 320 - S.sun * 280;
+  // the glow round the Sun: warm on Earth; on Mars it turns blue as the Sun goes down
+  const hr = 70 + k * 120, halo = S.mars ? mix([235, 210, 170], P.halo, k) : mix([255, 250, 230], P.halo, k);
+  const hg = g.createRadialGradient(sx, sy, 8, sx, sy, hr); hg.addColorStop(0, css(halo, 0.95)); hg.addColorStop(1, css(halo, 0)); g.fillStyle = hg; g.fillRect(0, 0, 900, 400);
+  g.fillStyle = S.mars ? '#fdf6e8' : '#fffbe8'; g.beginPath(); g.arc(sx, sy, S.mars ? 11 : 16, 0, 7); g.fill();
+  // the ground
+  g.fillStyle = css(mix(P.ground, [10, 8, 12], k * 0.6)); g.beginPath(); g.moveTo(0, 330);
+  for (let x = 0; x <= 900; x += 30) g.lineTo(x, 322 + Math.sin(x * 0.012) * 10 + Math.sin(x * 0.05) * 3); g.lineTo(900, 400); g.lineTo(0, 400); g.fill();
+  if (S.mars) { g.fillStyle = 'rgba(20,10,10,.85)'; g.fillRect(180, 300, 46, 14); g.fillRect(190, 286, 8, 14); g.fillRect(186, 280, 18, 8); [184, 200, 216].forEach((x) => { g.beginPath(); g.arc(x, 318, 6, 0, 7); g.fill(); }); }
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '15px Atkinson Hyperlegible, sans-serif'; g.fillText(S.mars ? 'Mars' : 'Earth', 18, 28);
+}
+function describe() {
+  const k = 1 - Math.min(1, S.sun / 0.6), t = S.sun > 0.6 ? 'high' : S.sun > 0.2 ? 'lower' : 'setting';
+  $('#sunT').textContent = t; $('#sun').setAttribute('aria-valuetext', t === 'high' ? 'high in the sky' : t === 'lower' ? 'getting lower' : 'on the horizon');
+  const key = (S.mars ? 'mars' : 'earth') + (k > 0.8 ? 'Set' : k < 0.05 ? 'Day' : '');
+  if (key.endsWith('Set') || key.endsWith('Day')) S.seen[key] = true;
+  cv.setAttribute('aria-label', S.mars ? (k > 0.8 ? 'Mars at sunset: a dim brownish sky with a blue-gray glow around the small Sun.' : 'Mars by day: a hazy butterscotch sky.') : (k > 0.8 ? 'Earth at sunset: an orange glow on the horizon under a deep blue sky.' : 'Earth by day: a blue sky.'));
+}
+let resolveStep = null;
+function update() { draw(); describe(); if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; update(); });
+const setMars = (v) => { S.mars = v; $('#mars').classList.toggle('on', v); $('#earth').classList.toggle('on', !v); $('#mars').setAttribute('aria-pressed', v); $('#earth').setAttribute('aria-pressed', !v); update(); };
+$('#earth').onclick = () => setMars(false); $('#mars').onclick = () => { if (S.phase === 'locked') { say('First, a guess. Answer below.', 2500); return; } setMars(true); };
+$('#sun').oninput = (e) => { S.sun = e.target.value / 100; update(); };
+async function run() {
+  S.phase = 'play'; update();
+  goal('Earth first. <b>Bring the Sun down to the horizon</b> with the slider.');
+  await until(() => !S.mars && S.seen.earthSet);
+  say('A sunset you know: orange at the horizon, the blue scattered away on the Sun\'s long path through the air.');
+  S.phase = 'locked';
+  const m1 = await ask($('#task'), 'Mars\'s air is thin and full of fine dust. Guess: what colour will its sky be around the Sun as it sets?', [
+    { text: 'Blue-gray', right: true, why: 'That\'s your guess. Switch the air and see.' },
+    { text: 'Deep red', right: true, why: 'That\'s your guess. Switch the air and see.' },
+    { text: 'Orange, like Earth\'s', right: true, why: 'That\'s your guess. Switch the air and see.' },
+  ]);
+  S.phase = 'play'; S.guess = [...document.querySelectorAll('#task .chip.right')].map((b) => b.textContent)[0];
+  $('#task').innerHTML = '';
+  goal('<b>Switch to Mars\'s air.</b> Look at the sky with the Sun high, then bring it down.');
+  await until(() => S.mars && S.seen.marsDay && S.seen.marsSet);
+  say(S.guess === 'Blue-gray' ? 'You called it. Hazy butterscotch by day, and blue-gray round the Sun as it sets.' : 'Surprise: hazy butterscotch by day, but blue-gray round the setting Sun. The Pathfinder lander photographed exactly this.');
+  await wait(1200);
+  const m2 = await ask($('#task'), 'What makes the Martian day sky look hazy and red?', [
+    { text: 'Fine dust hanging in its thin air', right: true, why: 'Yes. Change what\'s in the air, and you change the colour of the sky.' },
+    { text: 'The red ground, reflected', why: 'It\'s what hangs in the air, not what lies on the ground.' },
+    { text: 'Mars is farther from the Sun', why: 'Think about what hangs in the air.' },
+  ]);
+  S.misses = m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>Same Sun, different air, different sky.</b>');
+  end(S.seen.marsSet ? `You watched a sunset on Earth, guessed ${S.guess ? S.guess.toLowerCase() : 'a colour'} for Mars, and found a butterscotch day and a blue-gray sunset.` : 'You compared Earth\'s sky with Mars\'s dusty one, by day and at sunset.');
+}
+start(() => run());
+window.__mars = { get S() { return S; }, finish, setMars, setSun: (v) => { $('#sun').value = v * 100; S.sun = v; update(); } };
+update();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('mars', 'sky');</script>
+</body>
+</html>

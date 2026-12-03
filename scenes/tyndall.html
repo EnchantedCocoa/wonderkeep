@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- 하늘 질문의 첫 실험 장면: 틴들처럼 물탱크에 우유를 떨어뜨려 옆은 파랗게, 끝은 노을빛으로 만든다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tyndall's tank</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#tank{width:min(900px,100%);height:auto;aspect-ratio:900/330;border-radius:16px;background:rgba(6,6,16,.82);border:1px solid rgba(232,194,122,.3)}
+.ctl{width:min(900px,100%)}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-4px;border:1px solid #fff5}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/tyndall.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A lantern, a tank of water, a jug of milk.</div><div class="panel small" id="read" aria-live="polite"></div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="tank" width="900" height="330" role="img" aria-label="A lantern shines a beam through a long glass tank of water onto a white card."></canvas>
+  <div class="box ctl">
+    <div class="row">
+      <button class="btn" id="drop">Add a drop of milk</button>
+      <button class="btn sec" id="empty">Fresh water</button>
+      <span style="flex:1"></span>
+      <button class="chip on" id="across" aria-pressed="true">Shine across (short path)</button>
+      <button class="chip" id="along" aria-pressed="false">Shine along (long path)</button>
+    </div>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Tyndall's tank</h1>
+    <p class="serif" style="opacity:.8;margin:0">A lecture room at night. A lantern, a long glass tank, a white card.</p>
+    <p class="goalbig">Make a blue sky and a sunset <b>in a tank of water</b>.</p>
+    <p style="margin:0 0 12px">In the 1860s John Tyndall shone light through clear liquids with tiny particles floating in them, and watched the colours. Milk in water does the same job: it's full of tiny drops of fat.</p>
+    <button class="btn" id="start">Light the lantern</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">A sky in a tank</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🥛</span><div id="keepLine"></div></div>
+    <h2>Where next</h2>
+    <div class="threads"><button class="thread" data-to="mars"><span class="ico" aria-hidden="true">🪐</span><b>A different air</b><span>What colour is the sky on a planet full of dust?</span></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cv = $('#tank'), g = cv.getContext('2d');
+// scattering grows steeply as the wave gets shorter (1 / wavelength^4): red 650, green 550, blue 450 nanometres
+const W = [1, Math.pow(650 / 550, 4), Math.pow(650 / 450, 4)], A = 0.065;
+let S = { phase: 'intro', drops: 0, long: false, misses: 0 };
+const trans = (x) => W.map((w) => Math.exp(-A * S.drops * x * w)); // light left after x tank-lengths
+const rgb = (c, k = 1) => `rgb(${c.map((v) => Math.round(Math.min(255, v * 255 * k))).join(',')})`;
+function cardColour() { const t = trans(S.long ? 1 : 0.32); const m = Math.max(...t); return t.map((v) => v / m * (0.55 + 0.45 * m)); }
+function sideColour(x) { // light scattered sideways at x: what's still in the beam times how strongly each colour scatters
+  const t = trans(x), s = W.map((w, i) => A * S.drops * w * t[i]); const m = Math.max(...s, 1e-6); return { c: s.map((v) => v / m), k: Math.min(1, m * 1.2) };
+}
+function draw() {
+  g.clearRect(0, 0, 900, 330);
+  const L = S.long ? 660 : 210, x0 = S.long ? 120 : 345, top = 110, h = 110;
+  // lantern
+  g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(x0 - 50, top + h / 2, 22, 0, 7); g.fill(); g.fillStyle = 'rgba(255,217,138,.25)'; g.beginPath(); g.arc(x0 - 50, top + h / 2, 44, 0, 7); g.fill();
+  // tank glass
+  g.strokeStyle = 'rgba(200,220,255,.55)'; g.lineWidth = 2; g.strokeRect(x0, top, L, h);
+  g.fillStyle = `rgba(235,240,255,${0.04 + S.drops * 0.012})`; g.fillRect(x0, top, L, h);
+  // the beam, coloured by what is scattered sideways along it
+  for (let i = 0; i < L; i += 3) {
+    const x = (i / 660), sc = sideColour(x), core = trans(x);
+    g.fillStyle = S.drops ? rgb(sc.c, 0.25 + 0.75 * sc.k) : 'rgba(255,250,235,.18)'; g.globalAlpha = S.drops ? 0.25 + 0.6 * sc.k : 1;
+    g.fillRect(x0 + i, top + h / 2 - 26, 3, 52); g.globalAlpha = 1;
+    g.fillStyle = rgb(core.map((v) => v), 0.9); g.globalAlpha = 0.35; g.fillRect(x0 + i, top + h / 2 - 6, 3, 12); g.globalAlpha = 1;
+  }
+  // the card at the far end
+  const cc = cardColour(); g.fillStyle = '#f4f0e6'; g.fillRect(x0 + L + 40, top - 10, 70, h + 20);
+  g.fillStyle = rgb(cc); g.beginPath(); g.arc(x0 + L + 75, top + h / 2, 26, 0, 7); g.fill();
+  g.fillStyle = '#cfc6e8'; g.font = '14px Atkinson Hyperlegible, sans-serif';
+  g.fillText('seen from the side', x0 + 6, top + h + 26); g.fillText('the card', x0 + L + 46, top + h + 34);
+  g.fillText(`${S.drops} drop${S.drops === 1 ? '' : 's'} of milk`, x0, top - 14);
+}
+function describe() {
+  const sc = sideColour(0.2), cc = cardColour();
+  const name = (c) => { const [r, gg, b] = c; if (b > r * 1.25 && b > gg) return 'blue'; if (r > b * 2.2) return gg > b * 1.6 && gg > r * 0.55 ? 'orange' : 'red-orange'; if (r > b * 1.3) return 'yellow'; return 'white'; };
+  S.side = !S.drops ? 'clear' : sc.k < 0.5 ? 'faint' : name(sc.c); S.card = name(cc);
+  $('#read').innerHTML = `Side: <b>${S.side}</b> · Card: <span class="swatch" style="background:${rgb(cc)}"></span> <b>${S.card}</b>`;
+}
+function update() { draw(); describe(); check(); }
+let goalStep = 0, resolveStep = null;
+function check() { if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; check(); });
+$('#drop').onclick = () => { if (S.drops < 14) S.drops++; else say('That\'s plenty of milk. Any more and it just looks like milk.', 3000); update(); };
+$('#empty').onclick = () => { S.drops = 0; update(); };
+const setLong = (v) => { S.long = v; $('#along').classList.toggle('on', v); $('#across').classList.toggle('on', !v); $('#along').setAttribute('aria-pressed', v); $('#across').setAttribute('aria-pressed', !v); update(); };
+$('#along').onclick = () => setLong(true); $('#across').onclick = () => setLong(false);
+async function run() {
+  S.phase = 'play'; update();
+  goal('Clear water lets the beam straight through. <b>Add milk, a drop at a time, until the beam glows blue from the side.</b>');
+  say('Watch the side of the beam, not the lantern.');
+  await until(() => S.side === 'blue' && !S.long);
+  say('Blue! Seen from the side, the milky water glows sky blue. The light bouncing off the tiny drops is mostly blue.');
+  await wait(1500);
+  goal('Now <b>shine it along the whole tank</b>, and turn the card into a sunset.');
+  await until(() => S.long && (S.card === 'orange' || S.card === 'red-orange'));
+  say('A sunset on the card. All along the way, blue was knocked out of the beam to the sides. What reaches the end is what\'s left: reds and oranges.');
+  await wait(1200);
+  const m1 = await ask($('#task'), 'Why did the card turn orange when the light crossed the whole tank?', [
+    { text: 'The long path scattered the blue away to the sides, so mostly red and orange got through', right: true, why: 'Yes. Like the Sun low in the sky: its light crosses much more air, and loses its blue on the way.' },
+    { text: 'The milk dyed the light orange', why: 'Milk is white. Look at the sides: they glow blue. Where did that blue come from?' },
+    { text: 'The lantern got hotter', why: 'The lantern never changed. Only the path did.' },
+  ]);
+  const m2 = await ask($('#task'), 'In the real sky there\'s no milk. What does the scattering?', [
+    { text: 'The molecules of the air itself', right: true, why: 'Yes. Air molecules scatter blue more than other colours, because blue light has shorter waves.' },
+    { text: 'Water from the sea, reflected upwards', why: 'The sky is blue over deserts too. Think tiny: smaller than the milk drops.' },
+    { text: 'Blue dust from space', why: 'No dust needed. Something always there in the air does it.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>A sky and a sunset, from a tank of milky water.</b>');
+  end(S.drops ? `You made the beam glow blue with ${S.drops} drops of milk, then turned the card into a sunset by making the light cross the whole tank.` : 'You made a blue sky and a sunset in a tank of milky water.');
+}
+start(() => run());
+window.__tyndall = { get S() { return S; }, finish, add: () => $('#drop').click(), setLong };
+update();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('tyndall', 'sky');</script>
+</body>
+</html>
