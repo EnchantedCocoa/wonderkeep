@@ -62,7 +62,9 @@ export async function tour() {
   };
   step(0);
 }
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && skipNow) { e.stopPropagation(); skipNow(); } }, true);
+// Escape closes an open menu or panel first, and only then skips the tutorial
+const panelUp = () => ['#menu', '#helpPanel', '#notePanel'].some((q) => { const x = document.querySelector(q); return x && !x.hidden; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && skipNow && !panelUp()) { e.stopPropagation(); skipNow(); } }, true);
 
 /* ------------------------------------------------------------------ in the hall: the Rabbit points at the well */
 export async function hallHint() {

@@ -81,8 +81,8 @@ export function renderActions() {
   if (vrSupported && !inVR) box.append(button('Enter VR', '', enterVR, 'btnVR'));
   const more = button('More', 'quiet', toggleMenu, 'btnMore'); more.setAttribute('aria-haspopup', 'true'); more.setAttribute('aria-expanded', String(!$('#menu').hidden)); box.append(more);
 }
-export function closePanels() { ['#keepPanel', '#helpPanel'].forEach((s) => ($(s).hidden = true)); $('#menu').hidden = true; closeMap(); }
-export const panelOpen = () => mapOpen || ['#keepPanel', '#helpPanel', '#menu', '#dialog'].some((q) => !$(q).hidden);
+export function closePanels() { ['#keepPanel', '#helpPanel', '#notePanel'].forEach((s) => ($(s).hidden = true)); $('#menu').hidden = true; closeMap(); }
+export const panelOpen = () => mapOpen || ['#keepPanel', '#helpPanel', '#notePanel', '#menu', '#dialog'].some((q) => !$(q).hidden);
 export function refreshUI() { $('#hallQuestion').hidden = mode !== 'palace' || !!hook; renderTrail(); renderKept(); renderActions(); renderRecall(); hoverMsg = ''; say(defaultMsg()); }
 function toggleMenu() { const m = $('#menu'); m.hidden = !m.hidden; const b = $('#btnMore'); if (b) b.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button:not([disabled])').focus({ preventScroll: true }); }
 
@@ -91,6 +91,8 @@ $('#keepCancel').addEventListener('click', closePanels);
 $('#keepSentence').addEventListener('input', sentenceCount);
 $('#keepSentence').addEventListener('keydown', (e) => { if (e.key === 'Enter') keep(e.target.value); });
 $('#helpClose').addEventListener('click', closePanels);
+$('#mNote').addEventListener('click', () => { closePanels(); $('#notePanel').hidden = false; $('#notePanel').scrollTop = 0; $('#noteClose').focus({ preventScroll: true }); });
+$('#noteClose').addEventListener('click', () => { $('#notePanel').hidden = true; const m = $('#btnMore'); if (m) m.focus({ preventScroll: true }); });
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
 $('#mMap').addEventListener('click', () => { closePanels(); openMap(); });
 $('#mShelf').addEventListener('click', () => { closePanels(); if (mode === 'palace' && !hook) openShelf(); else say('The shelf of questions is in the Keep. Go back to the Keep first.'); });
