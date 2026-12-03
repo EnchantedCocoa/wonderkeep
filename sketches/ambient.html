@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- 배경 음악 후보 세 가지를 들어보는 시험 페이지 (게임에는 아직 넣지 않음) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonderkeep: ambient sketches</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0e0d14; --ink:#efe6d2; --dim:#a99f8c; --gold:#d8b46a; --card:#1a1824; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 20%, #232036, var(--bg) 70%); color:var(--ink); font:16px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; display:flex; justify-content:center; padding:40px 16px; }
+  main { width:100%; max-width:620px; }
+  h1 { font:400 34px/1.2 'IM Fell English', serif; margin:0 0 6px; }
+  p.lead { color:var(--dim); margin:0 0 28px; }
+  .mood { display:block; width:100%; text-align:left; background:var(--card); color:var(--ink); border:1px solid #333048; border-radius:12px; padding:16px 18px; margin:0 0 12px; cursor:pointer; font:inherit; }
+  .mood:hover, .mood:focus-visible { border-color:var(--gold); outline:none; }
+  .mood[aria-pressed="true"] { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .mood b { font:400 22px 'IM Fell English', serif; display:block; }
+  .mood span { color:var(--dim); font-size:14px; }
+  .bar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:20px 0 10px; }
+  button.stop { background:none; border:1px solid var(--dim); color:var(--ink); border-radius:8px; padding:8px 16px; font:inherit; cursor:pointer; }
+  button.stop:focus-visible { outline:2px solid var(--gold); }
+  label { color:var(--dim); font-size:14px; display:flex; gap:8px; align-items:center; }
+  #now { min-height:1.5em; color:var(--gold); font-style:italic; font-family:'IM Fell English', serif; font-size:18px; }
+  #err { color:#e88; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Three ambient moods</h1>
+  <p class="lead">Each one is generated live and never plays the same way twice. Pick one and give it a minute or two, since it changes slowly. Headphones help.</p>
+
+  <button class="mood" data-mood="dream" aria-pressed="false"><b>1. Moonlit</b><span>For dreams. Soft drifting chords, a music box that wanders, faint shimmer.</span></button>
+  <button class="mood" data-mood="stone" aria-pressed="false"><b>2. Old stone</b><span>For pyramids and writing. A low modal drone, a breathy reed, dust and distant echoes.</span></button>
+  <button class="mood" data-mood="sky" aria-pressed="false"><b>3. Deep sky</b><span>For sky and Mars. Wide, glassy chords, slow bells far away, a cold wind that rises and falls.</span></button>
+
+  <div class="bar">
+    <button class="stop" id="stop">Stop</button>
+    <label>Volume <input id="vol" type="range" min="-30" max="0" value="-6" aria-label="Volume"></label>
+  </div>
+  <p id="now" aria-live="polite"></p>
+  <p id="err"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+<script>
+// Three moods. Each: a chord progression (pad), a bass under it, a lead that plays sparse notes,
+// an air layer (filtered noise), and occasional events (swells, shimmers). One reverb, six voices at most.
+const MOODS = {
+  dream: {
+    name: 'Moonlit', bpm: 50, change: [14, 20],
+    chords: [['D3','A3','C#4','E4','F#4'], ['B2','F#3','A3','D4','E4'], ['G2','D3','F#3','B3','C#4'], ['E2','B2','D3','F#3','A3'], ['G2','D3','A3','B3','E4'], ['A2','E3','G3','C#4','F#4']],
+    names: ['D major 9', 'B minor 11', 'G major 7, raised 11', 'E minor 9', 'G 6/9', 'A 13'],
+    lead: { kind: 'box', notes: ['D5','E5','F#5','G#5','A5','B5','C#6','E6'], chance: 0.32, step: 0.9 },
+    pad: { wave: 'sine', harm: 2, cut: [600, 1700], db: -15 },
+    air: { color: 'pink', freq: 2400, q: 1.5, db: -36 },
+    events: ['shimmer', 'swell'], verb: 9, wet: 0.5,
+  },
+  stone: {
+    name: 'Old stone', bpm: 44, change: [16, 24],
+    chords: [['D2','A2','D3','F3','A3'], ['Eb2','Bb2','D3','G3'], ['D2','A2','C3','F3','G3'], ['C2','G2','Bb2','Eb3','G3'], ['D2','A2','D3','F#3','A3']],
+    names: ['D minor', 'E flat major 7', 'D minor, suspended', 'C minor 7', 'D major, the old Phrygian close'],
+    lead: { kind: 'reed', notes: ['D4','Eb4','F#4','G4','A4','Bb4','C5','D5'], chance: 0.22, step: 1.4 },
+    pad: { wave: 'triangle', harm: 1, cut: [350, 900], db: -14 },
+    air: { color: 'brown', freq: 900, q: 0.8, db: -30 },
+    events: ['swell', 'echo'], verb: 7, wet: 0.45,
+  },
+  sky: {
+    name: 'Deep sky', bpm: 40, change: [18, 26],
+    chords: [['A2','E3','B3','C4','G4'], ['F2','C3','E3','G3','A3'], ['C3','G3','B3','D4','E4'], ['G2','D3','A3','C4','E4'], ['D3','A3','C4','E4','F#4']],
+    names: ['A minor 9', 'F major 9', 'C major 9', 'G 6, suspended', 'D 9'],
+    lead: { kind: 'bell', notes: ['E5','G5','A5','B5','D6','E6'], chance: 0.18, step: 1.8 },
+    pad: { wave: 'sawtooth', harm: 1, cut: [400, 1200], db: -20 },
+    air: { color: 'white', freq: 600, q: 0.6, db: -34 },
+    events: ['wind', 'shimmer'], verb: 12, wet: 0.6,
+  },
+};
+
+const $ = (q) => document.querySelector(q);
+let built = false, mood = null, timers = [], master, verb, delay, pad, padFilter, padLfo, bass, lead, air, airFilter, airVol, spark;
+const later = (fn, sec) => timers.push(setTimeout(fn, sec * 1000));
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = (xs) => xs[Math.floor(Math.random() * xs.length)];
+
+function build() {
+  master = new Tone.Volume(-6).toDestination();
+  verb = new Tone.Reverb({ decay: 9, wet: 0.5 }).connect(master);
+  delay = new Tone.FeedbackDelay({ delayTime: 0.75, feedback: 0.45, wet: 0.35 }).connect(verb);
+  padFilter = new Tone.Filter(900, 'lowpass', -24).connect(verb);
+  padLfo = new Tone.LFO(0.03, 500, 1500).connect(padFilter.frequency).start();
+  pad = new Tone.PolySynth(Tone.AMSynth, { maxPolyphony: 5 }).connect(padFilter);
+  bass = new Tone.MonoSynth({ oscillator: { type: 'sine' }, filter: { Q: 0, type: 'lowpass', rolloff: -12 }, envelope: { attack: 4, decay: 1, sustain: 0.9, release: 6 }, filterEnvelope: { attack: 4, baseFrequency: 120, octaves: 1.5 }, volume: -16 }).connect(verb);
+  lead = new Tone.PolySynth(Tone.FMSynth, { maxPolyphony: 3, volume: -18 }).connect(delay);
+  airFilter = new Tone.AutoFilter({ frequency: 0.04, baseFrequency: 300, octaves: 3 }).connect(verb).start();
+  airVol = new Tone.Volume(-34).connect(airFilter);
+  air = new Tone.Noise('pink').connect(airVol);
+  spark = new Tone.MetalSynth({ envelope: { attack: 0.3, decay: 3, release: 4 }, harmonicity: 3.1, modulationIndex: 12, resonance: 5200, octaves: 0.6, volume: -38 }).connect(delay);
+  built = true;
+}
+
+function voiceFor(kind) {
+  if (kind === 'box') return { harmonicity: 4.01, modulationIndex: 6, oscillator: { type: 'sine' }, envelope: { attack: 0.005, decay: 1.6, sustain: 0, release: 2 }, modulationEnvelope: { attack: 0.002, decay: 0.4, sustain: 0, release: 0.5 } };
+  if (kind === 'reed') return { harmonicity: 1, modulationIndex: 2.2, oscillator: { type: 'sine' }, envelope: { attack: 0.5, decay: 0.6, sustain: 0.6, release: 2.5 }, modulationEnvelope: { attack: 0.7, decay: 0.5, sustain: 0.5, release: 2 } };
+  return { harmonicity: 5.07, modulationIndex: 9, oscillator: { type: 'sine' }, envelope: { attack: 0.01, decay: 3.5, sustain: 0, release: 4 }, modulationEnvelope: { attack: 0.01, decay: 1.2, sustain: 0, release: 1 } };
+}
+
+function stopAll(full) {
+  timers.forEach(clearTimeout); timers = [];
+  if (!built) return;
+  pad.releaseAll(); lead.releaseAll(); bass.triggerRelease();
+  if (full) { airVol.volume.rampTo(-80, 3); later(() => air.state === 'started' && air.stop(), 3.2); }
+}
+
+function play(id) {
+  stopAll();
+  const M = MOODS[id]; mood = id;
+  verb.decay = M.verb; verb.wet.value = M.wet;
+  pad.set({ oscillator: { type: M.pad.wave }, harmonicity: M.pad.harm, envelope: { attack: 5, decay: 2, sustain: 0.8, release: 8 } }); pad.volume.value = M.pad.db;
+  padLfo.min = M.pad.cut[0]; padLfo.max = M.pad.cut[1];
+  lead.set(voiceFor(M.lead.kind));
+  air.type = M.air.color; airFilter.baseFrequency = M.air.freq / 3; airFilter.filter.Q.value = M.air.q;
+  if (air.state !== 'started') air.start();
+  airVol.volume.rampTo(M.air.db, 6);
+
+  let i = -1;
+  const chord = () => {
+    if (mood !== id) return;
+    i = (i + 1 + (Math.random() < 0.2 ? 1 : 0)) % M.chords.length;   // now and then skip ahead, so the order drifts
+    const c = M.chords[i];
+    pad.releaseAll(); pad.triggerAttack(c.slice(1), Tone.now() + 0.1, rand(0.35, 0.6));
+    bass.triggerAttack(Tone.Frequency(c[0]).transpose(-12), Tone.now() + 0.1, 0.7);
+    $('#now').textContent = M.name + ': ' + M.names[i];
+    later(chord, rand(...M.change));
+  };
+  const melody = () => {
+    if (mood !== id) return;
+    if (Math.random() < M.lead.chance) {
+      // a short phrase of one to four notes that stays close to the last one
+      let n = Math.floor(Math.random() * M.lead.notes.length), len = 1 + Math.floor(Math.random() * 4), t = Tone.now();
+      for (let k = 0; k < len; k++) {
+        lead.triggerAttackRelease(M.lead.notes[n], M.lead.kind === 'reed' ? rand(1.2, 2.4) : 0.4, t, rand(0.3, 0.6));
+        n = Math.max(0, Math.min(M.lead.notes.length - 1, n + pick([-2, -1, 1, 2])));
+        t += M.lead.step * pick([0.5, 1, 1, 1.5]);
+      }
+    }
+    later(melody, M.lead.step * rand(1, 2.5));
+  };
+  const event = () => {
+    if (mood !== id) return;
+    const e = pick(M.events), now = Tone.now();
+    if (e === 'swell') { airVol.volume.rampTo(M.air.db + 10, 6); later(() => mood === id && airVol.volume.rampTo(M.air.db, 8), 7); }
+    if (e === 'wind') { airFilter.baseFrequency = M.air.freq; airVol.volume.rampTo(M.air.db + 12, 5); later(() => { if (mood === id) { airVol.volume.rampTo(M.air.db, 9); airFilter.baseFrequency = M.air.freq / 3; } }, 6); }
+    if (e === 'shimmer') { for (let k = 0; k < 3; k++) spark.triggerAttackRelease(pick(['C7', 'E7', 'G7', 'B6']), 2, now + k * rand(0.4, 1.1), 0.4); }
+    if (e === 'echo') { const n = pick(M.lead.notes); lead.triggerAttackRelease(Tone.Frequency(n).transpose(-12), 0.3, now, 0.5); }
+    later(event, rand(18, 34));
+  };
+  chord(); later(melody, 4); later(event, rand(10, 18));
+}
+
+document.querySelectorAll('.mood').forEach((b) => b.addEventListener('click', async () => {
+  try {
+    if (!window.Tone) throw new Error('Tone.js did not load.');
+    await Tone.start(); if (!built) build();
+    document.querySelectorAll('.mood').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    play(b.dataset.mood);
+  } catch (e) { $('#err').textContent = 'Sound could not start: ' + e.message; }
+}));
+$('#stop').addEventListener('click', () => { mood = null; stopAll(true); $('#now').textContent = ''; document.querySelectorAll('.mood').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
+$('#vol').addEventListener('input', (e) => built && master.volume.rampTo(+e.target.value, 0.2));
+window.__ambient = { play: (id) => { if (!built) build(); play(id); }, stop: () => $('#stop').click(), get mood() { return mood; } };
+</script>
+</body>
+</html>
