@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- 글쓰기 질문의 둘째 실험 장면: 프톨레마이오스의 카르투슈에 소리를 붙이고, 아는 기호로 클레오파트라의 이름을 풀어 상형문자가 소리를 적는다는 걸 확인한다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ptolemy's name</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+.ctl{width:min(900px,100%)}
+.greek{font-family:'IM Fell English',serif;font-size:1.3rem;margin:0 0 10px}
+.ring{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:16px 26px;border:5px solid #3a2412;border-radius:40px;background:#e8d8b0;position:relative;margin:4px 0 14px}
+.ring::after{content:'';position:absolute;right:-14px;top:22%;bottom:22%;width:5px;background:#3a2412;border-radius:3px}
+.sign{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:2px solid transparent;border-radius:10px;padding:4px 2px;color:#2a1a10;min-width:58px}
+.sign canvas{width:52px;height:52px}
+.sign .slot{min-height:1.5em;min-width:2em;border-bottom:2px solid #8a6a4a;font-weight:700;font-size:1.05rem}
+.sign.sel{border-color:#c47a1a;background:rgba(232,194,122,.45)}
+.sign.done .slot{color:#1f6a3e;border-color:#1f6a3e}
+.sign.known .slot{color:#3a2a8a;border-color:#3a2a8a}
+.sign.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.sign.bad{animation:none}}
+.letters{display:flex;gap:8px;flex-wrap:wrap}
+.letters .chip{min-width:2.6em;font-weight:700;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/rosetta.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A desk by a round window, at night.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <div class="box ctl">
+    <p class="greek" id="greek"></p>
+    <div class="ring" id="ring" role="group" aria-label="The signs inside the oval ring"></div>
+    <div class="letters" id="letters" role="group" aria-label="Sounds to match"></div>
+    <p class="small" id="fb" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Ptolemy's name</h1>
+    <p class="serif" style="opacity:.8;margin:0">An attic study by candlelight. A copy of the Rosetta Stone, papers everywhere.</p>
+    <p class="goalbig">Nobody has read hieroglyphs for about 1,400 years. <b>Read some.</b></p>
+    <p style="margin:0 0 12px">Most scholars think each hieroglyph stands for an idea. Thomas Young has a different guess: a foreign king's name, like Ptolemy, would have to be spelled out in sounds. Royal names sit inside an oval ring. Test his guess.</p>
+    <button class="btn" id="start">Light the candle</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">Signs that spell sounds</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🦁</span><div id="keepLine"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const NAME = { stool: 'a stool', loaf: 'a loaf', lasso: 'a looped cord', lion: 'a lion', cloth2: 'a folded shape with three bars', reed: 'a reed', fold: 'a folded cloth', hill: 'a hill', vulture: 'a vulture', hand: 'a hand', mouth: 'a mouth', egg: 'an egg' };
+function drawSign(c, kind) {
+  c.clearRect(0, 0, 52, 52); c.save(); c.translate(26, 26); c.fillStyle = c.strokeStyle = '#2a1a10'; c.lineWidth = 3; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (kind === 'stool') { c.fillRect(-14, -14, 28, 28); c.clearRect(-8, -8, 16, 16); }
+  else if (kind === 'loaf') { c.beginPath(); c.arc(0, 8, 16, Math.PI, 0); c.closePath(); c.fill(); }
+  else if (kind === 'lasso') { c.beginPath(); c.ellipse(0, -6, 10, 8, 0, 0, 7); c.moveTo(-4, 2); c.lineTo(-10, 18); c.moveTo(4, 2); c.lineTo(10, 18); c.stroke(); }
+  else if (kind === 'lion') { c.scale(0.9, 0.9); c.beginPath(); c.ellipse(2, 4, 18, 7, 0, 0, 7); c.fill(); c.beginPath(); c.arc(-16, -3, 7, 0, 7); c.fill(); c.beginPath(); c.moveTo(-8, 10); c.lineTo(-8, 16); c.moveTo(12, 10); c.lineTo(12, 16); c.moveTo(19, 2); c.quadraticCurveTo(26, -8, 21, -12); c.stroke(); }
+  else if (kind === 'cloth2') { c.fillRect(-12, -16, 6, 32); c.fillRect(-4, -10, 6, 26); c.fillRect(4, -4, 6, 20); }
+  else if (kind === 'reed') { c.beginPath(); c.moveTo(0, 18); c.quadraticCurveTo(-10, -2, 0, -18); c.quadraticCurveTo(10, -2, 0, 18); c.fill(); }
+  else if (kind === 'fold') { c.beginPath(); c.moveTo(-8, 18); c.lineTo(-8, -16); c.quadraticCurveTo(6, -16, 6, -4); c.lineTo(-8, -4); c.stroke(); }
+  else if (kind === 'hill') { c.beginPath(); c.moveTo(-18, 14); c.quadraticCurveTo(-10, -16, 0, -16); c.quadraticCurveTo(10, -16, 18, 14); c.closePath(); c.fill(); }
+  else if (kind === 'vulture') { c.beginPath(); c.ellipse(2, 2, 13, 9, -0.3, 0, 7); c.fill(); c.beginPath(); c.arc(-10, -10, 5, 0, 7); c.fill(); c.beginPath(); c.moveTo(-15, -10); c.lineTo(-20, -6); c.moveTo(10, 8); c.lineTo(18, 14); c.moveTo(-2, 10); c.lineTo(-4, 18); c.moveTo(4, 10); c.lineTo(4, 18); c.stroke(); }
+  else if (kind === 'hand') { c.fillRect(-18, -2, 26, 8); c.beginPath(); c.moveTo(8, -2); c.lineTo(18, -2); c.lineTo(18, 6); c.lineTo(8, 6); c.fill(); c.beginPath(); c.moveTo(4, -2); c.lineTo(10, -10); c.stroke(); }
+  else if (kind === 'mouth') { c.beginPath(); c.moveTo(-18, 0); c.quadraticCurveTo(0, -12, 18, 0); c.quadraticCurveTo(0, 12, -18, 0); c.fill(); }
+  else if (kind === 'egg') { c.beginPath(); c.ellipse(0, 2, 8, 11, 0, 0, 7); c.fill(); }
+  c.restore();
+}
+// the two names: each sign, the sound it stands for (null for the signs at the end of Cleopatra that aren't sounds), and whether it's already known
+const PTOLEMY = { greek: 'The Greek text names the king: <b>ΠΤΟΛΕΜΑΙΟΣ</b>, Ptolemaios. In our letters, the sounds run P, T, O, L, M, I, S.', letters: ['P', 'T', 'O', 'L', 'M', 'I', 'S'],
+  signs: [['stool', 'P'], ['loaf', 'T'], ['lasso', 'O'], ['lion', 'L'], ['cloth2', 'M'], ['reed', 'I'], ['reed', 'I'], ['fold', 'S']] };
+const CLEO = { greek: 'A second ring, copied from an obelisk found at Philae. The Greek on it names a queen: <b>ΚΛΕΟΠΑΤΡΑ</b>, Kleopatra.', letters: ['K', 'L', 'E', 'O', 'P', 'A', 'T', 'R'],
+  signs: [['hill', 'K'], ['lion', 'L', 1], ['reed', 'E'], ['lasso', 'O', 1], ['stool', 'P', 1], ['vulture', 'A'], ['hand', 'T'], ['mouth', 'R'], ['vulture', 'A'], ['loaf', 'T', 1], ['egg', null]] };
+let S = { phase: 'intro', name: null, sel: -1, got: [], tries: 0, wrong: 0 };
+function build(N) {
+  S.name = N; S.sel = -1; S.got = N.signs.map((s) => !!s[2] || s[1] === null);
+  $('#greek').innerHTML = N.greek;
+  const ring = $('#ring'); ring.innerHTML = '';
+  N.signs.forEach(([k, snd, known], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sign' + (known ? ' known' : '') + (snd === null ? ' known' : '');
+    b.innerHTML = `<canvas width="52" height="52" aria-hidden="true"></canvas><span class="slot">${known ? snd : snd === null ? '?' : ''}</span>`;
+    b.setAttribute('aria-label', `Sign ${i + 1}: ${NAME[k]}` + (known ? `, known: ${snd}` : snd === null ? ', not a sound' : ', not read yet'));
+    drawSign(b.querySelector('canvas').getContext('2d'), k);
+    b.onclick = () => pick(i); ring.append(b);
+  });
+  const L = $('#letters'); L.innerHTML = '';
+  N.letters.forEach((ch) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = ch; b.onclick = () => assign(ch); L.append(b); });
+  const first = S.got.indexOf(false); if (first >= 0) pick(first);
+}
+function pick(i) {
+  if (S.phase !== 'read') return;
+  const signs = $('#ring').children;
+  if (S.got[i]) { $('#fb').textContent = S.name.signs[i][1] === null ? 'Not a sound. Leave it for now.' : 'That one\'s read already.'; return; }
+  [...signs].forEach((b, j) => { b.classList.toggle('sel', j === i); b.setAttribute('aria-pressed', j === i); });
+  S.sel = i; $('#fb').textContent = `Sign ${i + 1} selected. Now pick its sound.`;
+  $('#letters .chip').focus();
+}
+function assign(ch) {
+  if (S.phase !== 'read' || S.sel < 0) return;
+  const i = S.sel, [k, snd] = S.name.signs[i], b = $('#ring').children[i];
+  S.tries++;
+  if (ch === snd) {
+    S.got[i] = true; b.classList.remove('sel'); b.classList.add('done'); b.querySelector('.slot').textContent = ch; b.setAttribute('aria-label', `Sign ${i + 1}: ${NAME[k]}, read as ${ch}`);
+    if (S.name === CLEO && k === 'hand') say('A hand for T? Ptolemy\'s T was a loaf. Two different signs, one sound.', 5000);
+    const next = S.got.indexOf(false); S.sel = -1;
+    if (next >= 0) pick(next); else $('#fb').textContent = 'Every sound read.';
+    check();
+  } else {
+    S.wrong++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
+    $('#fb').textContent = S.name === PTOLEMY ? `Not ${ch}. Read the signs left to right, against the sounds of the name.` : `Not ${ch}. Where does this sign sit in K-L-E-O-P-A-T-R-A?`;
+  }
+}
+let resolveStep = null;
+function check() { if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; check(); });
+async function run() {
+  S.phase = 'read'; build(PTOLEMY);
+  goal('<b>Match each sign in Ptolemy\'s ring to a sound.</b> Pick a sign, then a letter.');
+  say('If Young is right, these signs spell the name sound by sound.');
+  await until(() => S.got.every(Boolean));
+  say('P-T-O-L-M-I-S. Ptolemy, spelled in sounds. Young\'s guess holds, at least for one name.', 5000);
+  await wait(2200);
+  build(CLEO);
+  goal('Another name. <b>The signs you know from Ptolemy are filled in. Read the rest.</b>');
+  say('The stool, the looped cord and the lion are back, right where Cleopatra needs P, O and L.', 6000);
+  await until(() => S.got.every(Boolean));
+  say('K-L-E-O-P-A-T-R-A. The same signs, the same sounds, in a different name.', 5000);
+  await wait(1500);
+  S.phase = 'think'; $('#letters').innerHTML = '';
+  const m1 = await ask($('#task'), 'Cleopatra\'s name ends in A. Why does the ring go on, with Ptolemy\'s T-loaf and an egg?', [
+    { text: 'Together they mark the name as a woman\'s', right: true, why: 'Yes. They are an ending, not part of the name. And the egg is no sound at all: some signs tell you what kind of word it is.' },
+    { text: 'They are two more letters of her name', why: 'The name has already ended at A. These signs are doing a different job.' },
+    { text: 'They are only decoration', why: 'They mean something. Think about who this name belongs to.' },
+  ]);
+  const m2 = await ask($('#task'), 'So what do the two names show about hieroglyphs?', [
+    { text: 'Signs can stand for sounds, as well as for ideas', right: true, why: 'Yes. In 1822 Champollion showed hieroglyphs mix signs for sounds, objects and ideas.' },
+    { text: 'Every hieroglyph is a letter', why: 'Not every one: the egg at the end isn\'t. They mix sounds, objects and ideas.' },
+    { text: 'The Egyptians wrote in Greek', why: 'The Greek was a translation beside them. The language under the hieroglyphs was Egyptian.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>You read two royal names.</b>');
+  end(S.tries ? `You read Ptolemy's name sound by sound, then used his signs to read Cleopatra's, with ${S.wrong ? S.wrong + ' wrong guess' + (S.wrong > 1 ? 'es' : '') : 'no wrong guesses'} along the way.` : 'You read the names of Ptolemy and Cleopatra, sign by sign.');
+}
+start(() => run());
+window.__cartouche = { get S() { return S; }, finish, assign, pick };
+</script>
+<script type="module">import { wire } from './scene.js'; wire('cartouche', 'writing');</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- 글쓰기 질문의 첫 실험 장면: 물건을 점토 토큰으로 세어 봉투에 봉하고, 다툼을 겪으며 겉에 찍은 표시와 점토판으로 나아간다(슈만트-베세라) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokens in clay</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#table{width:min(900px,100%);height:auto;aspect-ratio:900/340;border-radius:16px;border:1px solid rgba(232,194,122,.3);background:#3a2a20}
+.ctl{width:min(900px,100%)}
+.row[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/tokens.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A village storeroom, at dusk.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="table" width="900" height="340" role="img" aria-label="A storeroom table with the delivery and your clay tokens."></canvas>
+  <div class="box ctl">
+    <div class="row" id="countRow">
+      <button class="chip" data-k="sheep">+ sheep token</button>
+      <button class="chip" data-k="oil">+ oil token</button>
+      <button class="chip" data-k="grain">+ grain token</button>
+      <button class="chip" id="undo">Take one back</button>
+      <span style="flex:1"></span>
+      <button class="btn sec" id="press" hidden>Press each token on the outside</button>
+      <button class="btn" id="seal">Seal them in clay</button>
+    </div>
+    <p class="small" style="margin:6px 0 0;opacity:.75">In this game a cylinder stands for a sheep, an egg shape for a jar of oil and a cone for a basket of grain. Real tokens came in many shapes.</p>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Tokens in clay</h1>
+    <p class="serif" style="opacity:.8;margin:0">A storeroom in a farming village, long before writing. Sheaves of grain, tall jars, a lamp, a sheep pen outside.</p>
+    <p class="goalbig">You keep the village's stores. <b>Keep track of every delivery</b>, with nothing but clay.</p>
+    <p style="margin:0 0 12px">There's no writing yet. What you have are little clay tokens, one for each thing delivered, and soft clay to seal them in.</p>
+    <button class="btn" id="start">Open the storeroom</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">From tokens to a tablet</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🟤</span><div id="keepLine"></div></div>
+    <h2>Where next</h2>
+    <div class="threads"><button class="thread" data-to="cartouche"><span class="ico" aria-hidden="true">📜</span><b>Reading a lost script</b><span>Could you read a script nobody had read for 1,400 years?</span></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cv = $('#table'), g = cv.getContext('2d');
+const KINDS = ['sheep', 'oil', 'grain'], ICON = { sheep: '🐑', oil: '🏺', grain: '🌾' }, WORD = { sheep: 'sheep', oil: 'jars of oil', grain: 'baskets of grain' };
+const ROUNDS = [{ sheep: 5, oil: 3, grain: 4 }, { sheep: 2, oil: 4, grain: 3 }];
+let S = { phase: 'intro', round: 0, have: [], sealed: false, pressed: false, broken: false, tablet: false };
+const want = () => ROUNDS[S.round];
+const count = (k) => S.have.filter((x) => x === k).length;
+const matches = () => KINDS.every((k) => count(k) === want()[k]);
+function token(k, x, y, s = 1, mark = false) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = mark ? 'rgba(60,30,15,.75)' : '#c99a6a'; g.strokeStyle = 'rgba(60,30,15,.6)';
+  g.beginPath();
+  if (k === 'sheep') { g.rect(-7, -12, 14, 24); } else if (k === 'oil') { g.ellipse(0, 0, 9, 12, 0, 0, 7); } else { g.moveTo(0, -13); g.lineTo(10, 11); g.lineTo(-10, 11); g.closePath(); }
+  g.fill(); if (!mark) g.stroke(); g.restore();
+}
+function marks(cx, cy, r) { // the tokens' shapes pressed into the clay, in rows
+  let i = 0; KINDS.forEach((k, row) => { for (let j = 0; j < want()[k]; j++) { token(k, cx - r * 0.62 + j * 20, cy - r * 0.45 + row * 30, 0.7, true); i++; } });
+}
+function draw() {
+  g.fillStyle = '#3a2a20'; g.fillRect(0, 0, 900, 340);
+  g.fillStyle = '#f4efe4'; g.font = '15px Atkinson Hyperlegible, sans-serif'; g.fillText(S.round ? 'The second delivery' : 'The delivery', 24, 30);
+  g.font = '22px serif';
+  KINDS.forEach((k, r) => { for (let j = 0; j < want()[k]; j++) g.fillText(ICON[k], 24 + j * 30, 70 + r * 40); });
+  g.fillStyle = '#f4efe4'; g.font = '15px Atkinson Hyperlegible, sans-serif';
+  if (!S.sealed && !S.tablet) {
+    g.fillText('Your tokens', 420, 30);
+    KINDS.forEach((k, r) => { const n = count(k); for (let j = 0; j < n; j++) token(k, 440 + j * 30, 64 + r * 40); });
+    if (S.pressed) { g.fillText('(their shapes are pressed on the clay, ready to wrap)', 420, 200); }
+  } else if (S.broken) {
+    g.fillStyle = '#9a6a40'; g.beginPath(); g.arc(560, 210, 70, Math.PI * 0.6, Math.PI * 1.6); g.fill(); g.beginPath(); g.arc(600, 210, 70, Math.PI * 1.6, Math.PI * 0.6); g.fill();
+    KINDS.forEach((k, r) => { for (let j = 0; j < want()[k]; j++) token(k, 420 + j * 26, 60 + r * 34, 0.9); });
+    g.fillStyle = '#f4efe4'; g.fillText('broken open', 540, 310);
+  } else if (S.tablet) {
+    g.fillStyle = '#b8875a'; g.beginPath(); g.roundRect ? g.roundRect(440, 70, 300, 200, 18) : g.rect(440, 70, 300, 200); g.fill(); marks(590, 170, 160);
+    g.fillStyle = '#f4efe4'; g.fillText('a flat clay tablet', 520, 300);
+  } else {
+    g.fillStyle = '#b07a4a'; g.beginPath(); g.arc(580, 180, 100, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.arc(630, 240, 30, 0, 7); g.fill();
+    if (S.pressed) marks(580, 180, 100);
+    g.fillStyle = '#f4efe4'; g.fillText(S.pressed ? 'sealed, with the tokens\' shapes on the outside' : 'sealed: a smooth clay ball', 470, 310);
+  }
+  cv.setAttribute('aria-label', S.tablet ? 'A flat clay tablet with the tokens\' shapes pressed into it.' : S.broken ? 'The clay envelope broken open, the tokens spilled out.' : S.sealed ? `A sealed clay envelope${S.pressed ? ' with the tokens\' shapes pressed on the outside' : ', smooth all over'}.` : `The delivery: ${KINDS.map((k) => want()[k] + ' ' + WORD[k]).join(', ')}. Your tokens: ${KINDS.map((k) => count(k) + ' for ' + k).join(', ')}.`);
+}
+let resolveStep = null;
+function check() { if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; check(); });
+function show() { draw(); check(); }
+document.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { if (S.phase !== 'count') return; if (S.have.length >= 16) return; S.have.push(b.dataset.k); S.pressed = false; show(); }; });
+$('#undo').onclick = () => { if (S.phase !== 'count') return; S.have.pop(); S.pressed = false; show(); };
+$('#press').onclick = () => { if (S.phase !== 'count') return; if (!matches()) { say('Count first: your tokens don\'t match the delivery yet.', 3000); return; } S.pressed = true; say('Each token pressed into the clay leaves its shape.', 3000); show(); };
+$('#seal').onclick = () => {
+  if (S.phase !== 'count') return;
+  if (!matches()) { say('Count again: your tokens don\'t match the delivery yet.', 3000); return; }
+  if (S.round === 1 && !S.pressed) { say('Wait. How will you check it later without breaking it? Press the tokens on the outside first.', 5000); return; }
+  S.sealed = true; S.phase = 'sealed'; show();
+};
+async function choose(q, opts) { return ask($('#task'), q, opts); }
+async function run() {
+  S.phase = 'count'; show();
+  goal('<b>Make one token for each thing delivered</b>, then seal them in clay.');
+  say('One token for each sheep, each jar, each basket.');
+  await until(() => S.sealed);
+  say('Sealed. The clay ball holds the count, and no one can change it without breaking it.', 4500);
+  await wait(1800);
+  goal('A few days later, the shepherd is back.');
+  $('#countRow').hidden = true;
+  await choose('"I brought you seven sheep, not five!" How can you settle it?', [
+    { text: 'Break the envelope and count the tokens', right: true, why: 'Crack. Five sheep tokens. Settled, but the envelope is broken now.' },
+    { text: 'Take his word for it', why: 'Then why keep records at all? You have the count, sealed in clay.' },
+    { text: 'Shake it and listen', why: 'You can hear tokens rattle, but you can\'t count them that way.' },
+  ]);
+  S.broken = true; show();
+  await wait(1500);
+  $('#task').innerHTML = '';
+  S.round = 1; S.have = []; S.sealed = false; S.broken = false; S.pressed = false; S.phase = 'count';
+  $('#countRow').hidden = false; $('#press').hidden = false; show();
+  goal('A new delivery. <b>This time, seal it so you can check it later without breaking it.</b>');
+  say('Count it out again. Then think before you seal.', 4000);
+  await until(() => S.sealed);
+  $('#countRow').hidden = true;
+  await wait(1200);
+  goal('The oil merchant comes calling.');
+  await choose('"Five jars of oil, I gave you, not four!" How do you settle it this time?', [
+    { text: 'Read the shapes pressed on the outside', right: true, why: 'Four egg shapes on the outside. Settled, and the envelope is still sealed.' },
+    { text: 'Break the envelope and count', why: 'You could, but you made a way to check without breaking it. Look at the outside.' },
+    { text: 'Ask the shepherd to remember', why: 'Memory argues. Clay doesn\'t. Look at the envelope.' },
+  ]);
+  await wait(800);
+  const m1 = await choose('If the marks on the outside tell you everything, what are the tokens inside for?', [
+    { text: 'Not much. The marks alone would do', right: true, why: 'So why not skip the ball, and press the marks into a flat piece of clay?' },
+    { text: 'They make the envelope heavier', why: 'Weight doesn\'t tell you anything. What do the marks on the outside already tell you?' },
+    { text: 'You can\'t read the outside marks', why: 'You just did: four egg shapes, four jars.' },
+  ]);
+  S.tablet = true; S.phase = 'tablet'; show();
+  say('A flat tablet with the marks pressed in. No tokens needed.', 5000);
+  await wait(1500);
+  const m2 = await choose('Is this how writing began?', [
+    { text: 'Maybe. Some scholars think so; others aren\'t convinced', right: true, why: 'Right. Denise Schmandt-Besserat argued tokens led to writing. Not everyone agrees.' },
+    { text: 'Yes, it\'s proven beyond doubt', why: 'It\'s a strong idea, and still argued over.' },
+    { text: 'No, writing began with poetry', why: 'That\'s not what you just found. And how writing began is still debated.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>From tokens, to marks on an envelope, to a tablet.</b>');
+  end(S.tablet ? 'You sealed tokens in clay, had to break the envelope to settle a quarrel, then pressed the marks on the outside, and found the marks alone were enough.' : 'You kept accounts with clay tokens, envelopes and, in the end, a tablet.');
+}
+start(() => run());
+window.__tokens = { get S() { return S; }, finish };
+show();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('tokens', 'writing');</script>
+</body>
+</html>
