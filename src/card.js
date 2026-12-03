@@ -46,7 +46,7 @@ export let pulled = null;
 export function renderIsland() {
   const q = $('#qText'); q.textContent = '';
   // the dream question: the words are not doors; the well in the floor is the way in
-  if (JOURNEY) { q.textContent = NODES.root.title; $('#qOpens').textContent = 'The well in the middle of the floor goes down into it.'; $('#qWorlds').textContent = ''; return; }
+  if (JOURNEY) { q.textContent = NODES.root.title; $('#qOpens').textContent = 'The well in the middle of the floor goes down into the question. Jump in to explore, and bring back a keepsake from each place. Then walk the Keep to see what you remember.'; $('#qWorlds').textContent = ''; return; }
   const words = Object.fromEntries(DOORS.map((d) => [d.word, d]));
   // door words can be phrases ("Mona Lisa", "still stand"), so split on the door words themselves, longest first
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp(`\\b(${DOORS.map((d) => d.word).sort((a, b) => b.length - a.length).map(esc).join('|')})\\b`);

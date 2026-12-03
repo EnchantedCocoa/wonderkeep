@@ -27,7 +27,7 @@ function defaultMsg() {
   if (mode === 'burrow' && room && room.stage !== 'explore') return 'Trying it out. When it is done, the room is yours again.';
   if (mode === 'burrow') return 'Drag to look around and tap the glowing marks. Underlined words lead on, or dig on to see every tunnel from here.';
   if (mode === 'recall' || mode === 'keep') return '';
-  if (JOURNEY) return 'The well in the middle of the floor goes down into the question. Click it, or press Jump into the well.';
+  if (JOURNEY) return journey().placed.length ? `Jump into the well: ${WELL_SUB.toLowerCase()} Walk the Keep: ${WALK_SUB.toLowerCase()}` : `The well in the middle of the floor goes down into the question. Jump in to explore, and bring back a keepsake from each place.`;
   if (state.kept.length) return 'Your kept places stand as doorways along the lantern route. Pick a word of the question to go on, or start a recall walk.';
   return 'Each glowing word of the question is a door. Point at one to see the places behind it.';
 }
@@ -58,12 +58,19 @@ function renderKept() {
   });
 }
 function button(label, cls, onClick, id) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = label; if (id) b.id = id; b.addEventListener('click', onClick); return b; }
+// a short plain line under a button that names a story idea; screen readers hear it as the button's description
+const WELL_SUB = 'Go down into the question and explore. Bring back a keepsake from each place.';
+const WALK_SUB = 'Go round the keepsakes you’ve placed and see what you remember.';
+function explained(b, sub) {
+  const label = b.textContent, sp = document.createElement('span'); sp.className = 'sub'; sp.id = b.id + 'Sub'; sp.textContent = sub;
+  b.setAttribute('aria-label', label); b.setAttribute('aria-describedby', sp.id); b.classList.add('two'); b.append(sp); return b;
+}
 export let vrSupported = false;
 export function renderActions() {
   const box = $('#actions'); box.innerHTML = '';
   if (mode === 'palace') {
     if (hook) return;
-    if (JOURNEY) { box.append(button('Jump into the well', 'primary', jumpIn, 'btnWell')); if (journey().placed.length) box.append(button('Walk the Keep', '', startWalk, 'btnWalkKeep')); }
+    if (JOURNEY) { box.append(explained(button('Jump into the well', 'primary', jumpIn, 'btnWell'), WELL_SUB)); if (journey().placed.length) box.append(explained(button('Walk the Keep', '', startWalk, 'btnWalkKeep'), WALK_SUB)); }
     else { const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r); }
     box.append(button('Change question', '', changeQuestion, 'btnShelf'));
   } else if (mode === 'burrow') {
