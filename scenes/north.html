@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- 피라미드 질문의 둘째 실험 장면: 춘추분날 막대 그림자 끝을 하루 동안 표시해 동서 줄을 얻고, 줄을 직각으로 돌려 진북을 찾는다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding true north</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#plan{width:min(900px,100%);height:auto;aspect-ratio:900/400;border-radius:16px;border:1px solid rgba(232,194,122,.3);background:#cfae7c}
+.ctl{width:min(900px,100%)}
+input[type=range]{flex:1;min-width:180px;accent-color:#e8c27a}
+.turn button{min-width:3.4em}
+.row[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/north.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A levelled patch of ground, and a rod.</div><div class="panel small" id="read" aria-live="polite"></div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="plan" width="900" height="400" role="img" tabindex="0" aria-label="Looking straight down on levelled ground with an upright rod and its shadow."></canvas>
+  <div class="box ctl">
+    <div class="row" id="dayRow">
+      <label for="hour">Time of day</label><input type="range" id="hour" min="32" max="64" value="34" step="1">
+      <span class="small" id="hourT">8:30</span>
+      <button class="btn" id="mark">Mark the tip</button>
+      <button class="btn sec" id="line" hidden>Stretch a cord through the stones</button>
+    </div>
+    <div class="row turn" id="turnRow" hidden>
+      <span>Turn the second cord</span>
+      <button class="chip" data-d="-60" aria-label="Turn left one degree">⟲ 1°</button><button class="chip" data-d="-10" aria-label="Turn left ten minutes of arc">⟲ 10′</button><button class="chip" data-d="-1" aria-label="Turn left one minute of arc">⟲ 1′</button>
+      <button class="chip" data-d="1" aria-label="Turn right one minute of arc">1′ ⟳</button><button class="chip" data-d="10" aria-label="Turn right ten minutes of arc">10′ ⟳</button><button class="chip" data-d="60" aria-label="Turn right one degree">1° ⟳</button>
+    </div>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Finding true north</h1>
+    <p class="serif" style="opacity:.8;margin:0">Night on the building site, the stars turning overhead. A rod on a frame, a lamp, a plumb line.</p>
+    <p class="goalbig">No compass, no map. <b>Find true north, to within a few minutes of arc.</b></p>
+    <p style="margin:0 0 12px">The Great Pyramid's sides face north, south, east and west almost perfectly. Tomorrow is the equinox. At sunrise you'll plant a rod and try one way it could have been done, using only the Sun.</p>
+    <button class="btn" id="start">Wait for sunrise</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">A line from a shadow</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">📍</span><div id="keepLine"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cv = $('#plan'), g = cv.getContext('2d');
+// the equinox at latitude 30° N: the shadow tip of a rod of height H sits at (H tan(hour angle) / cos lat, H tan lat) east and north of the rod
+const LAT = 30 * Math.PI / 180, H = 165, ROD = { x: 450, y: 300 };
+const TH = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 12) * Math.PI / 180; // how the ground is turned on screen: true north is hidden
+const OFF0 = (Math.random() < 0.5 ? -1 : 1) * (9 * 60 + Math.floor(Math.random() * 6 * 60)); // the second cord starts off square by this many minutes of arc
+let S = { phase: 'intro', q: 34, marks: [], lined: false, off: OFF0, guess: null };
+const hourOf = (q) => q / 4; // the slider counts quarter hours
+const fmt = (q) => `${Math.floor(hourOf(q))}:${String((q % 4) * 15).padStart(2, '0')}`;
+function tip(q) { const h = (hourOf(q) - 12) * 15 * Math.PI / 180; return { e: H * Math.tan(h) / Math.cos(LAT), n: H * Math.tan(LAT) }; }
+// world (east, north) to the screen, with the ground turned by TH
+function scr(e, n) { const c = Math.cos(TH), s = Math.sin(TH); return { x: ROD.x + e * c - n * s, y: ROD.y - (e * s + n * c) }; }
+const dm = (m) => { const a = Math.abs(m); return `${Math.floor(a / 60)}°${String(a % 60).padStart(2, '0')}′`; };
+function draw() {
+  g.fillStyle = '#cfae7c'; g.fillRect(0, 0, 900, 400);
+  g.fillStyle = 'rgba(120,90,50,.18)'; for (let i = 0; i < 60; i++) { g.fillRect((i * 151) % 900, (i * 97) % 400, 3, 2); }
+  // stones and the cord through them
+  if (S.lined && S.marks.length > 1) { const a = scr(-600, H * Math.tan(LAT)), b = scr(600, H * Math.tan(LAT)); g.strokeStyle = '#f4efe4'; g.lineWidth = 2; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
+  S.marks.forEach((q) => { const t = tip(q), p = scr(t.e, t.n); g.fillStyle = '#5a4a3a'; g.beginPath(); g.arc(p.x, p.y, 7, 0, 7); g.fill(); g.fillStyle = '#2a2018'; g.font = '12px Atkinson Hyperlegible, sans-serif'; g.fillText(fmt(q), p.x - 14, p.y + 22); });
+  // the second cord, through the rod, turned by the player
+  if (S.lined) {
+    const ang = Math.PI / 2 + S.off / 60 * Math.PI / 180, a = scr(-400 * Math.cos(ang), -400 * Math.sin(ang)), b = scr(400 * Math.cos(ang), 400 * Math.sin(ang));
+    g.strokeStyle = Math.abs(S.off) <= 4 ? '#3a9a5a' : '#8a2a2a'; g.lineWidth = 2; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  // the shadow and the rod
+  if (S.phase !== 'turn' && S.phase !== 'think' && S.phase !== 'end') {
+    const t = tip(S.q), p = scr(t.e, t.n);
+    g.strokeStyle = 'rgba(40,30,20,.55)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ROD.x, ROD.y); g.lineTo(p.x, p.y); g.stroke();
+    g.strokeStyle = '#e8c27a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, 9, 0, 7); g.stroke();
+  }
+  g.lineWidth = 1; g.fillStyle = '#3a2a1a'; g.beginPath(); g.arc(ROD.x, ROD.y, 7, 0, 7); g.fill();
+  g.fillStyle = '#2a2018'; g.font = '13px Atkinson Hyperlegible, sans-serif'; g.fillText('rod (seen from above)', ROD.x + 12, ROD.y + 20);
+}
+function show() {
+  $('#hourT').textContent = fmt(S.q);
+  $('#read').innerHTML = S.lined ? `Second cord off square by <b>${dm(S.off)}</b>` : `Stones: <b>${S.marks.length}</b>`;
+  const t = tip(S.q);
+  cv.setAttribute('aria-label', S.lined ? `The cord through the stones, and a second cord through the rod, off square by ${dm(S.off)}.` : `At ${fmt(S.q)} the rod's shadow points ${t.e < -5 ? 'away to one side' : t.e > 5 ? 'away to the other side' : 'straight out, at its shortest'}. ${S.marks.length} stones placed.`);
+  draw(); check();
+}
+let resolveStep = null;
+function check() { if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; check(); });
+$('#hour').oninput = (e) => { S.q = +e.target.value; show(); };
+$('#mark').onclick = () => {
+  if (S.phase !== 'mark') { if (S.phase === 'guess') say('First, a guess. Answer below.', 2500); return; }
+  if (S.marks.includes(S.q)) { say('There\'s already a stone there. Move the time on.', 2500); return; }
+  S.marks.push(S.q); S.marks.sort((a, b) => a - b);
+  say(S.marks.length === 1 ? 'A stone at the tip. Now move the time on and mark it again.' : `Stone ${S.marks.length}, at ${fmt(S.q)}.`, 3000); show();
+};
+$('#line').onclick = () => { S.lined = true; S.phase = 'lined'; show(); };
+function turn(d) { if (S.phase !== 'turn') return; S.off += d; show(); }
+document.querySelectorAll('[data-d]').forEach((b) => { b.onclick = () => turn(+b.dataset.d); });
+cv.addEventListener('keydown', (e) => { if (S.phase !== 'turn' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); turn((e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 60 : e.altKey ? 1 : 10)); });
+async function run() {
+  S.phase = 'guess'; show();
+  goal('Sunrise. The rod casts a long shadow. <b>Slide the time of day</b> and watch its tip.');
+  await wait(600);
+  const m0 = await ask($('#task'), 'Guess: over the day, what path will the tip of the shadow trace on the ground?', [
+    { text: 'A straight line', right: true, why: 'That\'s your guess. Mark the tip and see.' },
+    { text: 'A curve, bending towards the rod', right: true, why: 'That\'s your guess. Mark the tip and see.' },
+    { text: 'A circle round the rod', right: true, why: 'That\'s your guess. Mark the tip and see.' },
+  ]);
+  S.guess = [...document.querySelectorAll('#task .chip.right')].map((b) => b.textContent)[0];
+  $('#task').innerHTML = ''; S.phase = 'mark';
+  goal('<b>Mark the tip</b> with a stone in the morning, near noon and in the afternoon. Move the slider between marks.');
+  $('#mark').focus();
+  await until(() => S.marks.length >= 3 && S.marks[0] <= 40 && S.marks[S.marks.length - 1] >= 56);
+  say(S.guess === 'A straight line' ? 'You called it. The stones lie in a straight line.' : 'Look: the stones lie in a straight line.', 4500);
+  await wait(1200);
+  $('#line').hidden = false; $('#line').focus();
+  goal('<b>Stretch a cord</b> through the stones.');
+  await until(() => S.lined);
+  say('On the equinox the tip runs from west to east. That cord is your east-west line.', 5000);
+  await wait(1500);
+  S.phase = 'turn'; $('#dayRow').hidden = true; $('#turnRow').hidden = false; show();
+  goal('Now <b>turn the second cord</b> until it crosses the first exactly square. It will point true north. (Or use ← →, with Shift for 1° and Alt for 1′.)');
+  $('#turnRow button').focus();
+  await until(() => Math.abs(S.off) <= 4);
+  S.phase = 'think'; show();
+  say(`Off by ${dm(S.off)}. That's about as true as the Great Pyramid, whose sides are off by less than four minutes of arc.`, 6000);
+  await wait(1500);
+  const m1 = await ask($('#task'), 'No compass. What did you use to find north?', [
+    { text: 'A rod, its shadow on the equinox, and a cord', right: true, why: 'Yes. Simple tools, used carefully.' },
+    { text: 'A magnet', why: 'No magnet here. Just a rod, the Sun and a cord.' },
+    { text: 'The way the Nile flows', why: 'You never looked at the river. You used the shadow.' },
+  ]);
+  const m2 = await ask($('#task'), 'So is this how the Egyptians did it?', [
+    { text: 'Maybe. It works, but no one knows which method they used', right: true, why: 'Right. Several methods work, and the builders left few clues.' },
+    { text: 'Yes, they wrote the method down', why: 'They left few clues. That\'s why it\'s still debated.' },
+    { text: 'No, it can\'t be accurate enough', why: 'You just got within four minutes of arc with it.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>You found true north with a shadow.</b>');
+  end(S.marks.length ? `You marked ${S.marks.length} shadow tips, found they ran in a straight east-west line, and squared a cord to it, ending ${dm(S.off)} off true north.` : 'You found true north from the shadow of a rod on the equinox.');
+}
+start(() => run());
+window.__north = { get S() { return S; }, finish };
+show();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('north', 'pyramids');</script>
+</body>
+</html>

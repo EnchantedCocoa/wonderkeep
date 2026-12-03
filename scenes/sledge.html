@@ -1,0 +1,172 @@
+<!doctype html>
+<!-- 피라미드 질문의 첫 실험 장면: 마른 모래 위 썰매를 끌어 보고, 젤후티호텝 벽화처럼 물을 부어 끄는 힘이 반으로 주는 것을 느낀다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water on the sand</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#view{width:min(900px,100%);height:auto;aspect-ratio:900/320;border-radius:16px;border:1px solid rgba(232,194,122,.3);background:rgba(8,8,20,.55)}
+.ctl{width:min(900px,100%)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:12px}
+.bars .meter{min-width:0}
+#needM i{background:linear-gradient(90deg,#e8a06a,#e86a5a)}
+.num{min-width:2.2em;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/sledge.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A stone block on a wooden sledge.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="view" width="900" height="320" role="img" aria-label="A stone block on a wooden sledge on the sand, with a rope running to the pullers."></canvas>
+  <div class="box ctl">
+    <div class="row">
+      <span>Pullers</span>
+      <button class="chip" id="less" aria-label="Fewer pullers">−</button>
+      <span class="num" id="n" aria-live="polite">8</span>
+      <button class="chip" id="more" aria-label="More pullers">+</button>
+      <button class="btn sec" id="pour">Pour a scoop of water</button>
+      <span class="small" id="jar">Jar: 4 scoops</span>
+      <span style="flex:1"></span>
+      <button class="btn" id="pull">Pull!</button>
+    </div>
+    <div class="bars">
+      <span class="small">Pull needed</span><div class="meter" id="needM"><i id="needB"></i></div><span class="small num" id="needT"></span>
+      <span class="small">Your team</span><div class="meter"><i id="teamB"></i></div><span class="small num" id="teamT"></span>
+    </div>
+    <p class="small" style="margin:6px 0 0;opacity:.75">The pull is counted in pullers, a game measure. The halving is real.</p>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Water on the sand</h1>
+    <p class="serif" style="opacity:.8;margin:0">Late afternoon on the desert. A great stone block, roped to a wooden sledge, and a jar beside it.</p>
+    <p class="goalbig">No wheels, no machines. <b>Get the block moving across the sand.</b></p>
+    <p style="margin:0 0 12px">A painting in the tomb of Djehutihotep shows a sledge with a giant statue, a crowd on the ropes, and one person in front pouring water onto the sand. Why would they bother? Try it.</p>
+    <button class="btn" id="start">Take up the rope</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">Half the pull</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🏺</span><div id="keepLine"></div></div>
+    <h2>Where next</h2>
+    <div class="threads"><button class="thread" data-to="north"><span class="ico" aria-hidden="true">🧭</span><b>Which way is north?</b><span>How do you point a mountain of stone exactly north, with no compass?</span></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, reduce, say, goal, wait, ask, end, start } = K;
+const cv = $('#view'), g = cv.getContext('2d');
+const MAXN = 16, DRY = 20, JAR = 4;
+// game model: the pull needed falls with each scoop until the sand in front is damp enough, then it is half the dry pull
+const need = () => DRY * (1 - 0.5 * Math.min(S.water, JAR) / JAR);
+let S = { phase: 'intro', n: 8, water: 0, x: 0, budge: 0, tries: 0, dryMax: false, moved: false, busy: false };
+function draw() {
+  const sky = g.createLinearGradient(0, 0, 0, 250); sky.addColorStop(0, '#3a2a4a'); sky.addColorStop(1, '#e0a06a'); g.fillStyle = sky; g.fillRect(0, 0, 900, 320);
+  const ground = 250;
+  g.fillStyle = '#d9b27a'; g.fillRect(0, ground, 900, 70);
+  // the damp patch in front of the sledge
+  if (S.water) { g.fillStyle = `rgba(120,80,40,${0.12 * S.water})`; g.beginPath(); g.ellipse(330 + S.x, ground + 8, 120, 10, 0, 0, 7); g.fill(); }
+  const sx = 90 + S.x + (reduce ? 0 : Math.sin(S.budge * 40) * S.budge * 3);
+  // the sledge and the block
+  g.fillStyle = '#7a5532'; g.fillRect(sx, ground - 18, 210, 14); g.beginPath(); g.moveTo(sx + 210, ground - 18); g.quadraticCurveTo(sx + 240, ground - 18, sx + 236, ground - 34); g.lineTo(sx + 226, ground - 30); g.quadraticCurveTo(sx + 226, ground - 8, sx + 210, ground - 4); g.fill();
+  g.fillStyle = '#e6dccb'; g.fillRect(sx + 20, ground - 118, 170, 100); g.strokeStyle = 'rgba(80,60,40,.35)'; g.strokeRect(sx + 20, ground - 118, 170, 100);
+  g.strokeStyle = '#5a3a20'; g.lineWidth = 3; [70, 140].forEach((d) => { g.beginPath(); g.moveTo(sx + d, ground - 120); g.lineTo(sx + d, ground - 16); g.stroke(); });
+  // the rope and the pullers
+  const ropeY = ground - 26, rx = sx + 232;
+  g.beginPath(); g.moveTo(rx, ropeY); g.lineTo(890, ropeY - 6); g.stroke(); g.lineWidth = 1;
+  for (let i = 0; i < S.n; i++) {
+    const px = rx + 66 + (i % 8) * 46 + (i >= 8 ? 23 : 0), lean = S.busy ? 0.35 : 0.15, y0 = ground - (i >= 8 ? 4 : 0);
+    g.strokeStyle = i >= 8 ? '#3a2a20' : '#2a1d16'; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(px, y0); g.lineTo(px + 10 * lean * 3, y0 - 34); g.lineTo(px + 22 * lean * 3, y0 - 62); g.stroke();
+    g.beginPath(); g.moveTo(px + 10 * lean * 3, y0 - 34); g.lineTo(px - 8, y0); g.stroke();
+    g.beginPath(); g.arc(px + 24 * lean * 3, y0 - 70, 7, 0, 7); g.fillStyle = g.strokeStyle; g.fill();
+  }
+  g.lineWidth = 1;
+  // the water carrier in front of the sledge
+  const wx = sx + 262; g.strokeStyle = '#2a1d16'; g.lineWidth = 4; g.beginPath(); g.moveTo(wx, ground); g.lineTo(wx, ground - 40); g.lineTo(wx - 4, ground - 66); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#2a1d16'; g.beginPath(); g.arc(wx - 4, ground - 74, 7, 0, 7); g.fill();
+  g.fillStyle = '#a5643a'; g.beginPath(); g.ellipse(wx - 22, ground - 54, 10, 13, -0.6, 0, 7); g.fill();
+  g.fillStyle = '#f4efe4'; g.font = '14px Atkinson Hyperlegible, sans-serif'; g.fillText(S.water ? `damp sand (${S.water} scoop${S.water > 1 ? 's' : ''})` : 'dry sand', 20, 300);
+}
+function show() {
+  $('#n').textContent = S.n; $('#jar').textContent = `Jar: ${JAR - S.water} scoop${JAR - S.water === 1 ? '' : 's'}`;
+  $('#needB').style.width = need() / 24 * 100 + '%'; $('#teamB').style.width = S.n / 24 * 100 + '%';
+  $('#needT').textContent = need(); $('#teamT').textContent = S.n;
+  $('#pour').disabled = S.water >= JAR || S.phase === 'dry';
+  cv.setAttribute('aria-label', `The sledge on ${S.water ? 'damp' : 'dry'} sand with ${S.n} pullers on the rope. Pull needed: ${need()} pullers' worth.`);
+  draw(); check();
+}
+let resolveStep = null;
+function check() { if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); } }
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; check(); });
+$('#less').onclick = () => { S.n = Math.max(1, S.n - 1); show(); };
+$('#more').onclick = () => { if (S.n >= MAXN) say('That\'s every rope you have: sixteen pullers.', 2500); S.n = Math.min(MAXN, S.n + 1); show(); };
+$('#pour').onclick = () => { if (S.water >= JAR) return; S.water++; say(S.water < JAR ? 'Splash. Watch the pull needed.' : 'The jar is empty, and the sand in front of the sledge is damp right through.', 3500); show(); };
+function anim(fn, ms) { return new Promise((r) => { if (reduce) { fn(1); return r(); } const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / ms); fn(k); draw(); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); }
+$('#pull').onclick = async () => {
+  if (S.busy || S.phase === 'intro' || S.phase === 'think' || S.phase === 'end') return;
+  S.busy = true; S.tries++;
+  if (S.n >= need()) {
+    S.moved = true; S.movedWith = S.n;
+    await anim((k) => { S.x = k * 160; }, 1600);
+    say(S.n === need() ? `It slides! ${S.n} pullers, and not one more than it takes.` : `It slides! ${S.n} pullers. Could fewer people do it?`, 4500);
+    await wait(1200); S.x = 0;
+  } else {
+    await anim((k) => { S.budge = Math.sin(k * Math.PI); }, 700); S.budge = 0;
+    if (!S.water && S.n >= MAXN) S.dryMax = true;
+    say(!S.water ? (S.n >= MAXN ? 'Sixteen pullers, every rope you have, and the sledge won\'t budge.' : 'The team strains. It won\'t budge. Add pullers.') : 'Not quite enough. One more?', 4000);
+  }
+  S.busy = false; show();
+};
+async function run() {
+  S.phase = 'dry'; show(); $('#pull').focus();
+  goal('<b>Pull the sledge over dry sand.</b> Add pullers with + if you need them.');
+  await until(() => S.dryMax);
+  await wait(1500);
+  S.phase = 'wet'; show();
+  goal('Do what the painting shows. <b>Pour water on the sand in front of the sledge</b>, and watch the pull needed.');
+  $('#pour').focus();
+  await until(() => S.water >= JAR);
+  await wait(1000);
+  goal('Now <b>pull it with as few people as you can.</b>');
+  S.moved = false;
+  await until(() => S.moved && S.movedWith === need() && !S.busy);
+  await wait(800);
+  S.phase = 'think';
+  const m1 = await ask($('#task'), 'So why is someone pouring water in Djehutihotep\'s painting?', [
+    { text: 'Damp sand is easier to drag a sledge over', right: true, why: 'Yes. Physicists tested it in 2014: the right amount of damp in the sand halves the pull.' },
+    { text: 'To cool the workers\' feet', why: 'The water goes in front of the sledge, not on the workers. What changed when you poured it?' },
+    { text: 'To wash the statue', why: 'Look where it lands: on the sand, right in front of the runners.' },
+  ]);
+  const m2 = await ask($('#task'), 'With the sand damp, how many pullers did the same block need?', [
+    { text: 'About half as many', right: true, why: 'Half the pull, half the people. Over thousands of blocks, that adds up.' },
+    { text: 'The same number', why: 'Look back at the pull needed: it dropped from 20 to 10.' },
+    { text: 'Just one', why: 'Easier, not effortless. It still took a team of ten.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>Water on the sand halved the pull.</b>');
+  end(S.movedWith ? `Sixteen pullers couldn't budge it on dry sand. With ${JAR} scoops of water poured in front, ${S.movedWith} pulled it easily.` : 'You found that damp sand halves the pull on a sledge.');
+}
+start(() => run());
+window.__sledge = { get S() { return S; }, finish };
+show();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('sledge', 'pyramids');</script>
+</body>
+</html>
