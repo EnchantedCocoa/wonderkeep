@@ -82,7 +82,7 @@ function windowSpot(g) {
   const glow = makeGlow(0x9aa8ff, 1.8, 0.25); glow.position.set(0, 1.55, 0.3); g.add(glow);
 }
 
-/* ------------------------------------------------------------------ the redesign (?newkeep): rounded, carved furniture */
+/* ------------------------------------------------------------------ the redesign (the default; ?oldkeep shows the first look): rounded, carved furniture */
 // a box with softly rounded edges and corners
 function bb(w, h, d, mat, x, y, z, r = 0.02) {
   const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r; s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b); s.lineTo(-a, -b);

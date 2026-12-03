@@ -24,8 +24,8 @@ export const DOOR_B = Array.from({ length: 16 }, (_, i) => -140 + (i * 280) / 15
 export const palace = new THREE.Group(); scene.add(palace);
 export const palacePick = [];
 export const palaceUpdates = []; // per-frame updates for things in the hall
-// ?newkeep shows the redesigned hall (round columns, carved arches, real stone, shadows) so it can be compared with the old one
-export const NEW_KEEP = new URLSearchParams(location.search).has('newkeep');
+// the redesigned hall (round columns, carved arches, real stone, shadows); ?oldkeep shows the first, blockier one for comparison
+export const NEW_KEEP = !new URLSearchParams(location.search).has('oldkeep');
 const TL = new THREE.TextureLoader(), ANISO = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
 // CC0 textures from Poly Haven (assets/CREDITS.md), tiled; colour maps are tinted by each question's hall colours
 export function keepTex(file, srgb, rep) {
