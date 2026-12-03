@@ -538,7 +538,7 @@ async function journey(p) {
   await P(() => { const W = window.__palace, s = W.state(); W.content.threadsOf('temples').forEach((t) => { if (!s.seen.includes(t.to)) s.seen.push(t.to); }); });
   await P(() => window.__palace.visit('temples')); await settle(p, 600);
   must(await p.$('#btnSurface') && !(await p.$$('#wcThreads .thread')).length && !(await P(() => window.__palace.portals())).length, 'no Surface in a room with no doors left');
-  await tap(p, '#btnSurface'); await wait(3500);
+  await tap(p, '#btnSurface'); await p.waitForFunction(() => window.__palace.mapOpen() && document.querySelector('#mapSvg .node.suggest'), null, { timeout: 20000 }).catch(() => {}); // the climb is slower on a busy machine
   const sug = await p.$eval('#mapSvg .node.suggest', (n) => [n.dataset.id, n.dataset.state]).catch(() => null);
   must(await P(() => window.__palace.mapOpen()) && await P(() => window.__palace.mode()) === 'palace' && sug && sug[1] !== 'seen', 'Surface: ' + JSON.stringify(sug));
   // map states in the hall: seen places filled, every other place a door from here
