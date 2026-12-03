@@ -2,7 +2,8 @@
 import { JOURNEY } from './content.js';
 import { bearingPos, makeCanvas } from './helpers.js';
 import { texFrom } from './renderer.js';
-import { BAYS, DOOR_B, R, afterDoorways, cloths, palace, palaceUpdates } from './palace-scene.js';
+import { BAYS, DOOR_B, NEW_KEEP, R, afterDoorways, archFrameShape, cloths, lathe, marbleMat, palace, palaceUpdates } from './palace-scene.js';
+import { swapIn } from './assets.js';
 import { journeyQ, load } from './journey.js';
 import { makeGlow } from './textures.js';
 
@@ -78,6 +79,62 @@ function windowSpot(g) {
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), sky); pane.position.set(0, 1.55, 0.05); g.add(pane);
   g.add(box(1.24, 0.07, 0.07, darkWood, 0, 1.55, 0.08), box(0.07, 1.6, 0.07, darkWood, 0, 1.55, 0.08), box(1.3, 0.08, 0.34, stone, 0, 0.78, 0.15));
   g.add(box(1.24, 0.08, 0.1, darkWood, 0, 2.32, 0.08), box(0.08, 1.6, 0.1, darkWood, -0.6, 1.55, 0.08), box(0.08, 1.6, 0.1, darkWood, 0.6, 1.55, 0.08));
+  const glow = makeGlow(0x9aa8ff, 1.8, 0.25); glow.position.set(0, 1.55, 0.3); g.add(glow);
+}
+
+/* ------------------------------------------------------------------ the redesign (?newkeep): rounded, carved furniture */
+// a box with softly rounded edges and corners
+function bb(w, h, d, mat, x, y, z, r = 0.02) {
+  const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r; s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b); s.lineTo(-a, -b);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 3 }); geo.translate(0, 0, -(d - 2 * r) / 2);
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+}
+const fineStone = NEW_KEEP ? marbleMat([1.2, 1.2], 0xa8a2b6) : null;
+const model = (name) => new URL(`../assets/keep/${name}/${name}_1k.gltf`, import.meta.url).href;
+// the simple shapes stay until the CC0 model (Poly Haven) arrives, then it takes their place and size
+function swapAfter(g, build, name, o) { const before = g.children.length; const u = build(g); const stand = g.children.slice(before).filter((c) => !c.isLight); swapIn(g, stand, model(name), { by: 'height', ...o }); return u; }
+const clockN = (g) => swapAfter(g, clock, 'vintage_grandfather_clock_01');
+const chairN = (g) => swapAfter(g, chair, 'Rockingchair_01');
+const doorN = (g) => swapAfter(g, door, 'large_castle_door');
+function hearthN(g) {
+  const st = fineStone;
+  [-0.66, 0.66].forEach((x) => { g.add(bb(0.3, 1.04, 0.5, st, x, 0.6, 0.25), bb(0.36, 0.1, 0.56, st, x, 0.05, 0.27)); });
+  const arch = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrameShape(1.02, 1.0, 0.1), { depth: 0.36, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2, curveSegments: 32 }), st);
+  arch.position.set(0, 0.08, 0.06); arch.castShadow = true; g.add(arch);
+  g.add(bb(1.0, 0.2, 0.4, st, 0, 1.0, 0.26)); // the frieze over the opening
+  g.add(bb(1.78, 0.1, 0.6, st, 0, 1.16, 0.28), bb(1.86, 0.05, 0.64, st, 0, 1.225, 0.28, 0.015)); // the mantel shelf, its top at 1.25
+  g.add(bb(1.0, 1.0, 0.04, M(0x0c0a10, { roughness: 1 }), 0, 0.55, 0.06, 0.01), bb(1.9, 0.08, 0.86, st, 0, 0.04, 0.42));
+  const bark = M(0x3e2616, { roughness: 1 });
+  [-0.12, 0.12].forEach((x, i) => { const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.6, 14), bark); log.rotation.z = Math.PI / 2; log.rotation.y = i ? 0.4 : -0.3; log.position.set(x * 0.4, 0.16, 0.24); g.add(log); });
+  const embers = makeGlow(0xff7a2a, 0.6, 0.6); embers.position.set(0, 0.22, 0.26); g.add(embers);
+  const flame = makeGlow(0xffb050, 0.32, 0.5); flame.position.set(0, 0.36, 0.24); g.add(flame);
+  return { update: (t) => { const k = 1 + Math.sin(t * 9) * 0.1 + Math.sin(t * 5.3) * 0.08; embers.material.opacity = 0.5 * k; flame.scale.setScalar(0.32 * (1 + Math.sin(t * 13) * 0.08)); } };
+}
+function stairsN(g) {
+  for (let k = 0; k < 5; k++) { const h = 0.2 * (k + 1); g.add(bb(0.42, h, 0.6, wood, -0.9 + k * 0.42, h / 2, 0.38, 0.015), bb(0.46, 0.035, 0.64, darkWood, -0.9 + k * 0.42, h + 0.01, 0.4, 0.012)); }
+  const turned = lathe([[0, 0], [0.03, 0], [0.03, 0.06], [0.018, 0.1], [0.028, 0.3], [0.016, 0.5], [0.022, 0.64], [0.02, 0.7], [0, 0.7]], 14);
+  for (let k = 0; k < 5; k++) { const b = new THREE.Mesh(turned, darkWood); b.position.set(-0.9 + k * 0.42, 0.2 * (k + 1) + 0.03, 0.62); b.castShadow = true; g.add(b); }
+  const len = Math.hypot(1.68, 0.8), rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len + 0.2, 12), darkWood);
+  rail.rotation.z = -(Math.PI / 2 - Math.atan2(0.8, 1.68)); rail.position.set(-0.06, 0.95 + 0.4, 0.62); rail.castShadow = true; g.add(rail);
+  const newel = new THREE.Mesh(lathe([[0, 0], [0.06, 0], [0.06, 0.1], [0.045, 0.14], [0.045, 0.9], [0.06, 0.95], [0.05, 1.0], [0.04, 1.02], [0.055, 1.08], [0, 1.14]], 16), darkWood);
+  newel.position.set(-1.12, 0, 0.62); newel.castShadow = true; g.add(newel);
+}
+function windowN(g) {
+  const sky = new THREE.MeshBasicMaterial({ toneMapped: false, fog: false, map: canvasMap(256, 360, (c, w, h) => {
+    const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2c3a7a'); gr.addColorStop(1, '#7c8ccc'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#fbf3d8'; c.beginPath(); c.arc(170, 80, 34, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(Math.random() * w, Math.random() * h * 0.7, Math.random() * 1.6, 0, 7); c.fill(); }
+  }) });
+  const W0 = 1.1, H0 = 1.62, y0 = 0.82, ri = W0 / 2;
+  const paneShape = new THREE.Shape(); paneShape.moveTo(-ri, 0); paneShape.lineTo(-ri, H0 - ri); paneShape.absarc(0, H0 - ri, ri, Math.PI, 0, true); paneShape.lineTo(ri, 0); paneShape.lineTo(-ri, 0);
+  const pg = new THREE.ShapeGeometry(paneShape, 24), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / W0 + 0.5, uv.getY(i) / H0);
+  const pane = new THREE.Mesh(pg, sky); pane.position.set(0, y0, 0.04); g.add(pane);
+  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrameShape(W0, H0, 0.08), { depth: 0.08, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2, curveSegments: 32 }), darkWood);
+  frame.position.set(0, y0, 0.02); frame.castShadow = true; g.add(frame);
+  g.add(bb(0.05, H0 - 0.05, 0.05, darkWood, 0, y0 + (H0 - 0.05) / 2, 0.07, 0.01), bb(W0, 0.05, 0.05, darkWood, 0, y0 + 0.62, 0.07, 0.01)); // the glazing bars
+  const surround = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrameShape(W0 + 0.16, H0 + 0.08, 0.14), { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 32 }), fineStone);
+  surround.position.set(0, y0 - 0.04, -0.02); g.add(surround);
+  g.add(bb(1.42, 0.08, 0.36, fineStone, 0, 0.78, 0.15, 0.02), bb(1.2, 0.12, 0.2, fineStone, 0, 0.68, 0.08, 0.02)); // the sill, its top at 0.82, on a corbel
   const glow = makeGlow(0x9aa8ff, 1.8, 0.25); glow.position.set(0, 1.55, 0.3); g.add(glow);
 }
 
@@ -276,7 +333,7 @@ function feather(g) {
 }
 
 /* ------------------------------------------------------------------ build */
-const FURNS = { clock, hearth, door, chair, stairs, window: windowSpot };
+const FURNS = NEW_KEEP ? { clock: clockN, hearth: hearthN, door: doorN, chair: chairN, stairs: stairsN, window: windowN } : { clock, hearth, door, chair, stairs, window: windowSpot };
 // each question's scenes: the furniture that holds its keepsake, and the keepsake's model
 const SETS = {
   dream: { sleeplab: ['clock', strip], replay: ['hearth', cheese], cats: ['door', collar], paralysis: ['chair', shadow], threat: ['stairs', shoe], lucid: ['window', eye] },
