@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- 잊음 질문의 둘째 실험 장면: 쥐의 기억 세포에 표시를 하고, 기억상실 약을 준 뒤, 빛으로 그 기억을 되살린다(Ryan 외 2015) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memories lit by light</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#lab{width:min(860px,100%);height:auto;aspect-ratio:860/380;background:rgba(8,8,20,.78);border:1px solid rgba(232,194,122,.3);border-radius:16px}
+.ctl{width:min(860px,100%)}
+.freeze{display:flex;align-items:center;gap:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/engram.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A mouse, a box, and a memory.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="lab" width="860" height="380" role="img" aria-label="Left: a mouse in a clear box. Right: a grid of its memory cells."></canvas>
+  <div class="box ctl" id="ctl" aria-live="polite"></div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Memories lit by light</h1>
+    <p class="serif" style="opacity:.8;margin:0">A lab late at night. A white mouse sniffs around a clear box.</p>
+    <p class="goalbig">When we forget, is the memory gone, or just out of reach? <b>Find out with a mouse, a drug and a beam of light.</b></p>
+    <p style="margin:0 0 12px">You'll run a version of a 2015 experiment from MIT. The mouse is fine: it gets a mild jolt from the floor, the kind that teaches it to be wary of the box.</p>
+    <button class="btn" id="start">Start the experiment</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">Not gone. Out of reach.</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🔦</span><div id="keepLine"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start, reduce } = K;
+const cv = $('#lab'), g = cv.getContext('2d'), ctl = $('#ctl');
+// the memory cells: a 8 x 5 grid; some become the memory (engram) when the mouse learns
+const CELLS = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) CELLS.push({ x: 500 + c * 44, y: 80 + r * 56, engram: false, tagged: false, glow: 0, light: 0 });
+const ENGRAM = [3, 9, 12, 18, 22, 25, 30, 36]; ENGRAM.forEach((i) => { CELLS[i].engram = true; });
+let S = { phase: 'intro', mouse: { x: 200, y: 240, tx: 220, ty: 220, freeze: 0 }, shock: 0, links: 1, light: false, tagged: 0, misses: 0, step: '' };
+
+function wander(dt) {
+  const m = S.mouse;
+  if (S.frozen) { m.freeze = Math.min(1, m.freeze + dt * 0.8); return; }
+  m.freeze = Math.max(0, m.freeze - dt);
+  const dx = m.tx - m.x, dy = m.ty - m.y, d = Math.hypot(dx, dy);
+  if (d < 6) { m.tx = 90 + Math.random() * 240; m.ty = 140 + Math.random() * 170; } else { m.x += dx / d * 70 * dt; m.y += dy / d * 70 * dt; m.a = Math.atan2(dy, dx); }
+}
+function drawMouse(m) {
+  g.save(); g.translate(m.x, m.y); g.rotate(m.a || 0); const k = 1 - m.freeze * 0.12; g.scale(k, 1 + m.freeze * 0.08);
+  g.strokeStyle = '#e8a0a8'; g.lineWidth = 2; g.beginPath(); g.moveTo(-26, 0); g.quadraticCurveTo(-44, 10, -52, -4); g.stroke();
+  g.fillStyle = '#f3efe8'; g.beginPath(); g.ellipse(0, 0, 26, 16, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(24, 0, 13, 10, 0, 0, 7); g.fill();
+  g.fillStyle = '#e8a0a8'; g.beginPath(); g.arc(20, -11, 6, 0, 7); g.arc(20, 11, 6, 0, 7); g.fill(); g.fillStyle = '#2a2030'; g.beginPath(); g.arc(30, -4, 2, 0, 7); g.arc(30, 4, 2, 0, 7); g.fill();
+  if (S.light) { g.strokeStyle = '#6fa8ff'; g.lineWidth = 2; g.beginPath(); g.moveTo(18, 0); g.lineTo(18, -60); g.stroke(); }
+  g.restore();
+}
+function draw(t) {
+  g.clearRect(0, 0, 860, 380);
+  // the box
+  g.fillStyle = S.shock > 0 ? `rgba(255,220,120,${0.25 * S.shock})` : 'rgba(200,220,255,.05)'; g.fillRect(60, 110, 300, 230);
+  g.strokeStyle = 'rgba(200,220,255,.5)'; g.lineWidth = 2; g.strokeRect(60, 110, 300, 230);
+  g.strokeStyle = 'rgba(200,220,255,.25)'; for (let x = 70; x < 360; x += 14) { g.beginPath(); g.moveTo(x, 330); g.lineTo(x, 340); g.stroke(); }
+  g.fillStyle = '#cfc6e8'; g.font = '14px Atkinson Hyperlegible, sans-serif'; g.fillText(S.boxLabel || 'The box', 64, 100);
+  drawMouse(S.mouse);
+  if (S.mouse.freeze > 0.3) { g.fillStyle = '#e8c27a'; g.fillText('frozen still', S.mouse.x - 30, S.mouse.y - 34); }
+  // the cells and the links between the memory's cells
+  g.fillStyle = '#cfc6e8'; g.fillText('Its memory cells', 500, 50);
+  const tg = CELLS.filter((c) => c.tagged);
+  g.lineWidth = 2;
+  for (let i = 0; i < tg.length; i++) for (let j = i + 1; j < tg.length; j++) {
+    const a = tg[i], b = tg[j]; if (Math.hypot(a.x - b.x, a.y - b.y) > 150) continue;
+    g.strokeStyle = `rgba(232,194,122,${0.15 + 0.5 * S.links})`; g.setLineDash(S.links < 0.5 ? [4, 6] : []); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  g.setLineDash([]);
+  CELLS.forEach((c) => {
+    const lit = Math.max(c.glow, c.light);
+    g.fillStyle = c.light > 0.1 ? `rgba(111,168,255,${0.4 + 0.6 * c.light})` : c.glow > 0.05 ? `rgba(255,170,80,${0.3 + 0.7 * c.glow})` : '#3a3156';
+    g.beginPath(); g.arc(c.x, c.y, 11 + lit * 4, 0, 7); g.fill();
+    if (c.tagged) { g.strokeStyle = '#6fa8ff'; g.lineWidth = 3; g.beginPath(); g.arc(c.x, c.y, 17, 0, 7); g.stroke(); }
+  });
+}
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  wander(dt); S.shock = Math.max(0, S.shock - dt * 1.5);
+  CELLS.forEach((c) => { c.glow = Math.max(0, c.glow - dt * 0.7); c.light += ((S.light && c.tagged ? 1 : 0) - c.light) * Math.min(1, dt * 6); });
+  draw(now / 1000);
+  requestAnimationFrame(frame);
+}
+const btns = (html) => { ctl.innerHTML = html; const f = ctl.querySelector('button'); if (f) f.focus(); };
+const clicked = (id) => new Promise((r) => { ctl.querySelector('#' + id).onclick = r; });
+
+// step 1: learning, and tagging the cells that light up while it learns
+async function learnAndTag() {
+  S.phase = 'learn';
+  goal('Day 1. The mouse learns the box. <b>Tag the cells that light up</b> while it learns.');
+  btns('<div class="row"><button class="btn" id="tag">Tag the lit cells</button><span class="small" id="tg">0 of 8 memory cells tagged</span></div><p class="small">The tag is a protein that makes a cell switch on when light shines on it.</p>');
+  say('Watch for the jolt from the floor. The cells that light up right after it are the ones storing "this box is bad news".');
+  return new Promise((res) => {
+    const pulse = () => {
+      if (S.phase !== 'learn') return;
+      S.shock = 1; const some = ENGRAM.filter((i) => !CELLS[i].tagged); some.sort(() => Math.random() - 0.5).slice(0, 4).forEach((i) => { CELLS[i].glow = 1; });
+      CELLS.filter((c) => !c.engram).sort(() => Math.random() - 0.5).slice(0, 1).forEach((c) => { c.glow = 0.4; });
+      setTimeout(pulse, reduce ? 2600 : 3200);
+    };
+    setTimeout(pulse, 900);
+    $('#tag').onclick = () => {
+      const lit = CELLS.filter((c) => c.glow > 0.35 && c.engram && !c.tagged);
+      if (!lit.length) { S.misses++; say('Nothing is lit just now. Wait for the jolt, then tag.', 3000); return; }
+      lit.forEach((c) => { c.tagged = true; }); S.tagged = CELLS.filter((c) => c.tagged).length; $('#tg').textContent = `${S.tagged} of 8 memory cells tagged`;
+      if (S.tagged >= 6) { S.phase = 'learned'; res(); }
+    };
+  });
+}
+async function run() {
+  await learnAndTag();
+  say('Tagged. Those cells, and the links between them, are the memory: an engram.');
+  goal('Right after learning, <b>give the drug</b> that blocks the cell from making proteins.');
+  btns('<button class="btn" id="drug">Give the drug</button><p class="small">The drug stops the links between the tagged cells from growing stronger.</p>');
+  await clicked('drug');
+  for (let k = 0; k < 20; k++) { S.links -= 0.04; await wait(60); } S.links = 0.2;
+  goal('Day 2. <b>Put the mouse back in the box.</b> Does it remember?');
+  btns('<button class="btn" id="back">Back in the box</button>');
+  await clicked('back');
+  S.boxLabel = 'The same box, a day later'; S.mouse.x = 120; S.mouse.y = 300;
+  await wait(2600);
+  say('It sniffs around as if it had never been here. No freezing at all.');
+  const m1 = await (async () => ask(ctl, 'The mouse acts as if it has forgotten. But the tagged cells are still there. Shine light on them. What will the mouse do?', [
+    { text: 'Freeze, as if it remembers the jolt', right: true, why: 'That\'s the prediction to test. Let\'s see.' },
+    { text: 'Nothing: the memory is wiped', right: true, why: 'That\'s the other possibility. Let\'s see which it is.' },
+    { text: 'Learn the box all over again', why: 'Light doesn\'t teach anything new; it only switches the tagged cells on. Pick between the other two.' },
+  ]))();
+  goal('<b>Hold the light on</b> the tagged cells (or hold Space).');
+  btns('<button class="btn" id="light">Hold the light on</button><div class="freeze" style="margin-top:10px">Freezing <div class="meter"><i id="fz"></i></div></div>');
+  await new Promise((res) => {
+    const on = (v) => { S.light = v; S.frozen = v; };
+    const b = $('#light');
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); on(true); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => on(false)));
+    const kd = (e) => { if (e.key === ' ' && !e.repeat) { e.preventDefault(); on(true); } }, ku = (e) => { if (e.key === ' ') on(false); };
+    addEventListener('keydown', kd); addEventListener('keyup', ku);
+    const tick = setInterval(() => { $('#fz').style.width = S.mouse.freeze * 100 + '%'; if (S.mouse.freeze >= 1) { clearInterval(tick); removeEventListener('keydown', kd); removeEventListener('keyup', ku); res(); } }, 100);
+  });
+  S.light = false; setTimeout(() => { S.frozen = false; }, 1500);
+  say('It froze. The memory was there all along. The drug didn\'t erase it; it cut the road back to it.');
+  await wait(1800);
+  finish(m1);
+}
+function finish() {
+  S.phase = 'end';
+  goal('Done. <b>The lost memory came back with light.</b>');
+  end(`You tagged ${S.tagged || 8} memory cells, blocked the memory with a drug, and brought it back by switching the cells on with light.`);
+}
+start(() => { run(); });
+window.__engram = { get S() { return S; }, finish };
+requestAnimationFrame(frame);
+</script>
+<script type="module">import { wire } from './scene.js'; wire('engram', 'forget');</script>
+</body>
+</html>

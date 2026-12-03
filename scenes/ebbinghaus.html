@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- 잊음 질문의 첫 실험 장면: 에빙하우스처럼 무의미 음절 목록을 외우고, 시험 보고, 다시 외워 '절약'을 재본다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ebbinghaus's lists</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+.slip{font-family:'IM Fell English',serif;font-size:64px;letter-spacing:.12em;background:#f4ecd8;color:#2a2030;border-radius:8px;padding:18px 42px;min-width:280px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-1deg)}
+.slip.tick{animation:tick .25s ease}
+@keyframes tick{50%{transform:rotate(-1deg) scale(1.04)}}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:#3f3866}.dots i.on{background:var(--gold)}
+.pair{display:flex;gap:16px;justify-content:center}.pair .chip{font-size:32px;min-width:110px}
+.typed{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.typed span{font-family:'IM Fell English',serif;font-size:22px;background:#f4ecd8;color:#2a2030;border-radius:6px;padding:4px 12px}
+.typed span.miss{background:#5a3a3a;color:#f4efe4;text-decoration:line-through}
+input.syl{font:28px 'IM Fell English',serif;letter-spacing:.1em;text-transform:uppercase;width:180px;padding:8px 12px;border-radius:8px;border:1px solid #6a5a8a;background:#f4ecd8;color:#2a2030}
+.stat{font-size:15px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/ebbinghaus.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">Learn the list.</div><div class="panel stat" id="stat" hidden></div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage" id="stage" aria-live="polite"></main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Ebbinghaus's lists</h1>
+    <p class="serif" style="opacity:.8;margin:0">A study by lamplight. A metronome ticks on the desk.</p>
+    <p class="goalbig">Be the subject in the first experiment on forgetting. <b>Learn a list, lose some of it, and measure what's left.</b></p>
+    <p style="margin:0 0 12px">Hermann Ebbinghaus wanted to see forgetting itself, without meaning getting in the way. So he learned lists of made-up syllables, then timed how long it took to learn them again. You'll do the same, with seven slips.</p>
+    <button class="btn" id="start">Start the metronome</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">You measured your own forgetting</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">📜</span><div id="keepLine"></div></div>
+    <h2>Where next</h2>
+    <div class="threads"><button class="thread" data-to="engram"><span class="ico" aria-hidden="true">🐭</span><b>Gone, or just lost?</b><span>When you can't recall something, is the memory still in there?</span></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start, reduce } = K;
+const C = 'BDFGHJKLMNPRSTVWZ', V = 'AEIOU';
+const WORDS = new Set('BAD BAG BAN BAT BED BET BID BIG BIN BIT BOG BUD BUG BUN BUS BUT DAB DAD DAM DEN DID DIG DIM DIN DIP DOG DOT DUG FAN FAT FED FIG FIN FIT FOG FUN FUR GAP GAS GET GOD GOT GUM GUN GUT HAD HAM HAS HAT HEM HEN HER HID HIM HIP HIS HIT HOG HOP HOT HUG HUM HUT JAB JAM JET JOB JOG JOT JUG KID KIN KIT LAB LAD LAG LAP LED LEG LET LID LIP LIT LOG LOT LUG MAD MAN MAP MAT MEN MET MID MOB MOM MOP MUD MUG NAG NAP NET NOD NOT NUN NUT PAD PAN PAT PEG PEN PET PIG PIN PIT POD POP POT PUB PUN PUP PUT RAG RAM RAN RAP RAT RED RIB RID RIG RIM RIP ROB ROD ROT RUB RUG RUN RUT SAD SAG SAP SAT SET SIN SIP SIR SIT SOB SOD SON SUM SUN TAB TAG TAN TAP TEN TIN TIP TON TOP TUB TUG VAN VAT VET WAG WAR WAS WEB WED WET WIG WIN WIT ZAP ZIP'.split(' '));
+function syllables(n) {
+  const out = new Set(); const r = (s) => s[Math.floor(Math.random() * s.length)];
+  while (out.size < n) { const w = r(C) + r(V) + r(C); if (!WORDS.has(w)) out.add(w); }
+  return [...out];
+}
+let S = { phase: 'intro', list: syllables(7), t1: 0, t2: 0, got1: 0, got2: 0, passes: 0 };
+const stage = $('#stage');
+const BEAT = 1100;
+
+// reading passes at the metronome's pace, until you say you have it; resolves with the seconds it took
+function learn(round) {
+  return new Promise((res) => {
+    S.phase = round === 1 ? 'learn' : 'relearn'; S.passes = 0;
+    goal(round === 1 ? 'Read the slips as they come. <b>Say "I have it"</b> when you think you could write them all down.' : 'Learn the same list again. <b>Say "I have it"</b> as soon as you can.');
+    stage.innerHTML = `<div class="slip" id="slip" aria-live="off">···</div><div class="dots" id="dots">${S.list.map(() => '<i></i>').join('')}</div>
+      <div class="row center"><button class="btn" id="have" disabled>I have it</button></div><p class="small" id="passes">Pass 1</p>`;
+    const t0 = performance.now(); let i = 0, stop = false;
+    const show = () => {
+      if (stop) return;
+      const el = $('#slip'); el.textContent = S.list[i]; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+      $('#dots').querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i));
+      i++; if (i >= S.list.length) { i = 0; S.passes++; $('#passes').textContent = `Pass ${S.passes + 1}`; $('#have').disabled = false; }
+      setTimeout(show, BEAT);
+    };
+    show();
+    if (round === 1) setTimeout(() => say('Read each one aloud in your head, in time with the tick. No tricks, no stories: Ebbinghaus wanted plain repetition.'), 1200);
+    $('#have').onclick = () => { stop = true; res((performance.now() - t0) / 1000); };
+  });
+}
+// keep the mind busy so the list can't be rehearsed
+async function distract() {
+  S.phase = 'distract';
+  goal('Before the test, keep your mind busy. <b>Which number is bigger?</b> (← or →)');
+  for (let k = 0; k < 6; k++) {
+    let a = 11 + Math.floor(Math.random() * 88), b = 11 + Math.floor(Math.random() * 88); if (a === b) b++;
+    stage.innerHTML = `<div class="pair"><button class="chip" id="pa">${a}</button><button class="chip" id="pb">${b}</button></div><p class="small">${k + 1} of 6</p>`;
+    $('#pa').focus();
+    await new Promise((r) => {
+      const pick = () => { removeEventListener('keydown', key); r(); };
+      const key = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pick(); } };
+      $('#pa').onclick = $('#pb').onclick = pick; addEventListener('keydown', key);
+    });
+  }
+}
+// free recall: type what you remember, in any order
+function recall(round) {
+  return new Promise((res) => {
+    S.phase = round === 1 ? 'recall' : 'recall2';
+    goal('<b>Write down every slip you remember</b>, in any order. Press Enter after each one.');
+    stage.innerHTML = `<div class="box"><div class="row"><label class="sr" for="syl">A syllable</label><input class="syl" id="syl" maxlength="3" autocomplete="off" spellcheck="false"><button class="btn sec" id="add">Add</button><button class="btn" id="done">That's all I have</button></div>
+      <div class="typed" id="typed" style="margin-top:12px"></div></div>`;
+    const typed = new Set(), inp = $('#syl'); inp.focus();
+    const add = () => { const w = inp.value.trim().toUpperCase(); inp.value = ''; inp.focus(); if (w.length < 2 || typed.has(w)) return; typed.add(w); const sp = document.createElement('span'); sp.textContent = w; $('#typed').append(sp); };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    $('#add').onclick = add;
+    $('#done').onclick = () => {
+      if (inp.value.trim()) add();
+      const got = S.list.filter((w) => typed.has(w)).length;
+      $('#typed').querySelectorAll('span').forEach((sp) => { if (!S.list.includes(sp.textContent)) sp.classList.add('miss'); });
+      res(got);
+    };
+  });
+}
+// the shape of the forgetting curve, with your test on it
+function curve(got) {
+  const W = 640, H = 260, cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', 'A curve that drops steeply at first, then flattens out over a month, with a small rise at one day.');
+  const g = cv.getContext('2d'), x0 = 50, y0 = 220, xs = (h) => x0 + (Math.log10(h * 60) - Math.log10(1)) / (Math.log10(31 * 24 * 60)) * (W - 80), ys = (v) => y0 - v * 190;
+  g.strokeStyle = '#6a5a8a'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, 20); g.lineTo(x0, y0); g.lineTo(W - 20, y0); g.stroke();
+  g.fillStyle = '#cfc6e8'; g.font = '13px Atkinson Hyperlegible, sans-serif';
+  [['1 min', 1 / 60], ['20 min', 1 / 3], ['1 hour', 1], ['1 day', 24], ['1 week', 168], ['1 month', 744]].forEach(([l, h]) => { g.fillText(l, xs(h) - 16, y0 + 18); });
+  g.save(); g.translate(16, 150); g.rotate(-Math.PI / 2); g.fillText('how much is left', 0, 0); g.restore();
+  g.strokeStyle = '#e8c27a'; g.lineWidth = 3; g.beginPath();
+  for (let k = 0; k <= 200; k++) { const h = Math.pow(10, Math.log10(1 / 60) + k / 200 * (Math.log10(744) - Math.log10(1 / 60))); let v = 0.95 * Math.pow(h * 60, -0.13); if (h > 20 && h < 60) v += 0.05 * Math.sin((h - 20) / 40 * Math.PI); const X = xs(h), Y = ys(v); k ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+  g.stroke();
+  const yv = got / S.list.length; g.fillStyle = '#9be3b0'; g.beginPath(); g.arc(xs(2 / 60), ys(yv), 7, 0, 7); g.fill(); g.fillText('you, just now', xs(2 / 60) + 10, ys(yv) - 8);
+  return cv;
+}
+async function run() {
+  S.t1 = await learn(1); await distract(); S.got1 = await recall(1);
+  goal(`You got <b>${S.got1} of ${S.list.length}</b>. Now, the forgetting curve.`);
+  stage.innerHTML = `<div class="box"><p class="q">Ebbinghaus tested himself after delays from minutes to a month. The curve has this shape: it falls fast, then slower and slower.</p></div>`;
+  stage.querySelector('.box').append(curve(S.got1));
+  stage.querySelector('.box').insertAdjacentHTML('beforeend', '<p class="small">Drawn to show the shape of the 2015 replication\'s curve, not its exact numbers. Note the little rise at one day.</p><div class="row center"><button class="btn" id="go">Measure it his way</button></div>');
+  $('#go').focus();
+  await new Promise((r) => { $('#go').onclick = r; });
+  const misses = await (async () => { const b = document.createElement('div'); b.className = 'box'; stage.innerHTML = ''; stage.append(b); return ask(b, 'Counting what you can recall misses something. What did Ebbinghaus measure instead?', [
+    { text: 'How much faster he could learn the list a second time', right: true, why: 'Yes: savings. Even a list you can\'t recall is quicker to learn again.' },
+    { text: 'How many syllables he got right the next morning', why: 'That\'s recall. He wanted something finer: even what you can\'t recall leaves a trace.' },
+    { text: 'How confident he felt about each syllable', why: 'Feelings weren\'t his measure. Think about the stopwatch.' },
+  ]); })();
+  S.t2 = await learn(2);
+  S.got2 = await recall(2);
+  finish(misses);
+}
+function finish() {
+  S.phase = 'end';
+  const save = S.t1 > 0 ? Math.max(0, Math.round((S.t1 - S.t2) / S.t1 * 100)) : 0;
+  const line = S.t1 ? `You learned the list in ${Math.round(S.t1)} seconds and relearned it in ${Math.round(S.t2)}: ${save > 0 ? `a saving of ${save}%` : 'no saving this time, so your first learning was already quick'}. You recalled ${S.got1} of ${S.list.length} the first time and ${S.got2} the second.` : 'You learned the list, lost some of it, and measured what was left.';
+  goal('Done. <b>That\'s the forgetting curve, measured on you.</b>');
+  end(line);
+}
+start(() => { run(); });
+window.__ebb = { get S() { return S; }, finish };
+</script>
+<script type="module">import { wire } from './scene.js'; wire('ebbinghaus', 'forget');</script>
+</body>
+</html>
