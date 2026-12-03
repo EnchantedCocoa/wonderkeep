@@ -28,7 +28,10 @@ export async function loadData() {
   const f = QJ === 'dream' ? 'journey.json' : `journeys/${QJ}.json`;
   const res = await fetch(new URL(`../content/${f}`, import.meta.url));
   if (!res.ok) throw new Error(`content/${f}: HTTP ${res.status}`);
-  return (data = await res.json());
+  const d = await res.json();
+  // the method of loci practice lives with the dream question; whichever question you start with borrows it
+  if (!d.practice) { const r = await fetch(new URL('../content/journey.json', import.meta.url)); if (r.ok) d.practice = (await r.json()).practice; }
+  return (data = d);
 }
 
 // a scene finished: it counts as done, and its keepsake waits to be placed in the Keep (once)

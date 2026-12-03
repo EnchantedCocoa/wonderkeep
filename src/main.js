@@ -49,7 +49,9 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
   // climbing back up the well from a scene: no threshold again; the sound starts at the first click or key
   const from = new URLSearchParams(location.search).get('from');
   if (from) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u.href); }
-  if (JOURNEY && from && state.hookDone) {
+  // climbing out of a scene means the hall was already entered this way, even if this question's own save hasn't seen the intro
+  if (JOURNEY && from) {
+    if (!state.hookDone) { state.hookDone = true; save(); }
     if (!state.settings.muted) { const on = () => { enableSound(); removeEventListener('pointerdown', on); removeEventListener('keydown', on); }; addEventListener('pointerdown', on); addEventListener('keydown', on); }
     keepArrive(true);
   } else if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();

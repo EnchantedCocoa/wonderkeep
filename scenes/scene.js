@@ -62,7 +62,7 @@ function openWays(id, me, data) {
   questions().then((qs) => { const box = waysBox && waysBox.querySelector('#wkQs'); if (!box) return;
     JOURNEY_QS.filter((x) => x !== HQ).forEach((x) => { const qq = qs.find((y) => y.id === x); if (!qq) return; const n = Object.keys(load(x).done).length;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-door'; b.innerHTML = `<b>${esc(qq.text)}</b><em>${n ? `${n} experiment${n > 1 ? 's' : ''} done` : 'Its own well and Keep'}</em>`;
-      b.onclick = () => location.assign(`../index.html?q=${x}`); box.append(b); }); });
+      b.onclick = () => { try { localStorage.setItem('wonderkeep:question', x); sessionStorage.setItem('wonderkeep:skipIntro', '1'); } catch (e) { /* ?q= still works */ } location.assign(`../index.html?q=${x}`); }; box.append(b); }); });
   waysBox.querySelector('#wkKeep').onclick = () => go('keep');
   waysBox.querySelector('#wkStay').onclick = closeWays;
   waysBox.addEventListener('click', (e) => { if (e.target === waysBox) closeWays(); });
