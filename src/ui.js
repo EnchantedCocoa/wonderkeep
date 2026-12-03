@@ -4,7 +4,7 @@ import { JOURNEY, NODES } from './content.js';
 import { DEMO, EMPTY, demo, fresh, isKept, state } from './store.js';
 import { inVR } from './renderer.js';
 import { W } from './palace-scene.js';
-import { back, goTunnel, home, jumpIn, mode, openFork } from './travel.js';
+import { back, climb, goTunnel, home, jumpIn, mode, openFork } from './travel.js';
 import { load as journey, reset as resetJourney } from './journey.js';
 import { startWalk } from './keepwalk.js';
 import { closeMap, mapOpen, openMap } from './map.js';
@@ -65,6 +65,7 @@ export function renderActions() {
     if (hook) return;
     if (JOURNEY) { box.append(button('Jump into the well', 'primary', jumpIn, 'btnWell')); if (journey().placed.length) box.append(button('Walk the Keep', '', startWalk, 'btnWalkKeep')); }
     else { const r = button('Start recall walk', state.kept.length ? 'primary' : '', startRecall, 'btnRecall'); r.disabled = !state.kept.length; box.append(r); }
+    box.append(button('Change question', '', changeQuestion, 'btnShelf'));
   } else if (mode === 'burrow') {
     if (W && W.fork) {
       const b = button(`Back to ${NODES[state.current].title}`, '', back, 'btnPrev'); b.setAttribute('aria-keyshortcuts', 'Escape'); box.append(b);
@@ -95,7 +96,14 @@ $('#mNote').addEventListener('click', () => { closePanels(); $('#notePanel').hid
 $('#noteClose').addEventListener('click', () => { $('#notePanel').hidden = true; const m = $('#btnMore'); if (m) m.focus({ preventScroll: true }); });
 $('#mHelp').addEventListener('click', () => { closePanels(); $('#helpPanel').hidden = false; $('#helpClose').focus({ preventScroll: true }); });
 $('#mMap').addEventListener('click', () => { closePanels(); openMap(); });
-$('#mShelf').addEventListener('click', () => { closePanels(); if (mode === 'palace' && !hook) openShelf(); else say('The shelf of questions is in the Keep. Go back to the Keep first.'); });
+// the shelf of questions lives in the Keep: from a world or a recall walk, go there first, then open it
+function changeQuestion() {
+  closePanels();
+  if (hook) { say('The shelf of questions opens when the intro ends.'); return; }
+  if (mode === 'recall') endRecall();
+  if (mode === 'burrow') climb(openShelf); else if (mode === 'palace') openShelf();
+}
+$('#mShelf').addEventListener('click', changeQuestion);
 $('#mTutorial').addEventListener('click', () => { closePanels(); replayTutorial(); });
 $('#mReplay').addEventListener('click', () => { closePanels(); if (mode === 'palace') startHook(); else say('The intro plays in the Keep. Go back to the Keep first.'); });
 $('#mCode').addEventListener('click', showPalaceCode);

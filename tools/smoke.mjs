@@ -363,6 +363,16 @@ async function hookFlow(p) {
   const s = await p.evaluate(() => ({ mode: window.__palace.mode(), cur: window.__palace.state().current, done: window.__palace.state().hookDone }));
   must(s.mode === 'palace' && s.cur === 'root' && s.done && await p.isVisible('#hallQuestion') && await p.isHidden('#shelf'), 'first choice: ' + JSON.stringify(s));
   console.log('hook ok: threshold, cutscene, journal, shelf, first choice');
+  // Change question: a button in the Keep's bar, and More -> Change question from inside a world goes up to the Keep and opens the shelf
+  must(await p.isVisible('#btnShelf'), 'no Change question button in the Keep');
+  await p.click('#btnShelf'); await settle(p, 400); must(await p.isVisible('#shelf'), 'the Keep button does not open the shelf');
+  await p.click('#shelfList button.current'); await settle(p, 400);
+  await p.evaluate(() => window.__palace.visit('rem')); await p.waitForFunction(() => window.__palace.mode() === 'burrow' && window.__palace.idle(), null, { timeout: 20000 });
+  await p.evaluate(() => document.querySelector('#mShelf').click()); // a room's opening hides the bar for a moment; the menu item itself is what is tested
+  await p.waitForFunction(() => window.__palace.mode() === 'palace' && !document.querySelector('#shelf').hidden, null, { timeout: 20000 }).catch(() => {});
+  must(await p.isVisible('#shelf'), 'More -> Change question from a world does not reach the shelf');
+  await p.click('#shelfList button.current'); await settle(p, 400);
+  console.log('change question ok: Keep button, and from a world through More');
 }
 
 // the rabbit hole in the floor: pointing at it says what it does, clicking it falls into the nearest unseen place
