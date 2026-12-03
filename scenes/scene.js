@@ -19,6 +19,39 @@ export async function wire(id) {
   const climb = $('#climb'); if (climb) climb.onclick = () => go('keep');
   // the bottom of the well, on a second trip down: the doors from here, or play it again
   if (new URLSearchParams(location.search).has('doors') && load().done[id]) hub(id, me, data);
+  waysOut(id, me, data);
+}
+
+// Ways out, there from the very start: a button in the scene's top row (and on its opening card) that opens
+// every tunnel from here, the other tunnels, and the climb back to the Keep. The scene keeps running underneath.
+function waysOut(id, me, data) {
+  const row = document.querySelector('.hud') || ($('#goal') && $('#goal').parentElement);
+  const open = () => openWays(id, me, data);
+  if (row) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-ways panel'; b.id = 'wkWays'; b.innerHTML = '<span aria-hidden="true">⇡</span> Ways out'; b.onclick = open; row.append(b); }
+  const start = $('#start');
+  if (start) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-ways-quiet'; b.textContent = 'Not now: other tunnels or the Keep'; b.onclick = open; start.after(b); }
+}
+let waysBox = null, waysBack = null;
+function closeWays() { if (!waysBox) return; waysBox.remove(); waysBox = null; if (waysBack && waysBack.isConnected) waysBack.focus(); }
+addEventListener('keydown', (e) => { if (!waysBox) return; e.stopPropagation(); if (e.key === 'Escape') closeWays(); }, true); // the scene's own keys wait while this is open
+function openWays(id, me, data) {
+  if (waysBox) return; waysBack = document.activeElement;
+  const j = load(), here = new Set(me.threads.map((t) => t.to));
+  const door = (to, line, sub) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-door' + (j.done[to] ? ' done' : ''); b.innerHTML = `<b>${data.scenes[to].title}</b><span>${line}</span><em>${j.done[to] ? '✓ Done. Go again' : sub}</em>`; b.onclick = () => go(to); return b; };
+  waysBox = document.createElement('div'); waysBox.className = 'wk-hub'; waysBox.setAttribute('role', 'dialog'); waysBox.setAttribute('aria-modal', 'true'); waysBox.setAttribute('aria-labelledby', 'wkWaysT');
+  waysBox.innerHTML = `<div class="wk-card"><p class="wk-kick">Ways out</p><h1 id="wkWaysT">${me.title}</h1>
+    <p>${j.done[id] ? 'Its keepsake is already yours.' : 'You can come back any time. Finish it to bring its keepsake up to the Keep.'}</p>
+    <h2 class="wk-h">Tunnels from here</h2><div class="wk-doors" id="wkHere"></div>
+    <h2 class="wk-h">Other tunnels</h2><div class="wk-doors" id="wkOther"></div>
+    <div class="wk-row"><button class="wk-btn" id="wkKeep">Climb back to the Keep</button><button class="wk-btn sec" id="wkStay">Keep playing</button></div></div>`;
+  me.threads.forEach((t) => waysBox.querySelector('#wkHere').append(door(t.to, `${t.label}: ${t.tease}`, 'Not tried yet')));
+  const tease = {}; Object.values(data.scenes).forEach((sc) => sc.threads.forEach((t) => { if (!tease[t.to]) tease[t.to] = `${t.label}: ${t.tease}`; }));
+  data.order.filter((s) => s !== id && !here.has(s)).forEach((s) => waysBox.querySelector('#wkOther').append(door(s, tease[s] || 'Where every trip down the well begins.', 'Not tried yet')));
+  waysBox.querySelector('#wkKeep').onclick = () => go('keep');
+  waysBox.querySelector('#wkStay').onclick = closeWays;
+  waysBox.addEventListener('click', (e) => { if (e.target === waysBox) closeWays(); });
+  document.body.append(waysBox);
+  setTimeout(() => waysBox && waysBox.querySelector('#wkKeep').focus(), 30);
 }
 
 // threads you have finished get a tick; Climb back says how many keepsakes wait
@@ -71,6 +104,10 @@ function css() {
 .wk-door.done em{color:#8fd6b4}.wk-door.deep{border-style:dashed}
 .wk-row{display:flex;gap:10px;flex-wrap:wrap}
 .wk-btn{border:0;background:#e8c47a;color:#1a1530;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
-.wk-btn.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}`;
+.wk-btn.sec{background:transparent;border:1px solid rgba(244,239,228,.45);color:#f4efe4;font-weight:400}
+.wk-h{font:700 13px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfc6e8;margin:14px 0 0}
+.wk-ways{pointer-events:auto;cursor:pointer;font:inherit;font-size:14px;color:#f4efe4;padding:8px 14px;white-space:nowrap;border-radius:999px}
+.wk-ways:hover,.wk-ways:focus-visible,.wk-ways-quiet:hover,.wk-ways-quiet:focus-visible{outline:2px solid #e8c47a;outline-offset:2px}
+.wk-ways-quiet{display:block;margin:10px 0 0;background:none;border:0;padding:4px 0;color:#cfc6e8;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}`;
   document.head.append(s);
 }
