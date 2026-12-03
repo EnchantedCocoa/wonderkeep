@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- 공룡 질문의 둘째 실험 장면: 묻힌 칙술루브 충돌구 위에 시추 자리를 고르고, 바다 밑을 뚫어 녹은 바위와 화강암 코어를 꺼낸다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drilling the crater</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+#view{width:min(900px,100%);height:auto;aspect-ratio:900/380;border-radius:16px;border:1px solid rgba(232,194,122,.3);background:rgba(8,8,20,.7)}
+.ctl{width:min(900px,100%)}
+.tray{display:flex;gap:4px;height:34px;margin-top:10px;border-radius:8px;overflow:hidden;background:#2a2030}
+.tray i{display:block;height:100%}
+.sites{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/drill.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">The Gulf of Mexico, at night.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <canvas id="view" width="900" height="380" role="img" aria-label="A map of the Yucatán coast with the outline of the buried crater."></canvas>
+  <div class="box ctl" id="ctl" aria-live="polite"></div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Drilling the crater</h1>
+    <p class="serif" style="opacity:.8;margin:0">A lift boat on three tall legs, its drill lit up over the dark sea.</p>
+    <p class="goalbig">The clay says an asteroid hit. <b>Drill into the crater it left, and bring up the proof.</b></p>
+    <p style="margin:0 0 12px">The crater, Chicxulub, is centred on Mexico's Yucatán Peninsula, but you can't see it: it's buried under hundreds of feet of sediment, half of it under the sea. Pick your spot, then drill.</p>
+    <button class="btn" id="start">Go aboard</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">The crater's core</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🧪</span><div id="keepLine"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cv = $('#view'), g = cv.getContext('2d'), ctl = $('#ctl');
+// what the drill passes through, top to bottom, as fractions of the full depth
+const LAYERS = [
+  { to: 0.42, col: '#cab48a', name: 'sediment laid down since the impact' },
+  { to: 0.5, col: '#4a3a32', name: 'a dark layer with carbon from the firestorm' },
+  { to: 0.72, col: '#1c1820', name: 'rock that melted in the impact' },
+  { to: 1.0, col: '#d8a0a0', name: 'pink granite, from deep in Earth\'s crust' },
+];
+let S = { phase: 'intro', view: 'map', site: null, depth: 0, drilling: false, got: [] };
+function drawMap() {
+  g.fillStyle = '#123a5a'; g.fillRect(0, 0, 900, 380);
+  g.fillStyle = '#5a7a4a'; g.beginPath(); g.moveTo(330, 380); g.bezierCurveTo(330, 280, 380, 200, 470, 190); g.bezierCurveTo(560, 180, 640, 210, 700, 170); g.lineTo(900, 120); g.lineTo(900, 380); g.fill();
+  g.setLineDash([8, 8]); g.strokeStyle = 'rgba(232,194,122,.8)'; g.lineWidth = 2; g.beginPath(); g.arc(480, 210, 120, 0, 7); g.stroke(); g.beginPath(); g.arc(480, 210, 60, 0, 7); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#f4efe4'; g.font = '14px Atkinson Hyperlegible, sans-serif'; g.fillText('Gulf of Mexico', 60, 60); g.fillText('Yucatán', 640, 300); g.fillText('the buried crater', 420, 70); g.font = '12px Atkinson Hyperlegible, sans-serif'; g.fillText('a sketch, not to scale', 20, 365); g.font = '14px Atkinson Hyperlegible, sans-serif';
+  SITES.forEach((s, i) => { g.fillStyle = S.site === i ? '#e8c27a' : '#fff'; g.beginPath(); g.arc(s.x, s.y, 9, 0, 7); g.fill(); g.fillStyle = '#f4efe4'; g.fillText(s.label, s.x + 14, s.y + 5); });
+}
+const SITES = [{ x: 150, y: 260, label: 'A', ok: false, why: 'Far out to sea, outside the crater. You\'d find ordinary sea-floor rock.' }, { x: 470, y: 160, label: 'B', ok: true }, { x: 780, y: 330, label: 'C', ok: false, why: 'Inland, outside the crater\'s edge. Try somewhere inside the ring.' }];
+function drawSection() {
+  g.fillStyle = '#0d2238'; g.fillRect(0, 0, 900, 380); g.fillStyle = '#16446a'; g.fillRect(0, 40, 900, 50);
+  const top = 90, H = 270; let y0 = top;
+  LAYERS.forEach((L) => { const y1 = top + L.to * H; g.fillStyle = L.col; g.fillRect(0, y0, 900, y1 - y0); y0 = y1; });
+  g.fillStyle = '#c8c0d8'; g.fillRect(430, 10, 40, 30); g.fillRect(445, 0, 10, 12); // the lift boat
+  g.strokeStyle = '#e8c27a'; g.lineWidth = 6; g.beginPath(); g.moveTo(450, 40); g.lineTo(450, top + S.depth * H); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#e8c27a'; g.beginPath(); g.moveTo(444, top + S.depth * H); g.lineTo(456, top + S.depth * H); g.lineTo(450, top + S.depth * H + 10); g.fill();
+  g.fillStyle = '#f4efe4'; g.font = '14px Atkinson Hyperlegible, sans-serif'; g.fillText('sea', 20, 70);
+  const here = LAYERS.find((L) => S.depth <= L.to) || LAYERS[3]; g.fillText('drill bit in: ' + here.name, 480, top + S.depth * H + 6);
+}
+function draw() { if (S.view === 'map') drawMap(); else drawSection(); }
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (S.view === 'section' && S.drilling && S.depth < 1) {
+    S.depth = Math.min(1, S.depth + dt * 0.09);
+    LAYERS.forEach((L, i) => { if (S.depth >= (i ? LAYERS[i - 1].to : 0) + 0.02 && !S.got.includes(i)) { S.got.push(i); core(i); } });
+    const m = $('#dm'); if (m) m.style.width = S.depth * 100 + '%';
+    if (S.depth >= 1 && S.onBottom) { const f = S.onBottom; S.onBottom = null; f(); }
+  }
+  draw(); requestAnimationFrame(frame);
+}
+function core(i) {
+  const L = LAYERS[i], tray = $('#tray'); if (!tray) return;
+  const piece = document.createElement('i'); piece.style.background = L.col; piece.style.flex = String(L.to - (i ? LAYERS[i - 1].to : 0)); piece.title = L.name; tray.append(piece);
+  say(['Up comes sandy mud and limestone: everything laid down in the 66 million years since.', 'A dark band. It holds carbon: soot from the firestorm after the impact.', 'Black, glassy rock. It was melted by the impact.', 'Pink granite! This rock forms deep in Earth\'s crust.'][i], 5000);
+}
+async function run() {
+  S.phase = 'site';
+  goal('<b>Pick a drilling site</b> on the map. The dashed rings are the buried crater.');
+  ctl.innerHTML = '<div class="sites">' + SITES.map((s, i) => `<button class="chip" data-s="${i}">Site ${s.label}</button>`).join('') + '</div><p class="small" id="sfb" aria-live="polite"></p>';
+  ctl.querySelector('button').focus();
+  await new Promise((res) => ctl.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { const i = +b.dataset.s; S.site = i; if (SITES[i].ok) { b.classList.add('right'); res(); } else { b.classList.add('wrong'); $('#sfb').textContent = SITES[i].why; } }; }));
+  say('Site B is inside the crater, under shallow sea. The lift boat can stand right over it.');
+  await wait(1200);
+  S.view = 'section'; S.phase = 'drill'; cv.setAttribute('aria-label', 'A cross-section under the lift boat: the sea, then layers of rock, with the drill going down.');
+  goal('<b>Hold Drill</b> (or hold Space) to go down. Watch what comes up.');
+  ctl.innerHTML = '<div class="row"><button class="btn" id="drill">Hold to drill</button><div class="meter"><i id="dm"></i></div></div><div class="tray" id="tray" aria-label="The rock core, top to bottom"></div>';
+  const b = $('#drill'); b.focus();
+  const on = (v) => { S.drilling = v; };
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); on(true); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => on(false)));
+  const kd = (e) => { if (e.key === ' ') { e.preventDefault(); on(true); } }, ku = (e) => { if (e.key === ' ') on(false); };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  await new Promise((r) => { S.onBottom = r; });
+  removeEventListener('keydown', kd); removeEventListener('keyup', ku); S.drilling = false;
+  await wait(1500);
+  const box = document.createElement('div'); ctl.append(box);
+  const m = await ask(box, 'Granite forms deep in Earth\'s crust. What is it doing this close to the surface?', [
+    { text: 'The impact blasted it up from deep below', right: true, why: 'Yes. The core holds the crater\'s own story: deep granite thrown up, rock melted, then soot from the fires.' },
+    { text: 'It slowly floated up over millions of years', why: 'Then there\'d be no melted rock above it. Look at the layer just above.' },
+    { text: 'It fell from space with the asteroid', why: 'The asteroid brought iridium. This granite is Earth\'s own deep rock.' },
+  ]);
+  S.misses = m; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>You drilled into the crater.</b>');
+  end(S.got.length ? 'You picked a site inside the crater and drilled down through the sediment, a band of soot, melted rock and finally deep granite.' : 'You drilled into the buried Chicxulub crater and read its core.');
+}
+start(() => run());
+window.__drill = { get S() { return S; }, finish };
+requestAnimationFrame(frame);
+</script>
+<script type="module">import { wire } from './scene.js'; wire('drill', 'dinosaurs');</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- 공룡 질문의 첫 실험 장면: 구비오 절벽의 바위층을 하나씩 채취해 이리듐을 재고, 얇은 점토층의 이리듐 급증을 찾는다(앨버레즈 1980) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The clay at Gubbio</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live.css">
+<script src="live-kit.js"></script>
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:min(900px,100%)}
+#cliff,#chart{width:100%;height:auto;border-radius:14px;border:1px solid rgba(232,194,122,.3);background:rgba(8,8,20,.6)}
+#cliff{aspect-ratio:440/380;cursor:pointer}#chart{aspect-ratio:440/380}
+.ctl{width:min(900px,100%)}
+@media (max-width:820px){.work{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(../assets/live/gubbio.jpg)"></div>
+<div class="hud"><div class="panel goal" id="goal">A cliff of layered rock.</div></div>
+<div class="rabbit" aria-live="polite"><div class="bun" aria-hidden="true">🐇</div><div class="bubble" id="bubble"></div></div>
+<main class="stage">
+  <div class="work">
+    <canvas id="cliff" width="440" height="380" role="img" aria-label="A cliff of rock layers, oldest at the bottom, with one thin dark clay layer in the middle. Use the up and down arrow keys to pick a layer." tabindex="0"></canvas>
+    <canvas id="chart" width="440" height="380" role="img" aria-label="Your iridium measurements, layer by layer."></canvas>
+  </div>
+  <div class="box ctl">
+    <div class="row"><button class="btn" id="sample">Sample this layer</button><span class="small" id="sel" aria-live="polite"></span></div>
+    <div id="task" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>The clay at Gubbio</h1>
+    <p class="serif" style="opacity:.8;margin:0">A gorge in the hills of central Italy. Pale limestone, layer on layer.</p>
+    <p class="goalbig">Somewhere in this cliff is the moment the dinosaurs vanished. <b>Find its fingerprint.</b></p>
+    <p style="margin:0 0 12px">The older rock is at the bottom, the younger at the top. Between them runs one thin band of clay. The geologist Walter Alvarez collected rock here; his team tested it for a rare metal called iridium. Test the layers yourself.</p>
+    <button class="btn" id="start">Pick up the hammer</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" role="dialog" aria-labelledby="endT">
+    <h1 id="endT">A fingerprint in the clay</h1>
+    <p id="endLine" style="margin:0"></p>
+    <h2>What you just did</h2>
+    <ul class="facts" id="facts" data-auto></ul>
+    <div class="keep"><span class="ico" aria-hidden="true">🪨</span><div id="keepLine"></div></div>
+    <h2>Where next</h2>
+    <div class="threads"><button class="thread" data-to="drill"><span class="ico" aria-hidden="true">🛢️</span><b>Where it hit</b><span>If an asteroid struck, where is the hole?</span></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="climb">Climb back to the Keep</button><button class="btn sec" id="restart">Play again</button></div>
+    <p class="small" id="climbNote" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p>
+  </div>
+</div>
+
+<script>
+const { $, say, goal, wait, ask, end, start } = K;
+const cliff = $('#cliff'), cg = cliff.getContext('2d'), chart = $('#chart'), hg = chart.getContext('2d');
+// eleven layers, oldest first; the clay (index 5) is thin and dark, and rich in iridium
+const LAYERS = Array.from({ length: 11 }, (_, i) => ({ clay: i === 5, h: i === 5 ? 12 : 30 + (i * 7) % 9, col: i === 5 ? '#3a2e30' : i < 5 ? ['#e6d2c4', '#dcc1b2', '#e8d6c8', '#d8bba8', '#e2cbbb'][i] : ['#efe2d4', '#e9d9c9', '#f1e6da', '#e5d3c1', '#eee0d0'][i - 6], ir: i === 5 ? 1 : 0.05 + ((i * 37) % 7) / 100, done: false }));
+let y = 360; LAYERS.forEach((L) => { L.y1 = y; y -= L.h; L.y0 = y; });
+let S = { phase: 'intro', pick: 2, n: 0 };
+const name = (i) => LAYERS[i].clay ? 'the thin clay layer' : i < 5 ? `older limestone, layer ${i + 1}` : `younger limestone, layer ${i + 1}`;
+function drawCliff() {
+  cg.clearRect(0, 0, 440, 380);
+  LAYERS.forEach((L, i) => {
+    cg.fillStyle = L.col; cg.beginPath(); const w = (x) => Math.sin(x * 0.03 + i) * 2;
+    cg.moveTo(20, L.y0 + w(20)); for (let x = 20; x <= 420; x += 20) cg.lineTo(x, L.y0 + w(x)); cg.lineTo(420, L.y1 + w(420)); for (let x = 420; x >= 20; x -= 20) cg.lineTo(x, L.y1 + w(x)); cg.fill();
+    cg.strokeStyle = 'rgba(60,40,40,.35)'; cg.stroke();
+    if (L.done) { cg.fillStyle = '#2a2030'; cg.beginPath(); cg.arc(380, (L.y0 + L.y1) / 2, 4, 0, 7); cg.fill(); }
+    if (L.clay && L.done) { for (let k = 0; k < 14; k++) { cg.fillStyle = 'rgba(220,230,255,.9)'; cg.fillRect(40 + k * 26, L.y0 + 3 + (k % 3) * 2, 2, 2); } }
+  });
+  const L = LAYERS[S.pick]; cg.strokeStyle = '#e8c27a'; cg.lineWidth = 3; cg.strokeRect(16, L.y0 - 2, 408, L.y1 - L.y0 + 4); cg.lineWidth = 1;
+  cg.fillStyle = '#f4efe4'; cg.font = '13px Atkinson Hyperlegible, sans-serif'; cg.fillText('younger ↑', 24, 20); cg.fillText('older ↓', 24, 376);
+}
+function drawChart() {
+  hg.clearRect(0, 0, 440, 380); hg.fillStyle = '#cfc6e8'; hg.font = '13px Atkinson Hyperlegible, sans-serif';
+  hg.fillText('iridium in each sample', 150, 20); hg.strokeStyle = '#6a5a8a'; hg.beginPath(); hg.moveTo(60, 30); hg.lineTo(60, 360); hg.lineTo(420, 360); hg.stroke();
+  hg.fillText('none', 50, 375); hg.fillText('a lot', 380, 375);
+  LAYERS.forEach((L, i) => {
+    const yy = (L.y0 + L.y1) / 2; hg.fillStyle = '#8a7aa8'; hg.fillText(L.clay ? 'clay' : String(i + 1), 18, yy + 4);
+    if (!L.done) return; const w = 8 + L.ir * 340; hg.fillStyle = L.clay ? '#e8c27a' : '#8bd3dd'; hg.fillRect(62, yy - 5, w, 10);
+  });
+}
+function draw() { drawCliff(); drawChart(); $('#sel').textContent = `Selected: ${name(S.pick)}`; }
+const pickAt = (i) => { S.pick = Math.max(0, Math.min(10, i)); draw(); };
+cliff.addEventListener('click', (e) => { const r = cliff.getBoundingClientRect(), yy = (e.clientY - r.top) / r.height * 380; const i = LAYERS.findIndex((L) => yy >= L.y0 - 3 && yy <= L.y1 + 3); if (i >= 0) pickAt(i); });
+cliff.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp') { e.preventDefault(); pickAt(S.pick + 1); } if (e.key === 'ArrowDown') { e.preventDefault(); pickAt(S.pick - 1); } if (e.key === 'Enter') sample(); });
+let resolveStep = null;
+function sample() {
+  if (S.phase !== 'play') return; const L = LAYERS[S.pick]; if (L.done) { say('You already tested that one. Try another layer.', 2500); return; }
+  L.done = true; S.n++; draw();
+  say(L.clay ? 'Look at that bar. The clay holds far more iridium than any limestone around it.' : `Layer ${S.pick + 1}: a trace of iridium, about the same as the others.`, 4500);
+  if (resolveStep && resolveStep()) { const r = resolveStep; resolveStep = null; r.done(); }
+}
+$('#sample').onclick = sample;
+const until = (test) => new Promise((done) => { const f = () => test(); f.done = done; resolveStep = f; });
+async function run() {
+  S.phase = 'play'; draw(); cliff.focus();
+  goal('<b>Sample layers</b> above and below, and the clay. Click a layer (or use ↑ ↓), then press Sample.');
+  say('Start anywhere. Each sample shows up on the chart on the right.');
+  const below = () => LAYERS.slice(0, 5).some((L) => L.done), above = () => LAYERS.slice(6).some((L) => L.done);
+  await until(() => LAYERS[5].done && below() && above() && S.n >= 4);
+  await wait(1200);
+  S.phase = 'think';
+  const m1 = await ask($('#task'), 'Iridium is one of the rarest metals on Earth. Where is it more abundant?', [
+    { text: 'In meteorites, rocks from space', right: true, why: 'Yes. So a layer packed with iridium hints that something from space arrived.' },
+    { text: 'In seawater', why: 'Not seawater. Think further away.' },
+    { text: 'In volcanoes', why: 'It\'s associated with something from outside Earth.' },
+  ]);
+  const m2 = await ask($('#task'), 'So what might the iridium-rich clay record?', [
+    { text: 'A giant asteroid hitting Earth', right: true, why: 'That was the Alvarez theory, published in 1980. It changed how we think about the dinosaurs\' end.' },
+    { text: 'A very dry spell that lasted a few years', why: 'Weather doesn\'t bring metal from space. Put the two clues together.' },
+    { text: 'Nothing: rocks often have patches like this', why: 'Iridium is rare. A spike this big, in one thin layer, needs explaining.' },
+  ]);
+  S.misses = m1 + m2; finish();
+}
+function finish() {
+  S.phase = 'end'; goal('Done. <b>You found the iridium spike.</b>');
+  end(S.n ? `You tested ${S.n} layers. Only the thin clay layer was full of iridium, a metal rare on Earth and more common in meteorites.` : 'You tested the layers of the cliff and found the iridium spike in the thin clay.');
+}
+start(() => run());
+window.__iridium = { get S() { return S; }, finish, pickAt, sample };
+draw();
+</script>
+<script type="module">import { wire } from './scene.js'; wire('iridium', 'dinosaurs');</script>
+</body>
+</html>
