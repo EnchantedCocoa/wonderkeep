@@ -446,13 +446,15 @@ async function sound(p) {
   const near = (v, want) => !ticking || Math.abs(v - want) < 0.5;
   // a place opens with its card closed: the room plays in full; opening the card (I) ducks it
   await p.evaluate(() => window.__palace.visit('rem')); await settle(p, 3200); await p.evaluate(() => window.__palace.card(false)); await p.waitForFunction(() => Math.abs(window.__palace.sound().ambienceDb + 4) < 0.5, null, { timeout: 15000 }).catch(() => {});
-  s = await st(); must(s.scene === 'rem' && !s.ducked && !s.melodyMuted && near(s.ambienceDb, -4), 'card closed: ' + JSON.stringify(s));
+  s = await st(); must(s.scene === 'rem' && !s.ducked && !s.melodyMuted && near(s.ambienceDb, -4) && near(s.musicDb, -8), 'card closed: ' + JSON.stringify(s));
   await p.keyboard.press('i'); await p.waitForFunction(() => Math.abs(window.__palace.sound().ambienceDb + 14) < 0.5, null, { timeout: 10000 }).catch(() => {}); // the audio clock lags on a busy machine
-  s = await st(); must(s.ducked && s.melodyMuted && near(s.ambienceDb, -14), 'card open: ' + JSON.stringify(s));
+  s = await st(); must(s.ducked && s.melodyMuted && near(s.ambienceDb, -14) && near(s.musicDb, -18), 'card open: ' + JSON.stringify(s));
   await p.keyboard.press('i'); await p.waitForTimeout(200);
   await p.keyboard.press('n'); await p.waitForTimeout(200);
   must((await p.evaluate(() => window.__palace.state().settings.muted)) && (await p.textContent('#btnSound')) === 'Sound off', 'N does not mute');
   await p.keyboard.press('n');
+  await p.waitForFunction(() => window.__palace.sound().musicLoaded, null, { timeout: 15000 }).catch(() => {});
+  must((await st()).musicLoaded, 'the background music did not load');
   console.log('sound ok:', JSON.stringify(s));
 }
 

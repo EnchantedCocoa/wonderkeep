@@ -8,6 +8,7 @@ Every file under `assets/` that the game did not make itself, with its source an
 | `rooms/rem/old_bed_frame/` | Old iron bed frame, 1k glTF, textures cut to 512 px | [Poly Haven: old_bed_frame](https://polyhaven.com/a/old_bed_frame) | CC0 |
 | `rooms/rem/painted_wooden_nightstand/` | Painted wooden nightstand, 1k glTF, textures cut to 512 px | [Poly Haven: painted_wooden_nightstand](https://polyhaven.com/a/painted_wooden_nightstand) | CC0 |
 | `rooms/rem/desk_lamp_arm_01/` | Arm desk lamp, 1k glTF, textures cut to 512 px | [Poly Haven: desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01) | CC0 |
+| `music/sirens.mp3` | "Sirens in Darkness" by cynicmusic (The Cynic Project, from the Pixelsphere soundtrack), the looping background music; trimmed and re-encoded at 96 kbps | [OpenGameArt: Sirens in Darkness](https://opengameart.org/content/sirens-in-darkness) | CC0 (the author asks for credit: The Cynic Project / cynicmusic.com / pixelsphere.org) |
 
 The painted frames in `intro/` and `glimpse/glimpse-*.jpg` were made by B for this project.
 

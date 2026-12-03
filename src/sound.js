@@ -19,10 +19,13 @@ const VOICES = {
 };
 const LEVEL = { hook: 0, root: -4, palace: -4, recall: -9 }; // full, medium, low; worlds sit at -4
 const DUCK_DB = -10;
+// the background music: "Sirens in Darkness" by cynicmusic (CC0), looped under every place; see assets/CREDITS.md
+const MUSIC_URL = new URL('../assets/music/sirens.mp3', import.meta.url).href;
+const MUSIC_DB = { hook: -10, recall: -14 }; // everywhere else -8
 export const MAX_VOICES = 8;
 
 let T = null, ready = false, loading = null, failed = false;
-let master, verb, amb, mel, melFilter, noise, nAmp, nFilter, nSweep, nBreath, drone, droneVol, poly, tick, crackle;
+let music, player, master, verb, amb, mel, melFilter, noise, nAmp, nFilter, nSweep, nBreath, drone, droneVol, poly, tick, crackle;
 let scene = 'palace', pal = SOUND.palace, cardOpen = false, timers = [], lastMotif = 0;
 const settings = () => (state.settings ||= { muted: false, volume: 0.8, captions: false });
 const ducked = () => cardOpen && !!NODES[scene] && scene !== 'root';
@@ -44,6 +47,8 @@ function build() {
   master = new T.Volume(0).toDestination();
   verb = new T.Reverb({ decay: 4.5, wet: 0.35 }).connect(master);
   amb = new T.Volume(LEVEL.palace).connect(master);
+  music = new T.Volume(-8).connect(master);
+  player = new T.Player({ url: MUSIC_URL, loop: true, fadeIn: 4, onload: () => { try { player.start(); } catch (e) { /* the music is extra; the rest still plays */ } }, onerror: (e) => console.warn('Music did not load:', e && e.message) }).connect(music);
   mel = new T.Volume(-10).connect(verb);
   melFilter = new T.Filter(2800, 'lowpass').connect(mel);
   poly = new T.PolySynth(T.Synth, { maxPolyphony: 3, volume: -8 }).connect(melFilter);
@@ -54,9 +59,9 @@ function build() {
   droneVol = new T.Volume(-32).connect(amb); drone = new T.Oscillator('D2', 'sine').connect(droneVol);
   tick = new T.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.1 }, volume: -18 }).connect(verb);
   crackle = new T.NoiseSynth({ noise: { type: 'brown' }, envelope: { attack: 0.001, decay: 0.05, sustain: 0 }, volume: -26 }).connect(amb);
-  noise.start(); drone.start(); nSweep.start(); nBreath.start();
+  noise.start(); nSweep.start(); // the drone stays silent now that the music carries the low end nBreath.start();
 }
-export const soundStats = () => ({ ready, failed, voices: ready ? 4 + 3 : 0, maxVoices: MAX_VOICES, reverbs: ready ? 1 : 0, scene, ducked: ducked(), melodyMuted: ready ? mel.mute : null, ambienceDb: ready ? amb.volume.value : null });
+export const soundStats = () => ({ ready, failed, voices: ready ? 4 + 3 : 0, maxVoices: MAX_VOICES, reverbs: ready ? 1 : 0, scene, ducked: ducked(), melodyMuted: ready ? mel.mute : null, ambienceDb: ready ? amb.volume.value : null, musicDb: ready ? music.volume.value : null, musicLoaded: ready ? player.loaded : null });
 
 /* ------------------------------------------------------------------ the mix for each moment */
 let rampAt = 0, lastAt = 0;
@@ -66,6 +71,7 @@ function applyLevels(ramp = 0.8) {
   const s = settings(), base = LEVEL[scene] != null ? LEVEL[scene] : -4, at = when();
   master.mute = !!s.muted; master.volume.rampTo(T.gainToDb(Math.max(0.0001, s.volume)), 0.2, at);
   amb.volume.rampTo(base + (ducked() ? DUCK_DB : 0), ramp, at);
+  music.volume.rampTo((MUSIC_DB[scene] ?? -8) + (cardOpen ? DUCK_DB : 0), ramp, at);
   mel.mute = ducked();
 }
 export function setScene(id, force) {
@@ -78,7 +84,7 @@ export function setScene(id, force) {
   noise.type = n.color; nFilter.type = n.type; nFilter.Q.value = n.q;
   nSweep.min = n.sweep[0]; nSweep.max = n.sweep[1]; nSweep.frequency.value = n.sweep[2];
   nBreath.min = n.breath ? 0.15 : 1; nBreath.frequency.value = n.breath || 0.2;
-  noise.volume.rampTo(n.db, 1.5);
+  noise.volume.rampTo(n.db - 8, 1.5); // each place's air sits under the music
   drone.type = pal.droneWave; drone.frequency.rampTo(pal.drone, 1.2); droneVol.volume.rampTo(pal.droneDb, 1.5);
   poly.set(VOICES[pal.voice] || VOICES.bell); poly.set({ detune: 0 });
   applyLevels();
@@ -94,8 +100,6 @@ export function motif(id, delay = 0) {
 function schedule() {
   // on a busy machine timers fire late and bunch up; a beat that would start before the last one is skipped, not thrown
   const loop = (fn, sec, jitter = 0) => { const go = () => { try { fn(); } catch (e) { /* skip this beat */ } timers.push(setTimeout(go, (sec + Math.random() * jitter) * 1000)); }; timers.push(setTimeout(go, sec * 1000)); };
-  // sparse notes from the palette, only between readings
-  if (pal.density) loop(() => { if (ready && !ducked() && Math.random() < pal.density) poly.triggerAttackRelease(pal.scale[Math.floor(Math.random() * pal.scale.length)], 1.2); }, 0.5);
   if (scene === 'surreal') loop(() => poly.set({ detune: Math.sin(Date.now() / 4000) * 60 }), 0.25);
   const t = pal.tick; if (!t) return;
   const at = () => (lastAt = Math.max(T.now() + 0.02, lastAt + 0.02));
