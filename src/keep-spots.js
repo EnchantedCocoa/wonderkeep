@@ -1,16 +1,17 @@
-// Keep 홀의 여섯 자리(시계, 난로, 문, 의자, 계단, 창)와 입구의 연습 자리 세 곳, 그리고 각 자리에 놓이는 기념품의 3D 모형
+// Keep 홀의 여섯 자리(시계, 난로, 문, 의자, 계단, 창)와 입구의 연습 자리 세 곳, 그리고 질문마다 각 자리에 놓이는 기념품의 3D 모형
 import { JOURNEY } from './content.js';
 import { bearingPos, makeCanvas } from './helpers.js';
 import { texFrom } from './renderer.js';
 import { BAYS, DOOR_B, R, afterDoorways, cloths, palace, palaceUpdates } from './palace-scene.js';
-import { load } from './journey.js';
+import { journeyQ, load } from './journey.js';
 import { makeGlow } from './textures.js';
 
-// each scene's spot along the lantern route, left to right; the practice spots are by the entrance
-const BAY_OF = { sleeplab: 1, replay: 3, cats: 6, paralysis: 9, threat: 12, lucid: 14 };
+// the six pieces of furniture along the lantern route, left to right, and the height to look at; the practice spots are by the entrance
+const FURN_BAY = { clock: 1, hearth: 3, door: 6, chair: 9, stairs: 12, window: 14 };
+const FURN_Y = { clock: 1.25, hearth: 0.55, door: 1.05, chair: 0.75, stairs: 0.6, window: 1.5 };
 const PRAC_BAY = { candle: 16, key: 17, feather: 18 }; // BAYS 160, 180, 200
 const SPOT_R = R - 0.45;
-const LOOK_Y = { sleeplab: 1.25, replay: 0.55, cats: 1.05, paralysis: 0.75, threat: 0.6, lucid: 1.5, key: 0.1, candle: 0.55, feather: 1.45 };
+const LOOK_Y = { key: 0.1, candle: 0.55, feather: 1.45 };
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
 const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
@@ -129,6 +130,123 @@ function eye(g) {
   iris.position.z = 0.335; pupil.position.z = 0.337; const look = new THREE.Group(); look.add(iris, pupil); e.add(look);
   return { update: (t) => { const ph = Math.floor(t / 0.7) % 4; look.rotation.y += ((ph % 2 ? 0.5 : -0.5) - look.rotation.y) * 0.2; } };
 }
+/* ------------------------------------------------------------------ the five other questions' keepsakes */
+const clay = M(0xb5835a, { roughness: 0.95 }), glassM = new THREE.MeshStandardMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.28, roughness: 0.1 });
+// forget: Ebbinghaus's paper slips peel off the clock face, fast at first, then slower and slower
+function slips(g) {
+  const paper = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, side: THREE.DoubleSide, roughness: 0.9 });
+  const S = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.07), paper); g.add(m); return { m, x: -0.18 + (i % 3) * 0.18, y: 2.12 - Math.floor(i / 3) * 0.13 }; });
+  return { update: (t) => {
+    const T = t % 9; // slip i leaves at a time that grows like a power curve: most go early
+    S.forEach((s, i) => {
+      const leave = 0.25 * Math.pow(i + 1, 1.45), k = Math.max(0, T - leave);
+      const y = Math.max(0.03, s.y - k * k * 0.9), spin = k * 3;
+      s.m.position.set(s.x + Math.sin(k * 2.4 + i) * 0.12 * Math.min(1, k), y, 0.52 + Math.min(k, 1) * 0.2);
+      s.m.rotation.set(spin * 0.7, 0, Math.sin(spin) * 0.6);
+    });
+  } };
+}
+// forget: a torch on the sill shines blue into a little white mouse, which jumps when the beam lands
+function torch(g) {
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.24, 14), M(0x2a2a34, { metalness: 0.5, roughness: 0.4 }));
+  body.rotation.z = Math.PI / 2; body.position.set(-0.36, 0.88, 0.2); g.add(body);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.42, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0x6fa8ff, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide }));
+  beam.rotation.z = Math.PI / 2; beam.position.set(-0.03, 0.88, 0.2); g.add(beam);
+  const mouse = new THREE.Group(); mouse.position.set(0.28, 0.86, 0.2); g.add(mouse);
+  const fur = M(0xf3efe8, { roughness: 0.9 }), pink = M(0xe8a0a8);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), fur); b.scale.set(1.3, 0.9, 0.9);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), fur); h.position.set(-0.09, 0.03, 0);
+  const ears = [-0.03, 0.03].map((z) => { const e = new THREE.Mesh(new THREE.CircleGeometry(0.022, 12), pink); e.position.set(-0.08, 0.075, z); return e; });
+  const tail = box(0.12, 0.008, 0.008, pink, 0.13, -0.02, 0); mouse.add(b, h, ...ears, tail);
+  const glow = makeGlow(0x7ab0ff, 0.4, 0.8); glow.position.set(0.22, 0.92, 0.2); g.add(glow);
+  return { update: (t) => { const k = (t % 3) / 3, on = k > 0.35; beam.material.opacity = on ? 0.32 : 0.06; glow.material.opacity = on ? 0.8 : 0.1; mouse.position.y = 0.86 + (on && k < 0.5 ? Math.sin((k - 0.35) / 0.15 * Math.PI) * 0.08 : 0); } };
+}
+// sky: a milk jug on the mantel pours a stream that glows blue down its side and orange where it lands
+function milk(g) {
+  const jug = new THREE.Group(); jug.position.set(-0.3, 1.36, 0.32); jug.rotation.z = -0.5; g.add(jug);
+  const w = M(0xf2efe8, { roughness: 0.5 });
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 18), w), handle = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 16), w);
+  handle.position.set(-0.1, 0, 0); jug.add(pot, handle);
+  const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 1.1, 10), new THREE.MeshBasicMaterial({ color: 0x8fc0ff, transparent: true, opacity: 0.75 }));
+  stream.position.set(-0.17, 0.78, 0.36); g.add(stream);
+  const blue = makeGlow(0x6aa0ff, 0.5, 0.6); blue.position.set(-0.17, 0.95, 0.4);
+  const sun = makeGlow(0xff8a3a, 0.45, 0.9); sun.position.set(-0.17, 0.24, 0.4); g.add(blue, sun);
+  return { update: (t) => { const k = 0.5 + Math.sin(t * 2) * 0.5; blue.material.opacity = 0.4 + k * 0.3; sun.material.opacity = 0.6 + (1 - k) * 0.35; stream.scale.x = stream.scale.z = 1 + Math.sin(t * 13) * 0.12; } };
+}
+// sky: a jar of red Martian dust on the sill, glowing butterscotch, with a blue halo that comes and goes like a Martian sunset
+function dustJar(g) {
+  const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.3, 20, 1, true), glassM); jar.position.set(0, 0.97, 0.2);
+  const dust = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.14, 20), M(0xb5532e, { roughness: 1 })); dust.position.set(0, 0.89, 0.2);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.03, 20), M(0x6a4428)); lid.position.set(0, 1.135, 0.2);
+  const haze = makeGlow(0xe0a060, 0.55, 0.6); haze.position.set(0, 1.0, 0.24);
+  const halo = makeGlow(0x7aa8ff, 0.3, 0.0); halo.position.set(0, 1.04, 0.26); g.add(jar, dust, lid, haze, halo);
+  return { update: (t) => { const k = (Math.sin(t * 0.9) + 1) / 2; haze.material.opacity = 0.6 * (1 - k * 0.6); halo.material.opacity = 0.8 * k; } };
+}
+// dinosaurs: a dark band of clay across one stair, glittering with iridium
+function clayBand(g) {
+  const band = box(0.44, 0.05, 0.62, M(0x2a2228, { roughness: 1 }), -0.06, 0.625, 0.38); g.add(band);
+  const sparks = Array.from({ length: 10 }, (_, i) => { const s = makeGlow(0xdfe8ff, 0.06, 0.9); s.position.set(-0.24 + (i % 5) * 0.09, 0.66, 0.16 + Math.floor(i / 5) * 0.4); g.add(s); return s; });
+  return { update: (t) => sparks.forEach((s, i) => { s.material.opacity = Math.max(0, Math.sin(t * 3 + i * 1.7)) * 0.95; }) };
+}
+// dinosaurs: the Chicxulub core across the reading chair: sea mud, black melted rock, pink granite
+function core(g) {
+  const c = new THREE.Group(); c.position.set(0, 0.64, 0.5); c.rotation.y = 0.15; g.add(c);
+  [[0xcab48a, -0.3, 0.34], [0x1c1820, 0.02, 0.3], [0xd8a0a0, 0.33, 0.32]].forEach(([col, x, l], i) => {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, l, 18), M(col, i === 1 ? { roughness: 0.25, metalness: 0.2 } : { roughness: 0.95 })); s.rotation.z = Math.PI / 2; s.position.x = x; c.add(s);
+  });
+  return { update: (t) => { c.rotation.x = Math.sin(t * 0.7) * 0.4; } };
+}
+// pyramids: a water jar hangs on the door handle, dripping, and the wet floor makes the door slide
+function waterJar(g) {
+  const j = new THREE.Group(); j.position.set(0.36, 0.88, 0.22); g.add(j);
+  const pot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), clay); pot.scale.set(1, 1.2, 1);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.08, 12), clay); neck.position.y = 0.14; j.add(pot, neck);
+  const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.32, 24), M(0x2a3a52, { roughness: 0.15, metalness: 0.3 })); puddle.rotation.x = -Math.PI / 2; puddle.position.set(0.3, 0.012, 0.5); g.add(puddle);
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), M(0x9cc4ff, { roughness: 0.1 })); g.add(drop);
+  return { update: (t) => { const k = (t * 1.4) % 1; drop.position.set(0.36, 0.74 - k * k * 0.72, 0.24); j.rotation.z = Math.sin(t * 1.3) * 0.08; } };
+}
+// pyramids: a rod on the sill, its shadow tip leaving dots in a dead-straight east-west line
+function rod(g) {
+  const r = box(0.025, 0.5, 0.025, wood, 0, 1.07, 0.2); g.add(r);
+  const shade = box(0.3, 0.004, 0.012, M(0x161018), 0, 0.825, 0.2); g.add(shade);
+  const dots = Array.from({ length: 7 }, (_, i) => { const d = new THREE.Mesh(new THREE.CircleGeometry(0.014, 10), M(0x161018)); d.rotation.x = -Math.PI / 2; d.position.set(-0.45 + i * 0.15, 0.823, 0.08); g.add(d); return d; });
+  return { update: (t) => { const k = (t % 8) / 8, x = -0.45 + k * 0.9; shade.scale.x = 1; shade.position.set(x / 2, 0.825, 0.14); shade.rotation.y = Math.atan2(0.12, x); shade.scale.x = Math.hypot(x, 0.12) / 0.3; dots.forEach((d, i) => { d.visible = -0.45 + i * 0.15 <= x + 0.001; }); } };
+}
+// writing: a clay envelope on the stairs, rattling with tokens, the same shapes pressed into its skin
+function envelope(g) {
+  const e = new THREE.Group(); e.position.set(-0.06, 0.74, 0.38); g.add(e);
+  e.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), clay));
+  const dark = M(0x6a4428, { roughness: 1 });
+  [[0, 0.04, 0.125], [0.07, -0.03, 0.11], [-0.07, -0.02, 0.11]].forEach(([x, y, z], i) => {
+    const m = new THREE.Mesh(i === 0 ? new THREE.ConeGeometry(0.025, 0.05, 10) : i === 1 ? new THREE.SphereGeometry(0.022, 10, 8) : new THREE.CylinderGeometry(0.026, 0.026, 0.012, 12), dark);
+    m.position.set(x, y, z); if (i === 2) m.rotation.x = Math.PI / 2; e.add(m);
+  });
+  return { update: (t) => { const k = (t % 2.4) < 0.5 ? Math.sin(t * 40) * 0.05 : 0; e.rotation.z = k; e.position.x = -0.06 + k * 0.1; } };
+}
+// writing: Ptolemy's name ring over the hearth, its signs lighting up one at a time
+const SIGNS_PTOLEMY = ['stool', 'loaf', 'lasso', 'lion', 'cloth2', 'reed', 'reed', 'fold'];
+function drawSign(c, kind, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 3; c.lineJoin = 'round';
+  if (kind === 'stool') { c.fillRect(-14, -14, 28, 28); c.clearRect(-8, -8, 16, 16); }
+  else if (kind === 'loaf') { c.beginPath(); c.arc(0, 8, 16, Math.PI, 0); c.closePath(); c.fill(); }
+  else if (kind === 'lasso') { c.beginPath(); c.ellipse(0, -6, 10, 8, 0, 0, 7); c.moveTo(-4, 2); c.lineTo(-10, 18); c.moveTo(4, 2); c.lineTo(10, 18); c.stroke(); }
+  else if (kind === 'lion') { c.beginPath(); c.ellipse(0, 4, 20, 8, 0, 0, 7); c.fill(); c.beginPath(); c.arc(-18, -4, 8, 0, 7); c.fill(); c.beginPath(); c.moveTo(18, 2); c.quadraticCurveTo(28, -10, 22, -14); c.stroke(); }
+  else if (kind === 'cloth2') { c.fillRect(-12, -16, 6, 32); c.fillRect(-4, -10, 6, 26); c.fillRect(4, -4, 6, 20); }
+  else if (kind === 'reed') { c.beginPath(); c.moveTo(0, 18); c.quadraticCurveTo(-10, -2, 0, -18); c.quadraticCurveTo(10, -2, 0, 18); c.fill(); }
+  else if (kind === 'fold') { c.beginPath(); c.moveTo(-8, 18); c.lineTo(-8, -16); c.quadraticCurveTo(6, -16, 6, -4); c.lineTo(-8, -4); c.stroke(); }
+  c.restore();
+}
+function cartouche(g) {
+  const tex = canvasMap(512, 160, (c, w, h) => {
+    c.fillStyle = '#e8d8b0'; c.strokeStyle = '#3a2412'; c.lineWidth = 8; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - 14, h / 2 - 14, 0, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(w - 14, 30); c.lineTo(w - 14, h - 30); c.stroke();
+    c.fillStyle = c.strokeStyle = '#2a1a10'; SIGNS_PTOLEMY.forEach((k, i) => drawSign(c, k, 70 + i * 50, h / 2, 1.15));
+  });
+  const ring = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.375), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.8 })); ring.position.set(0, 1.55, 0.3); g.add(ring);
+  const lit = makeGlow(0xffd27a, 0.22, 0.85); lit.position.set(0, 1.55, 0.34); g.add(lit);
+  return { update: (t) => { const i = Math.floor(t * 1.2) % SIGNS_PTOLEMY.length; lit.position.x = -0.6 + (70 + i * 50) / 512 * 1.2; } };
+}
+
 // the practice: a key on the doormat, a candle on the bench, a feather on the coat hook
 function doormat(g) { g.add(box(1.0, 0.03, 0.6, M(0x8a5a3a, { map: canvasMap(128, 64, (c, w, h) => { c.fillStyle = '#8a5a3a'; c.fillRect(0, 0, w, h); c.fillStyle = '#5a3420'; for (let x = 0; x < w; x += 16) c.fillRect(x, 0, 8, h); }) }), 0, 0.015, 0.7)); }
 function bench(g) { g.add(box(1.0, 0.08, 0.36, wood, 0, 0.45, 0.4)); [-0.42, 0.42].forEach((x) => g.add(box(0.08, 0.42, 0.3, wood, x, 0.21, 0.4))); }
@@ -158,8 +276,21 @@ function feather(g) {
 }
 
 /* ------------------------------------------------------------------ build */
-const FURN = { sleeplab: clock, replay: hearth, cats: door, paralysis: chair, threat: stairs, lucid: windowSpot };
-const PROP = { sleeplab: strip, replay: cheese, cats: collar, paralysis: shadow, threat: shoe, lucid: eye, key, candle: candleProp, feather };
+const FURNS = { clock, hearth, door, chair, stairs, window: windowSpot };
+// each question's scenes: the furniture that holds its keepsake, and the keepsake's model
+const SETS = {
+  dream: { sleeplab: ['clock', strip], replay: ['hearth', cheese], cats: ['door', collar], paralysis: ['chair', shadow], threat: ['stairs', shoe], lucid: ['window', eye] },
+  forget: { ebbinghaus: ['clock', slips], engram: ['window', torch] },
+  sky: { tyndall: ['hearth', milk], mars: ['window', dustJar] },
+  dinosaurs: { iridium: ['stairs', clayBand], drill: ['chair', core] },
+  pyramids: { sledge: ['door', waterJar], north: ['window', rod] },
+  writing: { tokens: ['stairs', envelope], cartouche: ['hearth', cartouche] },
+};
+const SET = JOURNEY ? SETS[journeyQ()] || {} : {};
+const BAY_OF = Object.fromEntries(Object.entries(SET).map(([id, [f]]) => [id, FURN_BAY[f]]));
+Object.entries(SET).forEach(([id, [f]]) => { LOOK_Y[id] = FURN_Y[f]; });
+const FURN = Object.fromEntries(Object.entries(SET).map(([id, [f]]) => [id, FURNS[f]]));
+const PROP = { ...Object.fromEntries(Object.entries(SET).map(([id, [, m]]) => [id, m])), key, candle: candleProp, feather };
 const PRAC = { key: doormat, candle: bench, feather: hookBoard };
 export const SPOTS = {}; // id -> { b, furn, prop, light, cloth }
 const updaters = [];

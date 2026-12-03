@@ -26,7 +26,7 @@ import { activate, discover, foundAll, spots } from './discover.js';
 import { replayTutorial, skipTutorial, tutorialStep } from './coach.js';
 import { setView as panoView } from './pano.js';
 import { arrive as keepArrive, hallHint, kw, startWalk, tour } from './keepwalk.js';
-import { load as journey, reset as resetJourney } from './journey.js';
+import { load as journey, reset as resetJourney, touredAnywhere } from './journey.js';
 
 const { JOURNEY, NODES } = content;
 const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; };
@@ -53,7 +53,7 @@ const screenOf = (v) => { camera.updateMatrixWorld(); const p = v.clone().projec
     if (!state.settings.muted) { const on = () => { enableSound(); removeEventListener('pointerdown', on); removeEventListener('keydown', on); }; addEventListener('pointerdown', on); addEventListener('keydown', on); }
     keepArrive(true);
   } else if (new URLSearchParams(location.search).has('test') && !state.test) askConsent(begin); else begin();
-  addEventListener('hook-end', () => { if (JOURNEY) { if (journey().toured) hallHint(); else tour(); } });
+  addEventListener('hook-end', () => { if (JOURNEY) { if (touredAnywhere()) hallHint(); else tour(); } });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); // back from a scene page: start the hall afresh
   window.__palace = {
     portalAt: (id) => { const P = W && W.portals.find((o) => o.id === id); return P ? screenOf(P.pick.position) : null; },

@@ -1,6 +1,6 @@
-// 꿈 질문의 Keep: 처음 올라오면 기억의 궁전 연습, 가져온 기념품 놓기, 불을 낮춘 회상 걷기, 마지막의 "왜 꿈을 꿀까?"
+// 실험 장면 질문들의 Keep: 처음 올라오면 기억의 궁전 연습, 가져온 기념품 놓기, 불을 낮춘 회상 걷기, 마지막의 "왜 꿈을 꿀까?"
 import { $, reduceMotion } from './env.js';
-import { dayOf, load, loadData, now, save } from './journey.js';
+import { dayOf, load, loadData, now, practicedAnywhere, save, touredAnywhere } from './journey.js';
 import { showSpot, spotView, syncSpots } from './keep-spots.js';
 import { setHallLight } from './palace-scene.js';
 import { PALACE_EYE, PALACE_LOOK, busy, jumpIn, mode, setMode, setView, travel } from './travel.js';
@@ -56,7 +56,7 @@ export async function tour() {
   skipNow = done;
   const step = (i) => {
     if (i >= TOUR.length) { done(); return; }
-    kw.step = i; const [title, text] = TOUR[i], last = i === TOUR.length - 1;
+    kw.step = i; const [title, text] = (D.tour || TOUR)[i] || TOUR[i], last = i === TOUR.length - 1;
     show({ kick: `How it works · ${i + 1} of ${TOUR.length}`, title, text: [text],
       buttons: [[last ? 'Got it' : 'Next', () => step(i + 1), 'primary', 'kwGo'], ...(last ? [] : [['Skip', done, 'quiet', 'kwSkip']])] });
   };
@@ -72,7 +72,7 @@ export async function hallHint() {
   if (n) btns.push(['Walk the Keep', () => startWalk(), '', 'kwWalk']);
   btns.push(['How it works', () => tour(), 'quiet', 'kwHow'], ['Hide', hidePanel, 'quiet']);
   const text = !Object.keys(j.done).length
-    ? ['The keeper\'s well in the middle of the floor goes down into the question. Jump in, and find out for yourself what sleeping brains do.']
+    ? [D.hint || 'The keeper\'s well in the middle of the floor goes down into the question. Jump in, and find out for yourself what sleeping brains do.']
     : n >= total ? ['Every spot in your Keep is filled. Walk it again to see what stayed, or go back down the well.'] : [`${n} of ${total} spots in your Keep are filled. The well is waiting.`];
   show({ kick: 'The Rabbit', text, buttons: btns, small: true });
 }
@@ -82,8 +82,8 @@ export async function hallHint() {
 export async function arrive(fromWell) {
   D = D || await loadData(); const j = load(); syncSpots(j);
   if (fromWell) { setView(new THREE.Vector3(0, -1.4, 0.05), new THREE.Vector3(0, 6, -0.6)); await new Promise((r) => travel(new THREE.Vector3(0, 2.0, 1.6), new THREE.Vector3(0, 1.1, -3), 1300, r)); }
-  if (j.pending.length) { if (!j.practiced) practice(); else placeAll(); return; }
-  if (!fromWell && !j.toured && !Object.keys(j.done).length) { tour(); return; }
+  if (j.pending.length) { if (!j.practiced && !practicedAnywhere()) practice(); else placeAll(); return; }
+  if (!fromWell && !touredAnywhere() && !Object.keys(j.done).length) { tour(); return; }
   if (j.placed.length && !j.walks.some((w) => dayOf(w.at) === dayOf(now()))) { welcome(j); return; }
   hallHint();
 }
@@ -193,8 +193,10 @@ function askSpot(id, kick, again) {
       $('#kwRow').append(Object.assign(el('button', 'kw-btn primary', 'Next'), { type: 'button', id: 'kwNext', onclick: () => res(false) }));
       setTimeout(() => { const x = $('#kwNext'); if (x) x.focus({ preventScroll: true }); }, 60);
     };
-    show({ kick, title: `What did you leave on ${k.spot}?`, choices: D.order.map((s) => [cap(D.scenes[s].keepsake.object), (b) => {
-      if (s !== id) { track('kw_recall', { scene: id, stage: 'object', ok: false }); miss(b, cap(k.object)); return; }
+    // a question with only two spots adds a couple of things that were never left anywhere, so the answer isn't a coin toss
+    const objs = [...D.order.map((s) => D.scenes[s].keepsake.object), ...(D.decoys || [])];
+    show({ kick, title: `What did you leave on ${k.spot}?`, choices: objs.map((o) => [cap(o), (b) => {
+      if (o !== k.object) { track('kw_recall', { scene: id, stage: 'object', ok: false }); miss(b, cap(k.object)); return; }
       kw.step = 'meaning'; b.classList.add('right');
       const opts = shuffle([k.meaning, ...k.wrong]);
       show({ kick, title: `Yes, ${k.object}. What does it mean?`, choices: opts.map((m) => [m, (bb) => {

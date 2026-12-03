@@ -1,4 +1,6 @@
 // Loads the active question's places (dream.json and glimpses.json, or content/questions/<id>.json) and exports the places, doors, threads and teasers
+import { JOURNEY_QS, setJourneyQ } from './journey.js';
+
 const load = async (f) => {
   const res = await fetch(new URL(`../content/${f}`, import.meta.url));
   if (!res.ok) throw new Error(`content/${f}: HTTP ${res.status}`);
@@ -15,8 +17,9 @@ export const QUESTION_KEY = 'wonderkeep:question';
 const asked = new URLSearchParams(location.search).get('q') || (() => { try { return localStorage.getItem(QUESTION_KEY); } catch (e) { return null; } })();
 export const Q = BANK.find((q) => q.id === asked) || BANK.find((q) => q.id === dream.question);
 export const QID = Q.id, IS_DREAM = QID === dream.question;
-// the dream question is played as six scenes and the Keep (scenes/, keepwalk.js); ?classic keeps the old places and word doors
-export const JOURNEY = IS_DREAM && !new URLSearchParams(location.search).has('classic');
+// the dream question and five others are played as experiment scenes and the Keep (scenes/, keepwalk.js); ?classic keeps the old places and word doors
+export const JOURNEY = JOURNEY_QS.includes(QID) && !new URLSearchParams(location.search).has('classic');
+setJourneyQ(QID);
 export const QUESTION = Q.text;
 export const DOORS = Q.doors; // [{ word, opens }]
 export const HALL = { ...halls.default, ...(halls[QID] || {}) }; // the hall's colours for this question

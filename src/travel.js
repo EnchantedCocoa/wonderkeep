@@ -1,7 +1,7 @@
 // 월드 생성과 해제, 카메라 이동, 화면 전환을 처리하는 모듈
 import { $, FONT_DISPLAY, FONT_UI, reduceMotion } from './env.js';
 import { JOURNEY, NODES, PLACES, WORLD, threadTo, threadsOf } from './content.js';
-import { load as journey } from './journey.js';
+import { load as journey, loadData as journeyData } from './journey.js';
 import { isKept, isSeen, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
@@ -154,10 +154,11 @@ export function jumpIn() {
   if (!id) { say('You have seen every place under this question. Pick one on the map (M) to go back.'); return; }
   enter(id, 'hole');
 }
-// the dream question: the well always leads to the sleep lab (to its doors once you have been there)
-function wellDown() {
+// a journey question: the well always leads to its first scene (to its doors once you have been there)
+async function wellDown() {
   busy = true; closePanels(); setHover(null);
-  const url = 'scenes/sleeplab.html' + (journey().done.sleeplab ? '?doors' : '');
+  const first = (await journeyData()).first;
+  const url = `scenes/${first}.html` + (journey().done[first] ? '?doors' : '');
   track('well', { to: url });
   // the screen ends on the swirl's light, and the sleep lab opens from the same light (see scenes/sleeplab.html)
   const go = () => {

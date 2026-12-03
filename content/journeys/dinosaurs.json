@@ -1,0 +1,61 @@
+{
+  "question": "dinosaurs",
+  "first": "iridium",
+  "hint": "The keeper's well goes down into this question. Jump in, and look for the moment the dinosaurs vanished, written in rock.",
+  "tour": [
+    ["Follow your curiosity down", "Every question here has a hole under it. The well in the middle of the floor goes down into this one: what happened to the dinosaurs?"],
+    ["Live the experiment", "Each tunnel drops you into a real investigation, like the Alvarez team testing a thin layer of clay. You don't read about it. You try it."],
+    ["Pick the next tunnel", "When one ends, it shows the tunnels that lead off it. Take whichever you are curious about."],
+    ["Bring something back", "Each experiment gives you a keepsake. Climb back up the well whenever you like, and I'll show you how to keep it here so it stays with you."]
+  ],
+  "scenes": {
+    "iridium": {
+      "title": "The clay at Gubbio",
+      "parent": null,
+      "threads": [
+        { "to": "drill", "label": "Where it hit", "tease": "If an asteroid struck, where is the hole?" }
+      ],
+      "facts": [
+        { "text": "In 1977 the geologist Walter Alvarez was collecting limestone at Gubbio, in Italy, where a thin clay layer separates the older rock from the younger.", "source": { "label": "Berkeley Lab 2010", "url": "https://newscenter.lbl.gov/2010/03/09/alvarez-theory-on-dinosaur/" }, "checked": true },
+        { "text": "Tests showed the clay held far more iridium than the limestone around it.", "source": { "label": "Berkeley Lab 2010", "url": "https://newscenter.lbl.gov/2010/03/09/alvarez-theory-on-dinosaur/" }, "checked": true },
+        { "text": "Iridium is one of the rarest metals on Earth, and is more abundant in meteorites.", "source": { "label": "Natural History Museum", "url": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html" }, "checked": true },
+        { "text": "In 1980 Luis and Walter Alvarez published the theory linking the iridium-rich clay to an asteroid.", "source": { "label": "Natural History Museum", "url": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the stripe of clay",
+        "spot": "the stairs",
+        "picture": "One stair is striped with dark clay that glitters with silver dust. Below it the steps are covered in dinosaur footprints; above it there are none.",
+        "meaning": "A thin clay layer full of rare iridium marks the asteroid that hit about 66 million years ago.",
+        "wrong": ["The clay was laid down slowly as the seas dried up over millions of years.", "Iridium is common in Earth's rocks, so the clay tells us nothing special."],
+        "source": { "label": "Natural History Museum", "url": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html" },
+        "checked": true
+      }
+    },
+    "drill": {
+      "title": "Drilling the crater",
+      "parent": "iridium",
+      "threads": [],
+      "facts": [
+        { "text": "The impact crater, Chicxulub, is centred on the Yucatán Peninsula in Mexico.", "source": { "label": "Natural History Museum", "url": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html" }, "checked": true },
+        { "text": "Today the crater is buried under hundreds of feet of sediment.", "source": { "label": "NSF", "url": "https://www.nsf.gov/science-matters/moment-changed-earth" }, "checked": true },
+        { "text": "Scientists drilled into it with a drilling ship, the JOIDES Resolution, and a lift boat called Myrtle.", "source": { "label": "NSF", "url": "https://www.nsf.gov/science-matters/moment-changed-earth" }, "checked": true },
+        { "text": "The cores held layers of molten rock and granite from deep in Earth's crust, and carbon from the firestorm after the impact.", "source": { "label": "NSF", "url": "https://www.nsf.gov/science-matters/moment-changed-earth" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the rock core",
+        "spot": "the reading chair",
+        "picture": "A long rock core lies across the reading chair: sandy mud, then shiny black melted rock, then pink granite, rocking gently as if the chair were breathing.",
+        "meaning": "Cores drilled from the Chicxulub crater hold melted rock and deep granite thrown up by the impact.",
+        "wrong": ["The crater is an open hole you can still see from the beach.", "The cores held dinosaur bones from the day of the impact."],
+        "source": { "label": "NSF", "url": "https://www.nsf.gov/science-matters/moment-changed-earth" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["iridium", "drill"],
+  "decoys": ["the fossil tooth", "the geologist's hammer"],
+  "why": {
+    "intro": "So, what happened to the dinosaurs?",
+    "close": "An asteroid hit about 66 million years ago. Its fingerprint is in a thin clay layer, and its scar is buried under Mexico. Walk the Keep again tomorrow and see what stayed."
+  }
+}

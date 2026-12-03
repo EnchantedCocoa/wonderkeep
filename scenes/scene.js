@@ -1,13 +1,15 @@
 // 장면 페이지의 끝 카드를 여정에 잇는다: 끝나면 기념품을 챙기고, 갈래는 다음 장면으로, Climb back은 Keep으로. ?doors는 우물 바닥의 문들을 연다.
-import { finish, load, loadData } from '../src/journey.js';
+import { JOURNEY_QS, finish, load, loadData, setJourneyQ } from '../src/journey.js';
 
 const $ = (s) => document.querySelector(s);
-let here = '';
-const go = (to) => location.assign(to === 'keep' ? `../index.html?from=${here}` : `${to}.html`);
+let here = '', HQ = 'dream';
+const go = (to) => location.assign(to === 'keep' ? `../index.html?q=${HQ}&from=${here}` : `${to}.html`);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export async function wire(id) {
-  here = id; const data = await loadData(), me = data.scenes[id];
-  css();
+// id: this scene; q: the question it belongs to (each question has its own journey, Keep spots and save)
+export async function wire(id, q = 'dream') {
+  here = id; HQ = q; setJourneyQ(q); const data = await loadData(), me = data.scenes[id];
+  css(); facts(me);
   const end = $('#end');
   // the end card shows: the scene is done and its keepsake waits for the Keep
   const ended = () => { finish(id); decorate(end, id, data); };
@@ -32,6 +34,15 @@ function waysOut(id, me, data) {
   if (start) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-ways-quiet'; b.textContent = 'Not now: other tunnels or the Keep'; b.onclick = open; start.after(b); }
 }
 let waysBox = null, waysBack = null;
+// the end card's facts and keepsake, from the content file, so every claim on screen has its source there
+function facts(me) {
+  const ul = $('#facts[data-auto]');
+  if (ul && me.facts) ul.innerHTML = me.facts.filter((f) => f.checked).map((f) => `<li>${esc(f.text)} <a href="${esc(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.label)}</a></li>`).join('');
+  const k = $('#keepLine'), ks = me.keepsake;
+  if (k && ks) k.innerHTML = `<b>You keep ${esc(ks.object)}.</b><br><span class="small">In the Keep it goes on ${esc(ks.spot)}: ${esc(ks.meaning.charAt(0).toLowerCase() + ks.meaning.slice(1))}</span>`;
+}
+let bank = null; // the question shelf, for Ways out
+const questions = async () => bank || (bank = fetch('../content/questions.json').then((r) => r.json()).then((b) => b.questions).catch(() => []));
 function closeWays() { if (!waysBox) return; waysBox.remove(); waysBox = null; if (waysBack && waysBack.isConnected) waysBack.focus(); }
 addEventListener('keydown', (e) => { if (!waysBox) return; e.stopPropagation(); if (e.key === 'Escape') closeWays(); }, true); // the scene's own keys wait while this is open
 function openWays(id, me, data) {
@@ -43,10 +54,15 @@ function openWays(id, me, data) {
     <p>${j.done[id] ? 'Its keepsake is already yours.' : 'You can come back any time. Finish it to bring its keepsake up to the Keep.'}</p>
     <h2 class="wk-h">Tunnels from here</h2><div class="wk-doors" id="wkHere"></div>
     <h2 class="wk-h">Other tunnels</h2><div class="wk-doors" id="wkOther"></div>
+    <h2 class="wk-h">Other questions</h2><div class="wk-doors" id="wkQs"></div>
     <div class="wk-row"><button class="wk-btn" id="wkKeep">Climb back to the Keep</button><button class="wk-btn sec" id="wkStay">Keep playing</button></div></div>`;
   me.threads.forEach((t) => waysBox.querySelector('#wkHere').append(door(t.to, `${t.label}: ${t.tease}`, 'Not tried yet')));
   const tease = {}; Object.values(data.scenes).forEach((sc) => sc.threads.forEach((t) => { if (!tease[t.to]) tease[t.to] = `${t.label}: ${t.tease}`; }));
   data.order.filter((s) => s !== id && !here.has(s)).forEach((s) => waysBox.querySelector('#wkOther').append(door(s, tease[s] || 'Where every trip down the well begins.', 'Not tried yet')));
+  questions().then((qs) => { const box = waysBox && waysBox.querySelector('#wkQs'); if (!box) return;
+    JOURNEY_QS.filter((x) => x !== HQ).forEach((x) => { const qq = qs.find((y) => y.id === x); if (!qq) return; const n = Object.keys(load(x).done).length;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-door'; b.innerHTML = `<b>${esc(qq.text)}</b><em>${n ? `${n} experiment${n > 1 ? 's' : ''} done` : 'Its own well and Keep'}</em>`;
+      b.onclick = () => location.assign(`../index.html?q=${x}`); box.append(b); }); });
   waysBox.querySelector('#wkKeep').onclick = () => go('keep');
   waysBox.querySelector('#wkStay').onclick = closeWays;
   waysBox.addEventListener('click', (e) => { if (e.target === waysBox) closeWays(); });

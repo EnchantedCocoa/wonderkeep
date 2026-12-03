@@ -585,7 +585,7 @@ async function keepFlow(p) {
   await p.goto(base + 'scenes/sleeplab.html?doors'); await p.waitForSelector('.wk-hub');
   const doors = await p.$$eval('.wk-door', (es) => es.map((e) => e.textContent));
   must(doors.length === 5 && doors.some((t) => /flat chin line.*Done/.test(t)) && doors.some((t) => /pounce/.test(t)), 'bottom of the well: ' + doors);
-  await p.click('#wkUp'); await p.waitForURL(/index\.html\?from=sleeplab/);
+  await p.click('#wkUp'); await p.waitForURL(/index\.html\?q=dream&from=sleeplab/);
   await p.waitForFunction(() => window.__palace && window.__palace.kw() && window.__palace.kw().step === 'intro', null, { timeout: 60000 });
   must(!/from=/.test(p.url()), 'the from= stays in the address');
   // the practice, all by keyboard: Enter on the focused button; pick the second choice, then the right thing on the way back

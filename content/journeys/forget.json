@@ -1,0 +1,61 @@
+{
+  "question": "forget",
+  "first": "ebbinghaus",
+  "hint": "The keeper's well goes down into this question. Jump in, and test your own forgetting the way the first memory scientist did.",
+  "tour": [
+    ["Follow your curiosity down", "Every question here has a hole under it. The well in the middle of the floor goes down into this one: why do we forget?"],
+    ["Live the experiment", "Each tunnel drops you into a real experiment, like Ebbinghaus's lists of nonsense syllables. You don't read about it. You try it."],
+    ["Pick the next tunnel", "When one ends, it shows the tunnels that lead off it. Take whichever you are curious about."],
+    ["Bring something back", "Each experiment gives you a keepsake. Climb back up the well whenever you like, and I'll show you how to keep it here so it stays with you."]
+  ],
+  "scenes": {
+    "ebbinghaus": {
+      "title": "Ebbinghaus's lists",
+      "parent": null,
+      "threads": [
+        { "to": "engram", "label": "Gone, or just lost?", "tease": "When you can't recall something, is the memory still in there?" }
+      ],
+      "facts": [
+        { "text": "Hermann Ebbinghaus used only himself as a subject, and made up nonsense syllables so every list would be equally hard.", "source": { "label": "Murre & Dros 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" }, "checked": true },
+        { "text": "His basic list was a row of thirteen nonsense syllables. Yours was shorter.", "source": { "label": "Murre & Dros 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" }, "checked": true },
+        { "text": "He measured memory as savings: how much less time it took to learn a list the second time.", "source": { "label": "Murre & Dros 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" }, "checked": true },
+        { "text": "A 2015 replication, relearning lists from 20 minutes to 31 days later, found forgetting keeps slowing down, with a jump back up at the one-day test.", "source": { "label": "Murre & Dros 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the paper slips",
+        "spot": "the clock",
+        "picture": "Paper slips with nonsense syllables peel off the clock face: a flurry at first, then one, then another, slower and slower, until a few cling on for good.",
+        "meaning": "Forgetting slows down the longer it goes on, and relearning is quicker than learning the first time.",
+        "wrong": ["Memories fade at a steady rate, the same amount every hour.", "Once you forget a list, learning it again takes just as long as the first time."],
+        "source": { "label": "Murre & Dros 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" },
+        "checked": true
+      }
+    },
+    "engram": {
+      "title": "Memories lit by light",
+      "parent": "ebbinghaus",
+      "threads": [],
+      "facts": [
+        { "text": "Mice learned to fear a box. The brain cells active while they learned were tagged with a light-sensitive protein.", "source": { "label": "MIT News 2015", "url": "https://news.mit.edu/2015/optogenetics-find-lost-memories-0528" }, "checked": true },
+        { "text": "A drug that blocks protein making, given after the learning, left the mice showing no sign of the memory.", "source": { "label": "MIT News 2015", "url": "https://news.mit.edu/2015/optogenetics-find-lost-memories-0528" }, "checked": true },
+        { "text": "Switching the tagged cells on with light brought the memory back: the mice showed every sign of recalling it.", "source": { "label": "Ryan et al. 2015, Science", "url": "https://dspace.mit.edu/handle/1721.1/108057" }, "checked": true },
+        { "text": "The team concluded that in this kind of amnesia the memory may not be erased, only out of reach. It was a study in mice.", "source": { "label": "MIT News 2015", "url": "https://news.mit.edu/2015/optogenetics-find-lost-memories-0528" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the blue torch",
+        "spot": "the window",
+        "picture": "A torch on the windowsill flicks on, blue, at a small white mouse, and every time the light lands the mouse jumps: it remembers.",
+        "meaning": "A memory lost to amnesia was still stored: lighting up its cells brought it back, in mice.",
+        "wrong": ["Amnesia wipes memories out completely, cell by cell.", "The light taught the mice a brand-new memory they had never learned."],
+        "source": { "label": "MIT News 2015", "url": "https://news.mit.edu/2015/optogenetics-find-lost-memories-0528" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["ebbinghaus", "engram"],
+  "decoys": ["the pocket watch", "the inkwell"],
+  "why": {
+    "intro": "So, why do we forget?",
+    "close": "Part of the answer: forgetting starts fast and slows down, and some of what feels forgotten is only out of reach. Walk the Keep again tomorrow and see what stayed."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "question": "pyramids",
+  "first": "sledge",
+  "hint": "The keeper's well goes down into this question. Jump in, and try moving a two-ton block across the desert.",
+  "tour": [
+    ["Follow your curiosity down", "Every question here has a hole under it. The well in the middle of the floor goes down into this one: how were the pyramids built?"],
+    ["Live the experiment", "Each tunnel drops you into a real experiment, like physicists dragging a sledge over sand. You don't read about it. You try it."],
+    ["Pick the next tunnel", "When one ends, it shows the tunnels that lead off it. Take whichever you are curious about."],
+    ["Bring something back", "Each experiment gives you a keepsake. Climb back up the well whenever you like, and I'll show you how to keep it here so it stays with you."]
+  ],
+  "scenes": {
+    "sledge": {
+      "title": "Water on the sand",
+      "parent": null,
+      "threads": [
+        { "to": "north", "label": "Which way is north?", "tease": "How do you point a mountain of stone exactly north, with no compass?" }
+      ],
+      "facts": [
+        { "text": "A wall painting in the tomb of Djehutihotep shows a person pouring water on the sand in front of a sledge carrying a huge statue.", "source": { "label": "Phys.org 2014", "url": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html" }, "checked": true },
+        { "text": "Physicists found that the right amount of damp in desert sand halves the pulling force on a sledge.", "source": { "label": "Phys.org 2014", "url": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html" }, "checked": true },
+        { "text": "In a NOVA experiment, 12 men pulled a 1.5-ton block over a slick surface with great ease.", "source": { "label": "PBS NOVA", "url": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the water jar",
+        "spot": "the door",
+        "picture": "A clay water jar hangs from the door handle, dripping, and on the wet floor the heavy door glides open at a touch.",
+        "meaning": "Wetting the sand in front of a sledge, by the right amount, halves the pull needed.",
+        "wrong": ["The water was poured to cool the workers' feet on the hot sand.", "Water turned the sand slippery like ice, so one person could pull a block alone."],
+        "source": { "label": "Phys.org 2014", "url": "https://phys.org/news/2014-04-ancient-egyptians-pyramid-stones-sand.html" },
+        "checked": true
+      }
+    },
+    "north": {
+      "title": "Finding true north",
+      "parent": "sledge",
+      "threads": [],
+      "facts": [
+        { "text": "The Great Pyramid's sides line up with north, south, east and west to better than four minutes of arc, about a fifteenth of a degree.", "source": { "label": "Dash, JAEA 2017", "url": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf" }, "checked": true },
+        { "text": "How the builders did it has long been debated. Several methods have been tested and found to work.", "source": { "label": "Dash, JAEA 2017", "url": "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2_Dash.pdf" }, "checked": true },
+        { "text": "One uses a vertical rod on the equinox: through the day the tip of its shadow moves in a nearly straight line from west to east.", "source": { "label": "Smithsonian 2018", "url": "https://www.smithsonianmag.com/smart-news/fall-equinox-secret-pyramids-near-perfect-alignment-180968223/" }, "checked": true },
+        { "text": "No one knows which method the Egyptians actually used. They left few clues.", "source": { "label": "Smithsonian 2018", "url": "https://www.smithsonianmag.com/smart-news/fall-equinox-secret-pyramids-near-perfect-alignment-180968223/" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the shadow rod",
+        "spot": "the window",
+        "picture": "A rod stands on the windowsill, and its shadow tip leaves a row of dots across the sill, dead straight from west to east.",
+        "meaning": "On the equinox a rod's shadow tip runs west to east, one way the builders could have found true north.",
+        "wrong": ["The builders used a magnetic compass to find north.", "The Great Pyramid points roughly north, off by several degrees."],
+        "source": { "label": "Smithsonian 2018", "url": "https://www.smithsonianmag.com/smart-news/fall-equinox-secret-pyramids-near-perfect-alignment-180968223/" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["sledge", "north"],
+  "decoys": ["the copper chisel", "the coil of rope"],
+  "why": {
+    "intro": "So, how were the pyramids built?",
+    "close": "Not by magic: by clever, simple tricks, like wet sand and a shadow on the equinox, and a great many skilled people. Walk the Keep again tomorrow and see what stayed."
+  }
+}

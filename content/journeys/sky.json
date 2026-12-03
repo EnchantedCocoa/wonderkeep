@@ -1,0 +1,60 @@
+{
+  "question": "sky",
+  "first": "tyndall",
+  "hint": "The keeper's well goes down into this question. Jump in, and make a sky in a fish tank.",
+  "tour": [
+    ["Follow your curiosity down", "Every question here has a hole under it. The well in the middle of the floor goes down into this one: why is the sky blue?"],
+    ["Live the experiment", "Each tunnel drops you into a real experiment, like John Tyndall's tank of cloudy water. You don't read about it. You try it."],
+    ["Pick the next tunnel", "When one ends, it shows the tunnels that lead off it. Take whichever you are curious about."],
+    ["Bring something back", "Each experiment gives you a keepsake. Climb back up the well whenever you like, and I'll show you how to keep it here so it stays with you."]
+  ],
+  "scenes": {
+    "tyndall": {
+      "title": "Tyndall's tank",
+      "parent": null,
+      "threads": [
+        { "to": "mars", "label": "A different air", "tease": "What colour is the sky on a planet full of dust?" }
+      ],
+      "facts": [
+        { "text": "John Tyndall found that small particles in a clear fluid scatter blue light more strongly than red.", "source": { "label": "Baez, UC Riverside", "url": "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html" }, "checked": true },
+        { "text": "Air molecules scatter blue light more than other colours because blue travels as shorter waves.", "source": { "label": "NASA Space Place", "url": "https://spaceplace.nasa.gov/blue-sky/en/" }, "checked": true },
+        { "text": "At sunrise and sunset, sunlight crosses a thicker layer of air. The blue is scattered away on the long path, and the reds and oranges are left.", "source": { "label": "Met Office", "url": "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue" }, "checked": true },
+        { "text": "Lord Rayleigh later worked out how the scattered light depends on its wavelength.", "source": { "label": "Baez, UC Riverside", "url": "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the milk jug",
+        "spot": "the hearth",
+        "picture": "A milk jug on the mantelpiece pours a stream that glows blue all the way down, and lands in a puddle of sunset orange.",
+        "meaning": "Tiny particles scatter blue light the most, so the sky looks blue, and light that crosses a lot of air turns red.",
+        "wrong": ["The sky is blue because it reflects the colour of the sea.", "Blue light passes through air most easily, so it reaches us straight from the Sun."],
+        "source": { "label": "NASA Space Place", "url": "https://spaceplace.nasa.gov/blue-sky/en/" },
+        "checked": true
+      }
+    },
+    "mars": {
+      "title": "A sky full of dust",
+      "parent": "tyndall",
+      "threads": [],
+      "facts": [
+        { "text": "Mars's air is thin, mostly carbon dioxide, and full of fine dust.", "source": { "label": "NASA Space Place", "url": "https://spaceplace.nasa.gov/blue-sky/en/" }, "checked": true },
+        { "text": "To human eyes the Martian sky would look hazy and red from the dust hanging in it.", "source": { "label": "NASA", "url": "https://science.nasa.gov/mars/facts/" }, "checked": true },
+        { "text": "Pictures from the Pathfinder lander show the Martian sky turning blue-gray around the Sun at sunset.", "source": { "label": "NASA Space Place", "url": "https://spaceplace.nasa.gov/blue-sky/en/" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the jar of red dust",
+        "spot": "the window",
+        "picture": "A jar of red Martian dust on the windowsill glows butterscotch, and as it dims a blue halo opens around it, like sunset on Mars.",
+        "meaning": "On Mars, fine dust makes the day sky hazy red, and the sky around the setting Sun blue-gray.",
+        "wrong": ["Mars's sky is blue by day, like ours, because it has more air.", "Mars's sky has no colour at all, because it has no air."],
+        "source": { "label": "NASA Space Place", "url": "https://spaceplace.nasa.gov/blue-sky/en/" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["tyndall", "mars"],
+  "decoys": ["the prism", "the lantern"],
+  "why": {
+    "intro": "So, why is the sky blue?",
+    "close": "Because the air scatters blue light the most, and what's in the air changes the colour: dust can turn a sky red. Walk the Keep again tomorrow and see what stayed."
+  }
+}

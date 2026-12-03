@@ -1,0 +1,61 @@
+{
+  "question": "writing",
+  "first": "tokens",
+  "hint": "The keeper's well goes down into this question. Jump in, and keep the accounts of a village storeroom.",
+  "tour": [
+    ["Follow your curiosity down", "Every question here has a hole under it. The well in the middle of the floor goes down into this one: how did writing begin?"],
+    ["Live the experiment", "Each tunnel drops you into a real puzzle, like the clay tokens of the first farmers. You don't read about it. You try it."],
+    ["Pick the next tunnel", "When one ends, it shows the tunnels that lead off it. Take whichever you are curious about."],
+    ["Bring something back", "Each experiment gives you a keepsake. Climb back up the well whenever you like, and I'll show you how to keep it here so it stays with you."]
+  ],
+  "scenes": {
+    "tokens": {
+      "title": "Tokens in clay",
+      "parent": null,
+      "threads": [
+        { "to": "cartouche", "label": "Reading a lost script", "tease": "Could you read a script nobody had read for 1,400 years?" }
+      ],
+      "facts": [
+        { "text": "In early farming villages of the ancient Near East, small clay tokens kept track of goods like livestock and grain.", "source": { "label": "Schmandt-Besserat, UT Austin", "url": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/" }, "checked": true },
+        { "text": "Tokens were sealed inside round clay envelopes. Their shapes were pressed on the outside first, so the contents could be checked without breaking it.", "source": { "label": "Schmandt-Besserat, UT Austin", "url": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/" }, "checked": true },
+        { "text": "Later, the tokens in envelopes were replaced by their marks pressed into clay tablets.", "source": { "label": "Schmandt-Besserat, UT Austin", "url": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/" }, "checked": true },
+        { "text": "Denise Schmandt-Besserat argued the tokens led to writing and counting. Not everyone agrees: some think she read too much into limited evidence.", "source": { "label": "LA Times 1991", "url": "https://www.latimes.com/archives/la-xpm-1991-03-18-me-354-story.html" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the clay envelope",
+        "spot": "the stairs",
+        "picture": "A clay ball sits on the stairs, rattling with little tokens, its skin covered in the same shapes pressed into it.",
+        "meaning": "Marks pressed on clay envelopes, to show the tokens inside, may have led to writing on tablets, though not everyone agrees.",
+        "wrong": ["Writing began as poems carved on temple walls.", "The tokens were coins, used to buy things at the market."],
+        "source": { "label": "Schmandt-Besserat, UT Austin", "url": "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/" },
+        "checked": true
+      }
+    },
+    "cartouche": {
+      "title": "Ptolemy's name",
+      "parent": "tokens",
+      "threads": [],
+      "facts": [
+        { "text": "Hieroglyphs had fallen out of use about 1,400 years before they were read again.", "source": { "label": "Smithsonian", "url": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/" }, "checked": true },
+        { "text": "Most scholars thought hieroglyphs only stood for ideas. Thomas Young proposed that a foreign name like Ptolemy must be spelled with sounds.", "source": { "label": "Smithsonian", "url": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/" }, "checked": true },
+        { "text": "Jean-François Champollion found that his signs for p, l and o in Ptolemy's name also fitted Cleopatra's name, copied from an obelisk found at Philae.", "source": { "label": "Wikipedia: decipherment", "url": "https://en.wikipedia.org/wiki/Decipherment_of_ancient_Egyptian_scripts" }, "checked": true },
+        { "text": "In 1822 Champollion showed that hieroglyphs mix signs for sounds, objects and ideas, and that the language underneath was Egyptian.", "source": { "label": "Smithsonian", "url": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/" }, "checked": true }
+      ],
+      "keepsake": {
+        "object": "the name ring",
+        "spot": "the hearth",
+        "picture": "Ptolemy's name ring is carved over the hearth, and its signs light up one at a time: a stool, a loaf, a lasso, a lion.",
+        "meaning": "Royal names in oval rings, like Ptolemy and Cleopatra, showed that hieroglyphs could spell sounds.",
+        "wrong": ["Every hieroglyph is a picture of the thing it means, never a sound.", "The Rosetta Stone had a word-for-word key carved on its back."],
+        "source": { "label": "Smithsonian", "url": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/" },
+        "checked": true
+      }
+    }
+  },
+  "order": ["tokens", "cartouche"],
+  "decoys": ["the reed stylus", "the papyrus scroll"],
+  "why": {
+    "intro": "So, how did writing begin?",
+    "close": "Perhaps with accountants, not poets: marks for sheep and grain that, over time, came to stand for sounds too. Walk the Keep again tomorrow and see what stayed."
+  }
+}
