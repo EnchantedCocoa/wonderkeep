@@ -23,7 +23,11 @@ h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
 .still i{width:14px;height:14px;border-radius:50%;background:var(--ok);display:inline-block}
 .still i.off{background:#3a3354}
 .catbox{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(255,214,150,.18),rgba(0,0,0,0) 60%)}
-#cat{width:100%;height:100%;display:block}
+#cat{width:100%;height:100%;display:block;position:relative;z-index:1}
+#catVids video,#catStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 62%;opacity:0;transition:opacity .25s}
+#catVids video.on,#catStill{opacity:1}
+.catbox.jerk #catVids,.catbox.jerk #catStill{animation:jerk .34s}
+@keyframes jerk{20%{transform:translate(-7px,-5px) rotate(-.7deg)}50%{transform:translate(6px,2px)}80%{transform:translate(-2px,-1px)}}
 .paper{background:var(--paper);border-radius:10px;padding:6px 8px;position:relative}
 .paper canvas{display:block;width:100%;height:120px}
 .paper .names{position:absolute;left:12px;top:6px;bottom:6px;display:flex;flex-direction:column;justify-content:space-around;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none}
@@ -83,7 +87,7 @@ kbd{background:#2c2745;border:1px solid #514a73;border-radius:5px;padding:1px 7p
       <div class="panel goal" id="goal">Keep the sleeping cat still.</div>
       <div class="panel still" id="stillBox" aria-label="Twitches allowed">Twitches left <i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="catbox"><canvas id="cat" role="img" aria-label="A cat asleep on a cushion"></canvas></div>
+    <div class="catbox"><div id="catVids" aria-hidden="true"></div><img id="catStill" alt="" hidden><canvas id="cat" role="img" aria-label="A cat asleep on a cushion"></canvas></div>
     <div class="paper"><canvas id="trace" aria-hidden="true"></canvas><div class="names"><span>Brain</span><span>Eyes</span><span>Muscle</span></div></div>
   </div>
   <div class="side panel">
@@ -165,9 +169,32 @@ const cc = $('#cat'), cx = cc.getContext('2d');
 let CW = 600, CH = 400;
 function fitCat() { const r = cc.getBoundingClientRect(); CW = cc.width = Math.round(r.width); CH = cc.height = Math.round(r.height); }
 const twitch = [0, 0, 0]; // head, front, back: 1 = just twitched, decays
+// the painted cat: five clips that start and end on the same frame, so they chain and loop without a jump.
+// With reduced motion it shows one still per moment instead. If a clip fails to load, the drawn cat below takes over.
+const CLIPS = ['sleep', 'rem', 'stretch', 'rock', 'pounce'];
+const vid = { ok: true, still: reduce, on: null, finished: null, el: {} };
+if (vid.still) $('#catStill').hidden = false;
+else CLIPS.forEach(n => {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  v.src = `../assets/cats/cat-${n}.${v.canPlayType('video/mp4; codecs="avc1.4D401F"') ? 'mp4' : 'webm'}`;
+  v.addEventListener('ended', () => { if (vid.on !== n) return; vid.finished = n; v.currentTime = 0; v.play().catch(() => {}); });
+  v.addEventListener('error', () => { vid.ok = false; $('#catVids').hidden = true; });
+  $('#catVids').append(v); vid.el[n] = v;
+});
+const catClip = () => S.act ? (S.act === 'claw' ? 'pounce' : S.act) : S.stage === 'R' ? 'rem' : 'sleep';
+function playClip(n) {
+  if (vid.on === n) return; vid.on = n; vid.finished = null;
+  if (vid.still) { $('#catStill').src = `../assets/cats/cat-${n}.jpg`; return; }
+  const v = vid.el[n]; v.currentTime = 0; v.play().catch(() => {});
+  CLIPS.forEach(k => vid.el[k].classList.toggle('on', k === n));
+}
+// has this act played out? the clip's end when clips play, otherwise a fixed time
+const over = (act, secs) => vid.ok && !vid.still ? vid.finished === act : S.actT > secs;
+function jerk() { const b = $('.catbox'); b.classList.remove('jerk'); void b.offsetWidth; b.classList.add('jerk'); }
 function drawCat(now) {
   cx.clearRect(0, 0, CW, CH);
   const s = Math.min(CW / 640, CH / 380), ox = CW / 2, oy = CH * 0.62;
+  if (vid.ok) { playClip(catClip()); overlays(now, s); twitch.fill(0); return; }
   cx.save(); cx.translate(ox, oy); cx.scale(s, s);
   const breathe = Math.sin(now / 700) * (S.stage === 'R' ? 1.5 : 3);
   // act-out motion after the cut
@@ -218,10 +245,13 @@ function drawCat(now) {
   cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = 1.5; [[-1, 1], [1, 1]].forEach(([d]) => { for (let k = 0; k < 3; k++) { cx.beginPath(); cx.moveTo(d * 22, 12 + k * 5); cx.lineTo(d * 60, 6 + k * 9); cx.stroke(); } });
   cx.restore();
   cx.restore();
+  overlays(now, s);
+  twitch.forEach((v, i) => twitch[i] = Math.max(0, v - 0.05));
+}
+function overlays(now, s) {
   // dream thought: faint while in REM
   if (S.stage === 'R') { cx.globalAlpha = 0.35 + 0.15 * Math.sin(now / 400); cx.fillStyle = '#fffaf0'; [[0.62, 0.28, 10], [0.66, 0.2, 16], [0.72, 0.1, 34]].forEach(([x, y, r]) => { cx.beginPath(); cx.arc(CW * x, CH * y + 30, r * s, 0, 7); cx.fill(); }); cx.font = `${30 * s}px serif`; cx.fillText('🐁', CW * 0.72 - 15 * s, CH * 0.1 + 40); cx.globalAlpha = 1; }
   if (S.phase === 'awake') { cx.font = `bold ${40 * s}px Atkinson Hyperlegible`; cx.fillStyle = '#ff8f7a'; cx.fillText('!', CW * 0.65, CH * 0.25); }
-  twitch.forEach((v, i) => twitch[i] = Math.max(0, v - 0.05));
 }
 
 // ---- trace ----
@@ -296,7 +326,7 @@ function press(l) {
 function flash(el, c) { el.classList.add(c); setTimeout(() => el.classList.remove(c), 160); }
 function getThrough(p) {
   p.dead = true; S.missed++; S.lives--; updLives();
-  twitch[p.lane] = 1; spike = 0.35;
+  twitch[p.lane] = 1; spike = 0.35; jerk();
   desc('That one got through: the ' + LANES[p.lane].toLowerCase() + ' twitched.');
   if (S.lives === 2) say('Careful, it\'s twitching. The muscle line on the paper should stay flat in REM.', 4500);
   if (S.lives <= 0) { S.phase = 'awake'; S.stage = 'W'; say('Too many got through. The cat jerked itself awake. Let it settle and try again.', 5000); setTimeout(() => { const e = S.easy; reset(); S.easy = e; startHold(); }, 3500); }
@@ -319,7 +349,7 @@ function startAsk() {
   [['Awake', false], ['Asleep, in REM', true]].forEach(([l, right]) => {
     const b = document.createElement('button'); b.className = 'btn sec'; b.textContent = l;
     b.onclick = () => {
-      if (right) { B.querySelectorAll('button').forEach(x => x.disabled = true); b.style.borderColor = 'var(--ok)'; say('Asleep! Fast busy brain, darting eyes, eyes shut. It\'s dreaming, and now its body joins in.', 6000); $('#askQ').textContent = 'Asleep, in REM. With the switch cut, the dream movements reach the body.'; setTimeout(() => { S.phase = 'show'; S.act = 'pounce'; S.actT = 0; }, 1200); }
+      if (right) { B.querySelectorAll('button').forEach(x => x.disabled = true); b.style.borderColor = 'var(--ok)'; say('Asleep! Fast busy brain, darting eyes, eyes shut. It\'s dreaming, and now its body joins in.', 6000); $('#askQ').textContent = 'Asleep, in REM. With the switch cut, the dream movements reach the body.'; setTimeout(() => { S.phase = 'show'; S.act = 'pounce'; S.actT = 0; desc('It pounces at something only it can see, and claws at the cushion.'); }, 1200); }
       else { b.disabled = true; b.style.borderColor = 'var(--bad)'; say('Look again: the eyes are shut but darting, and the brain line is fast and busy. That\'s REM, not waking.', 5000); }
     };
     B.appendChild(b);
@@ -353,14 +383,15 @@ function frame(now) {
       S.pulses.forEach(p => { if (!p.dead) { p.y += dt * 0.5; if (p.y > 0.98) { p.dead = true; } } else p.fade -= dt * 3; });
       S.pulses = S.pulses.filter(p => p.fade > 0);
       if (!S.act && S.t > 5) { S.act = 'stretch'; S.actT = 0; desc('The sleeping cat stretches its paws.'); }
-      if (S.act === 'stretch' && S.actT > 2.2) { S.act = 'rock'; S.actT = 0; desc('It rocks its head.'); }
-      if (S.act === 'rock' && S.actT > 2.4) startAsk();
+      if (S.act === 'stretch' && over('stretch', 2.2)) { S.act = 'rock'; S.actT = 0; desc('It rocks its head.'); }
+      if (S.act === 'rock' && over('rock', 2.4)) startAsk();
     }
   } else if (S.phase === 'show') {
     if (S.t >= S.nextP) { S.pulses.push({ lane: Math.floor(Math.random() * 3), y: 0.05, dead: false, fade: 1 }); S.nextP = S.t + 0.4; }
     S.pulses.forEach(p => { if (!p.dead) { p.y += dt * 0.55; if (p.y > 0.98) p.dead = true; } else p.fade -= dt * 3; });
     S.pulses = S.pulses.filter(p => p.fade > 0);
-    if (S.act === 'pounce' && S.actT > 1.2) { S.act = 'claw'; S.actT = 0; desc('It pounces, and claws at the floor.'); }
+    if (S.act === 'pounce' && vid.ok && !vid.still) { if (vid.finished === 'pounce') { vid.finished = null; S.pounces = (S.pounces || 0) + 1; } }
+    else if (S.act === 'pounce' && S.actT > 1.2) { S.act = 'claw'; S.actT = 0; desc('It pounces, and claws at the floor.'); }
     if (S.act === 'claw' && S.actT > 2.2) { S.act = 'pounce'; S.actT = 0; S.pounces = (S.pounces || 0) + 1; }
     if ((S.pounces || 0) >= 1 && !S.said.end) { S.said.end = 1; $('#next').hidden = false; $('#next').textContent = 'See what you found'; $('#next').onclick = finish; say('Fast asleep, and hunting a mouse that only exists in its dream.', 6000); }
   }

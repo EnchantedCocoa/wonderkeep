@@ -10,3 +10,5 @@ Every file under `assets/` that the game did not make itself, with its source an
 | `rooms/rem/desk_lamp_arm_01/` | Arm desk lamp, 1k glTF, textures cut to 512 px | [Poly Haven: desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01) | CC0 |
 
 The painted frames in `intro/` and `glimpse/glimpse-*.jpg` were made by B for this project.
+
+The painted cat in `cats/` (one still and five short clips) was made for this project with Higgsfield (GPT Image 2.5 for the still, from B's `glimpse-cats.jpg` as the style reference; Seedance 2.5 for the clips), paid from B's credits with B's approval on Dec 2.
