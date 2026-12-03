@@ -669,3 +669,6 @@ body.pano-drag .story,body.pano-drag .forkpaint{cursor:grabbing}
   .kw-choice{padding:9px 10px}
   .keeping #trail,.keeping #soundbox{display:none}
 }
+
+/* jumping into the well: only the fall shows */
+#app.falling > *:not(#scene):not(#fade){visibility:hidden}

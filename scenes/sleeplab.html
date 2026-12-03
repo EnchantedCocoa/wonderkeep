@@ -92,6 +92,9 @@ h1,h2,.serif{font-family:'IM Fell English',Georgia,serif;font-weight:400}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style>html.fell body::after{content:'';position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff3d6 0%,#b99ae8 40%,#2a1d46 100%);animation:wkLand 1.1s ease .2s forwards}@keyframes wkLand{to{opacity:0;visibility:hidden}}</style>
+<script>/* landing from the well: open from the same light the fall ended on (not with reduced motion, which skips the fall) */
+try { if (sessionStorage.getItem('wk-fell')) { sessionStorage.removeItem('wk-fell'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fell'); } } catch (e) {}</script>
 </head>
 <body>
 <div class="bg" id="bg"></div>

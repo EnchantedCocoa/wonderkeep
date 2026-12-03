@@ -6,7 +6,7 @@ import { isKept, isSeen, save, state } from './store.js';
 import { clamp, ease, roundRect, wrapLines } from './helpers.js';
 import { PALACE_BG, camera, inVR, pitch, rig, scene, yaw, setPitch, setYaw } from './renderer.js';
 import { emojiCache } from './textures.js';
-import { HOLE_DOWN, SHARED_TEX, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
+import { FALL_BOTTOM, HOLE_DOWN, SHARED_TEX, fallShaftCtl, W, WORLD_EYE, palace, vrPanel, world, worldPick, setW, setVrPanel } from './palace-scene.js';
 import { RNG, canvasTex, makePlaque, put, seeded, v3, wBasic, wGroup, setRNG } from './world-kit.js';
 import { enterRoom, leaveRoom } from './room.js';
 import { resetSpots } from './discover.js';
@@ -159,8 +159,33 @@ function wellDown() {
   busy = true; closePanels(); setHover(null);
   const url = 'scenes/sleeplab.html' + (journey().done.sleeplab ? '?doors' : '');
   track('well', { to: url });
-  const go = () => fade(true, () => { if (window.__wkLeave) window.__wkLeave(url); else location.assign(url); }, 420);
-  if (inVR) go(); else tweenTo(new THREE.Vector3(0, 2.0, 1.2), new THREE.Vector3(0, -2, 0), 650, () => tweenTo(new THREE.Vector3(0, HOLE_DOWN, 0.02), new THREE.Vector3(0, HOLE_DOWN - 3, 0), 550, go));
+  // the screen ends on the swirl's light, and the sleep lab opens from the same light (see scenes/sleeplab.html)
+  const go = () => {
+    try { sessionStorage.setItem('wk-fell', '1'); } catch (e) { /* no storage: the lab just opens */ }
+    fadeEl.style.background = WELL_LIGHT;
+    fade(true, () => { if (window.__wkLeave) window.__wkLeave(url); else location.assign(url); }, 520);
+  };
+  if (inVR || reduceMotion) { go(); return; }
+  $('#app').classList.add('falling'); fallShaftCtl.start(); // the deep shaft opens as you step up, so the look over the rim shows how far down it goes
+  // step up to the rim and look over, tip over the edge, then the long fall
+  tweenTo(new THREE.Vector3(0, 1.75, 2.1), new THREE.Vector3(0, -1.6, 0), 950, () =>
+    tweenTo(new THREE.Vector3(0, 1.25, 0.3), new THREE.Vector3(0, -3, 0.06), 650, () => longFall(go)));
+}
+const WELL_LIGHT = 'radial-gradient(circle at 50% 50%,#fff3d6 0%,#b99ae8 40%,#2a1d46 100%)';
+// down the deep shaft: speeding up, turning slowly, the view widening; the light swallows the screen near the bottom
+function longFall(done) {
+  const t0 = performance.now(), D = 2600, y0 = camera.position.y, y1 = FALL_BOTTOM + 1.3, yaw0 = yaw, fov0 = camera.fov;
+  let left = false;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / D), e = k * k * (1.5 - 0.5 * k), y = y0 + (y1 - y0) * e;
+    camera.position.set(Math.sin(k * 11) * 0.06 * k, y, 0.02 + Math.cos(k * 8) * 0.06 * k);
+    setPitch(-1.5); setYaw(yaw0 + k * k * 2.6);
+    camera.fov = fov0 + 24 * Math.sin(Math.min(1, k * 1.25) * Math.PI / 2); camera.updateProjectionMatrix();
+    fallShaftCtl.step(y, k);
+    if (k > 0.78 && !left) { left = true; done(); }
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 // via: object, link, door, map, back or home. path is the thread from the question down to here.
 // Moves room to room; from the hall it hands over to enter(), and toward the hall it climbs.

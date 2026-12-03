@@ -165,10 +165,61 @@ const holePick = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R + 0.15, HOLE_R
 holePick.position.y = 0.1; holePick.userData.pick = { kind: 'hole' }; palace.add(holePick); palacePick.push(holePick);
 let holeHover = false; holePick.userData.hover = (on) => { holeHover = on; };
 palaceUpdates.push((t, dt) => {
-  const u = vortexMat.uniforms; u.uTime.value = t; u.uBoost.value += ((holeHover ? 1 : 0) - u.uBoost.value) * Math.min(1, dt * 6);
+  const u = vortexMat.uniforms; u.uTime.value = t; if (!fall.visible) u.uBoost.value += ((holeHover ? 1 : 0) - u.uBoost.value) * Math.min(1, dt * 6);
   holeGlow.material.opacity = 0.18 + u.uBoost.value * 0.22;
 });
 export const HOLE_DOWN = -HOLE_D + 0.6; // where the fall ends, just above the swirl
+
+/* ------------------------------------------------------------------ the long fall: a deep shaft under the swirl, shown only while you drop */
+// lit rings rush past, motes stream up, and dream things tumble by; the swirl waits at the very bottom
+export const FALL_D = 34, FALL_BOTTOM = -HOLE_D - FALL_D;
+const fall = new THREE.Group(); fall.visible = false; palace.add(fall);
+const fallTex = (() => {
+  const c = makeCanvas(128, 256), g = c.getContext('2d'), [r, gg, b] = rgbOf(HALL.wall);
+  g.fillStyle = `rgb(${r * 0.62},${gg * 0.58},${b * 0.7})`; g.fillRect(0, 0, 128, 256);
+  speckle(g, 128, 256, 700, 'rgba(0,0,0,', 'rgba(255,255,255,', 0.22);
+  g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2;
+  for (let y = 0; y < 256; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); for (let x = (y / 32) % 2 ? 0 : 32; x < 128; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke(); } }
+  const t = texFrom(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, (HOLE_D + FALL_D) / 2.2); return t;
+})();
+const shaft = new THREE.Mesh(new THREE.CylinderGeometry(HOLE_R, HOLE_R * 0.8, HOLE_D + FALL_D, 48, 1, true), new THREE.MeshLambertMaterial({ map: fallTex, emissive: 0x6e6090, emissiveMap: fallTex, side: THREE.BackSide }));
+shaft.position.y = -(HOLE_D + FALL_D) / 2; fall.add(shaft); // from the rim down, standing in for the short well while you fall
+const ringMat = new THREE.MeshBasicMaterial({ color: HALL.glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+for (let y = -HOLE_D - 2; y > -HOLE_D - FALL_D + 2; y -= 3.2) { const ring = new THREE.Mesh(new THREE.TorusGeometry(HOLE_R * 0.78, 0.025, 6, 64), ringMat); ring.rotation.x = Math.PI / 2; ring.position.y = y; fall.add(ring); }
+const moteN = 420, motePos = new Float32Array(moteN * 3);
+for (let i = 0; i < moteN; i++) { const a = Math.random() * Math.PI * 2, r = 0.15 + Math.random() * 0.8; motePos.set([Math.cos(a) * r, -Math.random() * (HOLE_D + FALL_D), Math.sin(a) * r], i * 3); }
+const moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: dotTexture, color: 0xffe2a8, size: 0.03, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+fall.add(motes);
+// dream things tumbling down with you: books, a pillow, a clock, a candle, a moon
+const tumblers = [];
+const lam = (c) => new THREE.MeshLambertMaterial({ color: c });
+const clockFace = (() => { const c = makeCanvas(128, 128), g = c.getContext('2d'); g.fillStyle = '#f3ead6'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#3a2a1c'; g.lineWidth = 6; g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 26); g.moveTo(64, 64); g.lineTo(92, 74); g.stroke(); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; g.fillStyle = '#3a2a1c'; g.fillRect(64 + Math.cos(a) * 48 - 2, 64 + Math.sin(a) * 48 - 2, 4, 4); } return texFrom(c); })();
+const makers = [
+  () => { const b = new THREE.Group(); b.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.26), [lam(0xe8dcc0), lam(0xe8dcc0), lam(0x7a2f3a), lam(0x7a2f3a), lam(0xe8dcc0), lam(0x7a2f3a)])); return b; },
+  () => new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.2), [lam(0xe8dcc0), lam(0xe8dcc0), lam(0x2f4a6a), lam(0x2f4a6a), lam(0xe8dcc0), lam(0x2f4a6a)]),
+  () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10), lam(0xd9d2e8)); m.scale.set(1.5, 0.45, 1); return m; },
+  () => { const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 28), [lam(0x8a5a2a), new THREE.MeshBasicMaterial({ map: clockFace }), lam(0x8a5a2a)]); g.add(body); return g; },
+  () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 12), lam(0xf3ead6))); const f = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc46a })); f.scale.y = 1.6; f.position.y = 0.15; g.add(f); return g; },
+  () => new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 12), new THREE.MeshBasicMaterial({ color: 0xf6e7b8 })),
+];
+for (let i = 0; i < 14; i++) {
+  const o = makers[i % makers.length](), a = i * 2.4, r = 0.45 + (i % 3) * 0.12;
+  o.position.set(Math.cos(a) * r, -HOLE_D - 1.5 - i * 2.2, Math.sin(a) * r); o.rotation.set(i, i * 0.7, i * 1.3);
+  o.userData.spin = new THREE.Vector3(0.6 + (i % 4) * 0.4, 0.8 + (i % 3) * 0.5, 0.4 + (i % 5) * 0.3); fall.add(o); tumblers.push(o);
+}
+const fallLight = new THREE.PointLight(0xffd9a0, 0, 7, 1.6); fall.add(fallLight);
+palaceUpdates.push((t, dt) => {
+  if (!fall.visible) return;
+  tumblers.forEach((o) => { o.rotation.x += o.userData.spin.x * dt; o.rotation.y += o.userData.spin.y * dt; o.rotation.z += o.userData.spin.z * dt; o.position.y -= dt * 1.4; });
+  const p = moteGeo.attributes.position; for (let i = 0; i < moteN; i++) { let y = p.getY(i) + dt * 3; if (y > 0) y -= HOLE_D + FALL_D; p.setY(i, y); } p.needsUpdate = true;
+});
+// start: the deep shaft opens under the swirl; step(y, k): the camera is at depth y, k is 0..1 through the fall; end: put it all back
+export const fallShaftCtl = {
+  start() { fall.visible = true; well.visible = false; holeGlow.visible = false; vortex.position.y = -HOLE_D - FALL_D + 0.05; fallLight.intensity = 0.9; },
+  step(y, k) { fallLight.position.set(0, y - 0.6, 0); vortexMat.uniforms.uBoost.value = 1 + k * 3; ringMat.opacity = 0.35 + 0.4 * k; },
+  end() { fall.visible = false; well.visible = true; holeGlow.visible = true; vortex.position.y = -HOLE_D + 0.02; fallLight.intensity = 0; ringMat.opacity = 0.55; },
+};
 const skirting = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.09, 6, 160), stoneMat); skirting.rotation.x = Math.PI / 2; skirting.position.y = 0.06; palace.add(skirting);
 /* ------------------------------------------------------------------ the arcade, as in the intro's hall painting */
 // one round-arched bay behind each doorway place, and three more behind the entrance; piers stand between them
