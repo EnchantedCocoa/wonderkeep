@@ -175,5 +175,30 @@ for (const [id, sp] of Object.entries(drafts)) {
   }
 }
 console.log(`story: ${Object.keys(story).length} painted places, ${Object.keys(drafts).length} written ahead`);
+// the five other questions' journeys: every fact and keepsake checked and sourced, threads lead to scenes that exist, each scene page is there
+const SPOTS = ['the clock', 'the hearth', 'the door', 'the reading chair', 'the stairs', 'the window'];
+let jScenes = 0;
+for (const f of fs.readdirSync(path.join(root, 'content/journeys'))) {
+  const J = read('journeys/' + f), e = (m) => errors.push(`journey ${f}: ${m}`), ids = Object.keys(J.scenes);
+  if (!J.scenes[J.first]) e(`first scene ${J.first} is missing`);
+  if (JSON.stringify(J.order.slice().sort()) !== JSON.stringify(ids.slice().sort())) e('order does not list every scene once');
+  if (!J.why || !J.why.intro || !J.why.close) e('needs why.intro and why.close');
+  const spots = new Set();
+  for (const [id, sc] of Object.entries(J.scenes)) {
+    jScenes++;
+    if (!fs.existsSync(path.join(root, 'scenes', id + '.html'))) e(`${id}: no scenes/${id}.html`);
+    if (sc.parent && !J.scenes[sc.parent]) e(`${id}: parent ${sc.parent} is not a scene`);
+    for (const t of sc.threads) if (!J.scenes[t.to]) e(`${id}: thread to ${t.to}, which is not a scene`);
+    if (sc.facts.length < 3) e(`${id}: only ${sc.facts.length} facts`);
+    for (const x of sc.facts) if (x.checked !== true || !x.source || !/^https:\/\//.test(x.source.url)) e(`${id}: unchecked or unsourced fact: ${x.text.slice(0, 50)}`);
+    const k = sc.keepsake;
+    if (k.checked !== true || !k.source || !/^https:\/\//.test(k.source.url)) e(`${id}: keepsake is unchecked or unsourced`);
+    if (!SPOTS.includes(k.spot)) e(`${id}: keepsake spot ${k.spot} is not a piece of the Keep's furniture`);
+    if (spots.has(k.spot)) e(`${id}: two keepsakes on ${k.spot}`); spots.add(k.spot);
+    if (!Array.isArray(k.wrong) || k.wrong.length !== 2) e(`${id}: keepsake needs two wrong meanings`);
+  }
+  if ((J.decoys || []).some((d) => ids.some((id) => J.scenes[id].keepsake.object === d))) e('a decoy is a real keepsake');
+}
+console.log(`journeys: ${fs.readdirSync(path.join(root, 'content/journeys')).length} questions, ${jScenes} scenes`);
 console.log(`content: ${dream.length} worlds and ${glimpses.length} glimpses,`, `${dream.flatMap((w) => w.claims).length + glimpses.flatMap((g) => g.claims).length} claims,`, `${unchecked} unchecked`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

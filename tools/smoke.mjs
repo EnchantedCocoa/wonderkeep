@@ -624,6 +624,50 @@ async function keepFlow(p) {
   console.log('keep ok: six scene pages, end cards and threads, bottom of the well, practice, placing, recall walk with a miss that comes back, the well');
 }
 
+// The five other questions: each scene page loads, finishes and fills its end card from its own journey file; then one of them
+// (forget) climbs back to its own Keep, sets both things down on its furniture and walks them, with the decoys in the choices.
+const HOOKS = { ebbinghaus: '__ebb', engram: '__engram', tyndall: '__tyndall', mars: '__mars', iridium: '__iridium', drill: '__drill', sledge: '__sledge', north: '__north', tokens: '__tokens', cartouche: '__cartouche' };
+async function otherKeeps(p) {
+  const must = (ok, m) => { if (!ok) throw new Error('other keeps: ' + m); };
+  const until = (f, arg) => p.waitForFunction(f, arg, { timeout: 15000 });
+  for (const q of ['forget', 'sky', 'dinosaurs', 'pyramids', 'writing']) {
+    const data = JSON.parse(fs.readFileSync(path.join(root, `content/journeys/${q}.json`), 'utf8'));
+    await p.goto(base + `scenes/${data.first}.html`); await p.evaluate((q) => localStorage.removeItem('wonderkeep:journey:' + q), q);
+    for (const id of data.order) {
+      await p.goto(base + `scenes/${id}.html`); await p.waitForSelector('#start'); await p.waitForTimeout(300);
+      await p.evaluate((h) => { document.querySelector('#intro').hidden = true; window[h].finish(); }, HOOKS[id]);
+      await until(() => document.querySelectorAll('#facts li').length && document.querySelector('#keepLine').textContent.length);
+      const card = await p.evaluate(() => ({ facts: document.querySelectorAll('#facts li').length, keep: document.querySelector('#keepLine').textContent }));
+      must(card.facts === data.scenes[id].facts.length && card.keep.includes(data.scenes[id].keepsake.object), `${id} end card: ` + JSON.stringify(card));
+      if (id === data.order[0]) { await p.evaluate(() => document.querySelector('#wkWays').click()); await until(() => document.querySelectorAll('#wkQs a, #wkQs button').length >= 5); }
+    }
+    const j = await p.evaluate((q) => JSON.parse(localStorage.getItem('wonderkeep:journey:' + q) || 'null'), q);
+    must(j && JSON.stringify(j.pending.slice().sort()) === JSON.stringify(data.order.slice().sort()), `${q} pending: ` + JSON.stringify(j));
+  }
+  // forget's Keep: placing both things, then the walk
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'content/journeys/forget.json'), 'utf8'));
+  await p.goto(base + 'index.html?q=forget&from=engram');
+  await p.waitForFunction(() => window.__palace && window.__palace.kw() && document.querySelector('#kwSeen'), null, { timeout: 60000 });
+  for (const id of data.order) { await until((o) => document.querySelector('#kwSeen') && document.querySelector('#kwTitle').textContent.toLowerCase().startsWith(o), data.scenes[id].keepsake.object); await p.click('#kwSeen'); }
+  await until(() => document.querySelector('#kwWalkGo')); await p.click('#kwWalkGo');
+  for (let steps = 0; steps < 6; steps++) {
+    await until(() => { const x = window.__palace.kw(); return x.step === 'done' || (x.step === 'object' && document.querySelectorAll('.kw-choice:not([disabled])').length >= 2); });
+    const st = await p.evaluate(() => window.__palace.kw()); if (st.step === 'done') break;
+    must(await p.$$eval('.kw-choice', (es) => es.length) === data.order.length + data.decoys.length, 'the walk offers the decoys too');
+    const k = data.scenes[st.scene].keepsake, obj = k.object[0].toUpperCase() + k.object.slice(1);
+    await p.click(`.kw-choice:text-is("${obj}")`);
+    await until(() => window.__palace.kw().step === 'meaning' && document.querySelectorAll('.kw-choice').length === 3);
+    await p.click(`.kw-choice:text-is("${k.meaning.replace(/"/g, '\\"')}")`); await p.waitForTimeout(1300);
+  }
+  await until(() => document.querySelector('#kwDone')); await p.click('#kwDone');
+  await until(() => /how do we forget|forget/i.test(document.querySelector('#kw').textContent));
+  const j = await p.evaluate(() => JSON.parse(localStorage.getItem('wonderkeep:journey:forget')));
+  must(j.placed.length === 2 && j.walks.length === 1 && j.walks[0].first === 2 && j.why, 'forget saved walk: ' + JSON.stringify(j));
+  const dream = await p.evaluate(() => JSON.parse(localStorage.getItem('wonderkeep:journey')));
+  must(dream && dream.placed.length === 2, 'the dream Keep is untouched');
+  console.log('other keeps ok: ten scene pages and end cards, forget\'s Keep placing and walk with decoys, the why ending, dream untouched');
+}
+
 let failed = false;
 try {
   await p.goto(base + page, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -652,6 +696,7 @@ try {
   await questions(p);
   await acrossFlow(p);
   await keepFlow(p);
+  await otherKeeps(p);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 } catch (e) { failed = true; console.error('FAIL:', e.message); }
 // with the audio clock stopped every Tone event lands on the same instant, and Tone refuses to schedule them; that says nothing about the game
